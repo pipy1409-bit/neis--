@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학교업무 길잡이</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0f172a;--sub:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--pri:#2457d6;--pri2:#e8eefc;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 16px;flex-wrap:wrap}
+header.top h1{font-size:16px;margin:0;font-weight:800;letter-spacing:-.02em}
+header.top .sp{flex:1}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--pri);display:grid;place-items:center;font-size:16px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#f8fafc}.btn:disabled{opacity:.6;cursor:wait}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:#1c48b8}
+.btn.dark{background:#1e293b;border-color:#334155;color:#fff}.btn.dark:hover{background:#334155}
+.btn.sm{padding:4px 9px;font-size:12px}.btn.ghost{background:transparent}
+.btn.block{width:100%;justify-content:center;padding:11px}
+.aipill{border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #334155}
+.aipill.on{background:#14532d;color:#bbf7d0;border-color:#166534}.aipill.off{background:#451a03;color:#fde68a;border-color:#92400e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pri2);color:var(--pri);font-size:12px;font-weight:800}
+label.f{display:block;font-size:12px;color:var(--sub);font-weight:600;margin:8px 0 3px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;background:#fff}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfd0fb;border-color:var(--pri)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.note{font-size:12px;color:var(--sub)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:inline-flex;background:#f1f5f9;border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:7px;font-weight:700;cursor:pointer;color:var(--sub)}
+.seg button.on{background:var(--pri);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.modal h2{margin:0 0 10px;font-size:17px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;z-index:200;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.spin{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp 1s linear infinite}
+.btn:not(.pri):not(.dark) .spin{border-color:#cbd5e1;border-top-color:var(--pri)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;padding:4px 2px}
+.msg{padding:8px 11px;border-radius:10px;font-size:13px;max-width:92%;white-space:pre-wrap}
+.msg.ai{background:#f1f5f9;align-self:flex-start}.msg.me{background:var(--pri);color:#fff;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chip:hover{border-color:var(--pri);color:var(--pri)}
+@keyframes flash{0%{background:rgba(254,240,138,.8)}100%{background:transparent}}
+.flash{animation:flash 1.8s ease-out}
+
+main{display:grid;grid-template-columns:290px minmax(0,1fr);height:calc(100vh - 50px)}
+@media(max-width:860px){main{grid-template-columns:1fr;height:auto}aside{border-right:0!important;border-bottom:1px solid var(--line)}#side.fold .fold-body{display:none}}
+aside{border-right:1px solid var(--line);background:#f8fafc;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.docrow{display:flex;align-items:center;gap:8px;padding:6px 4px;border-radius:8px;font-size:13px}
+.docrow:hover{background:#eef2f7}
+.docrow input{width:16px;height:16px;flex:none}
+.docrow .nm{flex:1;line-height:1.35}
+.docrow .ct{font-size:11px;color:var(--sub);white-space:nowrap}
+.docrow .x{border:0;background:none;color:#94a3b8;cursor:pointer;font-size:13px;padding:2px 4px}
+.hist{font-size:13px;display:flex;flex-direction:column;gap:2px}
+.hist button{text-align:left;border:0;background:none;padding:6px 6px;border-radius:7px;cursor:pointer;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist button:hover{background:#eef2f7}
+.center{display:flex;flex-direction:column;min-height:0}
+#thread{flex:1;overflow:auto;padding:20px clamp(12px,4vw,48px)}
+.qa{max-width:860px;margin:0 auto 26px}
+.q{background:var(--pri);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 14px;margin-left:auto;width:fit-content;max-width:85%;white-space:pre-wrap}
+.a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;line-height:1.7}
+.a p{margin:.3em 0}
+.a h4.ah{margin:14px 0 4px;font-size:14.5px;color:#0f172a}.a h4.ah:first-child{margin-top:0}
+.a blockquote{margin:6px 0;padding:8px 12px;border-left:4px solid #94a3b8;background:#f8fafc;border-radius:0 8px 8px 0;font-family:"함초롬바탕","바탕",Batang,serif;color:#334155}
+.a ol li{margin:.35em 0}.a ol,.a ul{margin:.3em 0;padding-left:1.4em}.a li{margin:.15em 0}
+.cite{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:6px;background:var(--pri2);color:var(--pri);font-size:11px;font-weight:800;border:0;cursor:pointer;vertical-align:1px;margin:0 1px}
+.cite:hover{background:var(--pri);color:#fff}
+.srcs{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.srcs summary{cursor:pointer;font-size:12.5px;color:var(--sub);font-weight:700}
+.src{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:12.5px;background:#fbfcfe}
+.src.hl{outline:2px solid #f59e0b}
+.src .h{display:flex;gap:6px;align-items:center;font-weight:700;color:#334155;margin-bottom:4px}
+.src .h .n{background:var(--pri2);color:var(--pri);border-radius:5px;padding:0 6px;font-size:11px}
+.src .body{white-space:pre-wrap;color:#475569;max-height:7.5em;overflow:hidden;position:relative}
+.src.open .body{max-height:none}
+.src mark{background:#fef08a;color:inherit}
+.tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.composer{border-top:1px solid var(--line);background:#fff;padding:10px clamp(12px,4vw,48px) 12px}
+.composer .inner{max-width:860px;margin:0 auto}
+.composer textarea{min-height:46px;max-height:180px;font-size:15px}
+.scope{font-size:12px;color:var(--sub)}
+.welcome{max-width:860px;margin:4vh auto 0;text-align:center}
+.welcome h2{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+.sugg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:18px;text-align:left}
+.sugg button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:13.5px;line-height:1.45}
+.sugg button:hover{border-color:var(--pri)}
+.sugg small{display:block;color:var(--sub);font-size:11px;margin-bottom:2px}
+.onboard{max-width:620px;margin:6vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.drop{border:2px dashed #cbd5e1;border-radius:12px;padding:20px;cursor:pointer;color:var(--sub);margin-top:12px;display:block}
+.drop:hover,.drop.over{border-color:var(--pri);color:var(--pri)}
+.prog{height:6px;background:#e2e8f0;border-radius:9px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--pri);width:0}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:8px 10px;font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">🧭</div>
+  <h1>학교업무 길잡이</h1>
+  <span class="note" style="color:#94a3b8">충북 업무 매뉴얼 기반 문의 답변</span>
+  <span class="sp"></span>
+  <button class="aipill off" id="aiPill">AI</button>
+  <button class="btn dark sm" id="btnNew">＋ 새 질문</button>
+</header>
+<main>
+<aside id="side">
+  <div class="row between"><b>📚 참고 자료</b><button class="btn sm" id="btnAdd">＋ 자료 추가</button></div>
+  <div class="fold-body" style="display:flex;flex-direction:column;gap:12px">
+    <div id="docList"></div>
+    <p class="note" style="margin:0">체크한 자료에서만 찾아요. 지식 파일(.json), PDF, hwpx, txt를 넣을 수 있어요. 넣은 자료는 이 브라우저에 저장돼요.</p>
+    <div class="row"><button class="btn sm" id="btnRefresh" title="저장소에 올린 최신 지식 파일로 바꿔요">⟳ 기본 자료 새로 받기</button><button class="btn sm" id="btnExport">자료 묶어 내보내기</button></div>
+    <div><b style="font-size:13px">🕘 최근 질문</b><div class="hist" id="hist"></div></div>
+  </div>
+</aside>
+<section class="center">
+  <div id="thread"></div>
+  <div class="composer"><div class="inner">
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-end">
+      <textarea id="qIn" rows="1" placeholder="업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea>
+      <button class="btn pri" id="btnAsk" style="height:46px">질문</button>
+    </div>
+    <div class="row between" style="margin-top:6px">
+      <span class="scope" id="scope"></span>
+      <span class="row" style="gap:12px"><select id="style" style="width:auto;padding:3px 6px;font-size:12px"><option value="kind">자세히 풀어서</option><option value="brief">짧게 요점만</option></select><label class="row note" style="gap:5px;cursor:pointer" title="AI가 매뉴얼 용어로 바꿔 한 번 더 찾아요(AI 2번 호출)"><input type="checkbox" id="deep" checked> 꼼꼼히 찾기</label><label class="row note" style="gap:5px;cursor:pointer"><input type="checkbox" id="searchOnly"> AI 없이 근거만</label></span>
+    </div>
+  </div></div>
+</section>
+</main>
+<input type="file" id="fileIn" accept=".json,.pdf,.hwpx,.docx,.txt" multiple hidden>
+
+<div class="modal" id="mAI"><div class="box">
+  <h2>AI 연결</h2>
+  <p class="note" style="margin-top:0">Gemini 캔버스 공유 링크로 열었다면 따로 설정할 것 없이 <b>연결 테스트</b>만 눌러 보세요.</p>
+  <label class="f">AI 방식</label>
+  <select id="aiMode">
+    <option value="auto">자동 (Gemini 키 → Gemini 캔버스 → Claude → 직접 붙여넣기 순)</option>
+    <option value="canvas">Gemini 캔버스 (gemini.google.com 공유 앱에서 키 없이)</option>
+    <option value="gemini">Gemini API 키</option>
+    <option value="claude">Claude (claude.ai에서 열었을 때)</option>
+    <option value="manual">직접 붙여넣기 (요청문을 다른 AI에 붙여넣고 답을 가져오기)</option>
+  </select>
+  <label class="f">Gemini API 키 (이 브라우저에만 저장돼요)</label>
+  <input type="password" id="aiKey" placeholder="AIza…">
+  <label class="f">Gemini 모델 이름</label>
+  <input type="text" id="aiModel" placeholder="gemini-3.8-flash">
+  <div class="row" style="margin-top:8px"><button class="btn sm pri" id="aiProbe">🔌 연결 테스트</button><span class="note">Gemini 캔버스에서는 키 없이 연결되고, 되는 모델을 찾아 저장해요</span></div>
+  <p class="note" id="aiDiag"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="aiClose">닫기</button><button class="btn pri" id="aiSave">저장</button></div>
+</div></div>
+<div class="modal" id="mManual"><div class="box">
+  <h2>직접 붙여넣기</h2>
+  <p class="note">AI가 연결되지 않았어요. 아래 요청문을 복사해 Gemini·ChatGPT·Claude 등에 붙여넣고, 받은 답을 그대로 아래 칸에 붙여넣어 주세요. (상단 AI 버튼에서 Gemini 키를 넣으면 이 단계 없이 바로 돼요.)</p>
+  <textarea id="manQ" rows="7" readonly></textarea>
+  <div class="row" style="margin:8px 0"><button class="btn" id="manCopy">요청문 복사</button></div>
+  <textarea id="manA" rows="7" placeholder="AI 답을 여기에 붙여넣기"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="manCancel">취소</button><button class="btn pri" id="manOk">적용</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== 공통: AI 연결 (Gemini Canvas 키 없음 / Gemini API 키 / Claude 내장 / 직접 붙여넣기) ===== */
+/* Gemini Canvas(gemini.google.com 공유 앱) 안에서는 API 키 없이 Gemini를 부를 수 있음.
+   Canvas에서 다른 모델 이름을 써야 하면 아래 CANVAS_MODEL 한 줄만 바꾸면 됨. */
+const CANVAS_MODEL=(typeof window!=='undefined'&&window.__CANVAS_MODEL)||'gemini-3.8-flash';
+/* Canvas에서 모델이 막히거나 없으면: ① 되는 모델 목록을 물어보고 ② 아래 후보를 차례로 시도해서 ③ 된 모델을 기억해요 */
+const CANVAS_MODEL_TRY=['gemini-3.8-flash','gemini-3.5-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-flash-lite-latest','gemini-3-flash-preview','gemini-2.5-flash','gemini-2.5-flash-preview-09-2025','gemini-2.0-flash'];
+const isModelErr=e=>e&&e.code==='model';
+async function listCanvasModels(){try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=');if(!r.ok)return[];const d=await r.json();
+  const ok=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>String(m.name||'').replace(/^models\//,'')).filter(n=>/gemini/.test(n)&&!/(tts|image|live|audio|embed|vision|learnlm|robotics|computer|native)/i.test(n));
+  const v=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);const w=n=>(/flash/.test(n)?2:/pro/.test(n)?1:0)-(/lite/.test(n)?.5:0)-(/preview|exp/.test(n)?.2:0);
+  return ok.sort((a,b)=>w(b)-w(a)||v(b)-v(a))}catch(e){return[]}}
+async function canvasAsk(prompt,json,probe){const saved=LS.get('ai.canvasModel','');let cands=[saved,CANVAS_MODEL,...CANVAS_MODEL_TRY].filter((m,i,a)=>m&&a.indexOf(m)===i);let last,listed=false;
+  for(let i=0;i<cands.length;i++){const m=cands[i];
+    try{const t=await geminiCall(prompt,'',m,json);if(m!==saved)LS.set('ai.canvasModel',m);AI.lastModel=m;return t}
+    catch(err){last=err;if(!isModelErr(err))throw err;
+      if(!listed){listed=true;const L=await listCanvasModels();if(L.length){const rest=cands.slice(i+1);cands=[...cands.slice(0,i+1),...L.filter(x=>!cands.includes(x)),...rest.filter(x=>!L.includes(x))]}}}}
+  const e=new Error('Canvas에서 쓸 수 있는 Gemini 모델을 찾지 못했어요. AI 설정 → ‘Canvas 모델 찾기’를 눌러 보거나, Gemini에게 “window.__CANVAS_MODEL 값을 Canvas에서 쓰는 모델로 바꿔줘”라고 요청해 주세요.');e.code='nomodel';throw e}
+const IN_CANVAS=(()=>{try{if(/usercontent\.goog|googleusercontent|gemini\.google|scf\./.test(location.hostname))return true;
+  const anc=location.ancestorOrigins?[...location.ancestorOrigins]:[];if(anc.some(o=>/gemini\.google|google\.com/.test(o)))return true;
+  return /gemini\.google/.test(document.referrer||'')}catch(e){return false}})();
+const IN_CLAUDE_HOST=/claude\.ai|claudeusercontent|anthropic/.test(location.hostname);
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+
+const AI={cfg:LS.get('ai.cfg',{mode:'auto',key:'',model:'gemini-3.8-flash'}),sample:null,calls:0};
+let _claudeTry=null;
+function ensureClaude(wait){
+  if(AI.sample)return Promise.resolve(AI.sample);
+  if(_claudeTry)return _claudeTry;
+  _claudeTry=(async()=>{const t0=Date.now();
+    while(!(window.claude&&typeof window.claude.use==='function')&&Date.now()-t0<wait)await new Promise(r=>setTimeout(r,200));
+    if(window.claude&&typeof window.claude.use==='function'){try{AI.sample=await window.claude.use('sample')}catch(e){AI.sample=null}try{AI.dl=await window.claude.use('downloads')}catch(e){}}
+    _claudeTry=null;renderAIPill();return AI.sample})();
+  return _claudeTry;
+}
+function aiEffective(){const m=AI.cfg.mode;
+  if(m==='canvas')return 'canvas';if(m==='gemini')return AI.cfg.key?'gemini':'manual';
+  if(m==='claude')return AI.sample?'claude':'manual';if(m==='manual')return 'manual';
+  return AI.cfg.key?'gemini':IN_CANVAS?'canvas':AI.sample?'claude':(!IN_CLAUDE_HOST&&location.protocol==='https:')?'canvas':'manual'}
+const AI_LABEL={canvas:'Gemini 캔버스',gemini:'Gemini 키',claude:'Claude',manual:'직접 붙여넣기'};
+function renderAIPill(){const p=$('#aiPill');if(!p)return;const e=aiEffective();p.textContent='⚙ AI 연결: '+AI_LABEL[e]+(AI.ok===true?' ✓':AI.ok===false?' ✕':'');p.title='눌러서 AI 연결 방식 확인·연결 테스트';p.className='aipill '+(e==='manual'||AI.ok===false?'off':'on')}
+async function geminiCall(prompt,key,model,json){
+  const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+  const body={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.6}};
+  if(json)body.generationConfig.responseMimeType='application/json';
+  let last;for(let i=0;i<3;i++){
+    let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){last=new Error('Gemini 서버에 연결하지 못했어요(네트워크).');await new Promise(r=>setTimeout(r,800*(i+1)));continue}
+    if(r.ok){const d=await r.json();const t=(d.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(t)return t;last=new Error('Gemini가 빈 답을 보냈어요.');continue}
+    const tx=await r.text().catch(()=>'');
+    if(r.status===400&&/API key|API_KEY/i.test(tx))throw new Error('Gemini API 키가 올바르지 않아요. AI 설정에서 확인해 주세요.');
+    if(r.status===404||((r.status===400||r.status===403)&&/model|not found|not supported|unsupported|permission|not allowed/i.test(tx))){const e=new Error(`모델 '${model}'을 쓸 수 없어요. AI 설정에서 모델 이름을 바꿔 주세요.`);e.code='model';throw e}
+    if(r.status===429){last=new Error('Gemini 사용 한도에 걸렸어요. 잠시 뒤 다시 눌러 주세요.');await new Promise(r=>setTimeout(r,2500*(i+1)));continue}
+    last=new Error(`Gemini 오류 (${r.status})`);await new Promise(r=>setTimeout(r,800*(i+1)));
+  }throw last}
+async function ask(prompt,{json=true}={}){
+  if(AI.cfg.mode==='auto'&&!AI.cfg.key&&!IN_CANVAS||AI.cfg.mode==='claude')await ensureClaude(4000);
+  const e=aiEffective();AI.calls++;
+  if(e==='canvas'){try{const t=await canvasAsk(prompt,json);AI.ok=true;renderAIPill();return t}
+    catch(err){AI.ok=false;renderAIPill();if(!IN_CANVAS&&AI.cfg.mode==='auto'){toast('Gemini 캔버스가 아닌 곳이라 키 없이 연결되지 않았어요. 직접 붙여넣기로 진행해요.');return manualAsk(prompt)}throw err}}
+  if(false){const first=LS.get('ai.canvasModel','')||CANVAS_MODEL;const cands=[first,CANVAS_MODEL,...CANVAS_MODEL_TRY].filter((m,i,a)=>m&&a.indexOf(m)===i);let last;
+    for(const m of cands){try{const t=await geminiCall(prompt,'',m,json);if(m!==LS.get('ai.canvasModel',''))LS.set('ai.canvasModel',m);return t}catch(err){last=err;if(!/찾지 못했어요/.test(err.message))throw err}}throw last}
+  if(e==='gemini')return geminiCall(prompt,AI.cfg.key,AI.cfg.model||'gemini-3.8-flash',json);
+  if(e==='claude'){try{const r=await AI.sample(prompt,{modelTier:'default',cache:false});return r.text}catch(err){const c=err&&err.code;
+    if(c==='not_granted')throw new Error('Claude 사용 허용 창에서 거절됐어요. 다시 누르면 허용 창이 떠요.');
+    if(c==='rate_limited')throw new Error('잠시 요청이 많아요. 1분 뒤 다시 눌러 주세요.');throw new Error(err&&err.message||'Claude 호출 실패')}}
+  return manualAsk(prompt);
+}
+function parseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
+  try{return JSON.parse(t)}catch(e){}const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw new Error('AI 답을 읽지 못했어요. 한 번 더 눌러 주세요.')}
+function manualAsk(prompt){return new Promise((res,rej)=>{
+  const m=$('#mManual');$('#manQ').value=prompt;$('#manA').value='';m.classList.add('on');
+  const done=v=>{m.classList.remove('on');$('#manOk').onclick=$('#manCancel').onclick=null;v==null?rej(new Error('취소했어요.')):res(v)};
+  $('#manCopy').onclick=()=>copyText(prompt).then(()=>toast('요청문을 복사했어요'));
+  $('#manOk').onclick=()=>{const v=$('#manA').value.trim();if(!v){toast('AI 답을 붙여넣어 주세요');return}done(v)};
+  $('#manCancel').onclick=()=>done(null)})}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
+async function copyHTML(html,plain){try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);return true}}catch(e){}
+  const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=html;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}s.removeAllRanges();d.remove();return ok}
+const IN_CLAUDE=()=>!!(window.claude&&typeof window.claude.use==='function');
+async function download(name,content,type){
+  if(IN_CLAUDE()){if(!AI.dl){try{AI.dl=await window.claude.use('downloads')}catch(e){}}
+    if(AI.dl){try{await AI.dl.save({filename:name,data:content});toast('파일을 저장했어요')}catch(e){toast('저장하지 않았어요')}return}
+    toast('이 화면에서는 파일 저장이 막혀 있어요. 복사 버튼을 써 주세요.');return}
+  const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function openAISettings(){const m=$('#mAI');$('#aiMode').value=AI.cfg.mode;$('#aiKey').value=AI.cfg.key;$('#aiModel').value=AI.cfg.model||'gemini-3.8-flash';
+  $('#aiDiag').textContent=`지금 쓰는 방식: ${AI_LABEL[aiEffective()]} · Canvas 안: ${IN_CANVAS?'예':'아니오'} · Claude 연결: ${AI.sample?'됨':'안 됨'} · 이번 접속 호출 ${AI.calls}회${IN_CANVAS?' · Canvas 모델: '+(LS.get('ai.canvasModel','')||'아직 안 정해짐(자동)'):''}`;m.classList.add('on')}
+function initAI(){
+  $('#aiPill').onclick=openAISettings;
+  $('#aiSave').onclick=()=>{AI.cfg={mode:$('#aiMode').value,key:$('#aiKey').value.trim(),model:$('#aiModel').value.trim()||'gemini-3.8-flash'};LS.set('ai.cfg',AI.cfg);$('#mAI').classList.remove('on');renderAIPill();toast('AI 설정을 저장했어요')};
+  $('#aiClose').onclick=()=>$('#mAI').classList.remove('on');
+  $('#aiProbe').onclick=e=>busy(e.currentTarget,'확인 중…',async()=>{
+    AI.cfg={mode:$('#aiMode').value,key:$('#aiKey').value.trim(),model:$('#aiModel').value.trim()||'gemini-3.8-flash'};LS.set('ai.cfg',AI.cfg);
+    const eff=aiEffective();if(eff==='manual'){$('#aiDiag').textContent='지금 방식은 직접 붙여넣기라 연결할 AI가 없어요. Gemini 캔버스 안에서 열거나 Gemini API 키를 넣어 주세요.';return}
+    if(eff==='canvas')LS.set('ai.canvasModel','');
+    try{const t=await ask('"확인"이라고만 답해.',{json:false});AI.ok=true;$('#aiDiag').textContent=`✅ 연결됐어요 — ${AI_LABEL[eff]}${eff==='canvas'?' · 모델 '+LS.get('ai.canvasModel',''):''} (답: ${String(t).slice(0,20)})`}
+    catch(err){AI.ok=false;$('#aiDiag').textContent='❌ 연결 실패: '+(err.message||err)}renderAIPill()});
+  renderAIPill();if(!IN_CANVAS)ensureClaude(10000);
+}
+/* 버튼 누르는 동안 표시 */
+async function busy(btn,label,fn){const old=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spin"></span> ${label}`;try{return await fn()}catch(e){toast(e.message||String(e));console.error(e)}finally{btn.disabled=false;btn.innerHTML=old}}
+
+/* ===== 공통: hwpx/docx(zip 안의 XML) 읽기 ===== */
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('압축 파일 형식이 아니에요.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};const td=new TextDecoder();
+  for(let i=0;i<n;i++){const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+    files[td.decode(u8.subarray(p+46,p+46+nl))]={method,csize,lho};p+=46+nl+xl+cl}
+  return{names:Object.keys(files),async text(name){const f=files[name];if(!f)return null;const lh=f.lho;const s=lh+30+dv.getUint16(lh+26,true)+dv.getUint16(lh+28,true);const data=u8.slice(s,s+f.csize);
+    if(f.method===0)return td.decode(data);if(f.method!==8)throw new Error('지원하지 않는 압축 방식');
+    if(typeof DecompressionStream==='undefined')throw new Error('이 브라우저는 압축 풀기를 지원하지 않아요. 크롬·엣지 최신 버전을 써 주세요.');
+    return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}}}
+function xmlToText(xml){
+  const doc=new DOMParser().parseFromString(xml,'application/xml');const out=[];let cur='';
+  const flush=()=>{if(cur.trim())out.push(cur.trim());cur=''};
+  const cellText=tc=>{const parts=[];const w=n=>{for(const c of n.childNodes){if(c.nodeType!==1)continue;if(c.localName==='t')parts.push(c.textContent);else if(c.localName==='p'){w(c);parts.push(' ')}else w(c)}};w(tc);return parts.join('').replace(/\s+/g,' ').trim()};
+  const walk=n=>{for(const c of n.childNodes){if(c.nodeType!==1)continue;const ln=c.localName;
+    if(ln==='tbl'){flush();const rows=[];const fr=x=>{for(const k of x.childNodes){if(k.nodeType!==1)continue;if(k.localName==='tr')rows.push(k);else if(k.localName!=='tbl')fr(k)}};fr(c);
+      out.push('[표]');rows.forEach(r=>{const cells=[];const fc=x=>{for(const k of x.childNodes){if(k.nodeType!==1)continue;if(k.localName==='tc')cells.push(cellText(k));else if(k.localName!=='tbl')fc(k)}};fc(r);out.push('| '+cells.join(' | ')+' |')});out.push('[/표]');continue}
+    if(ln==='t'){cur+=c.textContent;continue}
+    if(ln==='tab'){cur+=' ';continue}
+    walk(c);if(ln==='p')flush()}};
+  walk(doc.documentElement);flush();return out.join('\n')}
+
+
+/* ===== 자료 저장소 (IndexedDB) ===== */
+const KB={docs:[],chunks:[]};   // docs:[{name,pages,on}] chunks:[[docIdx,page,text]]
+const IDB={db:null,
+  open(){return new Promise(res=>{try{const r=indexedDB.open('workGuide',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
+  get(k){return new Promise(res=>{if(!this.db)return res(null);try{const r=this.db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>res(null)}catch(e){res(null)}})},
+  set(k,v){return new Promise(res=>{if(!this.db)return res(false);try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}};
+const saveKB=()=>IDB.set('kb',{docs:KB.docs,chunks:KB.chunks});
+
+/* ===== 검색 (BM25, 한글은 두 글자씩) ===== */
+let IDX=null;
+function toks(s){const out=[];String(s).toLowerCase().replace(/[가-힣]+|[a-z0-9]+/g,w=>{
+  if(/^[가-힣]/.test(w)){if(w.length===1)out.push(w);for(let i=0;i<w.length-1;i++)out.push(w.slice(i,i+2))}else if(w.length>1||/\d/.test(w))out.push(w)});return out}
+function buildIndex(){const N=KB.chunks.length;const tf=new Array(N),len=new Array(N),df=new Map();let sum=0;
+  KB.chunks.forEach((c,i)=>{const m=new Map();const t=toks(c[2]);t.forEach(x=>m.set(x,(m.get(x)||0)+1));tf[i]=m;len[i]=t.length;sum+=t.length;m.forEach((_,k)=>df.set(k,(df.get(k)||0)+1))});
+  IDX={tf,len,df,N,avg:sum/Math.max(1,N)}}
+const STOP=new Set(['하나','나요','는지','어떻','떻게','해야','하는','있나','인가','는데','무엇','언제','까지','에서','으로','니다','합니','습니','하면','되나','어요','해요','이에','요?']);
+function search(q,k=8,extra=''){
+  if(!IDX)return [];const qt=[...new Set(toks(q))].filter(t=>!STOP.has(t));const et=[...new Set(toks(extra))].filter(t=>!STOP.has(t)&&!qt.includes(t));
+  const on=new Set(KB.docs.map((d,i)=>d.on!==false?i:-1));const sc=[];const k1=1.4,b=.72;
+  for(let i=0;i<IDX.N;i++){if(!on.has(KB.chunks[i][0]))continue;const m=IDX.tf[i];let s=0;
+    const add=(t,w)=>{const f=m.get(t);if(!f)return;const n=IDX.df.get(t)||0;const idf=Math.log(1+(IDX.N-n+.5)/(n+.5));s+=w*idf*(f*(k1+1))/(f+k1*(1-b+b*IDX.len[i]/IDX.avg))};
+    qt.forEach(t=>add(t,1));et.forEach(t=>add(t,.35));
+    if(s>0){const raw=KB.chunks[i][2].replace(/\s/g,'');const qq=q.replace(/[?？.,!]/g,' ').split(/\s+/).filter(w=>w.length>=2);qq.forEach(w=>{if(raw.includes(w.replace(/(은|는|이|가|을|를|에|의|도|로|와|과)$/,'')))s*=1.08});sc.push([s,i])}}
+  sc.sort((a,b)=>b[0]-a[0]);
+  const out=[],seen=new Set();for(const [s,i] of sc){const c=KB.chunks[i];const key=c[0]+':'+c[1];if(seen.has(key)&&out.length>=3)continue;seen.add(key);out.push({i,s,d:c[0],p:c[1],t:c[2],l:c[3]||0});if(out.length>=k)break}
+  return out}
+
+/* ===== 자료 추가 ===== */
+function chunkText(t,n=900){t=t.replace(/\r/g,'').replace(/[ \t ]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{2,}/g,'\n').trim();if(!t)return[];if(t.length<=n)return[t];
+  const parts=[];let cur='';for(const line of t.split('\n')){if(cur.length+line.length+1>n&&cur){parts.push(cur);const tail=cur.slice(-120);cur=tail.includes('\n')?tail.slice(tail.indexOf('\n')+1):''}cur+=(cur?'\n':'')+line}if(cur.trim())parts.push(cur);return parts}
+let pdfjsP=null;
+function loadPdfJs(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(pdfjsP)return pdfjsP;
+  pdfjsP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(window.pdfjsLib)}catch(e){rej(e)}};
+    s.onerror=()=>{pdfjsP=null;rej(new Error('PDF 읽기 도구를 불러오지 못했어요(네트워크 차단). 지식 파일(.json)을 쓰거나 다른 곳에서 PDF를 넣고 ‘자료 묶어 내보내기’로 옮겨 주세요.'))};document.head.appendChild(s)});return pdfjsP}
+async function pdfPages(file,onProg){const lib=await loadPdfJs();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const pages=[];
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();let s='',lastY=null;
+    tc.items.forEach(it=>{const y=it.transform?it.transform[5]:null;if(lastY!=null&&y!=null&&Math.abs(y-lastY)>2)s+='\n';s+=it.str;if(it.hasEOL)s+='\n';lastY=y});pages.push(s);onProg&&onProg(i/doc.numPages)}return pages}
+async function addFiles(files){
+  const box=progBox();let added=0;
+  for(const f of files){const ext=(f.name.split('.').pop()||'').toLowerCase();box.set(f.name+' 읽는 중…',0);
+    try{
+      if(ext==='json'){added+=importPack(JSON.parse(await f.text()))}
+      else{let pages;
+        if(ext==='pdf')pages=await pdfPages(f,p=>box.set(f.name+' 읽는 중…',p));
+        else if(ext==='txt')pages=(await f.text()).split(/\f|\n{3,}/);
+        else if(ext==='hwpx'||ext==='docx'){const z=await unzip(await f.arrayBuffer());const secs=ext==='hwpx'?z.names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n)).sort((a,b)=>parseInt(a.match(/\d+/))-parseInt(b.match(/\d+/))):['word/document.xml'];pages=[];for(const s of secs)pages.push(xmlToText(await z.text(s)||''))}
+        else if(ext==='hwp')throw new Error('.hwp는 읽을 수 없어요. 한글에서 PDF나 HWPX로 저장해 넣어 주세요.');
+        else throw new Error('지원하지 않는 파일이에요.');
+        const name=f.name.replace(/\.[^.]+$/,'');const old=KB.docs.findIndex(x=>x.name===name);if(old>=0)removeDoc(old,true);
+        const ni=KB.docs.length;let cnt=0;pages.forEach((p,pi)=>chunkText(p).forEach(ch=>{if(ch.replace(/\s/g,'').length>=15){KB.chunks.push([ni,ext==='pdf'?pi+1:0,ch]);cnt++}}));
+        if(!cnt){toast(`${f.name}: 글자를 찾지 못했어요(스캔한 그림 PDF일 수 있어요)`);continue}
+        KB.docs.push({name,pages:pages.length,on:true});added++}
+    }catch(e){toast(f.name+': '+(e.message||e))}}
+  box.done();if(added){buildIndex();await saveKB();renderDocs();renderThread();toast(`자료 ${added}개를 넣었어요`)}}
+function importPack(o,remote){if(!o||!Array.isArray(o.docs)||!Array.isArray(o.chunks))throw new Error('지식 파일 형식이 아니에요.');let n=0;
+  o.docs.forEach((d,di)=>{const old=KB.docs.findIndex(x=>x.name===d.name);const wasOn=old>=0?KB.docs[old].on!==false:true;if(old>=0)removeDoc(old,true);const ni=KB.docs.length;
+    KB.docs.push({name:d.name,pages:d.pages||0,on:wasOn,remote:!!remote});o.chunks.filter(c=>c[0]===di).forEach(c=>KB.chunks.push(c.length>3?[ni,c[1],c[2],c[3]]:[ni,c[1],c[2]]));n++});
+  if(remote&&o.built)LS.set('guide.kbBuilt',o.built);return n}
+/* 저장소(GitHub·jsDelivr)에서 기본 자료 받아오기 — 로더가 주소를 넘겨주면 그 주소, 아니면 아래 기본 주소 */
+const KB_SOURCES=(window.__KB_SOURCES&&window.__KB_SOURCES.length)?window.__KB_SOURCES:['https://cdn.jsdelivr.net/gh/pipy1409-bit/winter-neis-master@main/guide-kb.json','https://raw.githubusercontent.com/pipy1409-bit/winter-neis-master/main/guide-kb.json'];
+async function fetchRemoteKB(manual){let lastErr='';
+  for(const u of KB_SOURCES){try{const r=await fetch(u+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok){lastErr=r.status;continue}
+      const o=await r.json();const n=importPack(o,true);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}catch(e){lastErr=e.message||'연결 실패'}}
+  if(manual)toast('저장소에서 자료를 받지 못했어요('+lastErr+'). 지식 파일을 직접 넣어 주세요.');return false}
+function removeDoc(i,silent){KB.chunks=KB.chunks.filter(c=>c[0]!==i).map(c=>[c[0]>i?c[0]-1:c[0],c[1],c[2]]);KB.docs.splice(i,1);if(!silent){buildIndex();saveKB();renderDocs();renderThread()}}
+function progBox(){let el=$('#progToast');if(!el){el=document.createElement('div');el.id='progToast';el.style.cssText='position:fixed;right:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:150;min-width:260px;font-size:13px';document.body.appendChild(el)}
+  el.style.display='block';return{set(t,p){el.innerHTML=`${esc(t)}<div class="prog"><i style="width:${Math.round((p||0)*100)}%"></i></div>`},done(){el.style.display='none'}}}
+
+/* ===== 대화 ===== */
+const H=LS.get('guide.hist',[]);   // [{q,a,src:[{d,p,t}],docNames,ts}]
+let cur=LS.get('guide.cur',[]);   // 현재 대화 (같은 형식)
+const saveH=()=>{LS.set('guide.hist',H.slice(-40));LS.set('guide.cur',cur.slice(-12))};
+const SUGG=[
+ ['학교폭력','학교폭력 사안을 알게 되면 교육(지원)청 보고는 언제까지, 어떻게 하나요?'],
+ ['학교폭력','학교장 자체해결이 가능한 요건은 무엇인가요?'],
+ ['학교폭력','피해학생과 가해학생을 바로 분리해야 하는 경우와 방법은?'],
+ ['현장체험학습','현장체험학습 사전답사는 누가, 어떻게 해야 하나요?'],
+ ['현장체험학습','숙박형 체험학습을 하려면 학부모 동의는 어느 정도 필요하나요?'],
+ ['현장체험학습','체험학습 때 보조인력 배치 기준이 있나요?'],
+ ['학적','교외체험학습 신청은 1년에 며칠까지 출석으로 인정되나요?'],
+ ['학적','다른 학교에서 전학 온 학생은 어떤 순서로 처리하나요?'],
+ ['학적','장기결석 학생은 어떤 절차로 관리하나요?'],
+ ['학습공동체','학습공동체 운영 시간은 어떻게 인정받나요?'],
+ ['예방교육','학교폭력 예방교육은 1년에 몇 시간 해야 하나요?'],
+ ['징계조정','징계조정위원회 조정 신청 기한과 절차는?']];
+function mdToHTML(t,nSrc){let h=esc(String(t||'').trim());
+  h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  h=h.replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g,(m,g)=>g.split(/\s*,\s*/).map(n=>+n<=nSrc&&+n>0?`<button class="cite" data-n="${n}">${n}</button>`:'').join(''));
+  const lines=h.split('\n');let out='',list=null;
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  lines.forEach(l=>{const ol=l.match(/^\s*\d+[.)]\s+(.*)/),ul=l.match(/^\s*[-•·*]\s+(.*)/),hd=l.match(/^\s*#{1,4}\s+(.*)/),bq=l.match(/^\s*&gt;\s?(.*)/);
+    if(hd){close();out+=`<h4 class="ah">${hd[1]}</h4>`}
+    else if(bq){close();out+=`<blockquote>${bq[1]}</blockquote>`}
+    else if(ol){if(list!=='ol'){close();out+='<ol>';list='ol'}out+=`<li>${ol[1]}</li>`}
+    else if(ul){if(list!=='ul'){close();out+='<ul>';list='ul'}out+=`<li>${ul[1]}</li>`}
+    else{close();if(l.trim())out+=`<p>${l.replace(/^#+\s*/,'')}</p>`}});close();return out}
+function hiText(t,q){const words=[...new Set(String(q).replace(/[?？.,!]/g,' ').split(/\s+/).map(w=>w.replace(/(은|는|이|가|을|를|에|의|도|로|와|과|에서|으로|까지|하나요|인가요|있나요|되나요|해야)$/,'')).filter(w=>w.length>=2))].slice(0,8);
+  let h=esc(t);words.forEach(w=>{h=h.split(esc(w)).join(`<mark>${esc(w)}</mark>`)});return h}
+const docName=(s,names)=>(names&&names[s.d])||(KB.docs[s.d]&&KB.docs[s.d].name)||'자료';
+const pageLabel=(p,l)=>!p?'본문':l?`${l}쪽 (PDF ${p}쪽)`:`${p}쪽`;
+function qaHTML(x,idx){
+  const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${x.a?mdToHTML(x.a,(x.src||[]).length):'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>'}
+    ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
+    <div class="tools"><button class="btn sm" data-copy="${idx}">📋 답 복사</button><button class="btn sm" data-more="${idx}">🔎 근거 더 찾기</button></div></div></div>`}
+function renderThread(){const th=$('#thread');
+  if(!KB.chunks.length){th.innerHTML=`<div class="onboard"><div style="font-size:40px">📚</div><h2 style="margin:6px 0">먼저 참고 자료를 넣어 주세요</h2>
+    <p class="note">받은 <b>충북업무자료_지식파일.json</b>을 넣으면 매뉴얼 6권이 한 번에 들어가요. PDF·hwpx도 바로 넣을 수 있어요.<br>이 브라우저에 저장되니 PC마다 처음 한 번만 넣으면 돼요.</p>
+    <label class="drop" id="drop2">📂 눌러서 파일 고르기 또는 여기로 끌어다 놓기</label></div>`;
+    const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
+  if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
+    const sug=SUGG.filter(([k])=>on.includes(k==='예방교육'?'예방교육':k==='징계조정'?'징계조정':k)).slice(0,9);
+    th.innerHTML=`<div class="welcome"><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p>
+      <div class="sugg">${sug.map(([k,q])=>`<button data-q="${esc(q)}"><small>${esc(k)}</small>${esc(q)}</button>`).join('')}</div></div>`;return}
+  th.innerHTML=cur.map(qaHTML).join('');th.scrollTop=1e9}
+function renderDocs(){
+  $('#docList').innerHTML=KB.docs.length?KB.docs.map((d,i)=>`<label class="docrow"><input type="checkbox" data-doc="${i}" ${d.on!==false?'checked':''}><span class="nm">${esc(d.name)}</span><span class="ct">${KB.chunks.filter(c=>c[0]===i).length}</span><button class="x" data-del="${i}" title="자료 빼기">✕</button></label>`).join(''):'<p class="note">아직 자료가 없어요.</p>';
+  const on=KB.docs.filter(d=>d.on!==false).length;$('#scope').textContent=KB.docs.length?`찾는 범위: 자료 ${on}개 / ${KB.docs.length}개`:'';
+  $('#hist').innerHTML=H.slice(-15).reverse().map((x,i)=>`<button data-h="${H.length-1-i}" title="${esc(x.q)}">${esc(x.q)}</button>`).join('')||'<span class="note">아직 없어요.</span>'}
+
+function buildPrompt(q,src,prev){
+  const ex=src.map((s,i)=>`[${i+1}] 《${docName(s)}》 ${pageLabel(s.p,s.l)}\n${s.t}`).join('\n\n');
+  const ctx=prev.length?`\n[앞선 대화]\n${prev.map(x=>`질문: ${x.q}\n답(요약): ${String(x.a||'').slice(0,400)}`).join('\n')}\n`:'';
+  const brief=$('#style').value==='brief';
+  return `너는 충청북도 초등학교에서 오래 근무한 친절한 선배 교사다. 업무를 처음 맡은 동료 교사에게, 아래 [자료 발췌]에 적힌 내용만 가지고 차근차근 설명해 준다.
+[말투]
+- 존댓말(해요체)로, 옆자리 선배가 말로 풀어 주듯 쉽고 따뜻하게 쓴다. 법령 용어는 그대로 쓰되 처음 나올 때 괄호로 쉬운 말을 덧붙인다.
+- 과장된 감탄, 이모지 남발, "Let's do this" 같은 말은 쓰지 않는다. 아래 제목 줄의 이모지만 쓴다.
+[내용 규칙]
+- 발췌에 있는 내용만 쓴다. 기한·일수·인원·비율 같은 숫자와 서식 이름은 발췌 그대로 옮긴다. 발췌에 없는 것은 추측하지 않는다.
+- 발췌는 매뉴얼에 실린 순서대로 번호를 붙여 두었다. 절차를 설명할 때는 매뉴얼에 나온 순서를 그대로 따른다.
+- 설명하는 문장마다 끝에 근거 번호를 [1] 또는 [2, 3]처럼 붙인다.
+- 답을 찾을 수 없으면 "올려 둔 자료에서는 찾지 못했어요."로 시작하고, 어떤 자료나 담당자(교무부, 생활교육부, 교육지원청 담당 장학사 등)에게 확인하면 좋을지 한두 줄만 쓴다.
+- 발췌끼리 내용이 다르거나 연도가 다르면 그 차이를 짚어 준다.
+[형식 — 아래 제목 줄을 그대로 쓰고, 해당 내용이 없는 칸은 통째로 뺀다]
+${brief?`### ✅ 한 줄 답
+(결론 1~2문장)
+### 🪜 순서대로
+1. (핵심 단계만, 3~5개)
+### 🔎 확인할 점
+(한 줄)`:`### ✅ 한 줄 답
+(질문에 대한 결론을 1~2문장으로. 무엇을, 언제까지, 누가 하는지가 드러나게)
+### 🪜 순서대로 이렇게 해요
+1. (매뉴얼 순서대로 한 단계씩. 각 단계는 "무엇을 하는지 → 언제·누가 → 쓰는 서식이나 시스템" 순서로 1~3문장으로 풀어서 설명)
+### 📖 매뉴얼 원문
+> 《자료 이름》 쪽수: "핵심 문장을 발췌에서 글자 그대로 옮김" [번호]
+(가장 중요한 문장 1~3개만. 고쳐 쓰지 말고 그대로)
+### ⚠️ 놓치기 쉬운 점
+- (발췌에 나온 예외, 주의사항, 자주 틀리는 부분. 1~3개)
+### 🔎 확인할 점
+(학교 규정이나 올해 공문으로 다시 확인할 부분 한 줄)`}
+${ctx}
+[질문]
+${q}
+
+[자료 발췌 — 매뉴얼에 실린 순서]
+${ex}`}
+async function askQ(q){
+  q=String(q||'').trim();if(!q)return;if(!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
+  const prev=cur.slice(-2);let extra=prev.map(x=>x.q).join(' ');
+  const useAI=!$('#searchOnly').checked;
+  const item={q,a:'',src:[],docNames:{},ts:Date.now()};cur.push(item);$('#qIn').value='';autoGrow();renderThread();
+  const node0=$('#thread .qa:last-child .a');
+  if(useAI&&$('#deep').checked){node0.innerHTML='<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 찾을 낱말을 고르는 중…</p>';
+    try{const o=parseJSON(await ask(`학교 업무 매뉴얼(학교폭력 사안처리, 현장체험학습, 학적·출결, 학습공동체, 학교폭력 예방교육, 학생징계 등)에서 아래 질문의 답을 찾으려 한다. 매뉴얼 본문에 실제로 나올 법한 공식 용어·법령 용어·유의어를 6~10개 골라라. JSON만: {"keywords":["…"]}\n질문: ${q}${prev.length?'\n앞선 질문: '+prev.map(x=>x.q).join(' / '):''}`));
+      if(Array.isArray(o.keywords))extra+=' '+o.keywords.join(' ')}catch(e){}}
+  const src=search(q,8,extra).map(s=>({d:s.d,p:s.p,t:s.t,l:s.l,i:s.i})).sort((a,b)=>a.d-b.d||a.p-b.p||a.i-b.i).map(({i,...s})=>s);item.src=src;item.docNames=Object.fromEntries(src.map(s=>[s.d,KB.docs[s.d]&&KB.docs[s.d].name]));
+  if(!useAI||!src.length){if(!src.length)item.a='올려 둔 자료에서 관련 내용을 찾지 못했어요. 다른 낱말로 물어보거나 ‘참고 자료’ 체크를 확인해 주세요.';H.push(item);saveH();renderThread();renderDocs();return}
+  const node=$('#thread .qa:last-child .a');node.innerHTML='<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 자료를 읽고 답을 쓰는 중…</p>';
+  try{item.a=(await ask(buildPrompt(q,src,prev),{json:false})).trim()}
+  catch(e){item.a='';toast(e.message||String(e));if(String(e.message).includes('취소')){}}
+  H.push(item);saveH();renderThread();renderDocs()}
+function bindDrop(el){['dragover','dragenter'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();el.classList.add('over')}));['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();el.classList.remove('over')}));el.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]))}
+function autoGrow(){const t=$('#qIn');t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight+2)+'px'}
+
+/* ===== 시작 ===== */
+async function init(){
+  initAI();
+  await IDB.open();const saved=await IDB.get('kb');
+  if(saved&&Array.isArray(saved.chunks)){KB.docs=saved.docs;KB.chunks=saved.chunks}
+  buildIndex();renderDocs();renderThread();
+  if(!KB.chunks.length){$('#thread').innerHTML='<div class="onboard"><div style="font-size:40px">📥</div><h2 style="margin:6px 0">업무 자료를 받는 중이에요…</h2><p class="note">처음 한 번만 받아요(약 1.5MB). 다음부터는 바로 열려요.</p></div>';
+    let ok=false;try{const r=await fetch('kb.json');if(r.ok){importPack(await r.json(),true);buildIndex();await saveKB();ok=true}}catch(e){}
+    if(!ok)ok=await fetchRemoteKB(false);renderDocs();renderThread()}
+  $('#btnAdd').onclick=()=>$('#fileIn').click();
+  $('#fileIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+  bindDrop($('#side'));
+  $('#docList').addEventListener('change',e=>{const i=e.target.dataset.doc;if(i==null)return;KB.docs[+i].on=e.target.checked;saveKB();renderDocs()});
+  $('#docList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();const i=+b.dataset.del;
+    if(b.dataset.sure){removeDoc(i);toast('자료를 뺐어요')}else{b.dataset.sure='1';b.textContent='빼기?';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕';b.style.color=''}},2500)}});
+  $('#btnRefresh').onclick=e=>busy(e.currentTarget,'받는 중…',()=>fetchRemoteKB(true));
+  $('#btnExport').onclick=()=>{if(!KB.chunks.length){toast('내보낼 자료가 없어요');return}download('업무자료_묶음.json',JSON.stringify({v:1,docs:KB.docs.map(d=>({name:d.name,pages:d.pages})),chunks:KB.chunks}),'application/json')};
+  $('#btnNew').onclick=()=>{cur=[];saveH();renderThread();$('#qIn').focus()};
+  $('#btnAsk').onclick=()=>askQ($('#qIn').value);
+  $('#style').value=LS.get('guide.style','kind');$('#style').onchange=()=>LS.set('guide.style',$('#style').value);
+  $('#deep').checked=LS.get('guide.deep',true);$('#deep').onchange=()=>LS.set('guide.deep',$('#deep').checked);
+  $('#qIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();askQ($('#qIn').value)}});
+  $('#qIn').addEventListener('input',autoGrow);
+  $('#hist').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;cur=[H[+b.dataset.h]];saveH();renderThread()};
+  $('#thread').addEventListener('click',async e=>{
+    const s=e.target.closest('[data-q]');if(s){askQ(s.dataset.q);return}
+    const c=e.target.closest('.cite');if(c){const qa=c.closest('.qa');const i=qa.dataset.i;const det=qa.querySelector('details');if(det)det.open=true;const t=$(`#s${i}-${c.dataset.n}`);if(t){$$('.src.hl').forEach(x=>x.classList.remove('hl'));t.classList.add('hl','open');t.scrollIntoView({behavior:'smooth',block:'center'})}return}
+    const o=e.target.closest('[data-open]');if(o){const t=$('#s'+o.dataset.open);t.classList.toggle('open');o.textContent=t.classList.contains('open')?'접기':'펼치기';return}
+    const cp=e.target.closest('[data-copy]');if(cp){const x=cur[+cp.dataset.copy];const txt=`${x.a||''}\n\n[근거]\n`+(x.src||[]).map((s,i)=>`${i+1}. ${docName(s,x.docNames)} ${pageLabel(s.p,s.l)}`).join('\n');toast(await copyText(txt)?'답을 복사했어요':'복사하지 못했어요');return}
+    const m=e.target.closest('[data-more]');if(m){const x=cur[+m.dataset.more];const have=new Set((x.src||[]).map(s=>s.d+':'+s.p+':'+s.t.slice(0,20)));const more=search(x.q,16).filter(s=>!have.has(s.d+':'+s.p+':'+s.t.slice(0,20))).slice(0,6);
+      if(!more.length){toast('더 찾은 근거가 없어요');return}x.src=[...(x.src||[]),...more.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l}))];more.forEach(s=>{x.docNames=x.docNames||{};x.docNames[s.d]=KB.docs[s.d]&&KB.docs[s.d].name});saveH();renderThread();toast(`근거 ${more.length}개를 더 붙였어요`)}});
+}
+init();
+</script>
+</body>
+</html>
