@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학교업무 길잡이</title>
+<style id="loaderStyle">
+body{margin:0;font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#f1f5f9;color:#0f172a;display:grid;place-items:center;min-height:100vh}
+.box{max-width:520px;padding:28px;text-align:center}
+.err{color:#b91c1c;font-size:14px;margin-top:10px}
+.note{color:#475569;font-size:13px;margin-top:8px}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:#2457d6;color:#fff;cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="box" id="box"><b>🧭 학교업무 길잡이</b><p id="msg">앱을 불러오는 중이에요…</p></div>
+<script>
+// Gemini Canvas용 불러오기 코드: 실제 앱과 업무 자료는 GitHub 저장소에서 가져와요.
+// Canvas 안에서는 API 키 없이 Gemini를 써요. 모델 이름이 바뀌면 아래 한 줄만 고치면 돼요.
+window.__CANVAS_MODEL = "gemini-3.8-flash";
+// 로더 판(2026-12-04): 새 파일을 먼저 받도록 raw.github.com을 앞에 두고, 막힌 망에서는 jsDelivr로 넘어가요.
+window.__LOADER_VERSION = "2026-12-04";
+
+const REPO = "pipy1409-bit/neis--";
+const APP_FILE = "guide.html";
+const KB_FILE = "guide-kb.json";
+const CACHE_KEY = "loader.guide.html";
+
+// ① 원본(raw)을 먼저: 푸시한 파일이 바로 내려와요. ② 그다음 jsDelivr(학교망에서 raw가 막힐 때).
+const appSources = [
+  `https://raw.githubusercontent.com/${REPO}/main/${APP_FILE}?t=${Date.now()}`,
+  `https://cdn.jsdelivr.net/gh/${REPO}@main/${APP_FILE}`
+];
+window.__KB_SOURCES = [
+  `https://raw.githubusercontent.com/${REPO}/main/${KB_FILE}?t=${Date.now()}`,
+  `https://cdn.jsdelivr.net/gh/${REPO}@main/${KB_FILE}`
+];
+
+function looksRight(html) {
+  return html && html.length > 20000 && html.includes("학교업무 길잡이") && html.includes("</html>") && !/existing code/i.test(html);
+}
+
+// 화면 전체를 갈아엎지(document.write) 않고 지금 페이지 안에 앱을 끼워 넣어요.
+async function show(html) {
+  if (window.__APP_MOUNTED) return;
+  window.__APP_MOUNTED = true;
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const own = document.getElementById("loaderStyle");
+  if (own) own.remove();
+  document.title = doc.title || document.title;
+  doc.head.querySelectorAll("style, link[rel=stylesheet], link[rel=preconnect]").forEach(n => document.head.appendChild(document.importNode(n, true)));
+  const scripts = [...doc.querySelectorAll("script")];
+  scripts.forEach(s => s.remove());
+  for (const a of doc.body.attributes) document.body.setAttribute(a.name, a.value);
+  document.body.innerHTML = doc.body.innerHTML;
+  for (const s of scripts) {
+    const n = document.createElement("script");
+    for (const a of s.attributes) n.setAttribute(a.name, a.value);
+    if (s.src) {
+      await new Promise(res => { n.onload = res; n.onerror = res; document.head.appendChild(n); });
+    } else {
+      n.textContent = s.textContent;
+      document.body.appendChild(n);
+    }
+  }
+}
+
+async function start() {
+  const msg = document.getElementById("msg");
+  for (const url of appSources) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) continue;
+      const html = await r.text();
+      if (!looksRight(html)) continue;
+      try { localStorage.setItem(CACHE_KEY, html); } catch (e) {}
+      await show(html);
+      return;
+    } catch (e) {}
+  }
+  let cached = null;
+  try { cached = localStorage.getItem(CACHE_KEY); } catch (e) {}
+  if (looksRight(cached)) { await show(cached); return; }
+  msg.innerHTML = "앱을 불러오지 못했어요.";
+  const err = document.createElement("div");
+  err.className = "err";
+  err.textContent = "인터넷 연결이나 학교망에서 raw.githubusercontent.com·cdn.jsdelivr.net 접속이 막혔는지 확인해 주세요.";
+  const btn = document.createElement("button");
+  btn.textContent = "다시 시도";
+  btn.onclick = () => location.reload();
+  const info = document.createElement("div");
+  info.className = "note";
+  info.textContent = "이전에 받아 둔 파일로도 열리지 않으면, 저장소의 guide.html·guide-kb.json을 새로 올린 뒤 한 번 더 열어 주세요.";
+  document.getElementById("box").append(err, btn, info);
+}
+start();
+</script>
+</body>
+</html>
