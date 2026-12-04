@@ -341,6 +341,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink-t)}
 .frm label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--sub)}
 .frm label.wide{grid-column:1/-1}
 @media(max-width:640px){.frm{grid-template-columns:1fr}.regsel{max-width:96px}}
+#mTool{z-index:90}
 </style>
 </head>
 <body>
@@ -1276,7 +1277,7 @@ async function toolClick(e){
   if(act==='askrule'){$('#mTool').classList.remove('on');askQ('6학년 생활기록부 세부능력 및 특기사항과 행동특성 및 종합의견은 글자수와 문체 기준이 어떻게 되나요?');return}
   if(act==='gen'){const kind=TOOLTAB==='draft'?'draft':'letter';const p=draftPrompt(kind);const out=$('#toolOut');
     out.value='초안을 만들고 있어요…';b.disabled=true;
-    try{const r=(await ask(p,{json:false})).trim();out.value=(r||'').trim()||p}catch(err){out.value=p;toast('AI 연결이 안 되어 요청문을 넣었어요. 복사해 다른 AI에 붙여넣으세요')}finally{b.disabled=false}return}
+    try{const r=(await ask(p,{json:false})).trim();out.value=(r||'').trim()||p}catch(err){if(String(err&&err.message).includes('취소'))out.value='';else{out.value=p;toast('AI 연결이 안 되어 요청문을 넣었어요. 복사해 다른 AI에 붙여넣으세요')}}finally{b.disabled=false}return}
   if(act==='copyout'){const v=$('#toolOut')?$('#toolOut').value:'';if(!v){toast('복사할 내용이 없어요');return}toast(await copyText(v)?'복사했어요':'복사하지 못했어요');return}
   if(act==='saveout'){const v=$('#toolOut')?$('#toolOut').value:'';if(!v){toast('저장할 내용이 없어요');return}download((TOOLTAB==='draft'?'기안문초안':'가정통신문초안')+'.txt',v,'text/plain;charset=utf-8');return}}
 
