@@ -2581,7 +2581,7 @@ const RK_TABS=[
   {k:'audit',n:'감사 대비 주의사항',e:'🔍'},
   {k:'tips',n:'업무 팁·주의사항',e:'💡'}
 ];
-const RK={tab:LS.get('guide.rkTab','abuse'),done:LS.get('guide.rkAudit',{}),open:LS.get('guide.rkOpen',{}),region:LS.get('guide.rkRegion','')};
+const RK={tab:LS.get('guide.rkTab','abuse'),done:LS.get('guide.rkAudit',{}),open:LS.get('guide.rkOpen',{}),openSec:{},region:LS.get('guide.rkRegion','')};
 if(!RK.region)RK.region=(typeof MYREGION!=='undefined'&&MYREGION)?MYREGION:'전체';
 if(!RK.done||typeof RK.done!=='object'||Array.isArray(RK.done))RK.done={};
 if(!RK.open||typeof RK.open!=='object'||Array.isArray(RK.open))RK.open={};
@@ -2607,7 +2607,8 @@ function rkBlock(b){
   return '';
 }
 function rkSec(s,i,open){
-  return '<details class="rk-sec" id="rk-'+s.k+'"'+(open?' open':'')+'><summary>'
+  const isOpen=(s.k in RK.openSec)?RK.openSec[s.k]:open;
+  return '<details class="rk-sec" id="rk-'+s.k+'"'+(isOpen?' open':'')+'><summary>'
    +'<span class="no">'+(i+1)+'</span><span class="tt">'+esc(s.n)+'</span>'
    +'<span class="ss">'+esc(s.sum)+'</span><span class="cv" aria-hidden="true">▾</span></summary>'
    +'<div class="rk-body">'+s.body.map(rkBlock).join('')+'</div></details>';
@@ -3372,6 +3373,7 @@ function initRisk(){
   const seg=$('#rkSeg');
   if(seg)seg.addEventListener('click',e=>{const t=e.target.closest('[data-rktab]');if(!t)return;RK.tab=t.dataset.rktab;LS.set('guide.rkTab',RK.tab);renderRisk()});
   const body=$('#rkBody');
+  if(body)body.addEventListener('toggle',e=>{const d=e.target.closest('details.rk-sec,details.rk-grp');if(!d||!d.id)return;RK.openSec[d.id.replace(/^rk-/,'')]=d.open},true);
   if(body)body.addEventListener('change',e=>{
     const ck=e.target.closest('[data-rkck]');if(!ck)return;
     const id=ck.dataset.rkck;
@@ -3384,7 +3386,7 @@ function initRisk(){
   });
   if(body)body.addEventListener('click',e=>{
     const j=e.target.closest('[data-rkjump]');if(j){rkJump(j.dataset.rkjump);return}
-    const rg=e.target.closest('[data-rkreg]');if(rg){RK.region=rg.dataset.rkreg;LS.set('guide.rkRegion',RK.region);renderRisk(true);return}
+    const rg=e.target.closest('[data-rkreg]');if(rg){RK.region=rg.dataset.rkreg;LS.set('guide.rkRegion',RK.region);RK.openSec['bureau']=true;renderRisk(true);rkJump('bureau');return}
     const a=e.target.closest('[data-rkask]');if(a){const q=a.dataset.rkask;closeRisk();if(typeof askQ==='function')askQ(q);return}
     const rs=e.target.closest('[data-rkreset]');
     if(rs){if(!rs.dataset.sure){rs.dataset.sure='1';rs.textContent='정말 지울까요?';setTimeout(()=>{if(rs.isConnected){delete rs.dataset.sure;rs.textContent='체크 초기화'}},2600);return}
