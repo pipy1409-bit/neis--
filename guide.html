@@ -1718,14 +1718,15 @@ function annMonthHTML(){
   return out.length?out.join(''):annEmptyHTML();
 }
 function annTableHTML(){
-  const L=ANN_TASKS_A.filter(annMatch).sort((a,b)=>annOrd(a.m)-annOrd(b.m)||a.t.localeCompare(b.t,'ko'));
+  const ridx=k=>ANN_ROLES.findIndex(r=>r.k===k);
+  const L=ANN_TASKS_A.filter(annMatch).sort((a,b)=>annOrd(a.m)-annOrd(b.m)||ridx(a.r)-ridx(b.r)||a.t.localeCompare(b.t,'ko'));
   if(!L.length)return annEmptyHTML();
   let rows='',cur=null;
   L.forEach(t=>{
     if(t.m!==cur){cur=t.m;rows+='<tr class="mg" id="anm-'+t.m+'"><td colspan="5">'+t.m+'월'+(ANN_MNOTE[t.m]?' · '+ANN_MNOTE[t.m]:'')+'</td></tr>'}
     const done=annDone(t),R=annRole(t.r);
     rows+='<tr class="'+(done?'done':'')+'">'
-     +'<td><input type="checkbox" id="ant-'+t.id+'" data-ann="'+t.id+'"'+(done?' checked':'')+' aria-label="'+esc(t.t)+' 완료"></td>'
+     +'<td class="ck"><input type="checkbox" id="ant-'+t.id+'" data-ann="'+t.id+'"'+(done?' checked':'')+' aria-label="'+esc(t.t)+' 완료"></td>'
      +'<td class="t"><label for="ant-'+t.id+'">'+esc(t.t)+'</label>'+(ANN.role==='all'?' <span class="an-rl" style="color:'+R.c+'">'+esc(R.n)+'</span>':'')
      +'<div class="d">'+esc(t.d)+'</div></td>'
      +'<td><span class="an-due">'+esc(t.u)+'</span></td>'
@@ -1751,7 +1752,7 @@ function annMatrixHTML(){
     body+='<tr><th class="rl" style="color:'+r.c+'">'+esc(r.n)+'</th>'+cells+'<td class="tot">'+sumd+'/'+sum+'</td></tr>';
   });
   return '<div class="an-scroll"><table class="an-mx"><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>'
-   +'<p class="an-legend">칸의 숫자는 그 달 업무 수, <b>★</b>는 그중 중요한 업무(필수·법정·마감) 수예요. 칸을 누르면 그 직무·그 달 업무만 표로 봅니다. 색이 짙을수록 그 달에 할 일이 많습니다.</p>';
+   +'<p class="an-legend">칸의 숫자는 그 달 업무 수, <b>★</b>는 그중 ‘★중요’ 업무 수예요. 칸을 누르면 그 직무·그 달 업무만 표로 봅니다. 색이 짙을수록 그 달에 할 일이 많습니다.</p>';
 }
 function renderAnnRoles(){
   const box=$('#annRoles');if(!box)return;
