@@ -4007,6 +4007,8 @@ function openNew(tab){
   if(tab&&NW_DATA[tab]){NW.tab=tab;LS.set('guide.nwTab',tab)}
   if(typeof closeAnn==='function')closeAnn();
   if(typeof closeRisk==='function')closeRisk();
+  const mq=$('#mQB');if(mq)mq.classList.remove('on');
+  const mh=$('#mHist');if(mh)mh.classList.remove('on');
   document.body.classList.add('new-on');
   const b=$('#btnNewbie');if(b){b.setAttribute('aria-pressed','true')}
   renderNew();
