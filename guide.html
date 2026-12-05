@@ -322,27 +322,24 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink-t)}
   .a{padding:16px}
   .composer{padding:8px 10px 12px}
 }
-/* 시도 선택 · 자료 시도 태그 · 6학년 실무 도구 */
+/* 시도 선택 · 자료 시도 태그 */
 .regsel{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--pri);min-height:34px;max-width:120px}
 .regtag{display:inline-block;margin-left:6px;border:1px solid var(--pri3);background:var(--pri2);color:var(--pri-h);border-radius:999px;padding:0 7px;font-size:11px;font-weight:700;vertical-align:middle;white-space:nowrap}
 .regtag.foreign{border-color:#FCD34D;background:#FFFBEB;color:#92400E}
 .regtag.common{border-color:#CBD5E1;background:#F1F5F9;color:#334155}
-.toolwrap{display:grid;gap:10px}
-.toolwrap textarea{min-height:160px;width:100%}
-.chk{display:grid;gap:5px;margin:8px 0}
-.chk .ln{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5}
-.chk .bad{color:var(--bad);font-weight:700}
-.chk .ok{color:var(--ok);font-weight:700}
-.counts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.counts span{background:var(--pri2);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--pri-h)}
-.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tabs2 button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
-.tabs2 button.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.frm{display:grid;gap:8px;grid-template-columns:1fr 1fr}
-.frm label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--sub)}
-.frm label.wide{grid-column:1/-1}
-@media(max-width:640px){.frm{grid-template-columns:1fr}.regsel{max-width:96px}}
-#mTool{z-index:90}
+@media(max-width:640px){.regsel{max-width:96px}}
+/* 교육청별 판례 */
+.rk-regchips{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.rk-regchips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:32px;color:var(--sub)}
+.rk-regchips button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.rk-regchips button.mine:not(.on){border-color:var(--pri3);color:var(--pri-h);background:var(--pri2)}
+.rk-regname{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:14px;font-weight:800;color:var(--pri-h)}
+.rk-regname span.n{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--pri2);border:1px solid var(--pri3);font-size:11.5px;color:var(--pri-h)}
+.rk-case .cn small{font-weight:600;color:var(--sub);margin-left:4px}
+.rk-case .cz{display:inline-block;margin-right:6px;padding:0 6px;border-radius:6px;background:#F1F5F9;color:#334155;font-size:11px;font-weight:700}
+.rk-case .cno{display:inline-block;margin-top:2px;font-size:11.5px;color:var(--sub)}
+.rk-union-tbl th.c0{width:22%}
+.rk-foot a{color:var(--pri)}
 /* ===== 📅 직무별 연간 업무표 ===== */
 /* ==========================================================================
    📅 직무별 연간 업무표 — guide.html 톤(종이·먹·앰버)에 맞춘 표·카드 디자인
@@ -841,7 +838,6 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
   <button class="btn sm" id="btnAnnual" aria-pressed="false" title="직무별 연간 업무표 (3월~이듬해 2월)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
   <button class="btn sm" id="btnRisk" aria-pressed="false" title="아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>분쟁·감사</button>
-  <button class="btn sm" id="btnTool" title="생기부 점검·가정통신문/기안문 초안"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check-circle"/></svg>6학년 도구</button>
   <button class="aipill off" id="aiPill">AI</button>
   <button class="btn sm" id="btnQB"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>질문 모음</button><button class="btn sm" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+<span class="lbl"> 글자 크게</span></button><button class="btn dark sm" id="btnNew"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>새 질문</button>
 </header>
@@ -873,7 +869,7 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   <div class="rk-head">
     <div>
       <h2>아동학대·분쟁·감사 대응</h2>
-      <p>정당한 생활지도의 경계와 판례, 아동학대로 신고되었을 때의 절차, 학부모 민원·폭언·녹음 대응, 교권보호위원회, 감사에서 반복 지적되는 항목과 체크리스트, 학교업무 처리 팁을 한곳에 모았습니다.</p>
+      <p>정당한 생활지도의 경계와 판례, <b>교육청별 판례</b>, 아동학대로 신고되었을 때의 절차, 학부모 민원·폭언·녹음 대응, 교권보호위원회, <b>교원노조·교원단체 지원</b>, 감사에서 반복 지적되는 항목과 체크리스트, 학교업무 처리 팁을 한곳에 모았습니다.</p>
     </div>
     <span class="grow"></span>
     <button class="btn sm" id="rkPrint">인쇄·PDF</button>
@@ -964,15 +960,6 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   <div class="row" style="margin:8px 0"><button class="btn" id="manCopy">요청문 복사</button></div>
   <textarea id="manA" rows="7" placeholder="AI 답을 여기에 붙여넣기"></textarea>
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="manCancel">취소</button><button class="btn pri" id="manOk">적용</button></div>
-</div></div>
-<div class="modal" id="mTool"><div class="box" style="max-width:860px">
-  <div class="row between"><h2>6학년 실무 도구</h2><button class="btn sm ghost" id="toolClose">닫기</button></div>
-  <div class="tabs2" role="tablist">
-    <button role="tab" data-tooltab="check" class="on">생기부 점검</button>
-    <button role="tab" data-tooltab="letter">가정통신문 초안</button>
-    <button role="tab" data-tooltab="draft">기안문 초안</button>
-  </div>
-  <div id="toolBody"></div>
 </div></div>
 <div id="toast" role="status"></div>
 
@@ -1795,8 +1782,7 @@ async function init(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mQB').classList.remove('on')});
   window.setPersona=k=>{if(!PERSONAS[k])return;PERSONA=k;LS.set('guide.persona',k);$('#persona').value=k;if(!cur.length)renderThread();toast(PERSONAS[k].name+'이 답해 드려요')};
   $('#persona').value=PERSONA;$('#persona').onchange=e=>setPersona(e.target.value);
-  initRegion();$('#btnTool').onclick=()=>openTool();$('#toolClose').onclick=()=>$('#mTool').classList.remove('on');
-  $('#mTool').addEventListener('click',e=>{if(e.target.id==='mTool')$('#mTool').classList.remove('on')});$('#mTool').addEventListener('click',toolClick);
+  initRegion();
   $('#sbToggle').onclick=()=>{const a=$('#side');const o=a.classList.toggle('open');$('#sbToggle').setAttribute('aria-expanded',o)};
   const ph=()=>{$('#qIn').placeholder=innerWidth<640?'업무 질문을 입력하세요':'업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)'};ph();addEventListener('resize',ph);
   $('#btnHist').onclick=()=>{$('#histQ').value='';renderHistList();$('#mHist').classList.add('on');$('#histQ').focus()};
@@ -1835,7 +1821,7 @@ async function init(){
     const m=e.target.closest('[data-more]');if(m){const x=cur[+m.dataset.more];const have=new Set((x.src||[]).map(s=>s.d+':'+s.p+':'+s.t.slice(0,20)));const more=search(x.q,16).filter(s=>!have.has(s.d+':'+s.p+':'+s.t.slice(0,20))).slice(0,6);
       if(!more.length){toast('더 찾은 근거가 없어요');return}x.src=[...(x.src||[]),...more.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l}))];more.forEach(s=>{x.docNames=x.docNames||{};x.docNames[s.d]=KB.docs[s.d]&&KB.docs[s.d].name});saveH();renderThread();toast(`근거 ${more.length}개를 더 붙였어요`)}});
 }
-/* ===== 시도 선택 · 6학년 실무 도구 ===== */
+/* ===== 시도 선택 ===== */
 const REGIONS=['충북','서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충남','전북','전남','경북','경남','제주'];
 const COMMON_REGIONS=['교육부','전국'];
 let MYREGION=LS.get('guide.region','충북');if(REGIONS.indexOf(MYREGION)<0)MYREGION='충북';
@@ -1848,76 +1834,6 @@ function initRegion(){const sel=$('#region');if(!sel)return;
   sel.innerHTML=REGIONS.map(r=>'<option value="'+esc(r)+'"'+(r===MYREGION?' selected':'')+'>'+esc(r)+'</option>').join('');
   sel.onchange=e=>{MYREGION=e.target.value;LS.set('guide.region',MYREGION);renderDocs();if(!cur.length)renderThread();toast(MYREGION+' 기준으로 답해 드려요')}}
 
-const RPT_STOP=['중요합니다','중요하다','다음과 같습니다','결론적으로','요약하면','체계적으로','효과적으로','다양한','원활한'];
-const RPT_PAT=[
- ['연락처·이메일',/(01[016789][- ]?\d{3,4}[- ]?\d{4})|([\w.+-]+@[\w-]+\.[a-zA-Z]{2,})/],
- ['주민등록번호',/\d{6}[- ]?[1-4]\d{6}/],
- ['존댓말 표현',/(습니다|입니다|해요|하세요|됩니다)/],
- ['특수기호(○·△·※)',/[○△▲×※]/],
- ['성별·가정환경 추정',/(남자아이|여자아이|아버지|어머니|부모님|형제|자매|가정환경|맞벌이|이혼|한부모)/],
- ['신체·외모 표현',/(뚱뚱|마르|못생|예쁘|잘생|피부|얼굴|키가)/]];
-function reportCheck(raw){
-  const txt=String(raw||'').replace(/\r/g,'').trim();
-  if(!txt)return '<p class="note">점검할 글을 넣어 주세요.</p>';
-  const noSpace=txt.replace(/\s/g,'');
-  const sents=txt.split(/[.!?。]\s+|\n+/).map(s=>s.trim()).filter(Boolean);
-  const words=txt.split(/\s+/).filter(Boolean);
-  const avg=sents.length?Math.round(words.length/sents.length*10)/10:0;
-  let ham=0,da=0;
-  sents.forEach(s=>{if(/(함|음|임)\.?$/.test(s))ham++;else if(/다\.?$/.test(s))da++});
-  const cnt={};words.forEach(w=>{const k=w.replace(/[^0-9A-Za-z가-힣]/g,'');if(k.length>=2)cnt[k]=(cnt[k]||0)+1});
-  const rep=Object.keys(cnt).filter(k=>cnt[k]>=3).sort((a,b)=>cnt[b]-cnt[a]).slice(0,6);
-  const long=sents.filter(s=>s.length>120);
-  const stop=RPT_STOP.filter(w=>txt.includes(w));
-  const pat=RPT_PAT.map(([n,re])=>[n,re.test(txt)]).filter(x=>x[1]).map(x=>x[0]);
-  const rows=[];
-  rows.push([stop.length===0,'상투어·상용 표현',stop.length?'발견: '+stop.join(', '):'없음']);
-  rows.push([pat.length===0,'기재에 주의할 표현',pat.length?'발견: '+pat.join(', '):'없음']);
-  rows.push([!(ham&&da),'문장 종결 방식',ham&&da?('개조식('+ham+')과 서술식('+da+')이 섞여 있어요'):(ham?'개조식 '+ham+'문장':(da?'서술식 '+da+'문장':'확인 어려움'))]);
-  rows.push([rep.length===0,'되풀이되는 낱말',rep.length?rep.map(k=>k+'('+cnt[k]+')').join(', '):'없음']);
-  rows.push([long.length===0,'긴 문장(120자 초과)',long.length?long.length+'개 — 문장을 나누면 읽기 쉬워요':'없음']);
-  return '<div class="counts"><span>글자 '+txt.length+'</span><span>공백 제외 '+noSpace.length+'</span><span>문장 '+sents.length+'</span><span>평균 '+avg+'어절</span></div>'
-   +'<div class="chk">'+rows.map(r=>'<div class="ln"><span class="'+(r[0]?'ok':'bad')+'">'+(r[0]?'통과':'확인')+'</span><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div>').join('')+'</div>'
-   +'<p class="note">글자수 상한과 문체 기준은 학년도 기재요령과 나이스 입력 화면에 따라 달라요. 숫자 기준은 아래 버튼으로 자료에서 확인하세요.</p>'
-   +'<div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-toolact="askrule">'+IC('search')+'기재요령 기준 묻기</button><button class="btn sm" data-toolact="copycheck">'+IC('copy')+'점검 결과 복사</button></div>'}
-
-const DRAFT_FORMS={
- letter:[['title','제목','wide'],['who','대상(학년·반)',''],['when','일시',''],['where','장소',''],['body','일정·준비물·내용','wide'],['note','유의사항','wide'],['ask','문의처','']],
- draft:[['title','문서 제목','wide'],['why','관련 근거(지침·계획)',''],['when','시행일',''],['body','내용 요지(누가·무엇을·언제·어떻게)','wide'],['etc','예산·협조 사항','wide']]};
-function draftHTML(kind){const F=DRAFT_FORMS[kind]||DRAFT_FORMS.letter;
-  return '<div class="frm">'+F.map(([k,l,c])=>'<label class="'+(c||'')+'">'+esc(l)+'<input data-df="'+k+'" placeholder="'+esc(l)+'"></label>').join('')+'</div>'
-   +'<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px"><button class="btn pri sm" data-toolact="gen">초안 만들기</button><span class="note">AI가 연결되지 않으면 요청문을 대신 넣어 드려요. 복사해 다른 AI에 붙여넣으세요.</span></div>'
-   +'<textarea id="toolOut" rows="10" style="margin-top:10px" placeholder="초안이 여기에 나와요"></textarea>'
-   +'<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="btn sm" data-toolact="copyout">'+IC('copy')+'복사</button><button class="btn sm" data-toolact="saveout">'+IC('download')+'파일로 저장</button></div>'}
-function draftPrompt(kind){
-  const g=k=>{const el=document.querySelector('[data-df="'+k+'"]');return el?el.value.trim():''};
-  const v={};['title','who','when','where','body','note','ask','why','etc'].forEach(k=>v[k]=g(k));
-  const who=MYROLE?((MY_ROLES.find(r=>r[0]===MYROLE)||[,'선생님'])[1]):'담임';
-  if(kind==='draft')
-   return '초등학교 '+who+' 업무로 올릴 기안문 초안을 써 줘. 시도는 '+MYREGION+'이고 6학년 담임 업무야.\n'
-    +'[문서 제목] '+(v.title||'(미정)')+'\n[관련 근거] '+(v.why||'(미정)')+'\n[시행일] '+(v.when||'(미정)')+'\n[내용 요지] '+(v.body||'(미정)')+'\n[예산·협조] '+(v.etc||'(미정)')+'\n'
-    +'[형식] 두문(수신·경유·제목), 본문 1. 관련 2. 내용(가나다 순), 붙임, 끝. 6하원칙에 빠진 것이 있으면 [보완 필요]로 표시. 확인이 필요한 숫자·기한은 지어내지 말고 (확인 필요)로 남길 것. 존댓말 개조식 공문 문체로 쓸 것.';
-  return '초등학교 6학년 담임이 학부모께 보낼 가정통신문 초안을 써 줘. 시도는 '+MYREGION+'이야.\n'
-   +'[제목] '+(v.title||'(미정)')+'\n[대상] '+(v.who||'(미정)')+'\n[일시] '+(v.when||'(미정)')+'\n[장소] '+(v.where||'(미정)')+'\n[일정·준비물·내용] '+(v.body||'(미정)')+'\n[유의사항] '+(v.note||'(미정)')+'\n[문의] '+(v.ask||'(미정)')+'\n'
-   +'[형식] 제목, 인사 한 줄, 무엇을·언제·어디서·준비물·유의사항 순서의 본문, 문의처, 끝에 학교명·날짜 자리. 학부모가 바로 이해할 쉬운 말로 쓰고 상투어·과장은 빼 줄 것. 학생 이름 등 개인정보는 넣지 말 것. 회신이 필요하면 컷트라인 표시를 넣을 것.'}
-let TOOLTAB='check';
-function renderTool(){
-  if(TOOLTAB==='check')$('#toolBody').innerHTML='<div class="toolwrap"><p class="note" style="margin:0">생활기록부 세부능력·특기사항이나 종합의견을 붙여 넣으면 글자수·문체·주의 표현을 바로 점검해요. 브라우저 안에서만 계산하고 어디로도 보내지 않아요.</p><textarea id="rptIn" rows="9" placeholder="예: 공동체 활동에 적극적으로 참여하여 친구들과 협력하는 태도를 보임. 모둠 활동에서 ..."></textarea><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn pri sm" data-toolact="check">점검하기</button><span class="note">예시 문장으로 연습해도 돼요.</span></div><div id="rptOut"></div></div>';
-  else $('#toolBody').innerHTML='<div class="toolwrap"><p class="note" style="margin:0">'+(TOOLTAB==='letter'?'학부모께 보낼 안내문을 항목만 채우면 초안으로 만들어 드려요.':'올릴 기안문을 항목만 채워 초안으로 만들어 드려요.')+'</p>'+draftHTML(TOOLTAB)+'</div>'}
-function openTool(){$('#mTool').classList.add('on');renderTool()}
-async function toolClick(e){
-  const tb=e.target.closest('[data-tooltab]');
-  if(tb){TOOLTAB=tb.dataset.tooltab;$$('#mTool [data-tooltab]').forEach(b=>b.classList.toggle('on',b===tb));renderTool();return}
-  const b=e.target.closest('[data-toolact]');if(!b)return;
-  const act=b.dataset.toolact;
-  if(act==='check'){const t=$('#rptIn')?$('#rptIn').value:'';$('#rptOut').innerHTML=reportCheck(t);window.__rpt=t;return}
-  if(act==='copycheck'){if(!window.__rpt){toast('먼저 점검해 주세요');return}const t=$('#rptIn').value;const n=t.replace(/\s/g,'').length;toast(await copyText('생기부 점검 — 글자 '+t.length+'자(공백 제외 '+n+')\n'+($('#rptOut').innerText||''))?'점검 결과를 복사했어요':'복사하지 못했어요');return}
-  if(act==='askrule'){$('#mTool').classList.remove('on');askQ('6학년 생활기록부 세부능력 및 특기사항과 행동특성 및 종합의견은 글자수와 문체 기준이 어떻게 되나요?');return}
-  if(act==='gen'){const kind=TOOLTAB==='draft'?'draft':'letter';const p=draftPrompt(kind);const out=$('#toolOut');
-    out.value='초안을 만들고 있어요…';b.disabled=true;
-    try{const r=(await ask(p,{json:false})).trim();out.value=(r||'').trim()||p}catch(err){if(String(err&&err.message).includes('취소'))out.value='';else{out.value=p;toast('AI 연결이 안 되어 요청문을 넣었어요. 복사해 다른 AI에 붙여넣으세요')}}finally{b.disabled=false}return}
-  if(act==='copyout'){const v=$('#toolOut')?$('#toolOut').value:'';if(!v){toast('복사할 내용이 없어요');return}toast(await copyText(v)?'복사했어요':'복사하지 못했어요');return}
-  if(act==='saveout'){const v=$('#toolOut')?$('#toolOut').value:'';if(!v){toast('저장할 내용이 없어요');return}download((TOOLTAB==='draft'?'기안문초안':'가정통신문초안')+'.txt',v,'text/plain;charset=utf-8');return}}
 
 /* ==========================================================================
    📅 직무별 연간 업무표 (3월 ~ 이듬해 2월)
@@ -2665,13 +2581,15 @@ const RK_TABS=[
   {k:'audit',n:'감사 대비 주의사항',e:'🔍'},
   {k:'tips',n:'업무 팁·주의사항',e:'💡'}
 ];
-const RK={tab:LS.get('guide.rkTab','abuse'),done:LS.get('guide.rkAudit',{}),open:LS.get('guide.rkOpen',{})};
+const RK={tab:LS.get('guide.rkTab','abuse'),done:LS.get('guide.rkAudit',{}),open:LS.get('guide.rkOpen',{}),region:LS.get('guide.rkRegion','')};
+if(!RK.region)RK.region=(typeof MYREGION!=='undefined'&&MYREGION)?MYREGION:'전체';
 if(!RK.done||typeof RK.done!=='object'||Array.isArray(RK.done))RK.done={};
 if(!RK.open||typeof RK.open!=='object'||Array.isArray(RK.open))RK.open={};
 if(!RK_TABS.some(t=>t.k===RK.tab))RK.tab='abuse';
 
 /* ── 공통 조각 ─────────────────────────────────────────────── */
 function rkBlock(b){
+  if(b.regions)return rkRegionHTML();
   if(b.p)return '<p class="rk-p">'+b.p+'</p>';
   if(b.sub)return '<h4 class="rk-sub">'+b.sub+'</h4>';
   if(b.ul)return '<ul class="rk-ul">'+b.ul.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
@@ -2767,6 +2685,65 @@ const ABUSE_SEC=[
    ]},
    {note:'출처: 각 판결문·판례속보(대법원)와 교육부 「아동학대 예방 및 대처요령」 수록 판례. 하급심 사건번호가 일부만 표기된 것은 원문 가림 처리에 따른 것입니다.'},
    {ask:'학생을 훈육했다는 이유로 아동학대 신고가 들어왔습니다. 제 행동이 정당한 생활지도였다는 것을 어떤 자료로 어떻게 보여 줄 수 있나요?'}
+  ]},
+ {k:'bureau',n:'교육청별 판례 — 우리 지역 법원이 내린 결론',ic:'book-open',
+  sum:'내 시도를 고르면 우리 지역 법원이 다룬 교권·아동학대·민원 사건만 모아 봅니다.',
+  body:[
+   {note:'<b>어떻게 묶었나</b> · 사건을 다룬 <b>법원(지원)의 관할</b>을 기준으로 시·도를 나눴습니다. 그래서 사건이 난 학교의 시·도와 다를 수 있고, 항소심이 다른 지역에서 열린 사건은 1심 법원 쪽에 실었습니다. 위 <b>‘판례 — 대법원과 법원이 그은 선’</b>에 이미 실은 사건은 여기서 되풀이하지 않고 표시만 했습니다. <b>사건번호가 공개되지 않은 사안</b>은 언론 보도로 확인한 것이라 그렇게 적었습니다.'},
+   {regions:true},
+   {note:'지역 법원 판결은 그 지역 교육청의 교권보호위·감사 사례와 함께 보면 더 정확합니다. 같은 행위라도 <b>학칙에 있었는지, 반복됐는지, 학생 상태 변화가 있었는지</b>에 따라 결론이 갈립니다.'},
+   {ask:'우리 교육청 관할 법원에서 정당한 생활지도로 인정된 사례를 더 찾아 주세요. 제 상황과 비슷한 판례를 골라 주세요.'}
+  ]},
+ {k:'union',n:'교원노조·교원단체 지원 받는 법',ic:'users',
+  sum:'교육청 창구는 가입과 무관, 노조·교총 지원은 가입 시점이 핵심입니다. 순서대로 정리했습니다.',
+  body:[
+   {tone:'warn',note:'<b>먼저 알아 둘 것</b> · 교육청 지원(교원119·교권법률지원단·교원보호공제)은 <b>조합 가입과 상관없이 모든 교원</b>이 쓸 수 있습니다. 반면 노조·교원단체의 소송비·변호사 동행은 <b>사건이 나기 전에 가입</b>해 일정 기간을 채워야 하는 경우가 많습니다. 사건이 난 뒤 가입해서 소급 지원을 받는 것은 어렵습니다.'},
+   {sub:'1. 교육청 창구 — 가입과 무관하게 먼저 여는 곳'},
+   {ul:[
+     '<b>충북교육청 교육활동보호센터 · 교원119</b> — 교육활동 침해 신고·컨설팅, <b>아동학대 사안 경찰서 동행</b>, 침해사안 사전 분쟁조정, 교권보호 법률 컨설팅, 특이민원 대응. ☎ 043-290-2256 · 교권침해 접수 043-1395',
+     '<b>마음클리닉(같은 센터)</b> — 교원 심리상담·치료, 상담기관·상담사 연계, 심리치료 병원비와 교육활동 상해치료비 지원. 소통메신저로 신청 · ☎ 043-290-2257',
+     '<b>교권법률지원단(충북교육청)</b> — 법률상담과 변호사 선임 지원. 2026년 운영계획이 공고되어 있고, 교육활동보호센터를 통해 신청합니다. <a href="https://www.cbe.go.kr/dept-26/na/ntt/selectNttInfo.do?mi=14407&nttSn=1569372" target="_blank" rel="noopener">2026 교권법률지원단 운영계획</a>',
+     '<b>교원보호공제(충북학교안전공제회)</b> — 법률적 손해배상책임 최대 <b>2억 5천만원</b>, 민·형사 소송비 <b>심급별 660만원</b>, 방어비용 50만원, 치료비 100만원, 심리상담 200만원, 갈등조정, 위협 대처 경호까지. ☎ 043-252-7109 <a href="https://www.cbe.go.kr/dept-26/cm/cntnts/cntntsView.do?cntntsId=36358&mi=14403" target="_blank" rel="noopener">보상범위 보기</a>'
+   ]},
+   {sub:'2. 노조·교원단체 — 소송비와 사람을 붙여 주는 곳'},
+   {ul:[
+     '<b>전교조 충북지부</b> — 교권상담, 자문변호사 전화상담, 변호사 동행(경찰·교보위), 형사소송비 지원(지부 절차), 교권모임. ☎ 043-292-0354~5 · <a href="https://chamcb.eduhope.net/" target="_blank" rel="noopener">chamcb.eduhope.net</a> · 중앙 교권상담 1670-7440',
+     '<b>충북교사노동조합(교사노동조합연맹)</b> — 교권침해 대응, 단체교섭, 현장 목소리. ☎ 043-221-0502 · <a href="https://cbtu.co.kr/" target="_blank" rel="noopener">cbtu.co.kr</a> · 연맹 02-522-8130 · <a href="https://www.kftu.net/" target="_blank" rel="noopener">kftu.net</a>',
+     '<b>충북교총</b> — 교권위원회, 교권변호인단 상담, 민·형사 소송비 지원, 교직상담(보수·연금·인사·복무·부당징계). ☎ 043-217-2853·6670 · <a href="https://cbfta.or.kr/consultation" target="_blank" rel="noopener">cbfta.or.kr</a> · 교권변호인단 박충규 043-285-2080, 김한근 043-286-1259',
+     '<b>한국교총</b> — 교권상담 ☎ 02-570-5613 · 080-5155-119. 소송비 <b>심급당 최고 500만원(3심 1,500만원)</b>, 행정절차 200만원. <a href="https://www.kfta.or.kr/" target="_blank" rel="noopener">kfta.or.kr</a>',
+     '<b>초등교사노동조합</b> — 소송비 <b>심급당 550만원(최대 1,650만원)</b>, 행정소송 220만원, 변호사 동행, 심리상담(가입 3개월 후). ☎ 02-761-0325 · <a href="https://estu.kr/" target="_blank" rel="noopener">estu.kr</a>'
+   ]},
+   {sub:'3. 위기 상황에서 이 순서로 움직입니다'},
+   {steps:[
+     {t:'D+0',h:'기록·증거부터 보존',p:'일시·장소·목격자·한 말·한 행동을 육하원칙으로 적고, 수업자료·좌석표·시간표·통화기록·문자를 그대로 보존합니다. 학교장에게 즉시 보고합니다(개인이 자료를 없애거나 고치지 않기).'},
+     {t:'D+0~1',h:'교육청과 단체에 동시 접수',p:'교원119(043-290-2256) 또는 043-1395로 사안을 접수합니다. 조합원이면 지부 교권상담(전교조 043-292-0354, 충북교총 043-217-2853, 충북교사노조 043-221-0502)에도 같은 날 알립니다. 상담은 비밀 보장을 요청하세요.'},
+     {t:'D+1~3',h:'변호사 상담·동행 요청',p:'자문변호사 전화상담은 무료인 경우가 많습니다. 아동학대 사안이면 경찰 조사·아동학대전담공무원 면담에 변호사 동행을 요청합니다. 교육청 법률지원은 <b>변호사를 선임하기 전에</b> 미리 협의해야 합니다.'},
+     {t:'D+3~7',h:'의견서·자료 제출',p:'학교를 통해 교육활동 확인서(5일)와 교육감 의견서(7일)에 들어갈 근거를 정리합니다. 법률지원단·교원보호공제 비용은 사전 협의와 증빙이 필요하고, 사후 청구가 막히는 경우가 있습니다.'},
+     {t:'D+14~',h:'심의·치료·회복을 함께',p:'지역교권보호위원회(소집 21일)에 진술서와 증거를 냅니다. 공무상 병가·요양(공무원연금공단 1588-4321)과 심리상담(마음클리닉 043-290-2257)을 동시에 신청하세요. 조사 참석은 혼자 가지 마세요.'},
+     {t:'불복',h:'소청·행정소송',p:'징계 등 불이익 처분을 <b>안 날부터 30일</b> 안에 교원소청심사위원회(☎ 044-203-7402 · <a href="https://www.ace.go.kr/" target="_blank" rel="noopener">ace.go.kr</a>)에 소청을 청구합니다. 결정서를 받은 날부터 30일 안에 행정소송을 제기할 수 있습니다.'}
+   ]},
+   {sub:'4. 가입 시점 — 여기서 지원이 갈립니다'},
+   {ul:[
+     '교총 계열 소송비 지원은 <b>사건 발생일 3개월 이전부터 회원</b>이어야 한다는 규정이 있습니다(서울교총 규정 확인). 충북교총은 지부 규정을 확인하세요.',
+     '초등교사노동조합은 <b>교권침해 발생일 기준 90일 이내</b>부터 조합원이면 지원합니다.',
+     '전교조는 지부별로 변호사 동행·소송비 지원에 <b>조합 자격 3개월 이상</b>을 요구하는 곳이 있습니다(전북·강원 지부 안내).',
+     '교육청 교원보호공제는 조합 가입과 무관하지만, <b>유죄 확정·고의·중과실</b>은 보상이 제한될 수 있습니다.'
+   ]},
+   {g2:[
+     {h:'가입 전에 확인할 것',tone:'yes',ul:[
+       '사건 발생 전 가입 원칙 — 소송비·동행은 가입 기간 요건이 있습니다(3개월·90일 등).',
+       '긴급 상담은 가입 전에도 가능한 곳이 많습니다. 다만 “지원”은 가입 시점 기준입니다.',
+       '회비 납부 방식(원천징수·자동이체)에 따라 학교에 가입 사실이 알려질 수 있습니다.',
+       '단체별 지원 한도와 제외 사안(성폭력·금품수수 등 4대 비위)을 약관에서 확인하세요.'
+     ]},
+     {h:'하면 안 되는 일',tone:'no',ul:[
+       '지원 협의 전에 변호사를 먼저 선임하고 비용을 청구하기(사후 지원이 막히는 경우가 많습니다)',
+       '사건이 난 뒤 가입해서 소급 지원을 기대하기',
+       '상담 내용을 학교·학부모에게 그대로 공유하기',
+       '한 단체에만 의존하기 — 교육청·교총·노조 창구를 함께 두기'
+     ]}
+   ]},
+   {ask:'아동학대 신고를 받았습니다. 충북교육청 교원119, 교총, 노조 중 어디에 먼저 연락하고 무엇을 준비해야 하나요? 가입 시점 요건도 알려 주세요.'}
   ]},
  {k:'report',n:'아동학대로 신고되었을 때 — 절차와 할 일',ic:'alert',
   sum:'신고는 교육감 의견서 제출로 이어집니다. 3일·5일·7일의 기한과 준비할 기록을 미리 알아 둡니다.',
@@ -2894,6 +2871,193 @@ const ABUSE_SEC=[
    {ask:'학부모가 다른 학생들의 사진이 담긴 학급 앨범과 학급 명단을 정보공개로 청구했습니다. 공개할 수 있는 범위와 절차를 알려 주세요.'}
   ]}
 ];
+
+/* ── 교육청별 판례 ─────────────────────────────────────────────
+   지역 구분: 사건을 다룬 법원(지원)의 관할 기준. 사건이 난 학교의 시·도와 다를 수 있음.
+   사건번호가 공개되지 않은 사안은 nc:1 로 표시하고 '언론 보도'임을 밝힌다.
+   ───────────────────────────────────────────────────────────── */
+const REGION_CASES=[
+ {r:'전국',cases:[
+  {n:'대법원 99다23895',r:'교사 책임 없음',tag:'민사',
+   f:'중3 학생들이 고적답사를 겸한 졸업여행 숙소에서 휴식시간에 장난을 치다 한 학생이 발에 차여 한쪽 눈을 실명했습니다.',
+   j:'대법원은 교사의 보호·감독의무는 사고의 <b>예측가능성</b>이 있을 때만 인정된다고 보았습니다. 출발 전 안전교육과 입소식 지시에도 불구하고 돌발적으로 벌어진 사고는 예측할 수 없었다며 교사 책임을 부정했습니다.',
+   m:'체험학습 전 안전교육·사전지시를 문서와 사진으로 남기세요. 그 기록이 책임의 경계를 만듭니다.'},
+  {n:'대법원 2023두47411',r:'해임 적법',tag:'행정',
+   f:'성희롱으로 정직 처분을 받은 교사가 징계절차 하자를 이유로 정직 처분을 취소받자, 학교가 다시 해임 처분을 했습니다.',
+   j:'대법원은 징계절차 하자로 정직을 취소한 뒤 별도 절차를 거쳐 해임하는 것이 적법하다고 봤습니다.',
+   m:'절차 하자로 처분이 취소돼도 사안이 끝나지 않습니다. 징계 절차에서는 대리인 선임과 소청 제도를 처음부터 검토하세요.'},
+  {n:'대법원 2015. 12. 23. 선고 2015도13488',r:'정서적 학대 법리',tag:'형사',
+   f:'정서적 학대의 고의가 없었다고 다툰 사안입니다.',
+   j:'대법원은 학대의 목적이나 의도가 없어도, 자기 행위로 학생의 정신건강·발달을 저해할 위험이 있음을 <b>미필적으로 인식</b>하면 정서적 학대가 성립한다고 봤습니다.',
+   m:'“나쁜 뜻이 없었다”는 항변은 통하지 않을 수 있습니다. 행위 자체와 그로 인한 위험으로 판단됩니다.'}
+ ]},
+ {r:'충북',cases:[
+  {n:'청주지방법원 2023. 7. 21. 선고 2023나52165',r:'교사 승소 · 위자료 2,000만원',tag:'민사',
+   f:'초등 1학년 담임이 학부모로부터 “연필로 코를 찌르고 성기를 잡아당겼다”는 등 허위 아동학대 신고와 형사고소를 당했고, 같은 내용이 여러 인터넷 언론사에 제보되어 기사가 났습니다.',
+   j:'모든 고소·신고가 혐의없음·각하로 끝났습니다. 법원은 학부모가 학생 진술만 믿고 사실 확인을 위한 최소한의 노력을 하지 않은 과실이 있고, 언론 제보로 교사의 명예를 훼손했다며 위자료 2,000만원을 인정했습니다(항소기각).',
+   m:'허위 신고도 민사상 불법행위가 됩니다. 무혐의 처분서와 기사 캡처를 모아 두면 손해배상 청구의 근거가 됩니다.'},
+  {n:'청주지방법원 2025. 12. 14. 선고 보도(형사2단독)',r:'유죄 · 벌금 200만원',bad:true,tag:'형사',nc:1,
+   f:'충북 보은의 초등 1학년 담임이 덧셈·뺄셈을 잘하지 못한다는 이유로 학생 2명의 머리를 딱밤으로 때리고 앉았다 일어서기를 5~10분 시켰으며, 휴대전화 게임을 하던 학생에게 욕설을 했습니다.',
+   j:'법원은 아동학대 유죄로 벌금 200만원을 선고하며, 옆에서 지켜본 다른 학생에게 공포감을 준 정서적 학대도 함께 인정했습니다.',
+   m:'학습 부진을 이유로 한 신체 벌은 학칙에 근거가 없으면 곧바로 학대가 됩니다. 같은 반 앞에서의 벌은 보는 학생에게도 학대가 됩니다.'}
+ ]},
+ {r:'서울',cases:[
+  {n:'서울남부지방법원 2025. 6. 18. 선고 2024고단219',r:'유죄 · 벌금 200만원·집유 1년',bad:true,tag:'형사',
+   f:'특수교사가 오랜 기간 직위해제와 견책을 겪은 뒤 아동학대 혐의로 기소된 사안입니다.',
+   j:'법원은 유죄를 인정해 벌금 200만원에 집행유예 1년을 선고했습니다.',
+   m:'사안이 길어지면 신분상 불이익이 함께 쌓입니다. 초기부터 교육청 법률지원과 교권보호위 절차를 병행하세요.'},
+  {n:'서울서부지방법원 2025. 4. 선고 보도(손해배상)',r:'교사 일부 승소',tag:'민사',nc:1,
+   f:'학부모가 담임교사에게 협박성 편지를 보내고, 자녀에게 손목형 녹음기를 채워 대화를 녹음했으며, 교사를 아동학대로 고소하고 손해배상 소송도 냈습니다.',
+   j:'법원은 교권보호위가 인정한 교권침해, 협박, 공무집행방해, 통신비밀보호법 위반을 불법행위로 인정해 교사의 일부 청구를 받아들였습니다.',
+   m:'협박 편지·녹음 파일·교권보호위 결정문을 한 묶음으로 보관하세요. 민사 청구의 핵심 증거가 됩니다.'}
+ ]},
+ {r:'경기',cases:[
+  {n:'대법원 2026. 6. 25. 선고 2024도6945',r:'파기환송',tag:'형사',
+   f:'초등 담임이 체육 수행평가에 항의하며 대든 학생에게 반 학생들이 보는 앞에서 “너 왜 거짓말 해. 사기꾼. 꼴 보기 싫어”라고 말하고 반성문을 쓰게 했으며, 알림장 앱에 이름 없이 “거짓말하는 학생이 있다”는 글을 올렸습니다(1심 수원지법 안산지원 2019고단4676, 2심 2023노1441).',
+   j:'1·2심은 유죄(벌금 200만원)였지만, 대법원은 “부적절하고 불쾌감을 줄 수 있는 정도”와 “정서적 학대”를 구분해야 한다며 원심을 파기했습니다. 학생의 항의가 수업방해·교권침해에 해당하고, 담임의 지도 재량 범위를 벗어났다고 보기 어렵다는 것입니다.',
+   m:'감정이 실린 말은 여전히 위험합니다. 다만 지도 경위(수업방해, 반복 지도)를 기록해 두면 “교육적 의도”를 입증하는 자료가 됩니다.'},
+  {n:'의정부지방법원 2026. 6. 19. 선고 2024노3084',r:'무죄(확정)',tag:'형사',
+   f:'초등 2학년 담임이 율동에 참여하지 않고 급식실 이동 지시도 따르지 않는 학생에게 “야 일어나”라며 팔을 잡아 일으키려 했습니다(대법원 2021도13926 파기환송 후).',
+   j:'1·2심은 벌금 100만원 유죄였으나 대법원이 파기환송했고, 환송 후 무죄가 확정됐습니다. 금지된 체벌이 아닌 한 다소의 유형력이 있었다는 사정만으로 학대가 되지 않으며, 법령·학칙 취지에 비추어 객관적으로 타당한 지도인지로 판단합니다.',
+   m:'제지는 최소한으로 하고 이유와 상황을 그날 기록하세요. “체벌인가, 제지인가”가 결론을 가릅니다.'},
+  {n:'수원지방법원 2026. 5. 28. 선고 2025고정1092',r:'무죄',tag:'형사',
+   f:'체육 시간에 넘어진 친구 쪽으로 다가가는 학생을 제지하며 옷을 잠시 잡았고, “멱살을 잡고 끌고 갔다”는 신고가 들어왔습니다.',
+   j:'법원은 진술을 믿기 어렵고, 접촉이 있었더라도 학생생활지도 고시에 따른 지도행위라며 무죄를 선고했습니다. 교육감의 “정당한 생활지도” 의견서가 함께 제출된 사안입니다.',
+   m:'사안 초기에 학교를 통해 교육활동 확인서와 교육감 의견서가 제대로 올라가야 합니다.'}
+ ]},
+ {r:'인천',cases:[
+  {n:'인천지방법원 2021. 7. 23. 선고 2020노3246',r:'일부 유죄 · 벌금 200만원',bad:true,tag:'형사',
+   f:'고등학교 수학 교사가 야간자율학습 중 떠드는 학생의 뒷통수를 잡아 다른 교실을 보게 했고, 모의고사에 늦은 학생들에게 엎드려뻗쳐 10회를 시키며 욕설과 때리는 시늉을 했으며, 지각한 학생의 머리를 손으로 세게 쳤습니다.',
+   j:'욕설·때리는 시늉과 머리를 친 행위는 정서적·신체적 학대로 유죄였지만, 엎드려뻗쳐와 다른 교실을 보게 한 행위는 학대나 강요죄로 보기 어렵다고 판단했습니다.',
+   m:'같은 사안에서도 행위별로 결론이 갈립니다. 어디까지가 지도였는지 행위 단위로 기록하세요.'},
+  {n:'인천지방법원 2019. 9. 6. 선고 2019노811',r:'유죄 · 징역 8월·집유 2년',bad:true,tag:'형사',
+   f:'초등 1학년 담임이 여러 학생에게 폭행과 정서적 학대를 했고, 1심은 징역 8월·집행유예 2년을 선고했습니다.',
+   j:'항소심은 아동복지법 개정으로 취업제한이 의무화된 점을 들어 원심을 파기하고, 징역 8월·집유 2년에 40시간 수강과 아동관련기관 3년 취업제한을 추가했습니다.',
+   m:'유죄가 확정되면 교단을 떠나야 할 수 있습니다. 초기 대응과 기록이 전부입니다.'}
+ ]},
+ {r:'부산',cases:[
+  {n:'부산지방법원 2023. 4. 27. 선고 2022노3010',r:'유죄 · 벌금 1,200만원',bad:true,tag:'형사',
+   f:'중학교 교사가 교칙 위반 등을 이유로 학생들에게 유형력을 행사했습니다(대법원 2022도1718 파기환송 후).',
+   j:'대법원은 시행령과 학교 생활지도 규정이 금지한 방법의 체벌이라면 훈육 목적이 있어도 신체적 학대라며 무죄 부분을 파기했고, 환송 후 벌금 1,200만원이 선고됐습니다.',
+   m:'학교 생활규정에 적힌 금지 방법을 먼저 확인하세요. “훈육 목적”만으로는 면책되지 않습니다.'},
+  {n:'부산지방법원 서부지원 2026. 11. 30. 선고 보도',r:'학부모 유죄 · 징역 8월·집유 1년',tag:'형사',nc:1,
+   f:'학부모가 아들의 겉옷에 녹음기를 숨겨 담임교사·학생 대화를 몰래 녹음하고, 그 녹음을 근거로 학교에 항의하며 교사를 아동학대죄로 고소했습니다.',
+   j:'법원은 통신비밀보호법 위반으로 징역 8월·집유 1년·자격정지 1년을 선고하며 “대화의 비밀과 교원 교육활동 보호를 침해한 점”을 지적했습니다.',
+   m:'학부모의 비공개 녹음·도청은 범죄가 될 수 있습니다. 면담은 녹음 고지 후 공식 장소에서 하세요.'}
+ ]},
+ {r:'대구',cases:[
+  {n:'대구지방법원 2022. 7. 19. 선고 2022고단1289',r:'유죄 · 징역 10월·집유 2년',bad:true,tag:'형사',
+   f:'중학교 특수교사가 수업을 방해한다는 이유로 지적장애 학생의 머리를 때리고, 턱을 잡고 이마를 밀쳐 4주 이상의 고막 천공 상해를 입혔습니다.',
+   j:'법원은 신체적 학대와 상해를 인정해 징역 10월·집유 2년과 아동학대 재범예방강의 수강을 명했습니다.',
+   m:'장애 학생의 행동 문제는 지도 계획과 전문가 협의로 접근해야 합니다. 손이 먼저 나가면 상해죄가 됩니다.'}
+ ]},
+ {r:'대전',cases:[
+  {n:'대전지방법원 2025. 2. 12. 선고 2023노3129',r:'유죄 · 벌금 900만원',bad:true,tag:'형사',
+   f:'초등 3학년 담임이 떠든다며 반 학생들에게 욕설하고 책상을 발로 찼으며, “장난치면 때리겠습니다”라고 말했습니다(대법원 2025도3087 상고기각).',
+   j:'법원은 금지된 방법의 체벌과 폭언으로 보고 벌금 900만원과 80시간 이수명령을 선고했고, 대법원이 확정했습니다.',
+   m:'“때리겠다”는 말 자체가 협박이자 정서적 학대가 됩니다. 위협적 표현은 훈계가 아닙니다.'}
+ ]},
+ {r:'세종',cases:[
+  {n:'대전지방법원 2026. 8. 19. 선고(항소심) 보도',r:'무죄',tag:'형사',nc:1,
+   f:'6세 원아가 친구와 다툰 뒤 문을 막고 식사를 거부하며 과격하게 행동하자, 유치원 교사가 “그만”이라며 양 손목을 붙잡아 제지했습니다.',
+   j:'1심은 벌금 500만원 유죄였지만, 항소심은 “교육현장의 순간 상황에서 교사에게 상당한 재량이 인정된다”며 무죄를 선고했습니다. 얼굴 멍은 다른 원인일 가능성을 배제하기 어렵다고 봤습니다.',
+   m:'제지의 목적·상황·최소성을 그 자리에서 기록하고, 상해 부위의 발생 경위를 확인해 두세요.'}
+ ]},
+ {r:'충남',cases:[
+  {n:'대전지방법원 홍성지원 2023. 10. 16. 선고 2023고정92',r:'무죄',tag:'형사',
+   f:'담임이 조퇴하겠다는 학생에게 “니가 지금 제정신이냐”고 말했고, 어깨를 밀었다는 혐의도 있었습니다(대전지법 2023노3330 항소기각).',
+   j:'법원은 일회적이고 단호한 조퇴 불허 표현으로 보았고, 어깨를 밀었다는 부분은 학생 진술이 계속 바뀐다며 전부 무죄로 판단했습니다.',
+   m:'일회성·즉석 지적은 학대로 보기 어렵지만 반복되면 결론이 달라집니다. 진술이 흔들리는 지점을 기록으로 남기세요.'}
+ ]},
+ {r:'광주',cases:[
+  {n:'광주지방법원 2025. 10. 22. 선고 2025노1979',r:'무죄',tag:'형사',
+   f:'광주 서구 초등 4학년 담임이 휴대전화를 가방에 넣으라는 지시를 따르지 않고 책상을 치며 짜증을 내는 학생에게, 다른 학생들이 있는 가운데 “이런 싸가지없는 X끼가 없네”라고 말했습니다(1심 2022고단5105 선고유예, 2심 2023노1808, 대법원 2024도9609 파기환송).',
+   j:'대법원은 발언이 부적절하더라도 인격을 직접 비하하려는 것이 아니었고, 발언 전후로 학생 상태에 특별한 변화가 없었다며 원심을 파기했습니다. 환송 후 무죄가 선고됐습니다.',
+   m:'수업방해에 대한 즉석 훈계는 재량 범위로 인정될 여지가 있습니다. 다만 반복성과 학생 상태 변화가 결론을 가릅니다.'},
+  {n:'광주지방법원 2024. 7. 25. 선고 2024고단1401',r:'유죄 · 벌금 200만원',bad:true,tag:'형사',
+   f:'중학교 교사가 학생에게 심한 욕설을 하며 책상을 던질 듯 위협했고, 교육감의 정당한 생활지도 의견서가 제출된 사안이었습니다.',
+   j:'법원은 교육감 의견서에도 불구하고 정서적 학대 유죄로 벌금 200만원을 선고했습니다.',
+   m:'교육감 의견서가 만능은 아닙니다. 위협적 언행이 있으면 유죄가 됩니다.'}
+ ]},
+ {r:'전남',cases:[
+  {n:'광주지방법원 목포지원 2024. 9. 5. 선고 2023고단413',r:'유죄 · 벌금 300만원',bad:true,tag:'형사',
+   f:'전남 신안의 초등 2학년 담임이 “화장실 10번 가면 발바닥을 맞는다”는 학급 규칙을 정해 나무막대로 전체 학생의 발바닥을 때리고, 떠든다는 이유로 기마자세를 시켰습니다.',
+   j:'법원은 나무막대 체벌과 단체 기합을 신체적 학대로 보고 벌금 300만원과 40시간 이수를 선고했습니다(손바닥 체벌·앉았다 일어서기 일부는 무죄).',
+   m:'학급 규칙으로 만든 벌도 학칙과 시행령이 금지한 방법이면 학대입니다.'},
+  {n:'광주지방법원 2023. 10. 25. 선고(항소심) 보도',r:'유죄 · 징역 1년 3월·집유 3년',bad:true,tag:'형사',nc:1,
+   f:'전남의 한 특수학교 교사가 자폐 장애 학생이 수시로 자리를 이탈하자 자세교정용 의자에 벨트로 묶어 종일 수업했습니다.',
+   j:'법원은 자세교정 의자가 안전을 위해 꼭 필요했다고 보기 어렵다며 징역 1년 3월·집유 3년을 유지했습니다(사망과의 인과관계는 인정되지 않음).',
+   m:'장애 학생 지도에서 신체 구속은 마지막 수단입니다. 대체 방법을 먼저 검토했다는 기록이 필요합니다.'}
+ ]},
+ {r:'전북',cases:[
+  {n:'전주지방법원 2026. 4. 15. 선고 2025가단12224',r:'교감 승소 · 배상 3,000만원',tag:'민사',
+   f:'학부모가 1년 넘게 13차례에 걸쳐 생기부 정정, 농구 활동, 스승의 날 선물 반환 등을 이유로 학교에 항의·민원을 제기했고, 민원 대응을 맡은 교감이 우울증과 안면마비로 치료를 받았습니다.',
+   j:'법원은 법령을 위반해 교육활동을 침해하는 민원은 불법행위라며 학부모에게 3,000만원 배상을 명했습니다.',
+   m:'민원 처리 담당자도 보호 대상입니다. 진료 기록과 민원 이력을 함께 남기면 손해배상 청구가 가능합니다.'}
+ ]},
+ {r:'경북',cases:[
+  {n:'대법원 2024. 9. 12. 선고 2020도12920',r:'유죄·상고기각',bad:true,tag:'형사',
+   f:'포항의 중학교 교사가 수업 중 선정적인 책을 보던 학생에게 엎드려뻗쳐를 시키고, 같은 반 학생들에게 그 책을 보여 주며 “선정적이냐?”고 물어 망신을 줬습니다.',
+   j:'훈육 목적이어도 상당한 수치심을 주어 정신건강을 해칠 정도면 정서적 학대이며, 학칙이 허용하지 않은 벌은 정당행위가 아니라고 봤습니다.',
+   m:'위 ‘판례 — 대법원과 법원이 그은 선’에 전문을 실었습니다. 학칙에 없는 벌은 훈육이 아니라 학대가 됩니다.'}
+ ]},
+ {r:'경남',cases:[
+  {n:'창원지방법원 2023. 5. 3. 선고 보도(형사1단독)',r:'유죄 · 벌금 300만원',bad:true,tag:'형사',nc:1,
+   f:'경남 김해의 중학교 역사교사가 수업 중 “너희는 B양이다. 왜냐하면 못생겼으니까”라고 말하고, 선물 뽑기의 “꽝” 대신 특정 학생 이름을 적는 등 외모를 여러 차례 비하했습니다.',
+   j:'법원은 정서적 학대 유죄로 벌금 300만원과 40시간 이수를 선고했습니다.',
+   m:'외모·성적·가정 형편을 소재로 한 농담은 학대가 됩니다. 수업 소재로도 쓰지 마세요.'},
+  {n:'창원지방법원 2026. 8. 18. 선고(항소심) 보도',r:'무죄',tag:'형사',nc:1,
+   f:'“공부를 못한다”고 말하고 다른 학생에게 “친하게 지내지 말라”고 했다는 신고로 벌금 700만원 약식명령이 나왔고, 교사가 정식재판을 청구했습니다.',
+   j:'1심과 항소심 모두 무죄였습니다. 피해 진술이 명확하지 않고, 교칙 위반 정황에 비추어 훈육 차원의 발언일 가능성을 배제할 수 없다고 봤습니다.',
+   m:'신고 내용과 실제 발언을 구분해 진술할 수 있도록 평소 지도 기록이 중요합니다.'}
+ ]},
+ {r:'울산',cases:[
+  {n:'울산지방법원 2023. 5. 12. 선고 2022고정508',r:'무죄',tag:'형사',
+   f:'초등 4학년 담임이 학습지도 중 “원시인” 같은 표현을 포함해 15차례 부적절한 발언을 했다는 혐의로 기소됐습니다(2023노512 항소기각).',
+   j:'법원은 학생들을 비난하려는 것임이 입증되지 않았고, 학부모와의 카카오톡·밴드 기록상 열성적으로 지도해 온 점을 들어 무죄를 선고했습니다.',
+   m:'평소 학부모 소통 기록이 재판에서 교사의 편에 서는 자료가 됩니다.'}
+ ]},
+ {r:'강원',cases:[
+  {n:'춘천지방법원 2023. 10. 26. 선고 2023고단112',r:'유죄 · 벌금 700만원',bad:true,tag:'형사',
+   f:'춘천의 초등 3학년 담임이 무엇을 잘못했는지 알려주지 않은 채 “선생님 머리 아프게 하지 말라”, “나중에 커서 이상한 사람이 된다”는 말을 반복하고, 학생들을 복도에 세워 두거나 “정신병자 같다”, “야동 본 애처럼 행동하지 말라”고 말했습니다.',
+   j:'법원은 정당한 훈육의 범위를 벗어난 정서적 학대라며 벌금 700만원과 40시간 이수를 선고했습니다(취업제한은 면제).',
+   m:'이유를 설명하지 않는 반복된 꾸중은 학대가 됩니다. 훈계는 “무엇이 잘못인지”를 먼저 말하는 것입니다.'}
+ ]},
+ {r:'제주',cases:[
+  {n:'제주지방법원 2017. 2. 8. 선고 보도',r:'유죄 · 벌금 800만원',bad:true,tag:'형사',nc:1,
+   f:'초등 1학년 담임이 숙제를 안 하거나 발표를 못하는 학생을 “1일 왕따”로 지정해 친구들이 말을 걸지 못하게 했고, 피해 학생이 24명 중 20명에 달했습니다.',
+   j:'법원은 아동학대 유죄로 벌금 800만원을 선고했고, 교육청은 정직 3개월 징계를 했습니다.',
+   m:'또래 관계를 이용한 벌은 정서적 학대입니다. 어떤 명분으로도 정당화되지 않습니다.'},
+  {n:'제주지방법원 2021. 1. 19. 선고 보도',r:'유죄 · 선고유예',bad:true,tag:'형사',nc:1,
+   f:'장난을 친다는 이유로 교사가 학생의 멱살을 잡아 밀치고 목을 조르며 “죽고 싶냐”고 했고, 다른 교사는 신고했다는 이유로 욕설하고 벽으로 밀쳤습니다.',
+   j:'법원은 폭행과 폭언을 인정하며 벌금형 선고를 유예했습니다.',
+   m:'분노 상황의 신체 접촉은 폭행입니다. 그 자리를 떠나는 것이 가장 안전한 대응입니다.'}
+ ]}
+];
+function rkRegionHTML(){
+  const sel=RK.region||MYREGION;
+  const groups=sel==='전체'?REGION_CASES:REGION_CASES.filter(g=>g.r===sel);
+  const total=REGION_CASES.reduce((a,g)=>a+g.cases.length,0);
+  let h='<div class="rk-regchips" role="group" aria-label="교육청 선택">'
+   +'<button type="button" class="'+(sel==='전체'?'on':'')+'" data-rkreg="전체" aria-pressed="'+(sel==='전체'?'true':'false')+'">전체 '+total+'건</button>'
+   +REGION_CASES.map(g=>'<button type="button" class="'+(sel===g.r?'on':'')+(g.r===MYREGION?' mine':'')+'" data-rkreg="'+esc(g.r)+'" aria-pressed="'+(sel===g.r?'true':'false')+'">'+esc(g.r==='전국'?'전국 공통':g.r)+'</button>').join('')
+   +'</div>';
+  h+='<p class="rk-p" style="margin-top:0">'+(sel==='전체'?'전체 교육청':'<b>'+esc(sel==='전국'?'전국 공통':sel)+'</b>')+' 사건 '+groups.reduce((a,g)=>a+g.cases.length,0)+'건을 보고 있습니다.'
+   +(sel!=='전체'&&sel!==MYREGION?' 위쪽 <b>시도 선택</b>에서 내 시도를 고르면 그 지역이 기본으로 열립니다.':'')+'</p>';
+  h+=groups.map(g=>{
+    const label=g.r==='전국'?'전국 공통 (모든 교육청에 적용)':g.r+' 지역 법원';
+    return '<h4 class="rk-regname">'+esc(label)+'<span class="n">'+g.cases.length+'</span></h4>'
+     +'<div class="rk-cases">'+g.cases.map(c=>'<div class="rk-case"><div class="ch"><span class="cn">'
+       +(c.tag?'<span class="cz">'+c.tag+'</span>':'')+c.n
+       +(c.nc?'<span class="cno">사건번호 미공개 · 언론 보도로 확인</span>':'')+'</span>'
+       +'<span class="cb '+(c.bad?'bad':'')+'">'+c.r+'</span></div>'
+       +'<p class="cl"><b>사실</b> '+c.f+'</p><p class="cl"><b>판단</b> '+c.j+'</p>'
+       +(c.m?'<p class="cm">→ '+c.m+'</p>':'')+'</div>').join('')+'</div>';
+  }).join('');
+  h+='<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px"><a class="chip" target="_blank" rel="noopener" href="https://www.law.go.kr/LSW/precSc.do?menuId=7&subMenuId=47&tabMenuId=213&query='+encodeURIComponent('교사 아동학대 정서적 학대')+'">국가법령정보센터에서 판례 원문 찾기</a>'
+   +'<a class="chip" target="_blank" rel="noopener" href="https://www.scourt.go.kr/portal/dcboard/DcNewsListAction.work?gubun=44">법원 ‘전국법원 주요판결’ 보기</a></div>';
+  return h;
+}
 
 /* ── 2. 감사 대비 ───────────────────────────────────────────── */
 const AUDIT_GROUPS=[
@@ -3119,7 +3283,9 @@ function rkAbuseHTML(){
     {b:'경계',s:'훈육은 되고, 체벌·공개 망신·욕설은 안 됩니다. 법령·학칙·절차·기록이 기준입니다.'},
     {b:'신고',s:'교육지원청 3일 → 학교 5일 → 교육감 7일. 이 기한에 맞춰 기록을 만듭니다.'},
     {b:'민원',s:'녹음 고지 → 경고 → 통화 종료 → 보고·휴게 60분 → 서면 경고·법적 조치.'},
-    {b:'위원회',s:'신고 24시간, 지역교권보호위 소집 21일, 결과 통지 14일.'}
+    {b:'위원회',s:'신고 24시간, 지역교권보호위 소집 21일, 결과 통지 14일.'},
+    {b:'판례',s:'교육청별 판례 — 우리 지역 법원이 내린 결론만 골라 봅니다.'},
+    {b:'지원',s:'교원119 → 노조·교총 → 소청. 가입 시점이 지원을 가릅니다.'}
   ];
   return '<div class="rk-lead">'+lead.map((x,i)=>'<div class="rk-card'+(i===0?' hot':'')+'"><b>'+x.b+'</b><span>'+x.s+'</span></div>').join('')+'</div>'
    +'<div class="rk-chips">'+ABUSE_SEC.map(s=>'<button type="button" class="rk-chip" data-rkjump="'+s.k+'">'+esc(s.n.split('—')[0].trim())+'</button>').join('')+'</div>'
@@ -3166,13 +3332,13 @@ function rkTipsHTML(){
    +'<div class="rk-cases">'+tips.map(t=>'<div class="rk-case"><div class="ch"><span class="cn">'+esc(t.t)+'</span><span class="cb">'+esc(t.tag)+'</span></div><p class="cl">'+esc(t.body)+'</p></div>').join('')+'</div>'
    +'<div class="rk-tools"><button type="button" class="btn sm" data-rkqb="1">질문 모음에서 꿀팁 전체 보기·내 팁 추가</button></div>';
 }
-function renderRisk(){
+function renderRisk(keepScroll){
   $$('#rkSeg [data-rktab]').forEach(b=>{const on=b.dataset.rktab===RK.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
   const body=$('#rkBody');if(!body)return;
   body.innerHTML=RK.tab==='audit'?rkAuditHTML():RK.tab==='tips'?rkTipsHTML():rkAbuseHTML();
   const h=$('#rkHint');
-  if(h)h.textContent=RK.tab==='audit'?'체크는 이 브라우저에 저장돼요':RK.tab==='tips'?'실무 순서·팁 모음':'판례·절차·대응 문구';
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(h)h.textContent=RK.tab==='audit'?'체크는 이 브라우저에 저장돼요':RK.tab==='tips'?'실무 순서·팁 모음':'판례·절차·대응 문구·지원 창구';
+  if(!keepScroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function rkJump(k){
   const find=()=>$('#rkBody details[id="rk-'+k+'"]');
@@ -3218,6 +3384,7 @@ function initRisk(){
   });
   if(body)body.addEventListener('click',e=>{
     const j=e.target.closest('[data-rkjump]');if(j){rkJump(j.dataset.rkjump);return}
+    const rg=e.target.closest('[data-rkreg]');if(rg){RK.region=rg.dataset.rkreg;LS.set('guide.rkRegion',RK.region);renderRisk(true);return}
     const a=e.target.closest('[data-rkask]');if(a){const q=a.dataset.rkask;closeRisk();if(typeof askQ==='function')askQ(q);return}
     const rs=e.target.closest('[data-rkreset]');
     if(rs){if(!rs.dataset.sure){rs.dataset.sure='1';rs.textContent='정말 지울까요?';setTimeout(()=>{if(rs.isConnected){delete rs.dataset.sure;rs.textContent='체크 초기화'}},2600);return}
