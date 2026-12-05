@@ -1832,7 +1832,9 @@ function regTagHTML(d){const r=(d&&d.region)||'';if(!r)return '';
   return '<span class="regtag'+cls+'" title="'+esc(r)+' 자료">'+esc(label)+'</span>'}
 function initRegion(){const sel=$('#region');if(!sel)return;
   sel.innerHTML=REGIONS.map(r=>'<option value="'+esc(r)+'"'+(r===MYREGION?' selected':'')+'>'+esc(r)+'</option>').join('');
-  sel.onchange=e=>{MYREGION=e.target.value;LS.set('guide.region',MYREGION);renderDocs();if(!cur.length)renderThread();toast(MYREGION+' 기준으로 답해 드려요')}}
+  sel.onchange=e=>{MYREGION=e.target.value;LS.set('guide.region',MYREGION);renderDocs();if(!cur.length)renderThread();
+    if(typeof RK!=='undefined'){RK.region=MYREGION;LS.set('guide.rkRegion',MYREGION);if(document.body.classList.contains('risk-on'))renderRisk(true)}
+    toast(MYREGION+' 기준으로 답해 드려요')}}
 
 
 /* ==========================================================================
