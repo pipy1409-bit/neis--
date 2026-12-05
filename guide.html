@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Ccircle%20cx='20'%20cy='20'%20r='18.5'%20fill='%230F5E58'/%3E%3Cpath%20d='M20%206%20L22.2%2020%20L20%2022%20L17.8%2020%20Z'%20fill='%23E8672E'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='1.8'%20fill='%230F5E58'%20stroke='%23F6F4EE'%20stroke-width='.8'/%3E%3C/svg%3E">
 <style>
 /* 디자인 시스템: 미니멀·스위스 스타일 / 청록(신뢰·업무) + 주황(주요 실행) / 대비 4.5:1 이상 / 초점 표시 / 동작 줄이기 존중 */
 *{box-sizing:border-box;min-width:0}
@@ -845,6 +846,180 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   .rk-scroll{overflow:visible}
   .rk-sec{page-break-inside:avoid}
 }
+
+/* ==========================================================================
+   ✨ 편의성 개선 — 내 학년·보직 / 이번 달 배너 / 통합 검색 / 복사·즐겨찾기 /
+   모바일 하단 탭 / 큰 글씨 모드
+   (기존 화면·색·여백은 그대로 두고 덧붙이기만 합니다)
+   ========================================================================== */
+/* 내 학년·보직 막대 */
+.mybar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;text-align:left;background:#fff;
+  border:1px solid var(--hair);border-radius:14px;padding:9px 13px;margin:0 auto 12px;max-width:820px;box-shadow:var(--sh)}
+.mybar .mywho{display:flex;align-items:center;gap:9px;flex:1 1 220px;min-width:0}
+.mybar .mywho>.i{width:21px;height:21px;color:var(--ink-t);flex:none}
+.mybar b{display:block;font-size:14.2px;color:#1F2937;line-height:1.3}
+.mybar small{display:block;font-size:12.6px;color:var(--muted2);line-height:1.45;margin-top:1px}
+.mybar .row{gap:6px;flex:none}
+/* 통합 검색 입구(첫 화면) */
+.srchome{display:flex;align-items:center;gap:9px;width:100%;max-width:820px;margin:14px auto 0;background:#fff;
+  border:1px solid var(--hair);border-radius:12px;padding:10px 14px;color:#6B6557;font-size:14px;cursor:pointer;
+  text-align:left;min-height:46px;font-family:inherit;box-shadow:var(--sh);transition:border-color 140ms,color 140ms}
+.srchome:hover{border-color:var(--ink-t);color:var(--ink-t)}
+.srchome .i{color:var(--ink-t);flex:none}
+.srchome span{flex:1;min-width:0;line-height:1.45}
+.srchome kbd{font-family:"DM Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:600;
+  color:#6B6557;background:#F4F2EA;border:1px solid var(--hair);border-radius:5px;padding:1px 6px;white-space:nowrap}
+/* 이번 달 배너 */
+.mybanner{max-width:820px;margin:16px auto 0;text-align:left;background:#fff;border:1px solid var(--hair);
+  border-left:4px solid var(--ember);border-radius:14px;padding:13px 16px 10px;box-shadow:0 6px 18px rgba(43,42,38,.05)}
+.mb-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mb-h>b{font-size:15.4px;color:#152524;letter-spacing:-.02em}
+.mb-n{font-size:12px;font-weight:800;color:#2F6B65;background:#EEF4F1;border:1px solid #DCE8E3;border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.mb-h .btn{margin-left:auto}
+.mybanner ul{list-style:none;margin:0;padding:0}
+.mybanner li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:8px 2px;border-top:1px solid #F2EFE7}
+.mybanner li:first-child{border-top:0}
+.mybanner li>input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--ink-t);cursor:pointer}
+.mybanner .tt{font-weight:800;font-size:14.2px;color:#152524;line-height:1.45;cursor:pointer;letter-spacing:-.015em}
+.mybanner li.done .tt{color:#98A09B;text-decoration:line-through;text-decoration-color:#D3D8D3}
+.mybanner .sub{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.mybanner .mb-more{display:block;width:100%;border:0;background:none;color:var(--ink-t);font-weight:700;font-size:13px;
+  padding:9px 0 4px;cursor:pointer;font-family:inherit;border-top:1px dashed var(--hair);margin-top:2px}
+.mybanner .mb-more:hover{text-decoration:underline}
+.mybanner .mb-note{font-size:12.3px;color:#8A8372;margin:2px 0 0;line-height:1.5}
+/* 즐겨찾기(★) */
+.mypins{max-width:820px;margin:14px auto 0;text-align:left;background:#FFFDF7;border:1px solid #EFE3C8;border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.mypins .mp-list{display:grid;gap:2px;margin-top:4px}
+.mp{display:flex;align-items:center;gap:6px;border-top:1px solid #F4EDDD;padding:5px 0}
+.mp:first-child{border-top:0}
+.mp-go{flex:1;min-width:0;text-align:left;border:0;background:none;cursor:pointer;padding:5px 4px;border-radius:8px;font-family:inherit}
+.mp-go:hover{background:#FFF7E6}
+.mp-go b{display:block;font-size:14px;color:#152524;line-height:1.4;font-weight:800}
+.mp-go small{display:block;font-size:12.2px;color:#8A7B5A;margin-top:1px;line-height:1.4}
+/* 복사·고정 버튼 */
+.pinbtn,.cpbtn{border:1px solid var(--hair);background:#fff;color:#6E7672;border-radius:8px;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:background 140ms,border-color 140ms,color 140ms}
+.pinbtn{font-size:14px;line-height:1;min-width:30px;min-height:30px;padding:0 6px;color:#B45309}
+.pinbtn:hover{border-color:#E7D3AC;background:#FFF9EE}
+.pinbtn.on{background:#FFF4E0;border-color:#EBD3A6;color:#B45309}
+.cpbtn{font-size:12.4px;font-weight:700;min-height:30px;padding:0 9px;color:#4E5854}
+.cpbtn .i{width:14px;height:14px}
+.cpbtn:hover{border-color:#C3D6D0;background:#F7FAF9;color:var(--ink-t)}
+.pinbtn.xs,.cpbtn.xs{min-height:27px;border-radius:7px}
+.pinbtn.xs{min-width:27px;font-size:12.5px;padding:0 5px}
+.cpbtn.xs{font-size:11.6px;padding:0 7px}
+.cpbtn.xs .i{width:13px;height:13px}
+.cpbtn.icon span{display:none}
+.cpbtn.icon{min-width:27px;padding:0 5px}
+.secb{display:inline-flex;gap:3px;align-items:center;margin-left:7px;vertical-align:middle}
+.rk-grp>summary .secb{margin-left:4px}
+/* 통합 검색 창 */
+#mSearch .box{max-width:760px}
+.srbox{position:relative;margin:4px 0 8px}
+.srbox>.i{position:absolute;left:14px;top:15px;color:#8A908C;width:19px;height:19px}
+#srIn{font-size:16px;min-height:50px;padding-left:42px}
+.srquick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.srquick button{border:1px solid var(--hair);background:#fff;border-radius:999px;padding:6px 12px;min-height:34px;
+  font-size:12.8px;font-weight:700;color:#4E5854;cursor:pointer;font-family:inherit}
+.srquick button:hover{border-color:var(--ink-t);color:var(--ink-t);background:#F7FAF9}
+.sr-sum{font-size:12.6px;color:#7A7466;margin:4px 2px 10px}
+.sr-grp{margin:0 0 14px}
+.sr-grp h3{display:flex;align-items:center;gap:8px;font-size:12.4px;letter-spacing:.05em;color:var(--ink-t);
+  margin:0 0 2px;padding-bottom:5px;border-bottom:1px solid var(--hair);font-weight:800}
+.sr-grp h3 span{font-size:11px;font-weight:800;background:#EEF4F1;border:1px solid #DCE8E3;border-radius:6px;padding:1px 7px;color:#2F6B65;letter-spacing:0}
+.sr-item{display:block;width:100%;text-align:left;border:1px solid var(--hair);background:#fff;border-radius:10px;
+  padding:9px 12px;margin-top:6px;cursor:pointer;font-family:inherit;transition:border-color 140ms,background 140ms}
+.sr-item:hover{border-color:var(--ink-t);background:#FBFAF6}
+.sr-item:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,94,88,.3)}
+.sr-item b{display:block;font-size:14.6px;color:#1F2937;line-height:1.45;font-weight:800}
+.sr-item small{display:block;font-size:12.4px;color:#6B6557;margin-top:2px;line-height:1.5}
+.sr-item mark{background:#FEF08A;color:inherit;border-radius:2px}
+.sr-none{padding:18px 4px;font-size:14px;color:#6B6557;line-height:1.7}
+.sr-none b{color:#1F2937}
+.sr-foot{font-size:11.8px;color:#8A908C;margin:8px 2px 0;line-height:1.6}
+/* 내 설정 창 */
+#mMe .box{max-width:640px}
+.meg{display:flex;flex-wrap:wrap;gap:3px;background:#EFECE3;padding:4px;border-radius:12px}
+.meg button{flex:1 1 58px;border:0;background:transparent;padding:9px 5px;border-radius:9px;font-weight:700;color:#5E615B;
+  cursor:pointer;min-height:42px;font-family:inherit;font-size:13.6px;transition:background 140ms,color 140ms}
+.meg button.on{background:#fff;color:var(--ink-t);box-shadow:0 1px 2px rgba(27,42,40,.1)}
+.meg button:focus-visible{outline:2px solid #8FBDB4;outline-offset:1px}
+.mejobs{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.mejob{border:1px solid var(--hair);background:#fff;border-radius:999px;padding:8px 13px;min-height:40px;font-size:13.4px;
+  font-weight:700;color:#3F4A47;cursor:pointer;font-family:inherit;transition:background 140ms,border-color 140ms,color 140ms}
+.mejob:hover{border-color:#C3D6D0;background:#FBFAF6}
+.mejob.on{background:var(--ink-t);border-color:var(--ink-t);color:#fff}
+.mejob:focus-visible{outline:2px solid #8FBDB4;outline-offset:1px}
+.mebig{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;border:1px solid var(--hair);
+  border-radius:12px;background:#fff;flex-wrap:wrap}
+.mebig label.row{gap:8px;cursor:pointer;font-weight:700;color:#1F2937;font-size:14.4px;margin:0}
+.mebig .note{flex:1;min-width:180px;margin:0;line-height:1.5}
+/* 모바일 하단 탭 바 */
+.tabbar{display:none}
+@media(max-width:768px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(251,250,246,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-top:1px solid var(--hair);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -4px 18px rgba(43,42,38,.07)}
+  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:11px;font-weight:700;letter-spacing:-.01em;color:#6B6557;padding:4px 2px;min-height:48px;cursor:pointer;
+    border-radius:10px;font-family:inherit;line-height:1.15}
+  .tabbar button .i{width:20px;height:20px;stroke-width:1.9}
+  .tabbar button.on{color:var(--ink-t);background:#EDF4F1}
+  .tabbar button:focus-visible{outline:2px solid #8FBDB4;outline-offset:-2px}
+  .modal.on ~ .tabbar{display:none}
+  body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  #toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .mybar .row{gap:5px}
+  .srchome kbd{display:none}
+}
+@media(min-width:861px){#btnSearch .lbl,#btnMe .lbl{display:inline}}
+@media(max-width:1400px){#btnSearch .lbl,#btnMe .lbl,#btnBig .lbl{display:none}
+  header.top{gap:6px;padding:8px 12px}}
+@media(max-width:860px){#btnSearch,#btnMe{display:none}}
+@media(max-width:768px){#btnNewbie,#btnAnnual,#btnRisk{display:none!important}
+  header.top{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  header.top::-webkit-scrollbar{display:none}
+  header.top>*{flex:none}
+  #aiPill{font-size:0;padding:0 9px;gap:0}
+  #aiPill .i{width:18px;height:18px;vertical-align:0}}
+/* 큰 글씨 모드 */
+body.bigtext{font-size:16.5px}
+body.bigtext .welcome h2{font-size:37px}
+body.bigtext .welcome>.note,body.bigtext .note{font-size:14.2px}
+body.bigtext .btn{font-size:14.6px}
+body.bigtext .btn.sm{font-size:13.6px}
+body.bigtext .chip{font-size:14px}
+body.bigtext .qb-list button{font-size:17px}
+body.bigtext .qb-list small{font-size:13.2px}
+body.bigtext .an-t .tt{font-size:16.2px}
+body.bigtext .an-t .dd{font-size:14.4px}
+body.bigtext .an-due{font-size:13px}
+body.bigtext .an-rl,body.bigtext .an-b{font-size:11.8px}
+body.bigtext .an-mh b{font-size:23px}
+body.bigtext .an-r{font-size:14.2px}
+body.bigtext table.an-tbl{font-size:14px}
+body.bigtext table.an-tbl td.t label{font-size:14.8px}
+body.bigtext table.an-tbl td.t .d{font-size:13.4px}
+body.bigtext .rk-sec>summary .tt{font-size:17.6px}
+body.bigtext .rk-sec>summary .ss{font-size:14px}
+body.bigtext .rk-p,body.bigtext .rk-ul,body.bigtext .rk-ol,body.bigtext .rk-quote{font-size:15px}
+body.bigtext .rk-ul li,body.bigtext .rk-ol li{margin:6px 0}
+body.bigtext .rk-note{font-size:14.2px}
+body.bigtext .rk-ckl label{font-size:14.8px}
+body.bigtext .rk-ckl .h{font-size:13.4px}
+body.bigtext table.rk-tbl{font-size:13.6px}
+body.bigtext .rk-grp>summary{font-size:16.4px}
+body.bigtext .rk-card span{font-size:14.6px}
+body.bigtext .rk-chip,body.bigtext .rk-regchips button{font-size:13.6px}
+body.bigtext .mybanner li .tt{font-size:15.4px}
+body.bigtext .mp-go b{font-size:15px}
+body.bigtext #qIn{font-size:17px}
+body.bigtext .composer .scope,body.bigtext .composer .note{font-size:13.2px}
+body.bigtext .sr-item b{font-size:15.6px}
+body.bigtext .sr-item small{font-size:13.2px}
+body.bigtext .srchome{font-size:14.8px}
+@media print{.tabbar,.srchome,.mybar,.mypins,.mybanner{display:none!important}}
 </style>
 </head>
 <body>
@@ -852,6 +1027,8 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0F5E58"/><circle cx="20" cy="20" r="14" fill="none" stroke="#F6F4EE" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1 2.2"/><path d="M20 6 L22.2 20 L20 22 L17.8 20 Z" fill="#E8672E"/><path d="M20 34 L22.2 20 L20 18 L17.8 20 Z" fill="#F6F4EE" fill-opacity=".75"/><circle cx="20" cy="20" r="1.8" fill="#0F5E58" stroke="#F6F4EE" stroke-width=".8"/></svg><div><h1>학교업무 길잡이</h1><span class="tag">충북 업무 매뉴얼에서 찾아 쉽게 풀어 드려요</span></div></div>
   <span class="sp"></span>
   <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
+  <button class="btn sm" id="btnSearch" title="통합 검색 — 업무표·분쟁·감사·신규교사·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="lbl">검색</span></button>
+  <button class="btn sm" id="btnMe" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="lbl">내 설정</span></button>
   <button class="btn sm" id="btnNewbie" aria-pressed="false" title="신규교사 첫걸음 — 담임·교무·연구·체육·정보"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="lbl">신규교사</span></button>
   <button class="btn sm" id="btnAnnual" aria-pressed="false" title="직무별 연간 업무표 (3월~이듬해 2월)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
   <button class="btn sm" id="btnRisk" aria-pressed="false" title="아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>분쟁·감사</button>
@@ -924,6 +1101,7 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
     </div>
     <input class="an-search" id="annFind" type="text" placeholder="업무 검색 (예: 생기부, PAPS, 입학초기적응)" aria-label="연간 업무 검색">
     <label class="an-sw"><input type="checkbox" id="annMust"> 중요만 보기</label>
+    <label class="an-sw" title="내 학년·보직 업무만 골라 봐요"><input type="checkbox" id="annMine"> 내 직무만 보기</label>
   </div>
   <div class="an-roles" id="annRoles" role="group" aria-label="직무 선택"></div>
   <div class="an-prog" id="annProg"></div>
@@ -998,6 +1176,30 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   <textarea id="manA" rows="7" placeholder="AI 답을 여기에 붙여넣기"></textarea>
   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="manCancel">취소</button><button class="btn pri" id="manOk">적용</button></div>
 </div></div>
+<div class="modal" id="mSearch"><div class="box" role="dialog" aria-modal="true" aria-label="통합 검색">
+  <div class="row between"><h2>통합 검색</h2><button class="btn sm ghost" id="srClose" aria-label="검색 닫기">닫기</button></div>
+  <div class="srbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="srIn" type="text" placeholder="업무·분쟁·감사·신규교사·참고 자료를 한 번에 검색" autocomplete="off" aria-label="통합 검색어"></div>
+  <div class="srquick" id="srQuick"><button type="button" data-srq="생존수영">생존수영</button><button type="button" data-srq="PAPS">PAPS</button><button type="button" data-srq="교외체험학습">교외체험학습</button><button type="button" data-srq="생기부">생기부</button><button type="button" data-srq="학폭">학폭</button><button type="button" data-srq="졸업">졸업</button></div>
+  <div id="srOut" aria-live="polite"></div>
+  <p class="sr-foot">연간 업무표 · 분쟁·감사 · 신규교사 첫걸음 · 참고 자료를 함께 찾아요. 결과를 누르면 그 화면으로 이동해 표시해 드려요. <b>/</b> 또는 <b>Ctrl K</b>로 언제든 열 수 있어요.</p>
+</div></div>
+<div class="modal" id="mMe"><div class="box" role="dialog" aria-modal="true" aria-label="내 학년·보직 설정">
+  <div class="row between"><h2>내 학년·보직</h2><button class="btn sm ghost" id="meClose" aria-label="설정 닫기">닫기</button></div>
+  <p class="note" style="margin-top:0">정해 두면 첫 화면에 <b>이번 달 내 할 일</b>과 <b>내 직무만 보기</b>가 바로 뜨고, 연간 업무표·검색이 내 업무부터 보여 드려요. 이 브라우저에만 저장돼요.</p>
+  <label class="f">내 학년 (담임)</label>
+  <div class="meg" id="meGrade" role="group" aria-label="내 학년"></div>
+  <label class="f">내 보직 (여러 개 선택할 수 있어요)</label>
+  <div class="mejobs" id="meJobs" role="group" aria-label="내 보직"></div>
+  <div class="mebig"><label class="row"><input type="checkbox" id="meBig"> 가+ 큰 글씨 모드</label><span class="note">표·버튼·본문 글자를 키워요. 화면 폭에 맞춰 줄바꿈돼요.</span></div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn" id="meCancel">취소</button><button class="btn pri" id="meSave">저장</button></div>
+</div></div>
+<nav class="tabbar" id="tabbar" aria-label="화면 이동">
+  <button type="button" data-tab="home"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg><span>홈</span></button>
+  <button type="button" data-tab="ann"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span>업무표</span></button>
+  <button type="button" data-tab="risk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span>분쟁·감사</span></button>
+  <button type="button" data-tab="new"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span>신규교사</span></button>
+  <button type="button" data-tab="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>검색</span></button>
+</nav>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1221,7 +1423,7 @@ function importPack(o,remote){if(!o||!Array.isArray(o.docs)||!Array.isArray(o.ch
     KB.docs.push({name:d.name,pages:d.pages||0,on:wasOn,remote:!!remote,region:d.region||'',src:d.src||''});o.chunks.filter(c=>c[0]===di).forEach(c=>KB.chunks.push(c.length>3?[ni,c[1],c[2],c[3]]:[ni,c[1],c[2]]));n++});
   if(remote&&o.built)LS.set('guide.kbBuilt',o.built);return n}
 /* 저장소(GitHub·jsDelivr)에서 기본 자료 받아오기 — 로더가 주소를 넘겨주면 그 주소, 아니면 아래 기본 주소 */
-const KB_SOURCES=(window.__KB_SOURCES&&window.__KB_SOURCES.length)?window.__KB_SOURCES:['https://cdn.jsdelivr.net/gh/pipy1409-bit/winter-neis-master@main/guide-kb.json','https://raw.githubusercontent.com/pipy1409-bit/winter-neis-master/main/guide-kb.json'];
+const KB_SOURCES=(window.__KB_SOURCES&&window.__KB_SOURCES.length)?window.__KB_SOURCES:['https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/guide-kb.json','https://raw.githubusercontent.com/pipy1409-bit/neis--/main/guide-kb.json'];
 async function fetchRemoteKB(manual){let lastErr='';
   for(const u of KB_SOURCES){try{const r=await fetch(u+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok){lastErr=r.status;continue}
       const o=await r.json();const n=importPack(o,true);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}catch(e){lastErr=e.message||'연결 실패'}}
@@ -1679,7 +1881,7 @@ function renderThread(){const th=$('#thread');
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p>
+    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div id="myHome">${myMonthBannerHTML()+pinsHTML()+searchHomeHTML()}</div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p>
       <div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div>
       <details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
@@ -2387,6 +2589,7 @@ const ANN={
   view:LS.get('guide.annView','month'),
   role:LS.get('guide.annRole','all'),
   must:LS.get('guide.annMust',false)===true,
+  mine:LS.get('guide.annMine',false)===true,
   q:'',
   done:LS.get('guide.annDone',{})
 };
@@ -2404,6 +2607,7 @@ const anTags=t=>ANN_TAGORD.filter(g=>t.g.indexOf(g)>=0);
 const annDone=t=>!!ANN.done[t.id];
 const annOrd=m=>ANN_MONTHS.indexOf(m);
 function annMatch(t){
+  if(ANN.mine&&typeof meSet==='function'&&meSet()&&myKeys().indexOf(t.r)<0)return false;
   if(ANN.role!=='all'&&t.r!==ANN.role)return false;
   if(ANN.must&&!annImp(t))return false;
   const q=ANN.q.trim().toLowerCase();
@@ -2424,7 +2628,7 @@ function annTaskHTML(t,showRole){
    +'<span class="tt">'+esc(t.t)+anTags(t).map(g=>'<span class="an-b '+g+'" title="'+esc(ANN_TAGS[g].h)+'">'+ANN_TAGS[g].l+'</span>').join('')+'</span>'
    +'<span class="dd">'+esc(t.d)+'</span></label>'
    +'<span class="mt"><span class="an-due">'+esc(t.u)+'</span>'
-   +(showRole?'<span class="an-rl" style="color:'+R.c+'">'+esc(R.n)+'</span>':'')+'</span></div>'
+   +(showRole?'<span class="an-rl" style="color:'+R.c+'">'+esc(R.n)+'</span>':'')+pinHTML('a:'+t.id,t.t,' xs')+cpHTML('a:'+t.id,t.t,' xs icon')+'</span></div>'
    +'<button type="button" class="an-ask" data-anask="'+t.id+'" title="이 업무를 길잡이에게 묻기" aria-label="'+esc(t.t)+' 묻기">'+IC('message')+'</button></div>';
 }
 function annMonthHTML(){
@@ -2452,7 +2656,7 @@ function annTableHTML(){
      +'<div class="d">'+esc(t.d)+'</div></td>'
      +'<td><span class="an-due">'+esc(t.u)+'</span></td>'
      +'<td class="bd">'+anTags(t).map(g=>'<span class="an-b '+g+'" title="'+esc(ANN_TAGS[g].h)+'">'+ANN_TAGS[g].l+'</span>').join(' ')+'</td>'
-     +'<td><button type="button" class="an-ask" data-anask="'+t.id+'" title="이 업무 묻기" aria-label="'+esc(t.t)+' 묻기">'+IC('message')+'</button></td></tr>';
+     +'<td><button type="button" class="an-ask" data-anask="'+t.id+'" title="이 업무 묻기" aria-label="'+esc(t.t)+' 묻기">'+IC('message')+'</button>' + pinHTML('a:'+t.id,t.t,' xs') + cpHTML('a:'+t.id,t.t,' xs icon')+'</td></tr>';
   });
   return '<div class="an-scroll"><table class="an-tbl"><thead><tr><th class="ck">완료</th><th>업무</th><th class="wh">시기·기한</th><th class="wh">표시</th><th class="wh"></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
@@ -2558,7 +2762,7 @@ function renderRefs(){
     const cat=REF_CATS.find(x=>x[0]===r.c);
     const head=(REFCAT==='all'&&r.c!==lastCat)?(lastCat=r.c,'<div class="an-refgrp">'+esc(cat?cat[1]:'')+'</div>'):'';
     const bg=r.t==='yt'?['yt','영상']:r.t==='law'?['law','법령·고시']:['doc','자료'];
-    return head+'<a class="an-ref" href="'+r.u+'" target="_blank" rel="noopener noreferrer">'
+    return head+'<a class="an-ref" data-refi="'+REFS.indexOf(r)+'" href="'+r.u+'" target="_blank" rel="noopener noreferrer">'
       +'<span class="bg '+bg[0]+'">'+bg[1]+'</span><b>'+esc(r.n)+'</b>'
       +'<small>'+esc(r.s)+' · '+esc(r.d)+'</small></a>';
   }).join('')||'<p class="note" style="grid-column:1/-1;margin:4px 0 8px">이 분야에 연결한 자료가 아직 없어요.</p>';
@@ -2577,7 +2781,7 @@ function renderAnnRoles(){
 }
 function renderAnnProg(){
   const box=$('#annProg');if(!box)return;
-  const L=annCount(ANN.role),st=annStats(L),imp=L.filter(annImp).length;
+  const L=(ANN.mine&&meSet())?ANN_TASKS_A.filter(t=>myKeys().indexOf(t.r)>=0):annCount(ANN.role),st=annStats(L),imp=L.filter(annImp).length;
   box.innerHTML='<span class="an-pn"><b>'+st.d+'</b> / '+st.n+' 완료</span>'
    +'<span class="an-bar2" role="img" aria-label="완료율 '+st.p+'%"><i style="width:'+st.p+'%"></i></span>'
    +'<span class="an-pn">'+st.p+'%</span><span class="an-pd"></span>'
@@ -2609,6 +2813,7 @@ function closeAnn(){
   document.body.classList.remove('ann-on');
   const v=$('#annView');if(v)v.setAttribute('aria-hidden','true');
   const b=$('#btnAnnual');if(b)b.setAttribute('aria-pressed','false');
+  if(typeof refreshMyHome==='function')refreshMyHome();
 }
 function initAnnual(){
   const v=$('#btnAnnual');if(v)v.onclick=()=>{document.body.classList.contains('ann-on')?closeAnn():openAnn()};
@@ -2619,11 +2824,16 @@ function initAnnual(){
     ANN.view=b.dataset.anview;LS.set('guide.annView',ANN.view);renderAnn()});
   const ms=$('#annMust');
   if(ms){ms.checked=!!ANN.must;ms.onchange=()=>{ANN.must=ms.checked;LS.set('guide.annMust',ANN.must);renderAnnBody()}}
+  const mn=$('#annMine');
+  if(mn){mn.checked=!!ANN.mine;mn.onchange=()=>{
+    if(mn.checked&&!(typeof meSet==='function'&&meSet())){mn.checked=false;toast('내 학년·보직을 먼저 정해 주세요');openMe();return}
+    ANN.mine=mn.checked;LS.set('guide.annMine',ANN.mine);renderAnnBody()}}
   const f=$('#annFind');
   if(f)f.addEventListener('input',()=>{ANN.q=f.value;renderAnnBody()});
   const rb=$('#annRoles');
   if(rb)rb.addEventListener('click',e=>{const b=e.target.closest('[data-anrole]');if(!b)return;
     ANN.role=b.dataset.anrole;LS.set('guide.annRole',ANN.role);
+    if(ANN.mine){ANN.mine=false;LS.set('guide.annMine',false);const mn=$('#annMine');if(mn)mn.checked=false}
     if(Object.prototype.hasOwnProperty.call(REF_ROLE_CAT,ANN.role))REFCAT=REF_ROLE_CAT[ANN.role];
     renderAnn()});
   const rch=$('#annRefChips');
@@ -2701,7 +2911,7 @@ function rkBlock(b){
 function rkSec(s,i,open){
   const isOpen=(s.k in RK.openSec)?RK.openSec[s.k]:open;
   return '<details class="rk-sec" id="rk-'+s.k+'"'+(isOpen?' open':'')+'><summary>'
-   +'<span class="no">'+(i+1)+'</span><span class="tt">'+esc(s.n)+'</span>'
+   +'<span class="no">'+(i+1)+'</span><span class="tt">'+esc(s.n)+'<span class="secb">'+pinHTML(secKey(s.k),s.n,' xs')+cpHTML(secKey(s.k),s.n,' xs icon')+'</span></span>'
    +'<span class="ss">'+esc(s.sum)+'</span><span class="cv" aria-hidden="true">▾</span></summary>'
    +'<div class="rk-body">'+s.body.map(rkBlock).join('')+'</div></details>';
 }
@@ -4016,6 +4226,7 @@ function openNew(tab){
 function closeNew(){
   document.body.classList.remove('new-on');
   const b=$('#btnNewbie');if(b)b.setAttribute('aria-pressed','false');
+  if(typeof refreshMyHome==='function')refreshMyHome();
 }
 function nwJump(k){
   const el=$('#nwBody details[id="rk-'+k+'"]');
@@ -4066,7 +4277,7 @@ function rkAuditHTML(){
      const items=g.items.map((x,i)=>{const id=g.k+'-'+i,d=!!RK.done[id];
        return '<li class="'+(d?'done':'')+'"><input type="checkbox" id="rkc-'+id+'" data-rkck="'+id+'"'+(d?' checked':'')+' aria-label="'+esc(x.t)+'">'
         +'<label for="rkc-'+id+'"><b>'+esc(x.t)+'</b>'+(x.f?'<span class="rk-flag">감사 단골</span>':'')+'<span class="h">'+esc(x.h)+'</span></label></li>'}).join('');
-     return '<details class="rk-grp" id="rk-'+g.k+'"'+(gi<2?' open':'')+'><summary>'+IC(g.ic,'gi')+esc(g.n)+'<span class="n">'+g.items.filter((x,i)=>RK.done[g.k+'-'+i]).length+'/'+g.items.length+'</span><span class="cv" aria-hidden="true">▾</span></summary><ul class="rk-ckl">'+items+'</ul></details>';
+     return '<details class="rk-grp" id="rk-'+g.k+'"'+(gi<2?' open':'')+'><summary>'+IC(g.ic,'gi')+esc(g.n)+'<span class="secb">'+pinHTML('r:'+g.k,g.n,' xs')+cpHTML('r:'+g.k,g.n,' xs icon')+'</span><span class="n">'+g.items.filter((x,i)=>RK.done[g.k+'-'+i]).length+'/'+g.items.length+'</span><span class="cv" aria-hidden="true">▾</span></summary><ul class="rk-ckl">'+items+'</ul></details>';
    }).join('')
    +'<details class="rk-sec" id="rk-prep" open><summary><span class="no">★</span><span class="tt">감사 3주 전 준비 5가지</span><span class="ss">감사 통보를 받으면 이 다섯 가지만 먼저 확인하세요.</span><span class="cv" aria-hidden="true">▾</span></summary><div class="rk-body"><ul class="rk-ul">'+AUDIT_PREP.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></details>'
    +'<h3 class="rk-sub" style="margin-top:22px">충북 감사에서 실제로 지적된 사례</h3>'
@@ -4090,7 +4301,7 @@ function rkTipsHTML(){
    +TIP_SEQ.map((s,i)=>rkSec(s,i,i===0)).join('')
    +TIP_SECTIONS.map((s,i)=>rkSec(s,i+4,false)).join('')
    +'<h3 class="rk-sub" style="margin-top:22px">선생님들이 자주 쓰는 꿀팁</h3>'
-   +'<div class="rk-cases">'+tips.map(t=>'<div class="rk-case"><div class="ch"><span class="cn">'+esc(t.t)+'</span><span class="cb">'+esc(t.tag)+'</span></div><p class="cl">'+esc(t.body)+'</p></div>').join('')+'</div>'
+   +'<div class="rk-cases">'+tips.map(t=>'<div class="rk-case" data-tipcase="'+esc(t.id)+'"><div class="ch"><span class="cn">'+esc(t.t)+'</span><span class="cb">'+esc(t.tag)+'</span>'+pinHTML('p:'+t.id,t.t,' xs')+cpHTML('p:'+t.id,t.t,' xs icon')+'</div><p class="cl">'+esc(t.body)+'</p></div>').join('')+'</div>'
    +'<div class="rk-tools"><button type="button" class="btn sm" data-rkqb="1">질문 모음에서 꿀팁 전체 보기·내 팁 추가</button></div>';
 }
 function renderRisk(keepScroll){
@@ -4126,6 +4337,7 @@ function openRisk(tab){
 function closeRisk(){
   document.body.classList.remove('risk-on');
   const b=$('#btnRisk');if(b)b.setAttribute('aria-pressed','false');
+  if(typeof refreshMyHome==='function')refreshMyHome();
 }
 function initRisk(){
   const b=$('#btnRisk');if(b)b.onclick=()=>document.body.classList.contains('risk-on')?closeRisk():openRisk();
@@ -4165,9 +4377,382 @@ function initRisk(){
   }
   document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-openrisk]');if(o)openRisk(o.dataset.openrisk)});
 }
+/* ==========================================================================
+   ✨ 편의성 개선
+   1) 내 학년·보직 고정 + 이번 달 할 일 배너 + 연간 업무표 [내 직무만 보기]
+   2) 통합 검색 (/ 또는 Ctrl+K) — 업무표·분쟁/감사·신규교사·참고 자료
+   3) 원클릭 복사 + 즐겨찾기(★) 고정
+   4) 모바일 하단 탭 바 + 큰 글씨 모드
+   ========================================================================== */
+const ME_JOBS=[
+  {k:'grade',n:'학년부장'},{k:'kyomu',n:'교무'},{k:'yeongu',n:'연구'},{k:'cheyuk',n:'체육'},
+  {k:'jeongbo',n:'정보'},{k:'saenghwal',n:'생활'},{k:'jachi',n:'자치'},{k:'science',n:'과학·환경'},
+  {k:'after',n:'방과후·늘봄'},{k:'safe',n:'안전'}
+];
+let ME=(()=>{const m=LS.get('guide.me',null);if(!m||typeof m!=='object'||Array.isArray(m))return null;
+  const g=ANN_ROLES.some(r=>r.k===m.g&&r.s==='homeroom')?m.g:'';
+  const jobs=Array.isArray(m.jobs)?m.jobs.filter(k=>ME_JOBS.some(j=>j.k===k)):[];
+  return {g:g,jobs:[...new Set(jobs)]}})();
+const saveMe=()=>LS.set('guide.me',ME);
+const meSet=()=>!!ME&&(!!ME.g||ME.jobs.length>0);
+function myKeys(){const out=['c'];if(!ME)return out;if(ME.g)out.push(ME.g);ME.jobs.forEach(k=>{if(out.indexOf(k)<0)out.push(k)});return out}
+function setAnnDone(id,on){if(on)ANN.done[id]=1;else delete ANN.done[id];LS.set('guide.annDone',ANN.done)}
+function bigTextOn(){return document.body.classList.contains('bigtext')}
+function setBigText(v){v=!!v;document.body.classList.toggle('bigtext',v);LS.set('guide.bigtext',v);
+  const c=$('#meBig');if(c)c.checked=v;
+  $$('[data-bigtext]').forEach(b=>{b.setAttribute('aria-pressed',v?'true':'false');b.classList.toggle('on',v)})}
+
+/* ── 이번 달 할 일 정렬 ── */
+const annPri=t=>t.g.indexOf('top')>=0?0:t.g.indexOf('due')>=0?1:t.g.indexOf('must')>=0?2:3;
+function monthList(){const m=new Date().getMonth()+1,keys=myKeys();
+  return ANN_TASKS_A.filter(t=>t.m===m&&keys.indexOf(t.r)>=0)
+    .sort((a,b)=>annPri(a)-annPri(b)||a.t.localeCompare(b.t,'ko'))}
+
+/* ── 첫 화면 조각 ── */
+function myBarHTML(){
+  const on=meSet();let sub='정하면 이번 달 할 일을 모아 드려요';
+  if(on){
+    const g=ME.g?annRole(ME.g).n:'학년 없음';
+    const jn=ME.jobs.length?ME.jobs.map(k=>{const j=ME_JOBS.find(x=>x.k===k);return j?j.n:k}).join(' · '):'보직 없음';
+    sub=g+' · '+jn;
+  }
+  return '<div class="mybar" id="myCard"><div class="mywho">'+IC('users')+'<div><b>내 학년·보직</b><small>'+esc(sub)+'</small></div></div>'
+   +'<span class="row"><button type="button" class="btn sm" data-myset="1">'+(on?'바꾸기':'설정하기')+'</button>'
+   +'<button type="button" class="btn sm" data-bigtext="1" aria-pressed="'+(bigTextOn()?'true':'false')+'" title="큰 글씨 모드 — 본문·표·버튼 글자를 키워요">가+ 큰 글씨</button></span></div>';
+}
+function myMonthBannerHTML(){
+  if(!meSet())return '';
+  const L=monthList();if(!L.length)return '';
+  const m=new Date().getMonth()+1,dn=L.filter(annDone).length,show=L.slice(0,4);
+  return '<section class="mybanner" id="myMonth" aria-label="이번 달 내 할 일">'
+   +'<div class="mb-h"><b>'+m+'월, 내가 챙길 일</b><span class="mb-n">'+dn+'/'+L.length+' 완료</span>'
+   +'<button type="button" class="btn sm ghost" data-myann="1">연간 업무표로 →</button></div><ul>'
+   +show.map(t=>{const done=annDone(t),R=annRole(t.r);
+     return '<li class="'+(done?'done':'')+'"><input type="checkbox" id="myc-'+t.id+'" data-ann="'+t.id+'"'+(done?' checked':'')+' aria-label="'+esc(t.t)+' 완료">'
+      +'<div><label class="tt" for="myc-'+t.id+'">'+esc(t.t)+'</label><div class="sub"><span class="an-due">'+esc(t.u)+'</span>'
+      +anTags(t).map(g=>'<span class="an-b '+g+'" title="'+esc(ANN_TAGS[g].h)+'">'+ANN_TAGS[g].l+'</span>').join('')
+      +'<span class="an-rl" style="color:'+R.c+'">'+esc(R.n)+'</span></div></div></li>'}).join('')
+   +'</ul>'
+   +(L.length>show.length?'<button type="button" class="mb-more" data-myann="1">'+(L.length-show.length)+'개 더 — 연간 업무표에서 모두 보기 →</button>':'')
+   +'<p class="mb-note">공통 + 내 학년 + 내 보직 업무를 '+m+'월 기준으로 모았어요. 체크는 연간 업무표와 함께 저장돼요.</p></section>';
+}
+function searchHomeHTML(){
+  return '<button type="button" class="srchome" data-srchome="1">'+IC('search')
+   +'<span>통합 검색 — 업무표·분쟁·감사·신규교사·자료를 한 번에</span><kbd>/</kbd><kbd>Ctrl K</kbd></button>';
+}
+/* ── 즐겨찾기(★) ── */
+let PINS=(()=>{const a=LS.get('guide.pins',[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]})();
+const savePins=()=>LS.set('guide.pins',PINS);
+const pinHas=k=>PINS.indexOf(k)>=0;
+function pinHTML(k,label,extra){
+  const on=pinHas(k);
+  return '<button type="button" class="pinbtn'+(on?' on':'')+(extra?' '+extra:'')+'" data-pin="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?'즐겨찾기에서 빼기':'즐겨찾기에 고정')+'" aria-label="'+esc(label)+' 즐겨찾기">'+(on?'★':'☆')+'</button>';
+}
+function cpHTML(k,label,extra){
+  return '<button type="button" class="cpbtn'+(extra?' '+extra:'')+'" data-cp="'+esc(k)+'" title="'+esc(label)+' 복사" aria-label="'+esc(label)+' 복사">'+IC('copy')+'<span>복사</span></button>';
+}
+function syncPinBtns(k){const on=pinHas(k);$$('[data-pin]').forEach(b=>{if(b.dataset.pin!==k)return;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'★':'☆'})}
+function togglePin(k){
+  const i=PINS.indexOf(k);
+  if(i>=0)PINS.splice(i,1);else PINS.push(k);
+  savePins();syncPinBtns(k);refreshMyHome();
+  toast(i>=0?'즐겨찾기에서 뺐어요':'★ 즐겨찾기에 고정했어요');
+}
+function pinsHTML(){
+  const list=PINS.map(k=>[k,pinInfo(k)]).filter(x=>x[1]);
+  if(!list.length)return '';
+  return '<section class="mypins" id="myPins" aria-label="즐겨찾기"><div class="mb-h"><b>★ 즐겨찾기</b><span class="mb-n">'+list.length+'</span></div><div class="mp-list">'
+   +list.map(([k,pi])=>'<div class="mp"><button type="button" class="mp-go" data-pinopen="'+esc(k)+'"><b>'+esc(pi.t)+'</b><small>'+esc(pi.s)+'</small></button>'+pinHTML(k,pi.t,' xs')+'</div>').join('')
+   +'</div></section>';
+}
+function refreshMyHome(){
+  const a=$('#myHomeTop');if(a)a.innerHTML=myBarHTML();
+  const b=$('#myHome');if(b)b.innerHTML=myMonthBannerHTML()+pinsHTML()+searchHomeHTML();
+}
+
+/* ── 복사용 글 ── */
+const stripTags=s=>String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+function annCopyText(id){
+  const t=ANN_TASKS_A.find(x=>x.id===id);if(!t)return '';
+  return '['+annRole(t.r).n+'] '+t.t+'\n- 하는 일: '+t.d+'\n- 시기·기한: '+t.u+'\n- '+t.m+'월 업무';
+}
+function rkPlainBody(body){
+  const out=[];
+  (body||[]).forEach(b=>{
+    if(!b)return;
+    if(b.regions)return;
+    if(b.p)out.push(stripTags(b.p));
+    else if(b.sub)out.push('['+stripTags(b.sub)+']');
+    else if(b.ul)out.push(...b.ul.map(x=>'· '+stripTags(x)));
+    else if(b.ol)out.push(...b.ol.map((x,i)=>(i+1)+'. '+stripTags(x)));
+    else if(b.note)out.push(stripTags(b.note));
+    else if(b.quote)out.push(stripTags(b.quote)+(b.src?' — '+stripTags(b.src):''));
+    else if(b.tbl){out.push(b.tbl.h.map(stripTags).join(' | '));b.tbl.r.forEach(r=>out.push(r.map(stripTags).join(' | ')))}
+    else if(b.g2)b.g2.forEach(g=>{out.push('['+stripTags(g.h)+']');out.push(...g.ul.map(x=>'· '+stripTags(x)))});
+    else if(b.cases)b.cases.forEach(c=>{out.push(stripTags(c.n)+' ('+stripTags(c.r)+')');out.push('사실: '+stripTags(c.f));out.push('판단: '+stripTags(c.j));if(c.m)out.push('→ '+stripTags(c.m))});
+    else if(b.steps)out.push(...b.steps.map(s=>s.t+'. '+stripTags(s.h)+' — '+stripTags(s.p)));
+    else if(b.ask)out.push('묻기: '+stripTags(b.ask));
+  });
+  return out.join('\n');
+}
+function rkSectionByK(k){return ABUSE_SEC.find(x=>x.k===k)||TIP_SEQ.find(x=>x.k===k)||TIP_SECTIONS.find(x=>x.k===k)||null}
+function rkTabOf(k){if(ABUSE_SEC.some(x=>x.k===k))return 'abuse';if(TIP_SEQ.concat(TIP_SECTIONS).some(x=>x.k===k))return 'tips';return 'audit'}
+function nwSectionByK(k){for(const [tk] of NW_TABS){const d=NW_DATA[tk];if(!d)continue;const s=(d.secs||[]).find(x=>x.k===k);if(s)return s}return null}
+function nwTabOf(k){for(const [tk] of NW_TABS){const d=NW_DATA[tk];if(d&&(d.secs||[]).some(x=>x.k===k))return tk}return 'start'}
+function secKey(k){return nwSectionByK(k)?'n:'+k:'r:'+k}
+function rkCopyText(k){
+  const s=rkSectionByK(k);
+  if(s)return s.n+'\n'+s.sum+'\n\n'+rkPlainBody(s.body);
+  const g=AUDIT_GROUPS.find(x=>x.k===k);
+  if(g)return '['+g.n+'] 감사 대비 체크리스트\n'+g.items.map((x,i)=>(i+1)+'. '+x.t+(x.h?' — '+x.h:'')).join('\n');
+  if(k==='prep')return '감사 3주 전 준비 5가지\n'+AUDIT_PREP.map(x=>'· '+stripTags(x)).join('\n');
+  return '';
+}
+function nwCopyText(k){const s=nwSectionByK(k);return s?s.n+'\n'+s.sum+'\n\n'+rkPlainBody(s.body):''}
+function tipCopyText(id){const t=TIPS_DEFAULT.find(x=>x.id===id)||TIPS.find(x=>x.id===id);return t?('['+(t.tag||'기타')+'] '+t.t+'\n'+t.body):''}
+async function doCopy(k){
+  if(!k)return;const i=k.indexOf(':'),type=k.slice(0,i),key=k.slice(i+1);
+  let txt='';
+  if(type==='a')txt=annCopyText(key);
+  else if(type==='r')txt=rkCopyText(key);
+  else if(type==='n')txt=nwCopyText(key);
+  else if(type==='p')txt=tipCopyText(key);
+  if(!txt){toast('복사할 내용을 찾지 못했어요');return}
+  toast(await copyText(txt)?'복사했어요':'복사하지 못했어요');
+}
+
+/* ── 즐겨찾기 항목 정보 ── */
+function pinInfo(k){
+  const i=k.indexOf(':');if(i<0)return null;
+  const type=k.slice(0,i),key=k.slice(i+1);
+  if(type==='a'){const t=ANN_TASKS_A.find(x=>x.id===key);return t?{t:t.t,s:'연간 업무표 · '+annRole(t.r).n+' '+t.m+'월'}:null}
+  if(type==='r'){
+    const s=rkSectionByK(key);
+    if(s)return {t:s.n,s:(rkTabOf(key)==='tips'?'업무 팁':'분쟁·감사')+' · '+stripTags(s.sum).slice(0,48)};
+    const g=AUDIT_GROUPS.find(x=>x.k===key);
+    if(g)return {t:g.n,s:'감사 대비 체크리스트 · '+g.items.length+'개 점검'};
+    if(key==='prep')return {t:'감사 3주 전 준비 5가지',s:'감사 대비 체크리스트'};
+    return null;
+  }
+  if(type==='n'){const s=nwSectionByK(key);return s?{t:s.n,s:'신규교사 첫걸음'}:null}
+  if(type==='p'){const t=TIPS_DEFAULT.find(x=>x.id===key)||TIPS.find(x=>x.id===key);return t?{t:t.t,s:'업무 팁 · '+(t.tag||'기타')}:null}
+  return null;
+}
+
+/* ── 화면 이동 ── */
+function flashEl(el){if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>{el.classList.remove('flash')},1800)}
+function gotoAnnTask(id){
+  openAnn();
+  ANN.view='month';ANN.role='all';ANN.must=false;ANN.q='';ANN.mine=false;
+  const f=$('#annFind');if(f)f.value='';
+  const ms=$('#annMust');if(ms)ms.checked=false;
+  const mn=$('#annMine');if(mn)mn.checked=false;
+  LS.set('guide.annView',ANN.view);LS.set('guide.annRole',ANN.role);LS.set('guide.annMust',false);LS.set('guide.annMine',false);
+  renderAnn();
+  const el=document.getElementById('anc-'+id);
+  const card=el?el.closest('.an-t'):null;
+  if(card){card.scrollIntoView({block:'center'});flashEl(card)}
+}
+function gotoRisk(k){
+  openRisk(rkTabOf(k));
+  rkJump(k);
+  const el=$('#rkBody details[id="rk-'+k+'"]');
+  if(el)flashEl(el.querySelector('summary')||el);
+}
+function gotoNw(k){
+  openNew(nwTabOf(k));
+  nwJump(k);
+  const el=$('#nwBody details[id="rk-'+k+'"]');
+  if(el)flashEl(el.querySelector('summary')||el);
+}
+function gotoTip(id){
+  openRisk('tips');
+  const el=$('#rkBody [data-tipcase="'+id+'"]');
+  if(el){el.scrollIntoView({block:'center'});flashEl(el)}
+}
+function gotoRef(i){
+  const r=REFS[i];if(!r)return;
+  openAnn();
+  REFCAT='all';
+  const d=$('#annRefs');if(d)d.open=true;
+  renderRefs();
+  const a=$('#annRefList [data-refi="'+i+'"]');
+  if(a){a.scrollIntoView({block:'center'});flashEl(a)}
+}
+function openKey(k){
+  if(!k)return;
+  const i=k.indexOf(':');if(i<0)return;
+  const type=k.slice(0,i),key=k.slice(i+1);
+  if(type==='a')gotoAnnTask(key);
+  else if(type==='r')gotoRisk(key);
+  else if(type==='n')gotoNw(key);
+  else if(type==='p')gotoTip(key);
+  else if(type==='f')gotoRef(+key);
+}
+
+/* ── 통합 검색 ── */
+let SIDX=null;
+const cleanHay=s=>String(s==null?'':s).replace(/<[^>]*>/g,' ').toLowerCase();
+function buildSearchIndex(){
+  if(SIDX)return SIDX;
+  const ann=ANN_TASKS_A.map(t=>({k:'a:'+t.id,t:t.t,s:stripTags(t.d).slice(0,78)+' · '+annRole(t.r).n+' '+t.m+'월',hay:cleanHay(t.t+' '+t.d+' '+t.u+' '+annRole(t.r).n)}));
+  const rk=[];
+  ABUSE_SEC.forEach(s=>rk.push({k:'r:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}));
+  TIP_SEQ.concat(TIP_SECTIONS).forEach(s=>rk.push({k:'r:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}));
+  AUDIT_GROUPS.forEach(g=>rk.push({k:'r:'+g.k,t:g.n,s:'감사 대비 체크리스트 · '+g.items.length+'개 항목',hay:cleanHay(g.n+' '+g.items.map(x=>x.t+' '+x.h).join(' '))}));
+  rk.push({k:'r:prep',t:'감사 3주 전 준비 5가지',s:'감사 통보를 받으면 먼저 확인할 다섯 가지',hay:cleanHay('감사 3주 전 준비 '+AUDIT_PREP.join(' '))});
+  (typeof TIPS_DEFAULT!=='undefined'?TIPS_DEFAULT:[]).forEach(t=>{
+    if(typeof TIP_IDS!=='undefined'&&TIP_IDS.indexOf(t.id)<0)return;
+    rk.push({k:'p:'+t.id,t:t.t,s:(t.tag||'기타')+' · '+stripTags(t.body).slice(0,60),hay:cleanHay(t.t+' '+(t.tag||'')+' '+t.body)});
+  });
+  const nw=[];
+  NW_TABS.forEach(([tk])=>{const d=NW_DATA[tk];if(!d)return;(d.secs||[]).forEach(s=>nw.push({k:'n:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}))});
+  const ref=REFS.map((r,i)=>({k:'f:'+i,t:r.n,s:r.s+' · '+r.d,hay:cleanHay(r.n+' '+r.s+' '+r.d)}));
+  SIDX={ann,rk,nw,ref};return SIDX;
+}
+function searchAll(q){
+  const toks=String(q||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if(!toks.length)return null;
+  const idx=buildSearchIndex();
+  const sc=it=>{const h=it.hay;let hit=0,s=0;
+    toks.forEach(t=>{const n=h.split(t).length-1;if(n){hit++;s+=Math.min(n,6)*2}});
+    return hit<toks.length?0:s+8};
+  const pick=list=>list.map(it=>({it,sc:sc(it)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).map(x=>x.it);
+  return {ann:pick(idx.ann),rk:pick(idx.rk),nw:pick(idx.nw),ref:pick(idx.ref)};
+}
+function markQ(text,q){
+  let h=esc(text);
+  const toks=[...new Set(String(q||'').toLowerCase().split(/\s+/).filter(Boolean))].sort((a,b)=>b.length-a.length);
+  toks.forEach(t=>{
+    const e=esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    if(!e)return;
+    try{h=h.replace(new RegExp('('+e+')','gi'),'<mark>$1</mark>')}catch(_){}
+  });
+  return h;
+}
+function srGroupHTML(title,list,q){
+  if(!list.length)return '';
+  return '<section class="sr-grp"><h3>'+title+'<span>'+list.length+'</span></h3>'
+   +list.slice(0,8).map(x=>'<button type="button" class="sr-item" data-sr="'+esc(x.k)+'"><b>'+markQ(x.t,q)+'</b><small>'+markQ(x.s,q)+'</small></button>').join('')
+   +(list.length>8?'<p class="sr-foot">'+(list.length-8)+'건 더 있어요 — 검색어를 좁혀 보세요.</p>':'')+'</section>';
+}
+function srRender(q){
+  const out=$('#srOut');if(!out)return;
+  const r=searchAll(q);
+  if(!r){out.innerHTML='<p class="sr-none">무엇을 찾으세요? 업무 이름·직무·시기(<b>12월</b>)·자료 이름으로 찾아요. 예: <b>생존수영</b>, <b>PAPS</b>, <b>교외체험학습</b></p>';return}
+  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length;
+  if(!n){out.innerHTML='<p class="sr-none">‘<b>'+esc(String(q).trim())+'</b>’에 맞는 것이 없어요. 낱말을 짧게 바꿔 보세요. (예: ‘생존수영’ → ‘수영’)</p>';return}
+  out.innerHTML='<p class="sr-sum">‘<b>'+esc(String(q).trim())+'</b>’ — 모두 <b>'+n+'</b>건</p>'
+   +srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·업무 팁',r.rk,q)
+   +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('참고 자료',r.ref,q);
+}
+function openSearch(q){
+  const m=$('#mSearch');if(!m)return;
+  m.classList.add('on');
+  const i=$('#srIn');
+  if(i&&typeof q==='string')i.value=q;
+  srRender(i?i.value:'');
+  if(i)setTimeout(()=>{i.focus();i.select()},30);
+}
+function closeSearch(){const m=$('#mSearch');if(m)m.classList.remove('on')}
+
+/* ── 내 설정 ── */
+let meDraft=null;
+function renderMeForm(){
+  if(!meDraft)return;
+  const g=$('#meGrade');
+  if(g)g.innerHTML=[['','없음'],['g1','1학년'],['g2','2학년'],['g3','3학년'],['g4','4학년'],['g5','5학년'],['g6','6학년']]
+    .map(([k,l])=>'<button type="button" class="'+(meDraft.g===k?'on':'')+'" data-megrade="'+k+'" aria-pressed="'+(meDraft.g===k)+'">'+l+'</button>').join('');
+  const j=$('#meJobs');
+  if(j)j.innerHTML=ME_JOBS.map(x=>{const on=meDraft.jobs.indexOf(x.k)>=0;
+    return '<button type="button" class="mejob'+(on?' on':'')+'" data-mejob="'+x.k+'" aria-pressed="'+on+'">'+(on?'✓ ':'')+x.n+'</button>'}).join('');
+  const b=$('#meBig');if(b)b.checked=bigTextOn();
+}
+function openMe(){meDraft={g:ME?ME.g:'',jobs:ME?ME.jobs.slice():[]};renderMeForm();const m=$('#mMe');if(m)m.classList.add('on')}
+function closeMe(){const m=$('#mMe');if(m)m.classList.remove('on')}
+function saveMeForm(){
+  if(!meDraft)return;
+  ME={g:meDraft.g,jobs:meDraft.jobs.slice()};saveMe();closeMe();
+  if(document.body.classList.contains('ann-on'))renderAnn();
+  refreshMyHome();
+  toast(meSet()?'내 학년·보직을 저장했어요':'내 학년·보직을 비웠어요');
+}
+
+/* ── 초기 연결 ── */
+function initEnhance(){
+  if(ANN.mine&&!meSet()){ANN.mine=false;LS.set('guide.annMine',false)}
+  setBigText(LS.get('guide.bigtext',false)===true);
+  const bs=$('#btnSearch');if(bs)bs.onclick=()=>openSearch();
+  const bm=$('#btnMe');if(bm)bm.onclick=openMe;
+  const si=$('#srIn');
+  if(si)si.addEventListener('input',()=>srRender(si.value));
+  const sc=$('#srClose');if(sc)sc.onclick=closeSearch;
+  const mq=$('#mSearch');if(mq)mq.addEventListener('click',e=>{if(e.target.id==='mSearch')closeSearch()});
+  const sq=$('#srQuick');if(sq)sq.addEventListener('click',e=>{const b=e.target.closest('[data-srq]');if(!b)return;if(si){si.value=b.dataset.srq;srRender(si.value);si.focus()}});
+  const so=$('#srOut');if(so)so.addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;closeSearch();openKey(b.dataset.sr)});
+  const mc=$('#meClose');if(mc)mc.onclick=closeMe;
+  const mx=$('#meCancel');if(mx)mx.onclick=closeMe;
+  const mv=$('#meSave');if(mv)mv.onclick=saveMeForm;
+  const mm=$('#mMe');if(mm)mm.addEventListener('click',e=>{if(e.target.id==='mMe')closeMe()});
+  const mg=$('#meGrade');if(mg)mg.addEventListener('click',e=>{const b=e.target.closest('[data-megrade]');if(!b||!meDraft)return;meDraft.g=b.dataset.megrade;renderMeForm()});
+  const mj=$('#meJobs');if(mj)mj.addEventListener('click',e=>{const b=e.target.closest('[data-mejob]');if(!b||!meDraft)return;const k=b.dataset.mejob,i=meDraft.jobs.indexOf(k);if(i>=0)meDraft.jobs.splice(i,1);else meDraft.jobs.push(k);renderMeForm()});
+  const mb=$('#meBig');if(mb)mb.addEventListener('change',()=>setBigText(mb.checked));
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    if(!t||!t.closest)return;
+    const a1=t.closest('[data-myset]');if(a1){openMe();return}
+    const a2=t.closest('[data-bigtext]');if(a2){setBigText(!bigTextOn());toast(bigTextOn()?'큰 글씨 모드를 켰어요':'큰 글씨 모드를 껐어요');return}
+    const a3=t.closest('[data-srchome]');if(a3){openSearch();return}
+    const a4=t.closest('[data-myann]');if(a4){openAnn();ANN.mine=meSet();LS.set('guide.annMine',ANN.mine);const mn=$('#annMine');if(mn)mn.checked=ANN.mine;renderAnn();return}
+    const a5=t.closest('[data-pinopen]');if(a5){openKey(a5.dataset.pinopen);return}
+    const a6=t.closest('[data-pin]');if(a6){e.preventDefault();e.stopPropagation();togglePin(a6.dataset.pin);return}
+    const a7=t.closest('[data-cp]');if(a7){e.preventDefault();e.stopPropagation();doCopy(a7.dataset.cp);return}
+  });
+  const th=$('#thread');
+  if(th)th.addEventListener('change',e=>{
+    const ck=e.target.closest('input[data-ann]');if(!ck)return;
+    setAnnDone(ck.dataset.ann,ck.checked);
+    const li=ck.closest('li');if(li)li.classList.toggle('done',ck.checked);
+    const n=$('#myMonth .mb-n');
+    if(n){const L=monthList();n.textContent=L.filter(annDone).length+'/'+L.length+' 완료'}
+  });
+  document.addEventListener('keydown',e=>{
+    const t=e.target;
+    const typing=!!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+    if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();openSearch();return}
+    if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();openSearch();return}
+    if(e.key==='Escape'&&$('#mSearch').classList.contains('on'))closeSearch();
+  });
+  /* 모바일 하단 탭 */
+  const tb=$('#tabbar');
+  if(tb)tb.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tab]');if(!b)return;
+    const t=b.dataset.tab;
+    if(t==='search'){openSearch();return}
+    if(t==='home'){
+      if(document.body.classList.contains('ann-on'))closeAnn();
+      if(document.body.classList.contains('risk-on'))closeRisk();
+      if(document.body.classList.contains('new-on'))closeNew();
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    if(t==='ann')openAnn();
+    else if(t==='risk')openRisk();
+    else if(t==='new')openNew();
+  });
+  const syncTabbar=()=>{
+    const c=document.body.classList;
+    const on=c.contains('ann-on')?'ann':c.contains('risk-on')?'risk':c.contains('new-on')?'new':'home';
+    $$('#tabbar [data-tab]').forEach(b=>{const o=b.dataset.tab===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'page':'false')});
+  };
+  syncTabbar();
+  try{new MutationObserver(syncTabbar).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(_){}
+}
+initEnhance();
 init();
 initRisk();
 initNew();
+
 </script>
 </body>
 </html>
