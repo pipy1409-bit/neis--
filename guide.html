@@ -366,7 +366,7 @@ body.ann-on #riskView{display:none}
 .an-head .btn{align-self:flex-start}
 
 /* 도구 줄 */
-.an-bar{position:sticky;top:0;z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+.an-bar{position:sticky;top:var(--headh,0px);z-index:6;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
   background:rgba(251,250,246,.92);backdrop-filter:saturate(140%) blur(8px);
   border:1px solid var(--an-line);border-radius:14px;padding:8px 10px;margin:0 0 18px;box-shadow:var(--an-sh)}
 .an-seg{display:inline-flex;background:#EFECE3;border-radius:11px;padding:3px;gap:2px}
@@ -624,7 +624,7 @@ body.work-on #workView{display:block}
 .rk-head .btn{align-self:flex-start}
 
 /* 탭 바 */
-.rk-bar{position:sticky;top:0;z-index:6;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+.rk-bar{position:sticky;top:var(--headh,0px);z-index:6;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
   background:rgba(251,250,246,.92);backdrop-filter:saturate(140%) blur(8px);
   border:1px solid var(--rk-line);border-radius:14px;padding:8px 10px;margin:0 0 22px;box-shadow:var(--rk-sh)}
 .rk-seg{display:inline-flex;background:#EFECE3;border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
@@ -5402,7 +5402,16 @@ function saveMeForm(){
 }
 
 /* ── 초기 연결 ── */
+function syncHeadH(){
+  const hd=document.querySelector('header.top');if(!hd)return;
+  let hh=0;
+  try{if(getComputedStyle(hd).position==='sticky')hh=hd.offsetHeight}catch(_){}
+  document.documentElement.style.setProperty('--headh',hh+'px');
+}
+window.addEventListener('resize',syncHeadH);
+window.addEventListener('orientationchange',syncHeadH);
 function initEnhance(){
+  syncHeadH();
   if(ANN.mine&&!meSet()){ANN.mine=false;LS.set('guide.annMine',false)}
   setBigText(LS.get('guide.bigtext',false)===true);
   const bs=$('#btnSearch');if(bs)bs.onclick=()=>openSearch();
