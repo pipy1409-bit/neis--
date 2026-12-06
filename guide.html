@@ -655,7 +655,7 @@ body.work-on #workView{display:block}
 .rk-chip:focus-visible{outline:2px solid #8FBDB4;outline-offset:1px}
 
 /* 접이식 섹션 */
-.rk-sec{scroll-margin-top:86px;background:#fff;border:1px solid var(--rk-line);border-radius:var(--rk-r);margin:0 0 12px;
+.rk-sec{scroll-margin-top:calc(var(--headh,0px) + 72px);background:#fff;border:1px solid var(--rk-line);border-radius:var(--rk-r);margin:0 0 12px;
   overflow:hidden;box-shadow:var(--rk-sh);transition:box-shadow 160ms,border-color 160ms}
 .rk-sec[open]{box-shadow:var(--rk-sh-h);border-color:#DBD5C6}
 .rk-sec>summary{list-style:none;cursor:pointer;padding:17px 18px;display:grid;
@@ -5450,7 +5450,7 @@ function initEnhance(){
   });
   document.addEventListener('keydown',e=>{
     const t=e.target;
-    const typing=!!t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+    const typing=!!t&&(t.tagName==='TEXTAREA'||t.tagName==='SELECT'||(t.tagName==='INPUT'&&!/^(checkbox|radio|button|submit|reset)$/i.test(t.type||''))||t.isContentEditable);
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();openSearch();return}
     if(e.key==='/'&&!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();openSearch();return}
     if(e.key==='Escape'&&$('#mSearch').classList.contains('on'))closeSearch();
