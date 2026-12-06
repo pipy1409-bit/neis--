@@ -602,8 +602,10 @@ body.risk-on #annView{display:none}
 body.new-on main{display:none}
 body.new-on #riskView,body.new-on #annView{display:none}
 body.new-on #newView{display:block}
+body.work-on main{display:none}
+body.work-on #workView{display:block}
 
-#riskView,#newView{
+#riskView,#newView,#workView{
   --rk-ink:#1B2A28; --rk-ink2:#3F4A47; --rk-mut:#6E7672; --rk-line:#E7E2D6; --rk-line2:#F0ECE2;
   --rk-paper:#FBFAF6; --rk-teal:#0F5E58; --rk-teal-soft:#EAF2EF; --rk-amber:#B45309;
   --rk-r:16px; --rk-sh:0 1px 2px rgba(27,42,40,.04);
@@ -758,6 +760,21 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   margin:4px 8px 4px 0;min-height:38px;font-family:inherit;line-height:1.3;transition:background 140ms,border-color 140ms}
 .rk-ask:hover{background:#EFF7F4;border-color:#BED8D1}
 .rk-ask:focus-visible{outline:2px solid #8FBDB4;outline-offset:2px}
+/* 실무 4영역 — 기안문 템플릿·체크리스트 */
+.wk-tpl{background:#FAFBF9;border:1px solid var(--rk-line);border-radius:12px;margin:0 0 14px;overflow:hidden}
+.wk-tpl-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 14px;background:#F4F7F5;border-bottom:1px solid var(--rk-line2)}
+.wk-tpl-h b{font-size:13.6px;font-weight:800;color:#152524}
+.wk-tpl-h small{font-size:12.2px;color:#6E7672;line-height:1.5}
+.wk-tpl-h .btn{margin-left:auto}
+pre.wk-pre{margin:0;padding:14px 16px;font-family:"D2Coding","Nanum Gothic Coding",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.4px;line-height:1.8;color:#2C3835;white-space:pre-wrap;word-break:keep-all;background:#fff}
+.wk-ckl{background:#fff;border:1px solid var(--rk-line);border-radius:12px;margin:0 0 16px;overflow:hidden}
+.wk-ckl-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 16px;background:#F6F4ED;border-bottom:1px solid #E2DCCC}
+.wk-ckl-h>b{font-size:12.6px;font-weight:800;color:#3A423E;letter-spacing:.02em}
+.wk-ckl-p{font-size:12px;color:#6E7672;font-variant-numeric:tabular-nums}
+.wk-ckl-p b{color:#0F5E58;font-size:14px}
+.wk-ckl-h .btn{margin-left:auto}
+.wk-ckl .rk-ckl{padding:4px 16px 12px}
+.wk-ckl .rk-ckl li:first-child{border-top:0}
 .rk-ask .i{width:15px;height:15px}
 
 /* 감사 체크리스트 */
@@ -826,6 +843,7 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
 }
 @media(max-width:900px){
   #newView{padding:22px 14px 84px}
+  #workView{padding:22px 14px 84px}
 }
 /* 🌱 신규교사 첫걸음 */
 #newView .nw-badge{display:inline-block;font-size:11.5px;font-weight:800;color:#9A4B10;background:#FFF4E4;
@@ -845,6 +863,12 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
   .rk-sec>summary .cv,.rk-grp>summary .cv{display:none}
   .rk-scroll{overflow:visible}
   .rk-sec{page-break-inside:avoid}
+}
+@media print{
+  header.top,#workView .rk-bar,#workView .rk-head .btn,#workView .rk-ask,#workView .wk-tpl-h .btn{display:none!important}
+  #workView{padding:0;max-width:none}
+  #workView .rk-sec,.wk-tpl,.wk-ckl{break-inside:avoid;box-shadow:none;border-color:#ddd}
+  #workView pre.wk-pre{white-space:pre-wrap}
 }
 
 /* ==========================================================================
@@ -957,7 +981,7 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
 /* 모바일 하단 탭 바 */
 .tabbar{display:none}
 @media(max-width:768px){
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;
     background:rgba(251,250,246,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
     border-top:1px solid var(--hair);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));
     box-shadow:0 -4px 18px rgba(43,42,38,.07)}
@@ -977,7 +1001,8 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
 @media(max-width:1400px){#btnSearch .lbl,#btnMe .lbl,#btnBig .lbl{display:none}
   header.top{gap:6px;padding:8px 12px}}
 @media(max-width:860px){#btnSearch,#btnMe{display:none}}
-@media(max-width:768px){#btnNewbie,#btnAnnual,#btnRisk{display:none!important}
+@media(max-width:1180px){#btnWork .lbl{display:none}}
+@media(max-width:768px){#btnNewbie,#btnAnnual,#btnRisk,#btnWork{display:none!important}
   header.top{position:static;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   header.top::-webkit-scrollbar{display:none}
   header.top>*{flex:none}
@@ -1015,6 +1040,9 @@ body.bigtext .rk-chip,body.bigtext .rk-regchips button{font-size:13.6px}
 body.bigtext .mybanner li .tt{font-size:15.4px}
 body.bigtext .mp-go b{font-size:15px}
 body.bigtext #qIn{font-size:17px}
+body.bigtext pre.wk-pre{font-size:13.4px;line-height:1.85}
+body.bigtext .wk-ckl .rk-ckl label{font-size:14.8px}
+body.bigtext #workView .rk-p,body.bigtext #workView .rk-ul,body.bigtext #workView .rk-ol{font-size:15px}
 body.bigtext .composer .scope,body.bigtext .composer .note{font-size:13.2px}
 body.bigtext .sr-item b{font-size:15.6px}
 body.bigtext .sr-item small{font-size:13.2px}
@@ -1027,11 +1055,12 @@ body.bigtext .srchome{font-size:14.8px}
   <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0F5E58"/><circle cx="20" cy="20" r="14" fill="none" stroke="#F6F4EE" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1 2.2"/><path d="M20 6 L22.2 20 L20 22 L17.8 20 Z" fill="#E8672E"/><path d="M20 34 L22.2 20 L20 18 L17.8 20 Z" fill="#F6F4EE" fill-opacity=".75"/><circle cx="20" cy="20" r="1.8" fill="#0F5E58" stroke="#F6F4EE" stroke-width=".8"/></svg><div><h1>학교업무 길잡이</h1><span class="tag">충북 업무 매뉴얼에서 찾아 쉽게 풀어 드려요</span></div></div>
   <span class="sp"></span>
   <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
-  <button class="btn sm" id="btnSearch" title="통합 검색 — 업무표·분쟁·감사·신규교사·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="lbl">검색</span></button>
+  <button class="btn sm" id="btnSearch" title="통합 검색 — 업무표·분쟁·감사·신규교사·공문·회계·출장·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="lbl">검색</span></button>
   <button class="btn sm" id="btnMe" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="lbl">내 설정</span></button>
   <button class="btn sm" id="btnNewbie" aria-pressed="false" title="신규교사 첫걸음 — 담임·교무·연구·체육·정보"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="lbl">신규교사</span></button>
   <button class="btn sm" id="btnAnnual" aria-pressed="false" title="직무별 연간 업무표 (3월~이듬해 2월)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
   <button class="btn sm" id="btnRisk" aria-pressed="false" title="아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>분쟁·감사</button>
+  <button class="btn sm" id="btnWork" aria-pressed="false" title="공문 작성·한글PPT·학교회계·출장 실무 (기안문 템플릿 4종)" aria-label="공문·문서·회계·출장 실무"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="lbl">실무 문서</span></button>
   <button class="aipill off" id="aiPill">AI</button>
   <button class="btn sm" id="btnQB"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>질문 모음</button><button class="btn sm" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+<span class="lbl"> 글자 크게</span></button><button class="btn dark sm" id="btnNew"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>새 질문</button>
 </header>
@@ -1135,6 +1164,24 @@ body.bigtext .srchome{font-size:14.8px}
   <p class="rk-foot">※ 학교마다 부서 이름·서식·전결 규정이 다릅니다. 이 화면은 충북 자료(2026 저경력교사 업무도움자료 등)와 교육부·교육청 공개 자료를 바탕으로 정리한 <b>참고용</b>이며, 실제 처리 전에 학교 공문과 최신 지침을 확인하세요. 금액·차시·기한은 해마다 바뀔 수 있습니다.</p>
 </section>
 
+<section id="workView" aria-label="공문·한글PPT·학교회계·출장">
+  <div class="rk-head">
+    <div>
+      <h2>공문·문서·회계·출장</h2>
+      <p>기안부터 발송까지, 한글·PPT 서식, 품의와 계약, 출장 여비와 복무를 실제 메뉴 경로와 금액 기준으로 정리했습니다. 그대로 복사해 쓰는 <b>기안문 템플릿 4종</b>과 저장되는 체크리스트가 들어 있어요.</p>
+    </div>
+    <span class="grow"></span>
+    <button class="btn sm" id="wkPrint">인쇄·PDF</button>
+    <button class="btn sm dark" id="wkClose">질문 화면으로</button>
+  </div>
+  <div class="rk-bar">
+    <div class="rk-seg" id="wkSeg" role="tablist" aria-label="실무 영역 선택"></div>
+    <span class="grow"></span>
+    <span class="rk-hint" id="wkHint"></span>
+  </div>
+  <div id="wkBody" aria-live="polite"></div>
+  <p class="rk-foot">※ 근거: 행정업무의 운영 및 혁신에 관한 규정 시행규칙, K-에듀파인 문서관리 사용자교육자료·Q&amp;A, 2026학년도 충북 공립학교 학교회계 예산편성 및 집행지침, 충청북도 공립학교회계 규칙, 지방자치단체를 당사자로 하는 계약에 관한 법률 시행령(2026. 11. 24. 시행), 공무원 여비 규정(2026. 10. 2. 시행), 2026 현장체험학습 운영 매뉴얼. <b>금액·기준은 개정될 수 있으니</b> 처리 전에 최신 공문과 학교 규정을 확인하고, 실제 집행은 행정실과 상의하세요. 이 화면은 참고용입니다.</p>
+</section>
 <div class="modal" id="mQB"><div class="box" style="max-width:900px">
   <div class="row between"><h2>질문 모음</h2><button class="btn sm ghost" id="qbClose">닫기</button></div>
   <div id="qbBox"></div>
@@ -1178,10 +1225,10 @@ body.bigtext .srchome{font-size:14.8px}
 </div></div>
 <div class="modal" id="mSearch"><div class="box" role="dialog" aria-modal="true" aria-label="통합 검색">
   <div class="row between"><h2>통합 검색</h2><button class="btn sm ghost" id="srClose" aria-label="검색 닫기">닫기</button></div>
-  <div class="srbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="srIn" type="text" placeholder="업무·분쟁·감사·신규교사·참고 자료를 한 번에 검색" autocomplete="off" aria-label="통합 검색어"></div>
-  <div class="srquick" id="srQuick"><button type="button" data-srq="생존수영">생존수영</button><button type="button" data-srq="PAPS">PAPS</button><button type="button" data-srq="교외체험학습">교외체험학습</button><button type="button" data-srq="생기부">생기부</button><button type="button" data-srq="학폭">학폭</button><button type="button" data-srq="졸업">졸업</button></div>
+  <div class="srbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="srIn" type="text" placeholder="업무·분쟁·감사·신규교사·공문·회계·출장·자료를 한 번에 검색" autocomplete="off" aria-label="통합 검색어"></div>
+  <div class="srquick" id="srQuick"><button type="button" data-srq="생존수영">생존수영</button><button type="button" data-srq="PAPS">PAPS</button><button type="button" data-srq="교외체험학습">교외체험학습</button><button type="button" data-srq="생기부">생기부</button><button type="button" data-srq="학폭">학폭</button><button type="button" data-srq="졸업">졸업</button><button type="button" data-srq="품의">품의</button><button type="button" data-srq="출장">출장</button><button type="button" data-srq="강사비">강사비</button></div>
   <div id="srOut" aria-live="polite"></div>
-  <p class="sr-foot">연간 업무표 · 분쟁·감사 · 신규교사 첫걸음 · 참고 자료를 함께 찾아요. 결과를 누르면 그 화면으로 이동해 표시해 드려요. <b>/</b> 또는 <b>Ctrl K</b>로 언제든 열 수 있어요.</p>
+  <p class="sr-foot">연간 업무표 · 분쟁·감사 · 신규교사 첫걸음 · 공문·회계·출장 · 참고 자료를 함께 찾아요. 결과를 누르면 그 화면으로 이동해 표시해 드려요. <b>/</b> 또는 <b>Ctrl K</b>로 언제든 열 수 있어요.</p>
 </div></div>
 <div class="modal" id="mMe"><div class="box" role="dialog" aria-modal="true" aria-label="내 학년·보직 설정">
   <div class="row between"><h2>내 학년·보직</h2><button class="btn sm ghost" id="meClose" aria-label="설정 닫기">닫기</button></div>
@@ -1198,6 +1245,7 @@ body.bigtext .srchome{font-size:14.8px}
   <button type="button" data-tab="ann"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span>업무표</span></button>
   <button type="button" data-tab="risk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span>분쟁·감사</span></button>
   <button type="button" data-tab="new"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span>신규교사</span></button>
+  <button type="button" data-tab="work"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span>실무</span></button>
   <button type="button" data-tab="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>검색</span></button>
 </nav>
 <div id="toast" role="status"></div>
@@ -1895,7 +1943,7 @@ function renderThread(){const th=$('#thread');
           <button class="btn sm pri" data-openai="1">${IC('plug')}AI 연결 열기</button>
         </div></details>
       <div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div><button type="button" class="ancta" data-opennew="start">${IC('sparkles')}<span><b>🌱 신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></span></button><button type="button" class="ancta" data-annual="1">${IC('clock-fit')}<span><b>📅 직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></span></button>
-<button type="button" class="ancta shield" data-openrisk="abuse">${IC('scale')}<span><b>🛡️ 아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></span></button>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
+<button type="button" class="ancta shield" data-openrisk="abuse">${IC('scale')}<span><b>🛡️ 아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></span></button><button type="button" class="ancta" data-openwork="gongmun">${IC('file-text')}<span><b>📝 공문·문서·회계·출장</b><small>기안 흐름과 공개구분, 복사해 쓰는 기안문 템플릿 4종, 한글·PPT 서식, 품의·계약, 출장 여비까지.</small></span></button>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
   th.innerHTML=cur.map(qaHTML).join('');th.scrollTop=1e9}
 function renderDocs(){
   $('#docList').innerHTML=KB.docs.length?KB.docs.map((d,i)=>`<label class="docrow"><input type="checkbox" data-doc="${i}" ${d.on!==false?'checked':''}><span class="nm">${esc(d.name)}</span>${regTagHTML(d)}<span class="ct">${KB.chunks.filter(c=>c[0]===i).length}</span><button class="x" data-del="${i}" title="자료 빼기" aria-label="${esc(d.name)} 자료 빼기">${IC('x')}</button></label>`).join(''):'<p class="note">아직 자료가 없어요.</p>';
@@ -2905,6 +2953,11 @@ function rkBlock(b){
   if(b.cases)return '<div class="rk-cases">'+b.cases.map(c=>'<div class="rk-case"><div class="ch"><span class="cn">'+c.n+'</span><span class="cb '+(c.bad?'bad':'')+'">'+c.r+'</span></div>'
     +'<p class="cl"><b>사실</b> '+c.f+'</p><p class="cl"><b>판단</b> '+c.j+'</p>'+(c.m?'<p class="cm">→ '+c.m+'</p>':'')+'</div>').join('')+'</div>';
   if(b.steps)return '<ol class="rk-steps '+(b.alt?'alt':'')+'">'+b.steps.map(s=>'<li data-t="'+s.t+'"><b>'+s.h+'</b><span class="p">'+s.p+'</span></li>').join('')+'</ol>';
+  if(b.tpl){const T=(typeof WK_TPL!=='undefined')?WK_TPL[b.tpl]:null;if(T)return '<div class="wk-tpl"><div class="wk-tpl-h"><b>'+esc(T.n)+'</b><small>'+esc(T.d)+'</small><button type="button" class="btn sm" data-tplcopy="'+esc(b.tpl)+'">'+IC('copy')+'복사</button></div><pre class="wk-pre">'+esc(T.body)+'</pre></div>';return '';}
+  if(b.ck){const ck=b.ck;let n=0;ck.items.forEach((_,i)=>{if(WK.done[ck.k+'-'+i])n++});
+    return '<div class="wk-ckl" data-wkckg="'+esc(ck.k)+'"><div class="wk-ckl-h"><b>'+esc(ck.n)+'</b><span class="wk-ckl-p"><b>'+n+'</b>/'+ck.items.length+'</span><button type="button" class="btn sm ghost" data-wkreset="1">체크 초기화</button></div><ul class="rk-ckl">'
+     +ck.items.map((it,i)=>'<li class="'+(WK.done[ck.k+'-'+i]?'done':'')+'"><input type="checkbox" id="wkck-'+esc(ck.k+'-'+i)+'" data-wkck="'+esc(ck.k+'-'+i)+'"'+(WK.done[ck.k+'-'+i]?' checked':'')+' aria-label="'+esc(it.t)+'"><label for="wkck-'+esc(ck.k+'-'+i)+'">'+esc(it.t)+(it.h?'<span class="h">'+esc(it.h)+'</span>':'')+'</label></li>').join('')
+     +'</ul></div>';}
   if(b.ask)return '<button type="button" class="rk-ask" data-rkask="'+esc(b.ask)+'">'+IC('message')+esc(b.al||'이 내용을 길잡이에게 묻기')+'</button>';
   return '';
 }
@@ -4249,6 +4302,669 @@ function initNew(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('new-on'))closeNew()});
 }
 
+/* ==========================================================================
+   📝 공문·문서(한글·PPT)·학교회계·출장 — 실무 4영역
+   근거: 행정업무의 운영 및 혁신에 관한 규정 시행규칙, K-에듀파인 문서관리 사용자교육자료·Q&A,
+        2026학년도 충북 공립학교 학교회계 예산편성 및 집행지침, 충청북도 공립학교회계 규칙,
+        지방자치단체를 당사자로 하는 계약에 관한 법률 시행령(2026. 11. 24. 시행),
+        공무원 여비 규정(2026. 10. 2. 시행), 공무원수당 등에 관한 규정, 2026 현장체험학습 운영 매뉴얼
+   ========================================================================== */
+const WK_TABS=[['gongmun','📝 공문 작성'],['hangeul','📄 한글·PPT'],['hoegye','💰 학교회계'],['chuljang','🚗 출장']];
+const WK_HINT={gongmun:'기안 흐름·결재선·공개구분·템플릿 4종',hangeul:'서식·표·개인정보·저장',hoegye:'품의→계약→검수→지출',chuljang:'관내·관외 여비와 복무'};
+const WK={tab:LS.get('guide.wkTab','gongmun'),openSec:{},done:LS.get('guide.wkDone',{})};
+
+const WK_TPL={
+ plan:{n:'① 내부결재(계획서)',d:'학교 안에서 결재받는 계획서 본문',body:
+'2026학년도 ○○ 운영 계획(안)\n'+
+'\n'+
+'1. 관련: ○○과-0000(2026. 0. 0.)\n'+
+'2. 목적: ○○을 통하여 ○○하고자 함.\n'+
+'3. 개요\n'+
+'  가. 일시: 2026. 0. 0.(○) 09:00 ~ 12:00\n'+
+'  나. 장소: ○○초등학교 ○○실\n'+
+'  다. 대상: ○학년 ○○명\n'+
+'  라. 내용: ○○ 체험 및 ○○ 활동\n'+
+'4. 세부 추진 계획: 붙임 계획 참조\n'+
+'5. 소요 예산: 금0원(금영원) - ○○비\n'+
+'6. 행정사항\n'+
+'  가. 담당: ○○부 ○○○\n'+
+'  나. 협조: 행정실(예산·계약), ○○부(안전)\n'+
+'붙임  ○○ 운영 계획 1부.  끝.'},
+ coop:{n:'② 대외 발송 협조전',d:'교육청·다른 학교로 보내는 협조 요청',body:
+'수신: ○○초등학교장\n'+
+'(경유) ○○교육지원청교육장\n'+
+'제목: 2026학년도 ○○ 운영 협조 요청\n'+
+'\n'+
+'1. 관련: ○○과-0000(2026. 0. 0.)\n'+
+'2. 귀교의 무궁한 발전을 기원합니다.\n'+
+'3. 2026학년도 ○○ 운영과 관련하여 아래와 같이 협조를 요청하니, 2026. 0. 0.까지 회신하여 주시기 바랍니다.\n'+
+'  가. 요청 사항: ○○ 명단 제출\n'+
+'  나. 제출 기한: 2026. 0. 0.(○)\n'+
+'  다. 제출 방법: 공문 또는 담당자 전자우편\n'+
+'  라. 담당자: ○○부 ○○○(000-000-0000)\n'+
+'붙임  1. ○○ 명단 서식 1부.\n'+
+'     2. ○○ 안내 자료 1부.  끝.'},
+ home:{n:'③ 가정통신문 발송 기안',d:'안내문을 가정으로 보낼 때 결재',body:
+'제목: ○○ 안내 가정통신문 발송\n'+
+'\n'+
+'1. 관련: ○○과-0000(2026. 0. 0.)\n'+
+'2. 목적: ○○ 안내를 통하여 가정의 협조를 구하고자 함.\n'+
+'3. 개요\n'+
+'  가. 발송일: 2026. 0. 0.(○)\n'+
+'  나. 대상: ○학년 전체 ○○명\n'+
+'  다. 방법: e-알리미 발송 및 학교 누리집 게시\n'+
+'4. 안내 내용\n'+
+'  가. 일시·장소: 2026. 0. 0.(○) 09:00, ○○초등학교\n'+
+'  나. 준비물: ○○\n'+
+'  다. 협조 사항: 참가 동의서 2026. 0. 0.까지 담임 제출\n'+
+'5. 행정사항: 미회신 가정은 담임이 개별 연락\n'+
+'붙임  가정통신문 1부.  끝.'},
+ report:{n:'④ 결과 보고 기안',d:'행사를 마친 뒤 결과·예산 집행 보고',body:
+'제목: 2026학년도 ○○ 실시 결과 보고\n'+
+'\n'+
+'1. 관련: ○○과-0000(2026. 0. 0.) 및 내부결재(2026. 0. 0.)\n'+
+'2. 실시 개요\n'+
+'  가. 일시: 2026. 0. 0.(○) 09:00 ~ 12:00\n'+
+'  나. 장소: ○○\n'+
+'  다. 대상: ○학년 ○○명(참여 ○○명)\n'+
+'3. 운영 결과\n'+
+'  가. 주요 내용: ○○ 체험, ○○ 활동\n'+
+'  나. 성과: 참여율 ○○%, 만족도 ○○점\n'+
+'  다. 개선점: ○○\n'+
+'4. 예산 집행: 금0원(금영원) 중 금0원 집행, 잔액 금0원 반납\n'+
+'5. 행정사항: 정산 결과 학교 누리집 공개(2026. 0. 0.)\n'+
+'붙임  1. 결과 보고서 1부.\n'+
+'     2. 만족도 조사 결과 1부.  끝.'}
+};
+
+const WK_DATA={
+/* ── 📝 공문 작성 ─────────────────────────────────────────── */
+gongmun:[
+ {k:'gm-flow',n:'기안 한 번에 끝내기 - 8단계',ic:'file-text',
+  sum:'지난 문서를 찾아 재작성하고, 결재정보·결재선·붙임을 채운 뒤 결재올림. 이 순서만 지키면 반려가 줄어요.',
+  body:[
+   {note:'기안은 <b>업무관리 → 문서관리 → 기안</b>에서 시작해요. 결재·협조 칸이 많은 문서는 공용서식에서 8명·16명용 서식을 골라야 결재선이 잘리지 않아요.'},
+   {steps:[
+    {t:'1',h:'지난해 문서부터 찾기',p:'문서관리 → 문서등록대장에서 두 글자 키워드(예: 현장체험, 성적)와 기간을 넣어 검색해요. 본문에 무엇을 쓰고 무엇을 붙임으로 뺐는지 보면 초안이 10분 줄어요.'},
+    {t:'2',h:'재작성으로 불러오기',p:'작년 문서를 열고 재작성을 누르면 내용이 그대로 불러와져요. 제목·연도·근거·날짜·담당자·수신자·붙임을 올해 것으로 모두 바꿔요. 작년에 통과됐다고 올해도 통과되지는 않아요.'},
+    {t:'3',h:'서식 고르기',p:'새로 쓰면 업무관리 → 문서관리 → 기안 → 공용서식에서 표준서식을 골라요. 협조자가 여럿이면 협조 칸이 많은 서식을 골라요.'},
+    {t:'4',h:'결재정보 입력',p:'제목을 쓰고 과제카드 돋보기로 이 문서를 보관할 과제카드를 골라요(모르면 부장·교무부장에게 확인). 대국민 공개 여부와 직원 열람 제한도 여기서 정해요.'},
+    {t:'5',h:'결재선 지정',p:'검토·협조·병렬협조·결재를 업무 흐름대로 지정해요. 예산이 걸린 문서는 행정실을 협조로 넣고, 학교 위임전결규정에 없는 결재자가 빠지면 반려되거나 효력이 문제됩니다.'},
+    {t:'6',h:'수신자·붙임 올리기',p:'대외 문서는 수신자 지정으로 기관을 고르고, 수신자가 많으면 수신자 표기명을 써요. 하단 파일 추가로 붙임을 실제로 올려요. 본문에 붙임이라고만 쓰면 첨부가 없는 문서가 돼요.'},
+    {t:'7',h:'본문 작성·상신',p:'본문 탭에서 쓰고, 길면 임시저장(문서관리 → 기안 → 임시저장)으로 나눠 써요. 공개 여부를 다시 보고 결재올림을 눌러요.'},
+    {t:'8',h:'발송까지 확인',p:'대외 문서는 결재가 끝나도 발송대기 상태예요. 담당자(대개 교무실)가 발송처리를 해야 나가요. 급하면 결재올림 화면에서 자동발송을 체크하되, 발송 뒤에는 회수할 수 없어요.'}
+   ]},
+   {note:'진행 상황은 문서관리 → 결재문서 진행 → 문서정보 → 결재경로에서 봐요. 결재가 끝난 문서는 자유롭게 고칠 수 없으니 올리기 전에 날짜·수신자·붙임을 마지막으로 확인해요.'},
+   {ask:'K-에듀파인 기안을 처음부터 끝까지 순서대로 알려 주세요. 결재선 지정과 붙임 올리는 방법까지요.'}
+  ]},
+ {k:'gm-text',n:'제목과 본문 - 이렇게 쓰면 반려가 없어요',ic:'pencil',
+  sum:'제목은 무엇을·언제·누구에게가 한눈에, 본문은 4단(관련·목적·세부내용·행정사항). 항목 기호와 금액 표기도 규정대로.',
+  body:[
+   {p:'공문은 읽는 사람이 3초 안에 성격을 알아야 해요. 제목에 연도와 대상이 들어가면 결재자가 본문을 열기 전에 판단할 수 있어요.'},
+   {tbl:{h:['규칙','좋은 예','고칠 예'],r:[
+    ['연도·학기를 앞에','2026학년도 1학기 현장체험학습 계획(안)','계획'],
+    ['문서 성격을 끝에','○○ 운영 결과 보고','보고서 올립니다'],
+    ['대상을 분명히','2026학년도 여름방학 방과후 프로그램 안내','방과후 안내'],
+    ['기한·숫자는 그대로','○○ 제출 기한 안내(2026. 0. 0.)','제출 기한 안내']
+   ]}},
+   {sub:'본문 4단 구성'},
+   {ol:[
+    '<b>1. 관련</b> - 근거 공문을 초등교육과-1234(2026. 3. 2.)처럼 생산부서-번호(날짜)로 적어요. 법령이면 ○○법 제0조제0항에 따라로 써요.',
+    '<b>2. 목적 또는 개요</b> - 왜 하는지 두 줄. 여기에 일시·장소·대상을 몰아넣지 않아요.',
+    '<b>3. 세부내용</b> - 일시, 장소, 대상, 방법, 추진 일정을 가.나.다.로. 자세한 내용은 붙임 계획으로 빼요.',
+    '<b>4. 행정사항</b> - 담당자, 제출 기한, 협조할 부서, 유의 사항. 담당자 이름과 연락처를 꼭 넣어요.'
+   ]},
+   {note:'문장 끝은 내부결재면 ~하고자 합니다, 교육청 등으로 보내는 문서면 ~제출합니다 또는 ~협조하여 주시기 바랍니다로 맺어요. 지역·학교 관행에 따라 다를 수 있어요.'},
+   {sub:'항목 기호 순서'},
+   {tbl:{h:['순서','기호','예'],r:[
+    ['1단계','1.','1. 관련'],
+    ['2단계','가.','가. 일시'],
+    ['3단계','1)','1) 오전 프로그램'],
+    ['4단계','가)','가) 1학년'],
+    ['5단계','(1)','(1) 준비물'],
+    ['6단계','(가)','(가) 필기도구'],
+    ['7단계','①','① 이름표'],
+    ['8단계','㉮','㉮ 안내']
+   ]}},
+   {note:'첫 항목은 왼쪽 끝에서 띄어쓰기 없이, 하위 항목은 한 글자씩 오른쪽으로 들여요. 두 줄이 넘으면 둘째 줄을 첫 글자에 맞춰요(한글에서 Shift+Tab).'},
+   {sub:'표기 규칙'},
+   {ul:[
+    '<b>날짜</b> 2026. 3. 5. - 연·월·일 뒤에 모두 온점을 찍어요.',
+    '<b>시간</b> 24시각제로 16:00. 오후 4시라고 쓰지 않아요.',
+    '<b>금액</b> 금113,560원(금일십일만삼천오백육십원)처럼 숫자 뒤 괄호에 한글 금액을 붙여요.',
+    '<b>쌍점</b> 일시: 2026. 3. 5. - 왼쪽은 붙이고 오른쪽은 한 칸 띄워요.',
+    '<b>붙임</b> 본문 다음 줄에 붙임을 쓰고 두 칸 띄운 뒤 이름과 수량을 써요. 하나면 번호 없이, 둘 이상이면 1. 2. 번호를 붙여요.',
+    '<b>끝 표시</b> 본문(또는 붙임) 마지막 글자에서 두 칸 띄우고 끝.을 찍어요. 오른쪽 끝에 자리가 없거나 표로 끝나면 다음 줄 왼쪽에서 두 칸 띄우고 써요.'
+   ]},
+   {tone:'warn',note:'붙임: 처럼 쌍점을 붙이거나, 끝.을 빼면 감사에서 바로 지적돼요. 붙임 파일을 올리지 않고 본문에 붙임이라고만 쓴 문서도 단골 지적입니다.'},
+   {ask:'공문 본문을 4단 구성으로 써 주세요. 관련·목적·세부내용·행정사항 형식과 붙임·끝 표시까지 예시로 보여 주세요.'}
+  ]},
+ {k:'gm-line',n:'결재선·협조·전결',ic:'users',
+  sum:'담당-부장-교감-교장이 기본. 예산은 행정실 협조, 여럿이면 병렬협조, 결재권자가 없으면 대결.',
+  body:[
+   {p:'학교마다 위임전결규정이 달라요. 같은 문서라도 금액·사안에 따라 교감 전결로 끝나는 경우가 있으니, 새 업무를 맡으면 학교 전결규정부터 확인해요.'},
+   {tbl:{h:['구분','뜻','쓸 때'],r:[
+    ['결재','권한 있는 사람이 검토·승인','일반 문서'],
+    ['전결','위임받은 사람이 최종 결재','규정에 정한 금액·사안'],
+    ['대결','결재권자가 없을 때 정해진 사람이 대신','교장·교감이 출장·연가 중'],
+    ['협조','순서대로 확인을 받음','예산이면 행정실, 교육과정이면 연구부'],
+    ['병렬협조','여러 사람이 동시에 확인','교직원 회의록, 위원회 검토']
+   ]}},
+   {note:'회의록에 선생님들 서명을 받아 스캔해 올리는 대신, 교직원만 참석한 회의라면 병렬협조로 대신할 수 있어요. 일반 협조는 앞 사람이 처리해야 다음 사람이 볼 수 있지만, 병렬협조는 모두 동시에 확인해요.'},
+   {ul:[
+    '협조 요청은 기한과 할 일을 한 줄로 - 0월 0일까지 ○○ 확인 후 협조',
+    '협조자·결재자가 많으면 협조 칸이 많은 공용서식을 골라요',
+    '같은 결재선을 반복해 쓰면 나이스·에듀파인의 개인 결재선(나의 결재선)에 미리 등록해요',
+    '긴급 사안은 구두 보고 뒤 반드시 문서로 남겨요'
+   ]},
+   {ask:'우리 학교 위임전결규정에 맞춰 결재선을 어떻게 잡아야 하는지 알려 주세요. 전결과 대결의 차이도요.'}
+  ]},
+ {k:'gm-open',n:'공개구분 - 비공개 사유를 꼭 적어요',ic:'search',
+  sum:'내부결재라는 이유만으로 비공개하면 안 돼요. 정보공개법 제9조의 해당 호와 사유를 함께 골라요.',
+  body:[
+   {p:'공개는 공개해도 되는 문서, 부분공개는 공개할 부분과 비공개할 부분이 섞인 문서, 비공개는 법적 근거로 공개하지 않는 문서예요. 부분공개·비공개를 고르면 해당 호와 사유를 함께 선택해요.'},
+   {tbl:{h:['호','비공개 사유','학교에서 자주'],r:[
+    ['1호','법령 또는 법령이 위임한 범위에서 비밀로 정한 사항','시험 문제, 인사 자료'],
+    ['2호','국가안전보장·국방·통일·외교 관련',''],
+    ['3호','생명·신체·재산 보호에 현저한 지장',''],
+    ['4호','진행 중인 재판·수사·형 집행',''],
+    ['5호','감사·검사·계약·의사결정 과정의 의견 교환','계약 전 검토, 인사 의견'],
+    ['6호','개인정보(이름·주민번호·연락처·성적·상담)','학생 명단, 상담 기록, 급식 신청서'],
+    ['7호','법인의 경영·영업 비밀','업체 견적서, 사업 계획'],
+    ['8호','부동산 투기·매점매석 우려','']
+   ]}},
+   {note:'품의는 학교 방침에 따라 부분공개를 요구하는 경우가 많아요. 붙임에 학생 명단이 있으면 그 붙임만 비공개할 수 있는지 검토해요.'},
+   {note:'직원 열람 제한은 학교 안에서 볼 수 있는 사람 범위를 정하는 설정이고, 대국민 공개 여부와는 별개예요. 문서관리카드의 마스킹 기능으로 개인정보를 가릴 수 있지만, 대국민공개여부가 공개·부분공개이거나 비공개 5호인 문서, 공동기안 문서에는 마스킹이 적용되지 않아요.'},
+   {ask:'학생 명단이 붙임으로 들어간 공문은 공개구분을 어떻게 해야 하나요? 부분공개와 비공개의 차이도 알려 주세요.'}
+  ]},
+ {k:'gm-send',n:'발송·접수·공람·보존',ic:'inbox',
+  sum:'결재가 끝났다고 나가는 게 아니에요. 발송대기 → 발송처리, 접수는 과제카드와 공람까지.',
+  body:[
+   {tbl:{h:['할 일','어디서','요령'],r:[
+    ['발송','결재 후 발송대기 → 발송처리','자동발송을 체크하면 결재 즉시 발송. 발송 후 보류·회수 불가'],
+    ['접수','결재대기 → 문서처리','과제카드 지정, 필요하면 공람 지정'],
+    ['공람','문서 선택 → 공람','접수할 때, 접수 후, 기안할 때, 결재 후 네 시점에 지정'],
+    ['찾기','문서관리 → 문서등록대장','두 글자 키워드와 기간으로 조회. 페이지당 100건으로 늘려 보기'],
+    ['보존','과제카드','보존기간은 과제카드에 설정된 값(1·3·5·10·30년, 준영구·영구)을 따라요'],
+    ['비전자','문서등록대장 → 비전자문서 등록','종이 접수·회의록·시청각 자료. 한 건 100쪽까지, 넘으면 나눠 등록']
+   ]}},
+   {note:'공람을 확인 처리하면 전달받아 알았다는 뜻이 되어 책임도 생겨요. 관련 있는 문서는 꼭 읽고, 관련 없는 문서는 전체 선택 후 일괄처리해요.'},
+   {ul:[
+    '학교 공문 게시가 필요하면 결재올림 화면에서 공문게시를 체크하고, 발송처리 때 게시 여부를 확인해요',
+    '종이 첨부(서명받은 회의록)는 첨부물 분리 등록으로 위치까지 남겨요',
+    '새 업무를 맡으면 문서등록대장에서 기안자=전임자, 기간=지난 1년, 생산으로 조회해 월별 업무 흐름을 만들어요'
+   ]},
+   {ask:'문서등록대장에서 전임자가 낸 공문을 찾아 1년 업무 흐름을 정리하는 방법을 알려 주세요.'}
+  ]},
+ {k:'gm-tpl',n:'원클릭 복사 - 기안문 템플릿 4종',ic:'copy',
+  sum:'○○만 바꿔 붙이면 되는 기본형 4가지. 복사해서 한글에 붙인 뒤 항목 기호와 날짜만 다듬으세요.',
+  body:[
+   {p:'아래 복사 버튼을 누르면 본문이 그대로 복사돼요. 결재를 받는 기안문은 K-에듀파인 기안기 본문에, 계획서·안내문은 한글 문서에 붙여 쓰면 돼요.'},
+   {tpl:'plan'},
+   {tpl:'coop'},
+   {tpl:'home'},
+   {tpl:'report'},
+   {tone:'warn',note:'복사한 뒤 날짜·근거 문서번호·수신자·붙임 수량을 반드시 바꾸고, 기안일 ≤ 결재일 ≤ 시행일이 뒤집히지 않게 확인해요. 날짜 역전은 감사 단골 지적이에요.'}
+  ]},
+ {k:'gm-miss',n:'감사에서 지적되는 공문 실수',ic:'alert',
+  sum:'문서번호 누락, 사후 결재, 붙임·끝 누락, 날짜 역전. 대부분 확인 30초로 막을 수 있어요.',
+  body:[
+   {tbl:{h:['실수','왜 문제인가','이렇게 피해요'],r:[
+    ['문서번호·시행일 누락','근거를 추적할 수 없어요','결재 화면에서 자동 부여되는 번호와 시행일을 확인'],
+    ['사후 결재(먼저 하고 나중에 기안)','집행 근거가 사라져요','급해도 품의·기안을 먼저. 부득이하면 구두 보고 기록'],
+    ['붙임 파일 없이 본문만','첨부가 없는 문서가 돼요','파일 추가로 실제 파일을 올리고 열어서 확인'],
+    ['끝. 표시 누락','공문서 표기 위반','본문·붙임 마지막에 두 칸 띄우고 끝.'],
+    ['날짜 역전','기안일보다 결재일이 빠르면 지적','기안일 ≤ 결재일 ≤ 시행일 확인'],
+    ['비공개 사유 미기재','공개구분 근거가 없어요','정보공개법 해당 호와 사유를 함께 선택'],
+    ['수신자 오지정','정정 공문을 다시 보내야 해요','발송 전 수신·참조·제목·붙임·근거 30초 점검'],
+    ['자동발송 뒤 내용 수정','이미 나가 되돌릴 수 없어요','자동발송은 내용이 확정된 문서에만']
+   ]}},
+   {note:'전임자가 낸 공문 목록이 가장 정확한 업무설명서예요. 새 업무를 맡으면 문서등록대장에서 지난 1년을 뽑아 두면 3월이 편해져요.'},
+   {ask:'공문에서 감사에 자주 지적되는 부분을 체크리스트로 만들어 주세요.'}
+  ]},
+ {k:'gm-check',n:'발송 전 30초 점검',ic:'check-circle',
+  sum:'체크한 것은 이 브라우저에 저장돼요. 발송 전에 위에서부터 훑어보세요.',
+  body:[
+   {ck:{k:'gm-check',n:'공문 발송 전 점검',items:[
+    {t:'제목에 연도·대상·문서 성격이 다 보인다',h:'예: 2026학년도 1학기 현장체험학습 계획(안)'},
+    {t:'관련 근거 문서번호와 날짜를 적었다',h:'초등교육과-1234(2026. 3. 2.) 형식'},
+    {t:'본문이 관련·목적·세부내용·행정사항으로 나뉜다'},
+    {t:'붙임 파일을 실제로 올렸고, 열어서 최종본인지 확인했다'},
+    {t:'붙임 이름과 수량이 본문과 파일이 서로 맞는다'},
+    {t:'본문 또는 붙임 끝에 끝.을 찍었다'},
+    {t:'결재선에 부장·교감·교장(또는 전결권자)이 들어 있다',h:'학교 위임전결규정 확인'},
+    {t:'예산이 걸린 문서는 행정실을 협조로 넣었다'},
+    {t:'공개구분과 비공개 사유(해당 호)를 선택했다'},
+    {t:'수신자·참조 기관이 맞다',h:'다른 학교·교육청에 잘못 보내면 정정 공문을 다시 내야 해요'},
+    {t:'기안일 ≤ 결재일 ≤ 시행일이 뒤집히지 않았다'},
+    {t:'학생 이름·연락처·주민번호가 본문에 그대로 있지 않다'}
+   ]}}
+  ]}
+],
+/* ── 📄 한글·PPT ─────────────────────────────────────────── */
+hangeul:[
+ {k:'hw-set',n:'한글 문서 기본 세팅',ic:'ruler',
+  sum:'A4, 왼쪽 여백 넉넉히, 본문 10~11pt·줄간격 160%, 표는 머리글 행 반복·쪽번호까지.',
+  body:[
+   {note:'결재를 받는 기안문은 K-에듀파인의 표준서식(행정업무의 운영 및 혁신에 관한 규정 시행규칙 별지 제1호서식)을 그대로 써요. 아래 값은 계획서·안내문·붙임 자료처럼 학교에서 직접 만드는 문서를 학교 문서처럼 보이게 하는 기준이에요.'},
+   {tbl:{h:['항목','권장 값','이유'],r:[
+    ['용지','A4(210 × 297mm)','공문·계획서 공통'],
+    ['여백','위 20 · 아래 20 · 왼쪽 25 · 오른쪽 20mm','왼쪽은 편철(철) 여백. 15mm 아래면 글자가 가려져요'],
+    ['본문 글꼴','휴먼명조 또는 맑은 고딕','관공서 문서 관행. 학교 지정 글꼴이 있으면 그것'],
+    ['본문 크기','10~11pt','9pt 이하는 인쇄에서 읽기 어려워요'],
+    ['줄간격','160%','빽빽하면 결재자가 놓쳐요'],
+    ['제목','15~17pt, 가운데 정렬','문서 제목'],
+    ['항목 제목','11~12pt 굵게','가. 나. 항목'],
+    ['쪽번호','아래 가운데 - 1 -','2쪽부터 필요'],
+    ['머리말','학교명·문서명(선택)','붙임 자료에 넣으면 섞이지 않아요'],
+    ['표','테두리 0.5pt, 머리글 행 음영','표가 길면 머리글 행 자동 반복'],
+    ['표지','개요·일시·대상·담당을 한 장에','결재자가 첫 장만 봐도 이해되게']
+   ]}},
+   {note:'학교에 이미 쓰는 양식 파일이 있으면 그 파일을 복사해서 쓰는 게 가장 정확해요. 스타일·여백·글꼴이 이미 맞춰져 있어요.'},
+   {ul:[
+    '문서 첫머리에 문서명, 그 아래에 2026학년도와 작성 부서·담당·연락처를 넣어요',
+    '목차가 필요한 문서는 3쪽 이상일 때만 넣어요',
+    '개요는 표로 - 일시, 장소, 대상, 담당, 소요 예산',
+    '붙임이 여러 개면 붙임 1, 붙임 2로 나누고 본문에서 번호로 불러요'
+   ]},
+   {ask:'한글에서 학교 계획서 서식을 처음부터 만드는 순서를 알려 주세요. 여백·글꼴·줄간격·쪽번호까지요.'}
+  ]},
+ {k:'hw-edit',n:'표·그림·번호 매기기 요령',ic:'align',
+  sum:'표는 만들 때 칸 수를 정하고, 넘어가면 머리글 행을 반복. 그림은 압축해서 넣어요.',
+  body:[
+   {tbl:{h:['하고 싶은 일','방법','메모'],r:[
+    ['표 만들기','Ctrl+N,T','줄·칸 수를 먼저 정하면 나중에 덜 고쳐요'],
+    ['칸 합치기·나누기','셀 블록 지정 후 M / S','머리글은 합친 칸으로'],
+    ['머리글 행 반복','표 블록 지정 → 표 탭 → 제목 줄 자동 반복','2쪽으로 넘어갈 때 머리글이 사라지면 읽기 어려워요'],
+    ['그림 넣기','Ctrl+N,I','글자처럼 취급을 풀어야 본문과 자연스럽게 어울려요'],
+    ['글자 모양·문단 모양','Alt+L / Alt+T','스타일을 통일하면 목차·쪽번호가 자동으로 맞아요'],
+    ['찾아 바꾸기','Ctrl+F','작년 연도를 한 번에 바꿀 때']
+   ]}},
+   {note:'표의 합계 칸은 계산식(셀 블록 → 계산)을 쓰면 손으로 고칠 때 생기는 숫자 오류를 줄일 수 있어요. 계획서의 소요 예산은 항목 합계와 본문 금액이 같은지 꼭 대조해요.'},
+   {ul:[
+    '그림은 문서 폭에 맞춰 100% 이하로 줄이고, 두 개 이상은 개체 묶기(G)로 묶어요',
+    '사진마다 캡션(그림 1. ○○)을 달면 붙임 자료로 쓰기 좋아요',
+    '쪽 번호는 [쪽] → 쪽 번호 넣기, 머리말·꼬리말은 [쪽] → 머리말/꼬리말',
+    '개요 번호(1. 가. 1))를 쓰면 항목 기호를 손으로 찍지 않아도 돼요'
+   ]},
+   {ask:'한글에서 표 머리글 행을 다음 장에도 반복되게 하는 방법과 그림 용량 줄이는 방법을 알려 주세요.'}
+  ]},
+ {k:'hw-save',n:'개인정보 가리기·배포용 저장',ic:'download',
+  sum:'이름·주민번호·연락처를 가리고, 상대가 한글이 없으면 PDF로. 첨부 10MB 제한은 그림부터 줄여요.',
+  body:[
+   {p:'붙임에 학생 명단이 들어가면 이름·연락처·주민번호를 가려요. 한 번 나간 공문은 되돌릴 수 없어요.'},
+   {tbl:{h:['항목','가리는 예','메모'],r:[
+    ['이름','김○○, 홍○동','담임이 아니면 전체 가리기'],
+    ['주민등록번호','900101-1******','뒷자리는 어떤 경우에도 남기지 않아요'],
+    ['연락처','010-****-1234','보호자 번호도 같아요'],
+    ['주소','○○시 ○○구 ○○동(상세 주소 생략)',''],
+    ['사진','얼굴 흐리게, 뒷모습·손 위주','학부모 동의 없는 얼굴 노출은 피해요'],
+    ['건강·상담 기록','붙임에서 빼고 별도 보관','']
+   ]}},
+   {sub:'저장 형식'},
+   {ul:[
+    '<b>배포용 PDF</b> - 파일 → PDF로 저장. 상대가 한글이 없어도 열리고 서식이 안 깨져요.',
+    '<b>HWPX</b> - 한글 2014 이상에서 열려요. 상대가 옛 한글(2010 이하)이면 .hwp로 저장해요.',
+    '<b>호환 확인</b> - 저장할 때 호환 문서로 저장하면 옛 한글에서도 열려요. 보내기 전에 다른 PC에서 한 번 열어 봐요.',
+    '<b>10MB 제한</b> - 첨부 용량 제한에 걸리면 그림 해상도를 150dpi로 줄이거나, 사진을 1000~1500px로 줄여 다시 넣고, 스캔은 흑백으로. 그래도 크면 ZIP으로 묶어요.',
+    '<b>파일 이름</b> - 2026학년도_현장체험학습_계획(안).hwpx 처럼 연도·문서명을 넣고 특수문자는 피해요.'
+   ]},
+   {tone:'warn',note:'특수문자가 들어간 파일 이름은 K-에듀파인에서 첨부 오류가 나는 경우가 있어요. 파일 이름은 한글·숫자·괄호 정도만 쓰세요.'},
+   {ask:'한글 문서를 PDF로 저장하는 방법과 hwpx와 hwp 차이를 알려 주세요. 옛 한글에서 안 열릴 때 대처도요.'}
+  ]},
+ {k:'hw-ppt',n:'PPT 실무 기준',ic:'file-text',
+  sum:'16:9, 제목 28~36pt·본문 18~24pt, 한 장에 3~4줄. 글꼴 포함 저장 또는 PDF로 넘겨요.',
+  body:[
+   {tbl:{h:['항목','권장 값','이유'],r:[
+    ['화면 비율','16:9 (33.87 × 19.05cm)','요즘 빔프로젝터·TV는 16:9'],
+    ['제목','28~36pt','뒷자리에서도 읽혀야 해요'],
+    ['본문','18~24pt','18pt 아래는 학부모총회에서 안 보여요'],
+    ['한 장에','핵심 3~4줄, 글머리 5개 이내','한 장에 다 넣으면 아무것도 안 남아요'],
+    ['줄간격','1.2~1.3',''],
+    ['슬라이드 수','발표 1분에 1장 안팎','10분 발표면 10~12장'],
+    ['글꼴','2종 이내(제목·본문)','3종 넘으면 산만해 보여요'],
+    ['사진','150ppi로 압축 후 삽입','원본 그대로 넣으면 파일이 100MB를 넘어요']
+   ]}},
+   {sub:'저장과 전달'},
+   {ul:[
+    '<b>글꼴 포함</b> - 파일 → 옵션 → 저장 → 파일의 글꼴 포함(모든 문자 포함). 다른 PC에서 글꼴이 바뀌지 않아요.',
+    '<b>PDF 내보내기</b> - 파일 → 내보내기 → PDF. 인쇄·배포용으로 가장 안전해요.',
+    '<b>사진 압축</b> - 그림 선택 → 그림 서식 → 압축 → 150ppi',
+    '<b>발표 전 확인</b> - 발표 장소 PC에서 동영상·애니메이션·소리 재생을 미리 확인해요',
+    '<b>인쇄용</b> - 유인물은 2~3장 모아 찍기보다 1장 1슬라이드가 읽기 좋아요'
+   ]},
+   {note:'학교 PC에는 상업용 글꼴이 없는 경우가 많아요. 글꼴 포함 저장이 막힌 글꼴이면 PDF로 넘기는 게 확실해요.'},
+   {ask:'학부모총회 PPT를 16:9로 만들 때 슬라이드 구성과 글자 크기를 어떻게 잡으면 좋을까요?'}
+  ]},
+ {k:'hw-rights',n:'저작권·초상권 - 안심하고 쓰는 자료',ic:'check-circle',
+  sum:'이미지·폰트는 라이선스를 확인하고, 학생 얼굴은 동의와 모자이크를 먼저 생각해요.',
+  body:[
+   {ul:[
+    '<b>이미지</b> - 공유마당(gongu.copyright.or.kr), 공공누리(KOGL) 표시 자료, 교육부·교육청 배포 자료. 출처 표시 조건을 확인해요.',
+    '<b>폰트</b> - 학교안심 폰트, 공공기관 무료 배포 폰트. 무료 배포 사이트에서도 상업용·임베딩 허용 여부를 확인해요.',
+    '<b>학생 사진</b> - 가정통신문으로 동의를 받고, 얼굴은 작게·뒷모습 위주로. 학급 단톡방·SNS 게시는 피해요.',
+    '<b>외부 연수 자료</b> - 학생 얼굴·이름이 들어간 사진과 작품은 쓰지 않아요.',
+    '<b>AI 이미지</b> - 실제 학교·학생 사진처럼 보이게 쓰지 않고, 필요하면 AI로 만든 이미지라고 밝혀요.'
+   ]},
+   {tone:'warn',note:'학부모총회 자료에 학생 얼굴이 그대로 나오면 초상권 문제가 될 수 있어요. 단체 사진은 뒷모습이나 멀리서 찍은 것을 쓰고, 꼭 필요하면 모자이크해요.'},
+   {ask:'학교 행사 PPT에 학생 사진을 쓸 때 초상권과 저작권은 어떻게 확인해야 하나요?'}
+  ]},
+ {k:'hw-check',n:'문서 저장 전 점검',ic:'check-circle',
+  sum:'체크한 것은 이 브라우저에 저장돼요.',
+  body:[
+   {ck:{k:'hw-check',n:'한글·PPT 저장 전 점검',items:[
+    {t:'본문 글꼴·크기·줄간격이 문서 전체에서 같다'},
+    {t:'표가 다음 장으로 넘어가도 머리글 행이 반복된다'},
+    {t:'쪽 번호가 있고, 첫 장에 불필요한 번호가 없다'},
+    {t:'일시·장소·인원이 본문과 붙임에서 같다'},
+    {t:'예산 금액의 숫자와 한글 표기가 같다'},
+    {t:'학생 이름·연락처·주민번호를 가렸다'},
+    {t:'그림·사진이 인쇄했을 때 깨지지 않는다'},
+    {t:'출처·라이선스를 확인한 이미지·폰트만 썼다'},
+    {t:'파일 이름에 연도와 문서명이 들어 있다'},
+    {t:'상대가 열 수 있는 형식(PDF·hwpx·hwp)으로 저장했다'}
+   ]}}
+  ]}
+],
+/* ── 💰 학교회계 ─────────────────────────────────────────── */
+hoegye:[
+ {k:'hg-flow',n:'품의 → 계약 → 검수 → 지출 → 대장',ic:'cart',
+  sum:'돈을 쓰기 전에 품의. 결재 전에 사면 사후품의로 지적되고, 결재취소는 원인행위 전까지만 돼요.',
+  body:[
+   {steps:[
+    {t:'①',h:'품의(사전 결재)',p:'목적·수량·단가·예산과목·산출근거를 적어요. 학교회계 → 사업관리 → 사업담당 → 품의정산 → 품의등록. 작년 비슷한 품의가 있으면 품의목록에서 골라 품의복사 후 고치는 게 빨라요.'},
+    {t:'②',h:'계약',p:'견적·입찰 등 규정에 맞는 방법으로 계약해요. 2인 이상 견적은 지정정보처리장치(나라장터·학교장터)를 이용해요. 계약은 행정실이 하지만, 담당 교사가 견적을 받아 오는 경우가 많아요.'},
+    {t:'③',h:'검수',p:'물품검수조서, 납품서, 설치 사진으로 확인해요. 물건이 품의와 다른지(규격·수량·색상) 보고, 다르면 지출 전에 행정실에 말해요.'},
+    {t:'④',h:'지출',p:'법인(스쿨)카드, 세금계산서, 계좌이체, 현금영수증. 증빙을 붙여 지출결의를 해요.'},
+    {t:'⑤',h:'대장 등재',p:'비품은 물품대장·자산대장에 올리고 라벨을 붙여요. 소모품은 대장 대상이 아니에요.'}
+   ]},
+   {tone:'warn',note:'급하다고 먼저 사고 나중에 품의하면 사후품의로 지적돼요. 품의결재완료 상태에서만 결재취소요청을 할 수 있고, 행정실이 원인행위(주문·계약)를 하면 취소할 수 없어요.'},
+   {note:'결재요청을 눌렀는데 기안기가 안 뜨거나 창을 닫았으면 업무관리 → 문서관리 → 기안 → 재정기안에서 기안대기 상태의 품의를 다시 열어요. 제목·개요 오탈자는 재정기안에서 반송으로 고칠 수 있어요.'},
+   {ask:'학교에서 물품을 사려고 할 때 품의부터 지출까지 순서와 메뉴 경로를 알려 주세요.'}
+  ]},
+ {k:'hg-budget',n:'예산 이름과 쓰는 곳',ic:'folder',
+  sum:'본예산·추경·성립전의 차이, 그리고 교사가 실제로 쓰는 세출 항목.',
+  body:[
+   {tbl:{h:['구분','뜻','알아 둘 점'],r:[
+    ['본예산','회계연도(3월~다음 해 2월) 시작 전에 학운위 심의로 확정','보통 2월 전에 확정'],
+    ['추경(추가경정)','확정 뒤 부족하거나 남는 돈을 조정','추경도 학운위 심의가 필요해 자주 열기 어려워요'],
+    ['성립전 예산','목적사업비·수익자부담금처럼 용도가 정해진 돈을 학운위 승인 전에 먼저 편성','교부 공문이 있으면 행정실에 성립전 예산 요청. 학교운영비는 안 돼요'],
+    ['학교운영비','학급·학생 수 기준으로 오는 기본 운영비','학교 안에서 협의해 사용'],
+    ['목적사업비','교육청·공모사업으로 정해진 용도로 오는 돈','남으면 반납'],
+    ['일반운영비','사무용품·소모품·수선',''],
+    ['교육운영비','교과·창의적 체험활동 등 수업 활동','교사가 가장 많이 쓰는 예산'],
+    ['업무추진비','협의회 간식, 행사 다과','목적·대상·일시·참석자를 남기고 사적 사용 금지'],
+    ['자산취득비','비품·기자재 구입','내용연수 전 교체는 불용 처리 후 구입']
+   ]}},
+   {note:'학습준비물은 해마다 교육청 학습준비물 지원 지침을 따라요. 개인 기본 학용품(연필·공책·지우개), 개인 소유 악기, 교사용 물품은 살 수 없는 경우가 많아요.'},
+   {ask:'학교운영비와 목적사업비의 차이, 그리고 성립전 예산을 쓸 수 있는 경우를 알려 주세요.'}
+  ]},
+ {k:'hg-contract',n:'계약 방법 - 금액으로 갈려요',ic:'scale',
+  sum:'추정가격(부가세 제외) 2천만원 이하면 1인 견적, 2천만원 초과면 2인 이상 견적과 전자견적. 1억원 초과는 입찰.',
+  body:[
+   {note:'기준이 되는 금액은 부가세를 뺀 <b>추정가격</b>이에요. 부가세 포함 2,200만원이어도 추정가격이 2,000만원이면 1인 견적 수의계약이 가능해요.'},
+   {tbl:{h:['추정가격','계약 방법','메모'],r:[
+    ['200만원 이하','소액 구입(카드), 견적서를 생략하는 경우가 많아요','학교·교육청 집행기준 확인'],
+    ['2천만원 이하','1인 견적 수의계약','청년창업·여성·장애인·사회적기업 등은 5천만원까지 1인 견적'],
+    ['2천만원 초과 ~ 1억원','2인 이상 견적 수의계약(소기업·소상공인 등)','지정정보처리장치(나라장터·학교장터) 전자견적이 원칙'],
+    ['1억원 초과','경쟁입찰(공고)',''],
+    ['공사','종합공사 4억·전문공사 2억·그 밖의 공사 1억 6천만원 이하 수의계약',''],
+    ['임대차 등','5천만원 이하 수의계약','연액 또는 총액 기준']
+   ]}},
+   {note:'수의계약 내역은 계약금액 1백만원 이상이면 공개돼요(충청북도 공립학교회계 규칙 제34조의5). 다만 지정정보처리장치로 2인 이상 견적을 받은 경우는 예외예요.'},
+   {tone:'warn',note:'같은 물건을 여러 번 나눠 사면 예산 쪼개기(분할 발주)로 지적돼요. 비슷한 시기에 같은 업체·같은 품목이면 한 번에 품의해요.'},
+   {ask:'물품을 2천만원 넘게 사야 하는데 어떤 계약 방법을 써야 하나요? 견적서는 몇 개 받아야 하나요?'}
+  ]},
+ {k:'hg-pay',n:'지출 증빙과 정산',ic:'inbox',
+  sum:'카드·세금계산서·이체마다 남길 것이 달라요. 증빙은 그날 정리, 정산은 과부족 0.',
+  body:[
+   {tbl:{h:['지출 수단','남길 것','메모'],r:[
+    ['법인(스쿨)카드','승인내역, 영수증 사진','사용일·용도·참석자를 함께'],
+    ['세금계산서','청구서·계산서, 입금증','부가세 포함 확인'],
+    ['현금영수증','지출증빙용 영수증','개인 명의로 찍으면 처리하기 어려워요'],
+    ['계좌이체','이체 확인증, 청구서','업체 계좌는 견적서와 같은지 확인']
+   ]}},
+   {ul:[
+    '지출 증빙서류는 지출 일자순으로 편철해 5년간 보존해요(충청북도 공립학교회계 규칙 제47조)',
+    '학급운영비 같은 개산급은 학교회계 → 사업관리 → 개산급정산등록에서 과부족이 0이 되게 맞추고 정산서에 서명해 영수증과 함께 행정실에 내요',
+    '카드를 쓴 날 그날 영수증을 사진으로 남겨요. 몰아서 하면 반드시 빠져요',
+    '물품은 검수 → 지출 → 물품대장 등재·라벨까지 마쳐야 끝이에요'
+   ]},
+   {note:'월말에 10분만 써서 이번 달 품의·지출·정산·카드 내역을 한 화면에서 확인하고, 증빙 빠진 것만 그 자리에서 채우면 학년말이 편해요.'},
+   {ask:'학급운영비 개산급 정산서 작성 방법을 알려 주세요. 과부족이 0이 되게 맞추는 요령도요.'}
+  ]},
+ {k:'hg-lect',n:'강사비·원고료·업무추진비·체험학습비',ic:'users',
+  sum:'강사는 자격과 성범죄 경력 조회, 지급은 원천징수. 체험학습비는 학운위 심의가 안내보다 먼저예요.',
+  body:[
+   {tbl:{h:['무엇','먼저 확인','지급·정산'],r:[
+    ['외부 강사비','강사 자격·경력, 계약서(또는 요청 공문), 성범죄·아동학대 경력 조회 동의서','원천징수(기타소득, 보통 8.8%), 강사료 지급조서'],
+    ['원고료','원고·계약 확인','원천징수 8.8%. 건당 12만 5천원 이하면 과세최저한으로 원천징수 없음'],
+    ['업무추진비','목적·대상·일시·참석자','사적 사용 금지, 사용 내역 월 공개'],
+    ['현장체험학습비(수익자부담)','학운위 심의(안내문·계약 전), 참가 동의','종료 후 10일 내 정산, 10일 내 공개, 만족도 결과 14일 내'],
+    ['학습준비물·물품','품의 후 구입, 검수','물품대장 등재, 잔액 반납']
+   ]}},
+   {note:'성범죄 경력과 아동학대관련범죄 전력 조회는 「아동·청소년의 성보호에 관한 법률」 제56조와 「아동복지법」 제29조의3에 따라 동의서(시행규칙 별지 제10호의2서식)를 받아 조회해요. 학생을 직접 만나는 외부강사, 안전요원, 자원봉사자 모두 대상이에요.'},
+   {tone:'warn',note:'숙박형 현장체험학습은 학부모 80% 이상 동의를 받은 선호도 조사가 필요해요. 학운위 심의일이 안내문 발송일보다 앞서야 하고, 심의 전에 예약·계약하면 집행 근거가 사라져요.'},
+   {ask:'외부 강사를 초빙할 때 준비할 서류와 강사비 지급 절차를 알려 주세요. 성범죄 경력 조회도 포함해서요.'}
+  ]},
+ {k:'hg-bad',n:'감사에서 걸리는 회계 실수',ic:'alert',
+  sum:'사후품의, 예산 쪼개기, 금액 변경 뒤 재품의 누락, 물품대장 미등재.',
+  body:[
+   {tbl:{h:['실수','결과','이렇게 피해요'],r:[
+    ['사후품의(먼저 사고 나중에 결재)','집행 근거 없음, 지적 1순위','급해도 품의 먼저. 부득이하면 사유를 남겨요'],
+    ['예산 쪼개기(분할 발주)','계약 위반 지적','같은 품목·같은 시기는 한 번에'],
+    ['금액이 바뀌었는데 재품의 안 함','품의 금액과 지출 금액 불일치','금액이 달라지면 즉시 재품의'],
+    ['품의와 다른 물품 구입','물품 검수 불일치','검수 단계에서 바로 보고·교환'],
+    ['영수증 없는 지출','증빙 불충분','카드 승인내역·현금영수증 그날 확보'],
+    ['업무추진비 사적 사용','징계·환수','목적·대상·일시·참석자 기록'],
+    ['물품대장 미등재','자산 관리 누락','검수 후 대장 등재·라벨'],
+    ['정산 지연','수익자부담 경비 지적','종료 10일 내 정산, 10일 내 공개를 달력에']
+   ]}},
+   {ask:'학교 회계 감사에서 자주 지적되는 항목을 체크리스트로 만들어 주세요.'}
+  ]},
+ {k:'hg-check',n:'품의·지출 점검',ic:'check-circle',
+  sum:'체크한 것은 이 브라우저에 저장돼요.',
+  body:[
+   {ck:{k:'hg-check',n:'품의·지출 점검',items:[
+    {t:'무엇에 얼마를 쓰는지 목적·수량·단가·산출근거가 적혀 있다'},
+    {t:'예산과목과 잔액을 확인했다',h:'잔액이 부족하면 추경·성립전 예산을 행정실과 상의'},
+    {t:'결재 완료 뒤에 주문·구입했다'},
+    {t:'계약 방법이 금액 기준에 맞다',h:'2천만원 초과면 2인 이상 견적·전자견적'},
+    {t:'같은 품목을 나눠 사지 않았다'},
+    {t:'강사는 자격과 성범죄·아동학대 경력 조회를 마쳤다'},
+    {t:'수익자부담 경비는 학운위 심의가 안내문보다 먼저였다'},
+    {t:'검수(납품서·사진)를 하고 지출했다'},
+    {t:'영수증·세금계산서 등 증빙을 그날 확보했다'},
+    {t:'물품대장 등재와 라벨 부착까지 마쳤다'},
+    {t:'개산급 정산의 과부족이 0이고 정산서에 서명했다'},
+    {t:'정산·공개 기한(각 10일)을 달력에 적었다'}
+   ]}}
+  ]}
+],
+/* ── 🚗 출장 ─────────────────────────────────────────────── */
+chuljang:[
+ {k:'cj-flow',n:'출장 신청 → 결재 → 복명',ic:'clock',
+  sum:'나이스에서 출장을 신청하고 결재를 받은 뒤, 다녀와서 복명서와 여비 정산까지.',
+  body:[
+   {steps:[
+    {t:'①',h:'일정·수업부터 확인',p:'학교 학사일정과 겹치지 않는지, 결보강이 필요한지 먼저 봐요. 출장 때문에 수업이 비면 결강이 아니라 결보강으로 처리해야 해요.'},
+    {t:'②',h:'나이스에서 출장 신청',p:'나의메뉴 → 복무 → 개인근무상황에서 출장을 신청해요. 관내·관외 구분, 일시, 장소, 용무를 적어요. 메뉴 이름은 나이스 버전에 따라 조금씩 달라요.'},
+    {t:'③',h:'결재',p:'개인 결재선에서 담당 → 부장 → 교감 → 교장(학교 위임전결규정에 따름)을 지정해 상신해요. 출장은 다녀와서 신청하면 사후 결재로 지적돼요.'},
+    {t:'④',h:'출장',p:'출장지 도착·복귀를 부서에 알리고, 필요하면 출장 중 연락 가능한 번호를 남겨요.'},
+    {t:'⑤',h:'복명',p:'복무 → 출장복명에서 출장 결과를 적어 결재받아요. 학교가 정한 기한(보통 출장 후 3~7일) 안에 내요.'},
+    {t:'⑥',h:'여비 정산',p:'출장 여비는 K-에듀파인 학교회계에서 지출해요. 영수증·승차권을 붙이고, 학교에 따라 월 단위로 모아 정산해요.'}
+   ]},
+   {note:'국내출장(관내·관외)은 학교장이 승인하고 복무 담당이 협조해요. 국외출장은 교육청 승인 절차가 따로 있어요.'},
+   {ask:'나이스에서 출장 신청하고 복명서 쓰는 순서를 알려 주세요.'}
+  ]},
+ {k:'cj-in',n:'관내 출장 여비',ic:'compass',
+  sum:'4시간 이상 2만원, 4시간 미만 1만원. 공용차량을 쓰면 1만원 깎이고, 하루 2만원을 넘지 못해요.',
+  body:[
+   {p:'같은 시·군·섬 안에서의 출장, 또는 여행거리가 왕복 12km 미만인 출장이 관내(근무지 내) 출장이에요.'},
+   {tbl:{h:['출장 시간','여비','메모'],r:[
+    ['4시간 이상','20,000원',''],
+    ['4시간 미만','10,000원',''],
+    ['공용차량·임차차량 이용','10,000원 감액','4시간 이상이면 1만원, 4시간 미만이면 지급하지 않아요'],
+    ['하루에 여러 번','합계 20,000원까지','공용차량을 쓴 날은 합계 10,000원까지'],
+    ['왕복 2km 이내 근거리','정액 대신 실비','4시간 미만은 운임, 4시간 이상은 운임과 식비 1/3 범위'],
+    ['전용차량 배정자','지급하지 않음','']
+   ]}},
+   {note:'출장 시간에 점심시간이 끼어도 빼지 않아요. 10:00~14:00이면 4시간이에요. 오전·오후에 나눠 다녀와도 하루 합계 2만원을 넘을 수 없어요.'},
+   {note:'근거: 공무원 여비 규정 제18조(2026. 10. 2. 시행). 금액은 개정될 수 있으니 처리 전 최신 규정을 확인해요.'},
+   {ask:'관내 출장 여비는 4시간 기준으로 어떻게 계산하나요? 공용차량을 쓰면 얼마인가요?'}
+  ]},
+ {k:'cj-out',n:'관외 출장 여비',ic:'send',
+  sum:'일비·식비 각 2만 5천원, 숙박비는 실비(서울 10만·광역시 8만·그 밖 7만 원) 상한, 운임은 실비.',
+  body:[
+   {tbl:{h:['항목','금액','메모'],r:[
+    ['운임','실비','철도·버스·항공·선박. 영수증·승차권 필요'],
+    ['자차 이용','원칙은 철도 또는 버스 운임','공무 형편상 부득이하면 연료비·통행료 지급 가능'],
+    ['일비','1일 25,000원',''],
+    ['식비','1일 25,000원',''],
+    ['숙박비','실비, 1박 상한 서울 100,000 · 광역시 80,000 · 그 밖의 지역 70,000원','']
+   ]}},
+   {note:'근거: 공무원 여비 규정 별표 2 국내 여비 지급표(2026. 6. 30. 개정). 할인 요금이 있으면 할인된 금액으로 지급해요.'},
+   {ul:[
+    '출장 전에 여비를 받고 다녀온 뒤 정산하는 학교와, 다녀와서 한 번에 청구하는 학교가 있어요',
+    '영수증·승차권·카드 승인내역을 모아 출장복명과 함께 내요',
+    '숙박비 상한을 넘으면 초과분은 본인이 부담해요',
+    '여비를 받았으면 출장 목적을 증명할 자료(참석 명단, 회의 자료, 사진)를 남겨 두면 안전해요'
+   ]},
+   {ask:'관외 출장 여비 계산 방법과 자차로 다녀왔을 때 운임 처리 방법을 알려 주세요.'}
+  ]},
+ {k:'cj-mix',n:'헷갈리는 것 - 초과근무·공가·연수·인솔',ic:'alert',
+  sum:'현장체험학습 인솔은 출장, 출장 중 초과근무는 원칙 불가. 공가는 휴가라 여비가 없어요.',
+  body:[
+   {tbl:{h:['상황','복무 처리','이유'],r:[
+    ['현장체험학습·수학여행 인솔','출장','학생 인솔은 출장 사유예요. 휴일이어도 출장으로 처리'],
+    ['출장 중 초과근무','원칙적으로 불가','출장 여비와 초과근무수당은 원칙적으로 병급 불가'],
+    ['교원 연수·협의회 참석','출장(연수)','연수는 출장으로 처리하고, 초과근무수당 병급은 안 돼요'],
+    ['병역판정검사·민방위·투표','공가','휴가라서 여비가 없어요'],
+    ['6개월 이상 장기 연수','파견','출장이 아니라 파견·파견복귀 절차'],
+    ['출장 중 사적 일정','안 됨','출장은 공무 수행 시간이에요']
+   ]}},
+   {note:'예외적으로 병급이 인정되는 경우는 세 가지를 모두 갖춰야 해요. 수업시수에 직접 영향을 주는 교육과정 운영상 불가피한 출장, 사전 초과근무 명령, 실제 근무 시간을 증명하는 객관적 자료(현지 확인서, 대회 일정 공문). 교원연수·체육대회·답사처럼 수업에 직접 영향이 없는 출장은 병급이 안 돼요.'},
+   {note:'출장이 끝나고 학교로 돌아와 저녁에 근무했다면, 그 시간은 출장 중 초과근무가 아니라 일반 초과근무예요. 복귀 후 근무는 따로 인정될 수 있으니 복무 담당과 확인해요.'},
+   {ask:'현장체험학습 인솔 출장에서 초과근무수당을 함께 받을 수 있나요? 예외 요건도 알려 주세요.'}
+  ]},
+ {k:'cj-check',n:'출장 전·후 점검',ic:'check-circle',
+  sum:'체크한 것은 이 브라우저에 저장돼요.',
+  body:[
+   {ck:{k:'cj-check',n:'출장 전·후 점검',items:[
+    {t:'학교 학사일정과 겹치지 않는다'},
+    {t:'수업이 비는 시간의 결보강을 정했다'},
+    {t:'나이스에 출장을 신청하고 결재를 받았다'},
+    {t:'관내·관외 구분과 출장 시간을 정확히 적었다',h:'관내 여비가 4시간에서 갈려요'},
+    {t:'출장지 연락처와 이동 경로를 확인했다'},
+    {t:'공용차량을 쓰면 여비가 감액된다는 것을 알고 있다'},
+    {t:'다녀온 뒤 출장복명을 기한 안에 냈다'},
+    {t:'영수증·승차권을 모아 여비 정산을 했다'},
+    {t:'출장 중 초과근무를 신청하지 않았다(예외면 증빙을 갖췄다)'},
+    {t:'출장 결과를 부서·동학년과 공유했다'}
+   ]}}
+  ]}
+]
+};
+
+/* ── 실무 4영역: 그리기와 이동 ─────────────────────────────── */
+function wkBodyText(body){
+  return (body||[]).map(b=>{
+    if(!b)return '';
+    if(b.tpl){const T=WK_TPL[b.tpl];return T?('['+T.n+']\n'+T.body):''}
+    if(b.ck){return '['+b.ck.n+']\n'+b.ck.items.map((it,i)=>(i+1)+'. '+stripTags(it.t)+(it.h?' - '+stripTags(it.h):'')).join('\n')}
+    return rkPlainBody([b]);
+  }).filter(Boolean).join('\n');
+}
+function wkSectionByK(k){for(const [t] of WK_TABS){const s=(WK_DATA[t]||[]).find(x=>x.k===k);if(s)return s}return null}
+function wkTabOfKey(k){for(const [t] of WK_TABS){if((WK_DATA[t]||[]).some(s=>s.k===k))return t}return 'gongmun'}
+function wkCopyText(k){const s=wkSectionByK(k);return s?(s.n+'\n'+s.sum+'\n\n'+wkBodyText(s.body)):''}
+function wkCkProgress(k){
+  const s=wkSectionByK(k);if(!s)return '';
+  const ck=(s.body||[]).map(b=>b&&b.ck).find(Boolean);if(!ck)return '';
+  const n=ck.items.filter((_,i)=>WK.done[ck.k+'-'+i]).length;
+  return n+'/'+ck.items.length;
+}
+function wkSecHTML(s,i){
+  const isOpen=(s.k in WK.openSec)?WK.openSec[s.k]:i<2;
+  return '<details class="rk-sec" id="wk-'+s.k+'"'+(isOpen?' open':'')+'><summary>'
+   +'<span class="no">'+(i+1)+'</span><span class="tt">'+esc(s.n)+'<span class="secb">'+pinHTML('w:'+s.k,s.n,' xs')+cpHTML('w:'+s.k,s.n,' xs icon')+'</span></span>'
+   +'<span class="ss">'+esc(s.sum)+'</span><span class="cv" aria-hidden="true">▾</span></summary>'
+   +'<div class="rk-body">'+s.body.map(rkBlock).join('')+'</div></details>';
+}
+function renderWork(keepScroll){
+  const seg=$('#wkSeg');
+  if(seg&&!seg.children.length)seg.innerHTML=WK_TABS.map(([k,l])=>'<button role="tab" data-wktab="'+k+'" class="'+(WK.tab===k?'on':'')+'" aria-selected="'+(WK.tab===k)+'">'+l+'</button>').join('');
+  if(seg)$$('#wkSeg [data-wktab]').forEach(b=>{const on=b.dataset.wktab===WK.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+  const body=$('#wkBody');if(!body)return;
+  body.innerHTML=(WK_DATA[WK.tab]||[]).map(wkSecHTML).join('');
+  const h=$('#wkHint');if(h)h.textContent=WK_HINT[WK.tab]||'';
+  if(!keepScroll)window.scrollTo({top:0,behavior:'smooth'});
+}
+function openWork(tab){
+  if(typeof closeAnn==='function')closeAnn();
+  if(typeof closeRisk==='function')closeRisk();
+  if(typeof closeNew==='function')closeNew();
+  const mq=$('#mQB');if(mq)mq.classList.remove('on');
+  if(tab&&WK_DATA[tab]){WK.tab=tab;LS.set('guide.wkTab',tab)}
+  document.body.classList.add('work-on');
+  const b=$('#btnWork');if(b)b.setAttribute('aria-pressed','true');
+  renderWork();
+}
+function closeWork(){
+  document.body.classList.remove('work-on');
+  const b=$('#btnWork');if(b)b.setAttribute('aria-pressed','false');
+  if(typeof refreshMyHome==='function')refreshMyHome();
+}
+function gotoWork(k){
+  openWork(wkTabOfKey(k));
+  wkJump(k);
+  const el=$('#wkBody details[id="wk-'+k+'"]');
+  if(el)flashEl(el.querySelector('summary')||el);
+}
+function wkJump(k){
+  const find=()=>$('#wkBody details[id="wk-'+k+'"]');
+  let el=find();
+  if(!el){
+    const tab=wkTabOfKey(k);
+    if(tab!==WK.tab){WK.tab=tab;LS.set('guide.wkTab',tab);renderWork()}
+    el=find();
+  }
+  if(el){el.open=true;el.scrollIntoView({block:'start',behavior:'smooth'})}
+}
+function initWork(){
+  const b=$('#btnWork');if(b)b.onclick=()=>document.body.classList.contains('work-on')?closeWork():openWork();
+  const c=$('#wkClose');if(c)c.onclick=closeWork;
+  const p=$('#wkPrint');if(p)p.onclick=()=>window.print();
+  const seg=$('#wkSeg');
+  if(seg)seg.addEventListener('click',e=>{const t=e.target.closest('[data-wktab]');if(!t)return;WK.tab=t.dataset.wktab;LS.set('guide.wkTab',WK.tab);renderWork()});
+  const body=$('#wkBody');
+  if(body)body.addEventListener('toggle',e=>{const d=e.target.closest('details.rk-sec');if(!d||!d.id)return;WK.openSec[d.id.replace(/^wk-/,'')]=d.open},true);
+  if(body)body.addEventListener('change',e=>{
+    const ck=e.target.closest('[data-wkck]');if(!ck)return;
+    const id=ck.dataset.wkck;
+    if(ck.checked)WK.done[id]=1;else delete WK.done[id];
+    LS.set('guide.wkDone',WK.done);
+    const li=ck.closest('li');if(li)li.classList.toggle('done',ck.checked);
+    const box=ck.closest('[data-wkckg]');
+    if(box){const all=box.querySelectorAll('[data-wkck]');const dn=box.querySelectorAll('[data-wkck]:checked');
+      const pr=box.querySelector('.wk-ckl-p');if(pr)pr.innerHTML='<b>'+dn.length+'</b>/'+all.length}
+  });
+  if(body)body.addEventListener('click',e=>{
+    const j=e.target.closest('[data-wkjump]');if(j){wkJump(j.dataset.wkjump);return}
+    const q=e.target.closest('[data-rkask]');if(q){const s=q.dataset.rkask;closeWork();if(typeof askQ==='function')askQ(s);return}
+    const t=e.target.closest('[data-tplcopy]');
+    if(t){const T=WK_TPL[t.dataset.tplcopy];if(!T)return;copyText(T.body).then(ok=>toast(ok?'기안문 템플릿을 복사했어요':'복사하지 못했어요'));return}
+    const rs=e.target.closest('[data-wkreset]');
+    if(rs){if(!rs.dataset.sure){rs.dataset.sure='1';rs.textContent='정말 지울까요?';setTimeout(()=>{if(rs.isConnected){delete rs.dataset.sure;rs.textContent='체크 초기화'}},2600);return}
+      const g=rs.closest('[data-wkckg]');const key=g?g.dataset.wkckg:'';
+      if(key)Object.keys(WK.done).forEach(x=>{if(x.indexOf(key+'-')===0)delete WK.done[x]});
+      LS.set('guide.wkDone',WK.done);renderWork(true);toast('체크를 지웠어요');return}
+    const qb=e.target.closest('[data-rkqb]');if(qb){const q2=$('#btnQB');if(q2)q2.click();return}
+  });
+  document.addEventListener('click',e=>{const o=e.target&&e.target.closest&&e.target.closest('[data-openwork]');if(o){e.preventDefault();openWork(o.dataset.openwork||'gongmun')}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('work-on'))closeWork()});
+}
+
 /* ── 그리기 ────────────────────────────────────────────────── */
 function rkAbuseHTML(){
   const lead=[
@@ -4516,6 +5232,7 @@ async function doCopy(k){
   if(type==='a')txt=annCopyText(key);
   else if(type==='r')txt=rkCopyText(key);
   else if(type==='n')txt=nwCopyText(key);
+  else if(type==='w')txt=wkCopyText(key);
   else if(type==='p')txt=tipCopyText(key);
   if(!txt){toast('복사할 내용을 찾지 못했어요');return}
   toast(await copyText(txt)?'복사했어요':'복사하지 못했어요');
@@ -4535,6 +5252,9 @@ function pinInfo(k){
     return null;
   }
   if(type==='n'){const s=nwSectionByK(key);return s?{t:s.n,s:'신규교사 첫걸음'}:null}
+  if(type==='w'){const s=wkSectionByK(key);if(!s)return null;
+    const tb=wkTabOfKey(key),lbl=(WK_TABS.find(x=>x[0]===tb)||[,'실무'])[1].replace(/^\S+\s/,'');
+    return {t:s.n,s:'실무 문서 · '+lbl}}
   if(type==='p'){const t=TIPS_DEFAULT.find(x=>x.id===key)||TIPS.find(x=>x.id===key);return t?{t:t.t,s:'업무 팁 · '+(t.tag||'기타')}:null}
   return null;
 }
@@ -4586,6 +5306,7 @@ function openKey(k){
   if(type==='a')gotoAnnTask(key);
   else if(type==='r')gotoRisk(key);
   else if(type==='n')gotoNw(key);
+  else if(type==='w')gotoWork(key);
   else if(type==='p')gotoTip(key);
   else if(type==='f')gotoRef(+key);
 }
@@ -4608,7 +5329,9 @@ function buildSearchIndex(){
   const nw=[];
   NW_TABS.forEach(([tk])=>{const d=NW_DATA[tk];if(!d)return;(d.secs||[]).forEach(s=>nw.push({k:'n:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}))});
   const ref=REFS.map((r,i)=>({k:'f:'+i,t:r.n,s:r.s+' · '+r.d,hay:cleanHay(r.n+' '+r.s+' '+r.d)}));
-  SIDX={ann,rk,nw,ref};return SIDX;
+  const wk=[];
+  WK_TABS.forEach(([tk])=>{const list=WK_DATA[tk]||[];list.forEach(s=>wk.push({k:'w:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+wkBodyText(s.body))}))});
+  SIDX={ann,rk,nw,ref,wk};return SIDX;
 }
 function searchAll(q){
   const toks=String(q||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -4618,7 +5341,7 @@ function searchAll(q){
     toks.forEach(t=>{const n=h.split(t).length-1;if(n){hit++;s+=Math.min(n,6)*2}});
     return hit<toks.length?0:s+8};
   const pick=list=>list.map(it=>({it,sc:sc(it)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).map(x=>x.it);
-  return {ann:pick(idx.ann),rk:pick(idx.rk),nw:pick(idx.nw),ref:pick(idx.ref)};
+  return {ann:pick(idx.ann),rk:pick(idx.rk),nw:pick(idx.nw),ref:pick(idx.ref),wk:pick(idx.wk)};
 }
 function markQ(text,q){
   let h=esc(text);
@@ -4640,11 +5363,11 @@ function srRender(q){
   const out=$('#srOut');if(!out)return;
   const r=searchAll(q);
   if(!r){out.innerHTML='<p class="sr-none">무엇을 찾으세요? 업무 이름·직무·시기(<b>12월</b>)·자료 이름으로 찾아요. 예: <b>생존수영</b>, <b>PAPS</b>, <b>교외체험학습</b></p>';return}
-  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length;
+  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length+r.wk.length;
   if(!n){out.innerHTML='<p class="sr-none">‘<b>'+esc(String(q).trim())+'</b>’에 맞는 것이 없어요. 낱말을 짧게 바꿔 보세요. (예: ‘생존수영’ → ‘수영’)</p>';return}
   out.innerHTML='<p class="sr-sum">‘<b>'+esc(String(q).trim())+'</b>’ — 모두 <b>'+n+'</b>건</p>'
    +srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·업무 팁',r.rk,q)
-   +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('참고 자료',r.ref,q);
+   +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('공문·문서·회계·출장',r.wk,q)+srGroupHTML('참고 자료',r.ref,q);
 }
 function openSearch(q){
   const m=$('#mSearch');if(!m)return;
@@ -4739,10 +5462,11 @@ function initEnhance(){
     if(t==='ann')openAnn();
     else if(t==='risk')openRisk();
     else if(t==='new')openNew();
+    else if(t==='work')openWork();
   });
   const syncTabbar=()=>{
     const c=document.body.classList;
-    const on=c.contains('ann-on')?'ann':c.contains('risk-on')?'risk':c.contains('new-on')?'new':'home';
+    const on=c.contains('ann-on')?'ann':c.contains('risk-on')?'risk':c.contains('new-on')?'new':c.contains('work-on')?'work':'home';
     $$('#tabbar [data-tab]').forEach(b=>{const o=b.dataset.tab===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'page':'false')});
   };
   syncTabbar();
@@ -4752,6 +5476,7 @@ initEnhance();
 init();
 initRisk();
 initNew();
+initWork();
 
 </script>
 </body>
