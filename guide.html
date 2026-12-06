@@ -591,6 +591,48 @@ table.an-mx td.tot{font-weight:800;color:#2F5C55;font-size:11.6px;white-space:no
   .an-t{border:1px solid #ddd;box-shadow:none}
 }
 
+/* 🏫 학급 문제 대처 */
+.rk-note.cl-gold{max-width:none;background:#F3F8F6;border-color:#D8E8E2;border-left-color:#0F5E58;color:#184742}
+.rk-note.cl-gold b{color:#0B3A36}
+.cl-glance{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:14px 0 18px}
+.cl-g{display:flex;gap:11px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--rk-line);
+  border-left:3px solid var(--g,#0F5E58);border-radius:12px;padding:13px 14px;cursor:pointer;font-family:inherit;
+  box-shadow:var(--rk-sh);min-height:62px;transition:border-color 140ms,box-shadow 140ms,transform 140ms}
+.cl-g:hover{border-color:#CFDBD6;box-shadow:0 8px 20px rgba(27,42,40,.07);transform:translateY(-1px)}
+.cl-g:focus-visible{outline:2px solid #8FBDB4;outline-offset:2px}
+.cl-g .em{font-size:19px;line-height:1.25;flex:none;width:26px;text-align:center}
+.cl-g .cx{flex:1;min-width:0}
+.cl-g b{display:block;font-size:13.9px;font-weight:800;color:#152524;letter-spacing:-.01em;line-height:1.4}
+.cl-g small{display:block;font-size:12.3px;color:#6E7672;line-height:1.55;margin-top:3px}
+.cl-g .go{flex:none;align-self:center;color:#B4B9B3;font-size:14px}
+.cl-g:hover .go{color:var(--g,#0F5E58)}
+.cl-inds{display:grid;gap:8px;margin:0 0 14px}
+.cl-i{border:1px solid var(--rk-line);border-radius:11px;background:#FFFDFA;padding:11px 13px;box-shadow:0 1px 1px rgba(27,42,40,.03)}
+.cl-i .ih{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cl-i .ih b{font-size:13.3px;font-weight:800;color:#152524;line-height:1.45;letter-spacing:-.01em}
+.cl-i .tag{font-size:10.8px;font-weight:800;border-radius:5px;padding:2px 6px;border:1px solid #E3E8E4;
+  background:#F6F8F6;color:#4E6A63;white-space:nowrap;line-height:1.35;font-variant-numeric:tabular-nums}
+.cl-i .tag.full{border-color:#CBE2DA;background:#F1F8F5;color:#0B4A45}
+.cl-i .tag.only{border-color:#F0DFC2;background:#FFF6EC;color:#9A4B10}
+.cl-i p{margin:6px 0 0;font-size:12.9px;color:#4E5854;line-height:1.7;max-width:78ch}
+.cl-i .lnk{display:inline-block;margin-top:6px;font-size:11.6px;color:#8A908C;word-break:break-all;
+  text-decoration:underline;text-underline-offset:2px}
+.cl-i .lnk:hover{color:#0F5E58}
+.cl-myth{display:grid;gap:8px;margin:0 0 16px}
+.cl-m{background:#fff;border:1px solid var(--rk-line);border-radius:11px;overflow:hidden;box-shadow:0 1px 1px rgba(27,42,40,.03)}
+.cl-m>div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;padding:10px 13px;font-size:13.1px;line-height:1.68}
+.cl-m .x{background:#FFFCFC;color:#7A3A3A;border-bottom:1px solid #F4EFE7}
+.cl-m .o{background:#FBFDFC;color:#204B45}
+.cl-m i{font-style:normal;font-weight:800;line-height:1.5}
+.cl-m .x i{color:#C0564F}
+.cl-m .o i{color:#0F5E58}
+.cl-m b{color:#152524}
+.cl-m>.src{display:block;padding:7px 13px;font-size:11.5px;color:#8A908C;background:#FAF9F5;border-top:1px solid #F2EFE7}
+.cl-m>.src::before{content:"근거 · ";color:#A8ADA6}
+@media(max-width:520px){.cl-glance{grid-template-columns:1fr}}
+@media print{.cl-glance{grid-template-columns:1fr 1fr}.cl-m,.cl-i,.cl-g{break-inside:avoid}}
+body.bigtext .cl-g b{font-size:15.2px}
+body.bigtext .cl-g small,body.bigtext .cl-i p,body.bigtext .cl-m>div{font-size:14px}
 /* ==========================================================================
    🛡️ 아동학대·분쟁·감사·업무팁 — 디자인 시스템
    기존 guide.html의 종이 톤(var(--paper))·먹색(var(--ink-t))·앰버(var(--ember))를 그대로 쓰고
@@ -730,16 +772,18 @@ table.rk-tbl th.c1,table.rk-tbl th.c2{width:40.5%}
 .rk-case .cm{font-size:12.9px;color:#7A4A1E;line-height:1.68;margin:9px 0 0;padding-top:9px;border-top:1px dashed #E9DCC8;max-width:76ch}
 
 /* 단계 */
-.rk-steps{list-style:none;margin:0 0 16px;padding:0;counter-reset:rks}
-.rk-steps li{position:relative;padding:0 0 16px 64px;font-size:13.5px;color:var(--rk-ink2);line-height:1.7}
-.rk-steps li:before{counter-increment:rks;content:attr(data-t);position:absolute;left:0;top:0;height:26px;
+.rk-steps{list-style:none;margin:0 0 16px;padding:0}
+.rk-steps li{position:relative;display:grid;grid-template-columns:5.6em minmax(0,1fr);column-gap:14px;
+  padding:0 0 16px;font-size:13.5px;color:var(--rk-ink2);line-height:1.7}
+.rk-steps li:before{content:attr(data-t);grid-column:1;grid-row:1;align-self:start;height:26px;
   border-radius:7px;background:var(--rk-teal-soft);border:1px solid #D8E7E2;color:var(--rk-teal);font-weight:800;
-  font-size:11.2px;display:grid;place-items:center;padding:0 8px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.rk-steps li:after{content:'';position:absolute;left:22px;top:30px;bottom:4px;width:1px;background:#E3DED1}
+  font-size:11.2px;display:grid;place-items:center;padding:0 5px;font-variant-numeric:tabular-nums;
+  letter-spacing:.01em;white-space:nowrap;overflow:hidden}
+.rk-steps li:after{content:'';position:absolute;left:calc(2.8em - 1px);top:30px;bottom:4px;width:1px;background:#E3DED1}
 .rk-steps li:last-child{padding-bottom:0}
 .rk-steps li:last-child:after{display:none}
-.rk-steps li b{display:block;color:#152524;font-size:13.9px;font-weight:800;margin:2px 0 3px;line-height:1.45}
-.rk-steps li .p{color:#4E5854;display:block;max-width:72ch}
+.rk-steps li>b{grid-column:2;grid-row:1;display:block;color:#152524;font-size:13.9px;font-weight:800;margin:2px 0 3px;line-height:1.45}
+.rk-steps li>.p{grid-column:2;grid-row:2;color:#4E5854;display:block;max-width:72ch}
 .rk-steps.alt li:before{background:#FFF4EA;border-color:#F2DCC6;color:#9A4B10}
 
 /* 2단 박스 */
@@ -819,6 +863,9 @@ pre.wk-pre{margin:0;padding:14px 16px;font-family:"D2Coding","Nanum Gothic Codin
   .rk-head h2{font-size:22px}
   .rk-bar{top:var(--headh,0px);padding:7px 8px;gap:8px;border-radius:12px}
   .rk-seg{width:100%}.rk-seg button{flex:1;padding:9px 8px;font-size:13px;min-height:40px}
+  #riskView .rk-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  #riskView .rk-seg button{width:100%;display:flex;align-items:center;justify-content:center;text-align:center}
+  #riskView .rk-seg button.on{box-shadow:0 1px 2px rgba(27,42,40,.10),0 0 0 1px rgba(27,42,40,.04)}
   .rk-hint{display:none}
   .rk-lead{grid-template-columns:1fr 1fr;gap:10px}
   .rk-card{padding:13px 14px}
@@ -828,7 +875,9 @@ pre.wk-pre{margin:0;padding:14px 16px;font-family:"D2Coding","Nanum Gothic Codin
   .rk-sec>summary .tt{font-size:15px}
   .rk-sec>summary .ss{font-size:12.8px}
   .rk-body{padding:16px 14px 18px}
-  .rk-steps li{padding-left:56px}
+  .rk-steps li{grid-template-columns:5.6em minmax(0,1fr);column-gap:13px;font-size:13px}
+  .rk-steps li:after{left:calc(2.8em - 1px)}
+  .rk-steps li:before{font-size:10.6px;height:24px}
   table.rk-tbl{font-size:12.7px;min-width:520px}
   table.rk-tbl th,table.rk-tbl td{padding:10px 11px}
   .rk-ckl{padding:4px 14px 12px}
@@ -1063,7 +1112,7 @@ body.bigtext .srchome{font-size:14.8px}
   <button class="btn sm" id="btnMe" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="lbl">내 설정</span></button>
   <button class="btn sm" id="btnNewbie" aria-pressed="false" title="신규교사 첫걸음 — 담임·교무·연구·체육·정보"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="lbl">신규교사</span></button>
   <button class="btn sm" id="btnAnnual" aria-pressed="false" title="직무별 연간 업무표 (3월~이듬해 2월)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
-  <button class="btn sm" id="btnRisk" aria-pressed="false" title="아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>분쟁·감사</button>
+  <button class="btn sm" id="btnRisk" aria-pressed="false" title="학급 문제·아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>분쟁·감사</button>
   <button class="btn sm" id="btnWork" aria-pressed="false" title="공문 작성·한글PPT·학교회계·출장 실무 (기안문 템플릿 4종)" aria-label="공문·문서·회계·출장 실무"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="lbl">실무 문서</span></button>
   <button class="aipill off" id="aiPill">AI</button>
   <button class="btn sm" id="btnQB"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>질문 모음</button><button class="btn sm" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+<span class="lbl"> 글자 크게</span></button><button class="btn dark sm" id="btnNew"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>새 질문</button>
@@ -1092,11 +1141,11 @@ body.bigtext .srchome{font-size:14.8px}
   </div></div>
 </section>
 </main>
-<section id="riskView" aria-label="아동학대·분쟁·감사 대응" aria-hidden="true">
+<section id="riskView" aria-label="아동학대·분쟁·학급 문제·감사 대응" aria-hidden="true">
   <div class="rk-head">
     <div>
-      <h2>아동학대·분쟁·감사 대응</h2>
-      <p>정당한 생활지도의 경계와 판례, <b>교육청별 판례</b>, 아동학대로 신고되었을 때의 절차, 학부모 민원·폭언·녹음 대응, 교권보호위원회, <b>교원노조·교원단체 지원</b>, 감사에서 반복 지적되는 항목과 체크리스트, 학교업무 처리 팁을 한곳에 모았습니다.</p>
+      <h2>학급 문제·분쟁·감사 대응</h2>
+      <p>학급에서 생기는 <b>다툼·안전사고·분실·수업방해·학부모 민원·아동학대 의심</b>의 상황별 <b>D+0 골든타임</b> 순서와 복사해 쓰는 문자 템플릿·체크리스트, 그리고 정당한 생활지도의 경계와 판례, <b>교육청별 판례</b>, 아동학대로 신고되었을 때의 절차, 학부모 민원·폭언·녹음 대응, 교권보호위원회, <b>교원노조·교원단체 지원</b>, 감사에서 반복 지적되는 항목과 체크리스트, 학교업무 처리 팁을 한곳에 모았습니다.</p>
     </div>
     <span class="grow"></span>
     <button class="btn sm" id="rkPrint">인쇄·PDF</button>
@@ -1104,6 +1153,7 @@ body.bigtext .srchome{font-size:14.8px}
   </div>
   <div class="rk-bar">
     <div class="rk-seg" id="rkSeg" role="tablist" aria-label="내용 선택">
+      <button role="tab" data-rktab="class" aria-selected="false">🏫 학급 문제 대처</button>
       <button role="tab" data-rktab="abuse" class="on" aria-selected="true">🛡️ 아동학대·분쟁</button>
       <button role="tab" data-rktab="audit" aria-selected="false">🔍 감사 대비</button>
       <button role="tab" data-rktab="tips" aria-selected="false">💡 업무 팁</button>
@@ -1230,7 +1280,7 @@ body.bigtext .srchome{font-size:14.8px}
 <div class="modal" id="mSearch"><div class="box" role="dialog" aria-modal="true" aria-label="통합 검색">
   <div class="row between"><h2>통합 검색</h2><button class="btn sm ghost" id="srClose" aria-label="검색 닫기">닫기</button></div>
   <div class="srbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="srIn" type="text" placeholder="업무·분쟁·감사·신규교사·공문·회계·출장·자료를 한 번에 검색" autocomplete="off" aria-label="통합 검색어"></div>
-  <div class="srquick" id="srQuick"><button type="button" data-srq="생존수영">생존수영</button><button type="button" data-srq="PAPS">PAPS</button><button type="button" data-srq="교외체험학습">교외체험학습</button><button type="button" data-srq="생기부">생기부</button><button type="button" data-srq="학폭">학폭</button><button type="button" data-srq="졸업">졸업</button><button type="button" data-srq="품의">품의</button><button type="button" data-srq="출장">출장</button><button type="button" data-srq="강사비">강사비</button></div>
+  <div class="srquick" id="srQuick"><button type="button" data-srq="생존수영">생존수영</button><button type="button" data-srq="PAPS">PAPS</button><button type="button" data-srq="교외체험학습">교외체험학습</button><button type="button" data-srq="생기부">생기부</button><button type="button" data-srq="학폭">학폭</button><button type="button" data-srq="공제회">공제회</button><button type="button" data-srq="분실">분실</button><button type="button" data-srq="민원">민원</button><button type="button" data-srq="등교거부">등교거부</button><button type="button" data-srq="졸업">졸업</button><button type="button" data-srq="품의">품의</button><button type="button" data-srq="출장">출장</button><button type="button" data-srq="강사비">강사비</button></div>
   <div id="srOut" aria-live="polite"></div>
   <p class="sr-foot">연간 업무표 · 분쟁·감사 · 신규교사 첫걸음 · 공문·회계·출장 · 참고 자료를 함께 찾아요. 결과를 누르면 그 화면으로 이동해 표시해 드려요. <b>/</b> 또는 <b>Ctrl K</b>로 언제든 열 수 있어요.</p>
 </div></div>
@@ -1947,7 +1997,7 @@ function renderThread(){const th=$('#thread');
           <button class="btn sm pri" data-openai="1">${IC('plug')}AI 연결 열기</button>
         </div></details>
       <div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div><button type="button" class="ancta" data-opennew="start">${IC('sparkles')}<span><b>🌱 신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></span></button><button type="button" class="ancta" data-annual="1">${IC('clock-fit')}<span><b>📅 직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></span></button>
-<button type="button" class="ancta shield" data-openrisk="abuse">${IC('scale')}<span><b>🛡️ 아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></span></button><button type="button" class="ancta" data-openwork="gongmun">${IC('file-text')}<span><b>📝 공문·문서·회계·출장</b><small>기안 흐름과 공개구분, 복사해 쓰는 기안문 템플릿 4종, 한글·PPT 서식, 품의·계약, 출장 여비까지.</small></span></button>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
+<button type="button" class="ancta" data-openrisk="class">${IC('users')}<span><b>🏫 학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></span></button><button type="button" class="ancta shield" data-openrisk="abuse">${IC('scale')}<span><b>🛡️ 아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></span></button><button type="button" class="ancta" data-openwork="gongmun">${IC('file-text')}<span><b>📝 공문·문서·회계·출장</b><small>기안 흐름과 공개구분, 복사해 쓰는 기안문 템플릿 4종, 한글·PPT 서식, 품의·계약, 출장 여비까지.</small></span></button>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
   th.innerHTML=cur.map(qaHTML).join('');th.scrollTop=1e9}
 function renderDocs(){
   $('#docList').innerHTML=KB.docs.length?KB.docs.map((d,i)=>`<label class="docrow"><input type="checkbox" data-doc="${i}" ${d.on!==false?'checked':''}><span class="nm">${esc(d.name)}</span>${regTagHTML(d)}<span class="ct">${KB.chunks.filter(c=>c[0]===i).length}</span><button class="x" data-del="${i}" title="자료 빼기" aria-label="${esc(d.name)} 자료 빼기">${IC('x')}</button></label>`).join(''):'<p class="note">아직 자료가 없어요.</p>';
@@ -2930,7 +2980,413 @@ initAnnual();
      2026 충북 학교민원처리 매뉴얼, 2026 생기부 기재요령, 2026 충북교육안전종합계획
    - 대법원 판례는 판례속보·국가법령정보센터 원문으로 확인한 것만 실었습니다.
    ========================================================================== */
+/* ==========================================================================
+   🏫 학급 문제 대처 — 인디스쿨 실제 사례 19건 + 현행 법령·지침 대조
+   - 근거: 학교폭력예방법 제13조의2·제16조·제20조, 2026 학교폭력 사안처리 가이드북,
+     교원의 학생생활지도 고시(제2026-3호) 지침, 2026 충북 학교민원처리 매뉴얼,
+     2026 현장체험학습 운영 매뉴얼·충북학교안전공제회, 아동학대 예방 및 대처요령,
+     교원지위법 제17조·제19조
+   - 사례: 인디스쿨 지식창고·게시판 19건(2025.12~2026.12, 정독 6건) — 정독/요지만/질문만 구분 표기
+   ========================================================================== */
+const CLASS_TPL={
+ 'cl-sms-fight':{n:'학부모 안내 문자 — 다툼·사고 당일',d:'(부위)·(상태)만 바꿔 보내세요. 원인·책임 판단은 넣지 않습니다.',
+  body:'안녕하세요, ○○어머님.\n오늘 ○교시 쉬는 시간에 △△이(가) ☐☐와(과) 다투는 과정에서 (부위)에 상처를 입었습니다.\n바로 보건실에서 처치했고, 현재는 (상태)입니다.\n아이가 원하면 병원 진료를 받을 수 있도록 안내드리며, 오늘 있었던 일과 조치는 내일까지 정리해 다시 연락드리겠습니다.\n급한 증상이 생기면 언제든 학교 대표번호로 연락 주세요.'},
+ 'cl-sms-safe':{n:'학부모 안내 문자 — 안전사고·다침',d:'이송 여부·시간·부위만 채우세요. 공제회 청구는 보호자가 직접 한다는 점을 꼭 넣습니다.',
+  body:'안녕하세요, ○○어머님.\n오늘 (시간) (장소)에서 (상황) 중 △△이(가) (부위)를 다쳐 보건실에서 처치했습니다.\n(119로 이송한 경우에만: 상태가 좋지 않아 119 구급차로 ○○병원 응급실로 이송했고, 현재 (상태)입니다.)\n아이 상태를 확인한 뒤 보호자님께 바로 연락드렸고, 사고 경위와 목격 학생 진술은 학교에서 정리해 두었습니다.\n병원 진료를 받으시면 진단서와 영수증을 보관해 주세요. 학교안전공제회 보상 청구는 보호자님이 직접 하실 수 있고, 절차와 서류는 안내문으로 함께 보내드립니다.\n급한 증상이 있으면 언제든 학교 대표번호로 연락 주세요.'},
+ 'cl-sms-lost':{n:'학부모 안내 문자 — 물건 분실·도난',d:'(물품)만 바꿔 보내세요. 특정 학생을 의심하는 표현은 넣지 않습니다.',
+  body:'안녕하세요, 학부모님.\n오늘 교실에서 (물품)이(가) 보이지 않아 확인 중입니다.\n아이들에게는 남의 물건을 함부로 만지지 않는다는 생활지도만 하고 있고, 특정 학생을 의심하는 조사는 하지 않습니다.\n집에서 가방이나 책상 서랍에 섞여 있는지 한 번만 확인해 주시고, 발견되면 아이 편에 보내주시면 됩니다.\n학교에서는 CCTV 열람이 필요할 경우 정해진 절차(학교 영상정보 열람위원회)를 거쳐 진행하겠습니다.'},
+ 'cl-sms-parent':{n:'학부모 안내 문자 — 민원·항의 1차 응대',d:'통화 뒤 같은 내용을 문자로 남기면 기록이 됩니다. 요지만 채우세요.',
+  body:'확인했습니다. 말씀하신 내용은 (요지)로 이해했습니다.\n관련 내용을 담당자와 관리자에게 전달하고, 확인되는 대로 학교 대표번호로 연락드리겠습니다.\n통화 내용은 정확한 처리를 위해 기록하고 있습니다. 추가로 남기실 내용은 학교 대표번호 또는 학교 문자로 보내주시면 됩니다.'},
+ 'cl-sms-abuse':{n:'학부모 안내 문자 — 아동학대 신고 관련',d:'신고 사실을 교사가 먼저 알리지 않습니다. 학교장·교육청과 절차를 확인한 뒤에만 보냅니다.',
+  body:'아이의 안전과 관련된 확인이 필요한 상황이라 학교장과 교육지원청에 보고했습니다.\n아이 보호를 위한 절차이며, 자세한 내용은 담당 기관의 안내에 따라 진행됩니다.'},
+ 'cl-record':{n:'사안 기록 카드 (육하원칙 · 붙여넣기용)',d:'해석·평가를 빼고 사실만. 시각과 목격자를 빠뜨리지 마세요.',
+  body:'[사안 기록 카드]\n1. 일시: 20__. __. __.( ) __:__ ~ __:__\n2. 장소: (예: 3학년 2반 교실 뒷문 앞)\n3. 관련 학생: (이름/반/번호, 피해·가해·목격 구분)\n4. 목격자: (학생 O명, 교사 O명 — 개별 진술 확보 여부)\n5. 사실관계(육하원칙, 해석·평가 제외):\n   -\n6. 학생 진술(그대로 인용):\n   피해:\n   가해:\n   목격:\n7. 즉시 조치: 보건실/병원·분리·보호자 연락 시각\n8. 보호자 소통 기록: (일시·수단·요구사항·답변)\n9. 보고: 학교장(__:__), 학폭 담당(__:__), 교육지원청(__:__)\n10. 증빙 목록: 사진·CCTV(번호)·문자 캡처·상담일지·진단서\n11. 다음 단계: 분리 여부·전담기구 심의일·자체해결 요건 체크\n12. 작성자/확인자:'}
+};
+/* 잘못된 통념 vs 현행 기준 10선 — 상황별 카드와 ⑦ 통념 섹션에 함께 씁니다 */
+const CLASS_MYTH=[
+ {k:'cl-fight',m:'학폭은 접수되면 무조건 학폭위에 간다',c:'4요건을 모두 충족하고 피해측이 심의위 개회를 요청하지 않으면 <b>학교장 자체해결</b>이 가능합니다. 다만 피해측이 원하면 학폭위이고, 자체해결을 강요하면 안 됩니다.',r:'학교폭력예방법 제13조의2, 2026 사안처리 가이드북 p73–74'},
+ {k:'cl-fight',m:'즉시분리는 학폭위 결정이 나온 뒤에 한다',c:'<b>인지 즉시</b>가 원칙입니다. 피해측 분리의사 확인 → 가해자 분리, <b>24시간 이내</b> 처리, 최대 7일(초일 산입·공휴일 포함). 양측이 서로 피해를 주장하면 상호분리입니다.',r:'법 제16조①, 가이드북 p52–53'},
+ {k:'cl-fight',m:'신고는 경찰이나 피해 학부모가 하는 것',c:'학교폭력을 <b>알게 된 사람은 즉시 신고</b> 의무가 있습니다. 학교는 인지 시 지체 없이 사실을 확인하고 전담기구가 자체해결 부의 여부를 심의합니다.',r:'법 제20조·제14조④'},
+ {k:'cl-safe',m:'다툼으로 다친 건 공제회에서 다 준다',c:'<b>가해자로부터 배상</b>을 받은 경우는 지급 제한 사유입니다. 접수는 하되 지급 판단은 공제회가 합니다. 치료비는 원칙적으로 가해 보호자 부담이고, 신속 치료가 필요하면 공제회가 선지급 후 구상합니다.',r:'현장체험학습 매뉴얼 p48·p58, 법 제16조⑥'},
+ {k:'cl-behavior',m:'교사가 아이를 잡아끌면 무조건 아동학대',c:'급박한 상황에서 <b>팔을 잡아 싸움을 말리는 정도</b>는 정당한 지도입니다. 교실 뒤·상담실 분리 + 과제 부여도 정당하고, <b>감금·방치</b>가 학대입니다.',r:'생활지도 고시 지침 p2·p11, 대전지법 2021고정992'},
+ {k:'cl-behavior',m:'체벌은 정도에 따라 허용된다',c:'<b>어떤 경우에도 금지</b>입니다. 도구·신체로 고통을 주는 방법은 사용할 수 없습니다.',r:'초·중등교육법 시행령 제40조의3①'},
+ {k:'cl-parent',m:'학부모 전화는 다 받아야 한다',c:'<b>개인 연락처 비공개</b>가 원칙입니다. 학교가 정한 창구 외 방법의 민원은 거부·종결할 수 있고, 교사는 개인전화 응답을 거부할 수 있습니다.',r:'2026 충북 학교민원처리 매뉴얼 p10'},
+ {k:'cl-abuse',m:'아동학대는 확실할 때만 신고한다',c:'<b>의심 단계에서 즉시 신고</b>합니다. 판단은 기관이 하고, 교원은 신고의무자입니다. 신고 사실을 학부모에게 교사가 먼저 알리지 않습니다.',r:'아동학대 예방 및 대처요령 p7–p9'},
+ {k:'cl-lost',m:'CCTV는 담임이 확인해서 보여주면 된다',c:'<b>영상정보 열람위원회 심의</b>를 거쳐야 합니다. 밖으로 낼 때는 비식별 처리, 업체·비용은 요청자 부담, 전달은 학교 경유입니다.',r:'개인정보 보호법, 인디스쿨 답변(2026.10.07)'},
+ {k:'cl-lost',m:'물건을 잃어버리면 담임이 변상한다',c:'교사 개인에게 <b>회계 책임을 전가할 수 없습니다</b>. 관리대장·대여기록·재물조사 증빙이 교사를 지킵니다.',r:'공유재산 및 물품 관리법, 인디스쿨 게시판(2026.10.27)'}
+];
+const CLASS_SEC=[
+ {k:'cl-fight',n:'학생 간 다툼·폭언·신체 충돌',short:'다툼·폭언·충돌',em:'🤜',col:'#C05B57',
+  g0:'첫 10분: 다친 아이 보건실 → 두 아이 즉시 분리 → 학교장 보고',
+  sum:'다친 아이 먼저, 두 아이는 그날 안에 떼어 놓습니다. 분리는 학폭위 결정을 기다리지 않고 인지 후 24시간 안에.',
+  kw:'학폭 학교폭력 싸움 다툼 폭행 욕설 신체충돌 즉시분리 자체해결 전담기구 화해중재 보복',
+  body:[
+   {sub:'D+0 골든타임 — 당일 안에 끝내야 하는 순서'},
+   {steps:[
+     {t:'0~10분',h:'다친 학생 상태 확인 → 보건실, 필요하면 119',p:'치료가 최우선입니다. 이때 원인과 책임은 판단하지 않습니다.'},
+     {t:'10~30분',h:'두 학생을 물리적으로 분리',p:'다른 공간, 다른 급식 줄, 다른 등하교 동선. 같은 교실에 두고 심의 결과를 기다리는 것이 가장 위험합니다.'},
+     {t:'30분',h:'사실만 메모',p:'시각·장소·목격자·아이가 한 말 그대로. "계속 괴롭혔다" 대신 "3회에 걸쳐 발로 걷어찼다"처럼 관찰한 행동을 적습니다.'},
+     {t:'1시간',h:'학교장(학폭 담당)에게 보고',p:'구두라도 즉시. 알게 된 사실을 확인하고 전담기구 심의를 부의하는 것은 학교장의 의무입니다.'},
+     {t:'당일',h:'양측 보호자에게 사실·현재 조치 안내',p:'원인·책임 판단 없이 사실과 조치만, 학교 창구로. 정보가 비는 곳에서 민원이 생깁니다.'},
+     {t:'48시간',h:'교육지원청에 사안 보고',p:'학교폭력을 인지한 뒤 48시간 이내 보고가 원칙입니다(법 제14조·2026 사안처리 가이드북). 늦은 보고가 가장 큰 지적 사유입니다.'},
+     {t:'24시간',h:'피해측 분리의사 확인 → 분리 시행(최대 7일)',p:'인지 후 24시간 이내 처리. 양측이 서로 피해를 주장하면 상호분리입니다.'},
+     {t:'D+1',h:'전담기구 심의 — 자체해결 4요건 검토',p:'2주 이상 치료 진단서, 재산상 피해, 지속성, 보복 여부. 네 가지를 모두 충족해야 합니다.'},
+     {t:'이후',h:'자체해결 또는 학폭위, 관계회복 프로그램',p:'피해측이 학폭위를 원하면 그대로 갑니다. 자체해결을 권하되 강요하지 않습니다.'}
+   ]},
+   {sub:'인디스쿨 실제 질문'},
+   {inds:[
+     {t:'학생 간 다툼 시 안전공제회 지원 여부',d:'2026.07.10',a:'답변 3',s:'정독',
+      q:'다툼으로 다친 경우 공제회에서 병원비가 지원되는지 묻는 질문입니다. 답변은 "접수는 하되 지급 판단은 공제회", "가해자 배상이 우선"이라는 쪽으로 모입니다.',
+      u:'https://indischool.com/knowledge-center/11807'},
+     {t:'학폭 접수 후 피해 학부모가 상대 보호자 번호를 달라고 한다',d:'2026.08.20',a:'답변 5',s:'정독',
+      q:'연락처를 그대로 줄 것인지, 상대 보호자 동의를 받아 전달할 것인지. 답변 다수는 학교(담임·학폭 담당)를 거치는 쪽이 갈등이 적다고 봅니다.',
+      u:'https://indischool.com/knowledge-center/11838'},
+     {t:'화해중재단을 학폭 접수 전에 신청할 수 있나요',d:'2026.10.23',a:'답변 1',s:'질문만 확인',
+      q:'접수 전에 화해·관계회복을 먼저 검토하는 흐름입니다. 답변 내용은 확인하지 못해 제목과 질문 요지만 실었습니다.',
+      u:'https://indischool.com/knowledge-center/11991'},
+     {t:'다른 학교 학생이 가해자인데 협조공문을 우리가 보내나요',d:'2026.10.23',a:'답변 3',s:'요지만',
+      q:'타교 사안은 학교 간 공문 체계로 처리한다는 취지의 답변이 달렸습니다. 세부 문구는 교육지원청 학폭 담당과 확인하세요.',
+      u:'https://indischool.com/knowledge-center/11989'},
+     {t:'학교 밖 학폭, 수사기관 협조공문은 어떻게',d:'2026.09.03',a:'답변 3',s:'요지만',
+      q:'질문 본문에는 학교장이 "민감 사안"이라며 피해 학부모에게서 CCTV·가해 추정 정보를 먼저 확인한 뒤 협조공문을 내라고 했다고 적혀 있습니다(질문 본문 기준, 답변은 확인하지 못함).',
+      u:'https://indischool.com/knowledge-center/11878'}
+   ]},
+   {sub:'선배 교사 노하우'},
+   {ul:[
+     '<b>분리는 사안 처리가 아니라 안전 조치입니다.</b> 학폭위 결과를 기다리며 같은 교실에 두는 것이 가장 위험하다는 데 답변이 일관됩니다. 그날 안에 수업·급식·등하교 동선을 각각 다르게 잡으세요.',
+     '<b>번호·연락처는 당사자끼리 직접 주지 않습니다.</b> 상대 보호자에게 먼저 동의를 구하는 우회 방식도 소개되지만 "갈등만 키운다"는 반대가 더 많았습니다. 확실한 경로는 담임·학폭 담당을 거치는 것입니다.',
+     '<b>기록이 곧 교사의 방어막입니다.</b> ① 사실만(해석·평가 없이) ② 시각·장소·목격자 ③ 아이가 한 말 그대로 ④ 학부모와 주고받은 문자·통화 시각.',
+     '<b>목격 학생은 단체가 아니라 개별로</b> 듣습니다. 여럿이 모인 자리에서는 눈치를 보느라 말이 달라집니다.'
+   ]},
+   {sub:'공식 기준 (현행)'},
+   {ul:[
+     '<b>신고·확인</b> — 학교폭력을 알게 된 사람은 즉시 신고합니다(법 제20조). 학교장은 인지 시 지체 없이 전담기구·교원으로 하여금 사실을 확인하게 하고, 전담기구가 자체해결 부의 여부를 심의합니다(법 제14조④).',
+     '<b>즉시분리</b> — 피해학생 반대의사 등 예외가 없으면 지체 없이 분리합니다(법 제16조①). 피해측 분리의사 확인 → 분리방법 결정 → 가해자 분리 순서로, 24시간 이내에 처리하고 최대 7일까지입니다(초일 산입, 공휴일 포함). 양측이 서로 피해를 주장하면 상호분리입니다. (2026 사안처리 가이드북 p52–53)',
+     '<b>학교장 자체해결</b> — 아래 네 요건을 모두 충족하고 피해학생·보호자가 심의위 개최를 요청하지 않을 때만 가능합니다(법 제13조의2, 가이드북 p73–74).'
+   ]},
+   {ol:[
+     '2주 이상의 치료를 요하는 진단서가 없음',
+     '재산상 피해가 없거나 즉각 복구(복구 약속 포함)',
+     '지속적이지 않음',
+     '신고·진술에 대한 보복행위가 아님'
+   ]},
+   {ul:[
+     '<b>절차</b> — 피해측 서면 확인과 전담기구의 서면 확인·심의를 거친 뒤 지체 없이 심의위에 보고합니다.',
+     '<b>치료비</b> — 원칙은 가해 보호자 부담입니다. 신속한 치료를 위해 학교장·피해 보호자가 원하면 학교안전공제회가 선지급 후 구상권을 행사합니다(법 제16조⑥).'
+   ]},
+   {tone:'warn',note:'<b>자체해결을 강요하지 마세요.</b> 가이드북도 "자체해결을 강요하지 않도록 유의"라고 적습니다. 피해측이 원하면 학폭위로 가는 것이 원칙이고, 교사가 사과를 받아 종결하는 것으로 끝나지 않습니다.'},
+   {sub:'학부모 안내 문자 — 다툼·사고 당일'},
+   {tpl:'cl-sms-fight'},
+   {ask:'학생 두 명이 다투어 한 아이가 다쳤습니다. 오늘 안에 분리·기록·보고까지 하려면 어떤 순서로 무엇을 남겨야 할까요?'}
+  ]},
+ {k:'cl-safe',n:'교실·운동장 안전사고',short:'안전사고·다침',em:'🏥',col:'#B87A2B',
+  g0:'첫 10분: 응급처치·119 → 보호자 연락 → 경위·목격자 기록',
+  sum:'응급처치와 119가 먼저, 서류는 그다음. 공제회 청구는 보호자가 직접 하고, 교사는 안내문을 전합니다.',
+  kw:'공제회 학교안전공제회 안전사고 다침 부상 응급 119 보호자 병원비 청구 진단서 운동장 체육',
+  body:[
+   {sub:'D+0 골든타임'},
+   {steps:[
+     {t:'즉시',h:'응급처치·119(필요시), 2차 위험 제거',p:'생명·신체가 우선입니다. 사고 현장(농구대·계단·미끄럼)을 바로 통제하세요.'},
+     {t:'30분',h:'보호자 연락, 사고 경위·목격자 기록',p:'기억은 하루면 흐려집니다. 시간·장소·상황·목격 학생·교사·조치를 그 자리에서 적습니다.'},
+     {t:'당일',h:'학교장 보고 → 교육지원청·도교육청 보고',p:'119 신고·긴급구호 후 관할 교육지원청과 도교육청에 동시 보고합니다(2026 충북교육안전종합계획 p14).'},
+     {t:'당일~익일',h:'공제회 사고 통지, 보호자에게 청구 안내문 전달',p:'교사가 청구서를 대신 쓰지 않습니다. 보호자가 직접 청구하는 편이 정확하고 오래 갑니다.'},
+     {t:'치료 중',h:'진단서·영수증은 보호자가 보관·청구',p:'치료가 이어지면 서류가 반복됩니다. 담임은 중간에서 지치지 말고 창구만 안내하세요.'}
+   ]},
+   {sub:'인디스쿨 실제 질문'},
+   {inds:[
+     {t:'안전공제회 등록 이후 절차는',d:'2026.01.05',a:'답변 2',s:'정독',
+      q:'학부모가 진단서·영수증을 아이 편에 보낸 상황입니다. 답변은 "보호자에게 안내문을 출력해 드리고 직접 청구하게 한다", "업무가방 > 안전부의 학교안전공제회 신고·청구 안내(보호자용)를 출력해 전달한다"로 정리됩니다.',
+      u:'https://indischool.com/knowledge-center/11383'},
+     {t:'점심시간 운동장에서 다쳐 공제회 병원비가 되나요',d:'2026.03.24',a:'답변 1',s:'요지만',
+      q:'가벼운 상처인지, 병원 진료 후 판단해야 한다는 전제의 답변입니다.',
+      u:'https://indischool.com/knowledge-center/11609'},
+     {t:'학생 간 다툼 시 공제회 지원 여부',d:'2026.07.10',a:'답변 3',s:'정독',
+      q:'다툼이 섞이면 지급 제한 사유(가해자 배상)와 겹칩니다. 접수와 판단을 나눠 설명하라는 답변입니다.',
+      u:'https://indischool.com/knowledge-center/11807'}
+   ]},
+   {sub:'선배 교사 노하우'},
+   {ul:[
+     '<b>교사가 청구 서류를 대신 처리하지 않습니다.</b> 공제회 등록 때 보호자 연락처가 함께 기록되므로 보호자가 직접 청구하는 편이 낫습니다. 실제 지급액이 청구액보다 적을 수 있고, 치료가 길어지면 서류가 반복돼 담임이 중간에서 소모됩니다.',
+     '<b>보호자에게는 안내문을 출력해 보냅니다.</b> 인디스쿨 업무가방 > 안전부의 「학교안전공제회 신고 및 청구 안내(학교용·보호자용)」을 그대로 전달하는 방식이 답변으로 제시됩니다.',
+     '<b>당일 순서는 상태 확인 → 보건실·병원 → 보호자 연락 → 경위 메모</b>입니다. 공제회 서류는 그다음입니다.',
+     '<b>사고 전 점검이 사후 대응보다 쌉니다.</b> 충북 학교안전사고의 43.2%가 체육활동 중이었습니다(충북교육안전종합계획 p52). 농구대 고정, 골대 간격, 매트 상태를 학기 초에 확인하세요.'
+   ]},
+   {sub:'공제급여 지급 제한 사유 (현행)'},
+   {ul:[
+     '자해·자살',
+     '의료기관의 치료지시를 거부·방해한 경우',
+     '다른 법령에 따라 보상·배상을 받은 경우',
+     '가해자로부터 배상을 받은 경우',
+     '교육활동이 아닌 경우',
+     '학교안전사고가 원인이 되지 않은 질병'
+   ]},
+   {p:'치료기간은 사고일로부터 3년, 본인부담 급여항목 중심이며 일부 비급여는 심사합니다(2026 현장체험학습 운영 매뉴얼 p48·p58, 충북학교안전공제회 안내).'},
+   {ul:[
+     '<b>신고·청구 창구</b> — 학교안전사고보상지원시스템 schoolsafe.or.kr, 충북 공제회 043-252-7109'
+   ]},
+   {tone:'warn',note:'<b>"다툼이면 공제 불가"로 단정하지 마세요.</b> 접수는 하고 판단은 공제회에 맡깁니다. 다만 보호자에게 "가해자 배상이 우선"이라는 제한 사유를 미리 설명해야 분쟁이 줄어듭니다.'},
+   {sub:'학부모 안내 문자 — 안전사고'},
+   {tpl:'cl-sms-safe'},
+   {ask:'점심시간에 운동장에서 아이가 넘어져 다쳤습니다. 보호자에게 오늘 안에 무엇을 어떻게 알리고, 학교안전공제회 청구는 어떻게 안내하면 좋을까요?'}
+  ]},
+ {k:'cl-lost',n:'물건 분실·도난·기물 파손',short:'분실·도난',em:'🎒',col:'#6E63B8',
+  g0:'첫 10분: 물품·시간·장소 확인, 반 전체 추궁 금지',
+  sum:'반 전체 가방 조사는 하지 않습니다. CCTV는 열람위원회 심의, 변상은 관리자·행정실과 협의합니다.',
+  kw:'분실 도난 기물파손 변상 CCTV 영상 열람위원회 개인정보 비식별 태블릿 아이패드 소지품조사',
+  body:[
+   {sub:'D+0 골든타임'},
+   {steps:[
+     {t:'즉시',h:'물품·시간·장소 확인, 현장 보존',p:'마지막으로 본 시각과 자리, 함께 있던 사람을 먼저 확인합니다.'},
+     {t:'당일',h:'개별 면담 — 반 전체 추궁·가방 조사 금지',p:'반 전체가 서로를 의심하는 분위기가 2차 문제를 만듭니다.'},
+     {t:'당일',h:'학칙의 물품조사 근거 확인 → 학교장 보고 → 보호자 통보',p:'소지품 조사·물품 분리보관은 학칙 근거 + 학교장 보고 + 보호자 통보가 조건입니다(생활지도 고시 지침 p4).'},
+     {t:'필요시',h:'CCTV는 영상정보 열람위원회 심의 후',p:'교사가 직접 열람·제공하지 않습니다. 존재 확인과 열람 가능 여부부터 심의입니다.'},
+     {t:'반출 시',h:'비식별 처리, 업체·비용은 요청자 부담, 학교 경유 전달',p:'업체가 학부모에게 직접 주지 않고 학교가 받아 학부모가 학교에서 수령하는 방식이 관행입니다.'},
+     {t:'정산',h:'변상은 관리자·행정실 협의, 관리대장 확인',p:'교사 개인에게 회계 책임을 전가할 수 없습니다. 다만 대장·대여기록·재물조사 증빙이 없으면 교사가 곤란해집니다.'}
+   ]},
+   {sub:'인디스쿨 실제 질문'},
+   {inds:[
+     {t:'CCTV 영상 제공 절차가 궁금합니다',d:'2026.10.07',a:'답변 2',s:'정독',
+      q:'영상정보 열람위원회 심의 → 비식별 처리 → 요청 학부모 부담 → 학교 경유 전달. 최종 확인은 교육지원청 학폭 담당 장학사·상주 변호사에게 하라는 답변입니다.',
+      u:'https://indischool.com/knowledge-center/11942'},
+     {t:'아이패드 1대 분실 변상 위기',d:'2026.11.17',a:'조회 625',s:'요지만',
+      q:'공용기기 100여 대를 관리하는 센터에서 재물조사 중 1대가 확인되지 않은 사안입니다. 외부인 출입이 잦은 공간이었습니다.',
+      u:'https://indischool.com/search?query=분실&order_by=latest&period=1y'},
+     {t:'교사니까, 교사에게만 500만원 변상명령',d:'2026.10.27',a:'댓글 48',s:'요지만',
+      q:'학교 노트북 도난 후 교사 개인에게만 변상을 요구한 게시판 사안입니다. 회계 책임을 개인에게 전가하지 말 것이라는 반응이 이어졌습니다.',
+      u:'https://indischool.com/search?query=변상&order_by=latest&period=1y'},
+     {t:'교실 내 도난사고 관련 알림장',d:'2026.09.14',a:'자료',s:'요지만',
+      q:'도난을 확인한 뒤에도 범인 지목·집단 훈계 대신 예방 교육용 알림장으로 처리한 자료입니다.',
+      u:'https://indischool.com/search?query=도난&order_by=latest&period=1y'},
+     {t:'교내 CCTV 열람 절차',d:'2026.03.20',a:'답변 1',s:'요지만',
+      q:'열람 절차 문의입니다. 학교별 운영이 달라 규정 확인이 먼저입니다.',
+      u:'https://indischool.com/knowledge-center/11594'}
+   ]},
+   {sub:'선배 교사 노하우'},
+   {ul:[
+     '<b>CCTV는 교사가 보는 것이 아니라 위원회가 판단하는 것입니다.</b> 학교 영상정보 열람위원회에서 존재 확인과 열람 가능 여부를 먼저 심의합니다.',
+     '<b>영상을 밖으로 낼 때는 비식별 처리가 필요합니다.</b> 비식별 업체 선정과 비용은 요청한 학부모 쪽 부담이 관행이고, 업체가 학부모에게 직접 주지 않고 학교가 먼저 받아 학부모가 학교에서 수령합니다.',
+     '<b>최종 확인은 교육지원청 학폭 담당 장학사·상주 변호사</b>에게 하세요. 지역마다 운영이 다릅니다.',
+     '<b>평소 기록이 답입니다.</b> 기기 관리대장·대여기록·재물조사 증빙이 없으면 교사가 곤란해집니다.'
+   ]},
+   {sub:'공식 기준 (현행)'},
+   {ul:[
+     '생활지도 고시상 소지품 조사·물품 분리보관은 허용되지만 <b>학칙 근거 + 학교장 보고 + 보호자 통보</b>가 조건입니다(2026 정당한 생활지도·아동학대·교권 분쟁 대응 지침 p4).',
+     '학칙 근거 없이 반 전체 가방을 뒤지는 집단 조사는 인권 침해 소지가 큽니다. 실무 권장은 <b>개별 면담 + 물품 확인 동의 + 관리자 입회</b>입니다.',
+     'CCTV는 「개인정보 보호법」의 영상정보처리기기 운영·관리 규정을 따르며, 열람·제공은 목적 최소화·비식별 원칙입니다.'
+   ]},
+   {tone:'warn',note:'<b>"CCTV 한 번 보면 범인 나온다"가 가장 큰 분쟁 원인입니다.</b> 학부모에게 열람까지 걸리는 절차와 시간을 먼저 설명하세요. 도난을 확인한 뒤에도 아이들 앞에서 범인을 지목하거나 집단 훈계를 하지 않습니다.'},
+   {sub:'학부모 안내 문자 — 분실·도난'},
+   {tpl:'cl-sms-lost'},
+   {ask:'교실에서 아이 물건이 없어졌습니다. 반 전체 조사 없이 확인하고, CCTV 열람과 변상까지 가려면 어떻게 해야 할까요?'}
+  ]},
+ {k:'cl-behavior',n:'수업 방해·정서행동 위기·등교거부',short:'수업방해·등교거부',em:'📢',col:'#3A7FB5',
+  g0:'첫 10분: 5단계 생활지도 → 분리지도+과제 → 생활부장 공유',
+  sum:'분리지도는 허용, 방치는 학대입니다. 회피 경로를 만들지 말고 위클래스·보호자와 함께 봅니다.',
+  kw:'수업방해 등교거부 분리불안 정서행동 위클래스 상담 조퇴 생활지도 5단계 위기관리위원회',
+  body:[
+   {sub:'D+0 골든타임'},
+   {steps:[
+     {t:'수업 중',h:'5단계: 정보 제공 → 주의 → 훈육(제지·물품 분리) → 훈계 → 보상',p:'순서를 지키면 정당한 생활지도로 남습니다. 체벌은 어떤 경우에도 안 됩니다.'},
+     {t:'지속 시',h:'분리지도(교실 뒤·상담실) + 학습자료·과제 제공',p:'방치하면 아동학대, 과제를 주면 정당한 지도입니다.'},
+     {t:'당일',h:'지도 경위 기록, 생활부장에게 공유',p:'혼자 감당하지 않습니다. 기록은 교사를 지킵니다.'},
+     {t:'주간',h:'위클래스 상담 연계, 보호자 협조 요청',p:'점심 이후 안정되는 패턴은 가정·개인 요인이 큰 경우가 많습니다.'},
+     {t:'심각·반복',h:'위기관리위원회, 전문기관·병원 진료 권유',p:'학교 밖 자원이 필요합니다.'},
+     {t:'귀가 시',h:'보호자 연락 + 학생 의사 확인 후 조퇴 처리',p:'교사 임의 판단으로 귀가시키지 않습니다.'}
+   ]},
+   {sub:'인디스쿨 실제 질문'},
+   {inds:[
+     {t:'등교거부하는 3학년 남학생',d:'2026.10.29',a:'답변 3 · 조회 517',s:'정독',
+      q:'매일 아침 울며 등교를 거부하고 오전 수업을 싫어하지만 점심 이후 안정되는 사례입니다. 답변은 "회피 경로를 만들어 주지 말 것", "위클래스·전문기관 연계", "부모의 불안이 아이에게 전이된 사례"를 짚습니다.',
+      u:'https://indischool.com/knowledge-center/12003'}
+   ]},
+   {sub:'선배 교사 노하우'},
+   {ul:[
+     '<b>회피 경로를 만들어 주지 않습니다.</b> 보건실·위클래스에 "힘들면 가서 쉬어"를 반복하면 회피가 고착됩니다. 방해 정도가 크지 않으면 큰 반응 없이 아침 인사와 짧은 대화로 넘깁니다.',
+     '<b>점심 이후 안정되는 패턴은 가정·개인 요인일 가능성이 큽니다.</b> 위클래스 상담교사 연계, 필요하면 전문기관·병원 진료를 권합니다. 부모의 불안이 아이에게 전이된 사례가 답변에 여럿 있습니다.',
+     '<b>수업 방해가 심하면 혼자 감당하지 않습니다.</b> 생활부장과 위기관리위원회를 열고, 가정에 전문기관 상담을 요구하는 절차를 밟습니다.',
+     '<b>조퇴는 아이 의사 확인 후</b> 처리합니다. "조퇴하겠냐"고 물어 확인하고, 보호자 연락과 기록을 남깁니다.'
+   ]},
+   {sub:'공식 기준 — 생활지도 5단계 (고시 제2026-3호 지침 p4)'},
+   {p:'① 정보 제공·권고 → ② 주의(위험·위반 경고, 기기 사용 제한) → ③ 훈육(지시, 말로 제지, 소지품 조사, 물품 분리보관) → ④ 훈계(사유·개선방안 제시 + 성찰 글쓰기·원상복구) → ⑤ 보상(칭찬·상). 도구·신체로 고통을 주는 체벌은 어떤 경우에도 금지입니다(초·중등교육법 시행령 제40조의3①).'},
+   {g2:[
+     {h:'정당한 지도',tone:'yes',ul:[
+       '교실 뒤·상담실 분리 + 과제 부여',
+       '급박한 상황에서 팔을 잡아 싸움을 말리는 정도의 유형력',
+       '대전지법 2021고정992 — 2주 치료 찰과상에도 학대 불인정'
+     ]},
+     {h:'아동학대가 되는 지도',tone:'no',ul:[
+       '강당 기구실에 가두는 감금',
+       '식당에 40분 방치',
+       '머리채를 잡아끄는 행위'
+     ]}
+   ]},
+   {tone:'warn',note:'<b>"교실 밖으로 내보내면 안 된다"는 오해입니다.</b> 분리지도는 허용되지만 학습자료·과제 제공과 안전 확인이 따라야 합니다. 내보내고 방치하면 그게 문제가 됩니다.'},
+   {ask:'수업을 방해하는 학생이 있습니다. 생활지도 5단계와 분리지도를 실제 수업에서 어떻게 적용하고, 어디까지가 정당한 지도일까요?'}
+  ]},
+ {k:'cl-parent',n:'학부모 항의·민원 전화·면담',short:'학부모 민원',em:'☎️',col:'#2F8A76',
+  g0:'첫 10분: 감정 대응 금지 → 요구사항 메모 → 공식 창구·관리자',
+  sum:'창구를 좁히고 기록을 남깁니다. 면담은 관리자 배석, 반복·폭언은 특이민원 절차로.',
+  kw:'민원 항의 전화 폭언 협박 면담 녹음 개인연락처 특이민원 교권보호위원회 탄원서',
+  body:[
+   {sub:'D+0 골든타임'},
+   {steps:[
+     {t:'수신',h:'감정 대응 금지, 요구사항만 확인·메모',p:'맞받아치지 않고 "확인했습니다, 요구사항은 ○○로 이해했습니다"로 정리합니다.'},
+     {t:'즉시',h:'공식 창구로 전환',p:'대표번호·학교 문자·업무시간. 개인 휴대폰과 교실 내선은 수업 중이고 비밀유지도 안 됩니다.'},
+     {t:'당일',h:'관리자 보고, 면담은 관리자 배석',p:'단독 응대하지 않습니다. 사안이 크면 교육지원청 학폭 담당·상주 변호사 상담을 먼저 받습니다.'},
+     {t:'지속·폭언',h:'특이민원 절차: 면담 중단·퇴거·경찰 신고',p:'고성·난동 시 민원 제한·퇴거명령, 불응 시 경찰 신고, 범죄는 고소·고발입니다.'},
+     {t:'교권 침해',h:'교육활동 침해 신고 → 지역교권보호위원회',p:'목적이 정당하지 않은 반복 민원은 교권 침해 행위입니다.'}
+   ]},
+   {sub:'인디스쿨 실제 질문'},
+   {inds:[
+     {t:'학폭 접수 후 피해 학부모가 상대 번호를 요구, 소통은 어떻게',d:'2026.08.20',a:'답변 5',s:'정독',
+      q:'창구 단일화, 학교 경유, 통화·문자 기록을 권하는 답변이 다수입니다.',
+      u:'https://indischool.com/knowledge-center/11838'},
+     {t:'교권보호위원회 탄원서에는 어떤 내용을',d:'2026.07.06',a:'답변 1 · 댓글 2',s:'정독',
+      q:'동료 교사가 아동학대 신고를 당한 상황에서 탄원서 구성(전문성·협력 관계·재발 방지 계획·장래성)을 정리한 글입니다. 실무에서는 사실확인서·경위서가 더 효과적이라는 반론도 함께 있습니다.',
+      u:'https://indischool.com/knowledge-center/11797'}
+   ]},
+   {sub:'선배 교사 노하우'},
+   {ul:[
+     '<b>창구를 좁힙니다.</b> 하이톡·하이콜 사용을 최소화하고 학교 대표번호·학교 문자·업무시간으로 모읍니다. 교실 내선은 수업 중이고 비밀유지도 안 되므로 지양합니다.',
+     '<b>녹음과 기록을 남깁니다.</b> 교실 전화 녹음 사용 사례가 다수입니다. 통화 뒤 일시·상대·요지·요구사항을 메모합니다.',
+     '<b>혼자 상대하지 않습니다.</b> 관리자에게 사전 보고하고, 면담은 관리자 배석으로 합니다.',
+     '<b>교권 사안에서는 탄원서보다 사실확인서·경위서</b>가 실효적이라는 반론이 있습니다. 교보위 결정은 "지속적 교육활동 침해"가 관건이라 아동학대 신고와는 별개 트랙입니다.'
+   ]},
+   {sub:'공식 기준 (2026 충북 학교민원처리 매뉴얼)'},
+   {ul:[
+     '<b>개인 연락처 비공개가 원칙</b>입니다. 학교가 정한 창구 외 방법의 민원은 거부·종결할 수 있고, 교사는 보호자의 개인전화 연락에 응답을 거부할 수 있습니다(p10).',
+     '민원은 <b>업무시간 내</b> 처리하고, 교육활동 중 요청은 교육활동이 끝난 뒤 처리합니다(긴급은 관리자 우선)(p13·p16).',
+     '<b>특이민원</b>(폭언·폭행, 정당한 사유 없는 반복민원)은 일반민원과 분리 대응합니다. 고성·난동 시 민원 제한·퇴거명령, 불응 시 경찰 신고, 범죄는 고소·고발합니다(p33·p39).',
+     '<b>교원지위법 제19조</b> — 목적이 정당하지 않은 민원의 반복적 제기는 교육활동 침해행위로, 지역교권보호위원회 심의 대상입니다.',
+     '민원 담당자 보호 조치로 영상정보처리기기·호출장치·녹음전화, 필요시 담당자 분리·업무 일시 중단이 있습니다(민원처리법 시행령 제4조).'
+   ]},
+   {tone:'warn',note:'<b>"일단 다 들어줘야 한다"는 아닙니다.</b> 거부·종결·퇴거가 제도 안에 있습니다. 다만 거부는 감정이 아니라 절차로 말하세요 — "학교 민원 창구로 접수해 주시면 담당자가 확인 후 연락드립니다."'},
+   {sub:'학부모 안내 문자 — 민원·항의 1차 응대'},
+   {tpl:'cl-sms-parent'},
+   {ask:'학부모님이 수업 중 개인 휴대폰으로 항의 전화를 하고 폭언이 이어집니다. 어디까지 받고 어떻게 기록·보고해야 할까요?'}
+  ]},
+ {k:'cl-abuse',n:'아동학대 의심 징후·자해·위기 신호',short:'아동학대·자해',em:'🆘',col:'#A8446E',
+  g0:'첫 10분: 아이 안전 확보 → 즉시 신고 → 학교장·교육청 보고',
+  sum:'확신이 없어도 신고합니다. 판단은 기관이 하고, 교사는 D+0·3·5·7 기록을 준비합니다.',
+  kw:'아동학대 학대 의심 자해 자살 위기 신고의무자 112 아동보호전문기관 방임 교육활동확인서 의견서',
+  body:[
+   {sub:'D+0 — D+7 절차'},
+   {steps:[
+     {t:'발견 즉시',h:'아이 안전 확보, 사실만 메모, 사진·기록 보존',p:'판단은 기관이 합니다. 교사는 본 것과 들은 것을 그대로 남깁니다.'},
+     {t:'즉시',h:'신고(112·아동보호전문기관), 학교장·교육청 보고',p:'교원은 아동학대 신고의무자입니다. 의심 단계에서 신고합니다.'},
+     {t:'D+0',h:'수업자료·좌석표·상담기록·학부모 문자 보존',p:'교육활동 확인서·의견서의 근거가 됩니다.'},
+     {t:'D+3',h:'교육지원청 사안 확인, 경위서·자료 목록 제출',p:'공유받은 날부터 3일 안에 사안 확인이 이뤄집니다.'},
+     {t:'D+5',h:'교육활동 확인서 상신',p:'정당한 생활지도였음을 조목별로 적습니다.'},
+     {t:'D+7',h:'교육감 의견서 제출 (1회 연장 가능)',p:'교원지위법 제17조①·시행령 제11조.'},
+     {t:'자해',h:'위클래스·보호자·전문기관 연계, 공제회 의존 금지',p:'자해는 공제급여 지급 제한 사유입니다. 자살예방 상담 109, 정신건강 1577-0199.'}
+   ]},
+   {sub:'인디스쿨 실제 질문'},
+   {inds:[
+     {t:'동료 교사가 아동학대 신고를 당했다 — 교보위 탄원서',d:'2026.07.06',a:'답변 1 · 댓글 2',s:'정독',
+      q:'탄원서에 무엇을 담아야 하는지 묻는 글입니다. 아래 노하우의 네 가지 구성이 답변·댓글로 공유됐습니다.',
+      u:'https://indischool.com/knowledge-center/11797'},
+     {t:'가정사정을 이유로 결석이 반복되는 아이',d:'2026.10.13',a:'답변 6',s:'요지만',
+      q:'방임 의심 판단을 묻는 글입니다. 결석 사유·위생·식사·방과 후 방치 여부를 기록해 두고, 의심되면 학교장과 상의해 신고합니다.',
+      u:'https://indischool.com/search?query=아동학대&order_by=latest&period=1y'}
+   ]},
+   {sub:'선배 교사 노하우'},
+   {ul:[
+     '<b>탄원서 구성</b>(변호사 교권 연수 필기 공유) — ① 교사로서의 전문성·교육적 가치(고의성 없음을 반증) ② 동료와의 협력적 관계 ③ 재발 방지 구체 계획("훌륭한 사람"에서 멈추지 말고 "앞으로 ○○를 지원하겠다") ④ 학교 공동체에서의 장래성.',
+     '<b>반론</b> — 교보위 결정의 관건은 지속적 교육활동 침해이고 아동학대 신고와는 별개입니다. 실무에서는 교사들 사실확인서·학교장 진술서가 더 효과적이라는 의견이 있습니다.'
+   ]},
+   {sub:'공식 기준 (현행)'},
+   {ul:[
+     '교원은 <b>아동학대 신고의무자</b>입니다. 아동학대(의심) 사안이 생기면 즉시 신고하고, 신고 내용은 비밀엄수, 학교장·교육(지원)청 보고, 아동학대전담공무원·경찰 조사 협조를 합니다(아동학대 예방 및 대처요령 교육부문 가이드북 p7–p9).',
+     '<b>D+0·3·5·7</b> — 신고 인지 시 사실만 메모·자료 보존 → 교육지원청 3일 내 사안 확인 → 5일 내 교육활동 확인서 상신 → 7일 내 교육감 의견서 제출(「교원지위법」 제17조①, 시행령 제11조).',
+     '<b>준비 기록 5종</b> — 수업자료(지도안·활동지), 좌석표, 시간표, 상담·생활지도 기록, 학부모와 주고받은 문자(생활지도 고시 지침 p15).',
+     '<b>자해·자살</b> — 공제급여 지급 제한 사유입니다. 치료비를 공제회로 해결하려 하지 말고 위클래스·보호자·전문기관 연계와 안전 확인이 먼저입니다.'
+   ]},
+   {tone:'warn',note:'<b>"확신이 없으면 지켜본다"가 가장 위험합니다.</b> 의심 단계에서 신고하는 것이 원칙이고 판단은 기관이 합니다. 신고 사실을 학부모에게 교사가 먼저 알리지 마세요 — 증거 인멸과 아동 위험 때문에 학교장·교육청과 상의해 절차대로 알립니다.'},
+   {sub:'학부모 안내 문자 — 신고 관련 (절차 확인 후)'},
+   {tpl:'cl-sms-abuse'},
+   {ask:'아이 몸에 멍이 반복해서 보이고 결석도 잦습니다. 아동학대를 의심할 때 오늘 무엇을 확인하고 어디에 신고해야 하며, 교사는 어떤 기록을 남겨야 할까요?'}
+  ]},
+ {k:'cl-myth',n:'잘못된 통념 vs 현행 기준 10선',short:'통념 10선',em:'⚖️',col:'#8A6B3A',
+  g0:'현장에서 도는 말 10개를 법령·지침과 하나씩 맞춰 봅니다',
+  sum:'회의·연수에서 그대로 인용할 수 있게 근거 조항을 붙였습니다. 개정되면 달라질 수 있어 처리 전 최신 공문 확인이 필요합니다.',
+  kw:'통념 오해 잘못된 상식 오해 체벌 학폭위 공제회 변상',
+  body:[
+   {p:'현장에서 자주 도는 말 10개를 현행 법령·지침과 하나씩 맞춰 봤습니다. 각 상황 카드에도 그 상황에 해당하는 통념이 함께 들어 있어요.'},
+   {mythAll:1},
+   {note:'출처: 학교폭력예방법, 2026 학교폭력 사안처리 가이드북, 교원의 학생생활지도 고시 지침, 2026 충북 학교민원처리 매뉴얼, 2026 현장체험학습 운영 매뉴얼, 아동학대 예방 및 대처요령. 법령·지침은 개정되므로 처리 전 최신 공문과 학교 규정을 확인하세요.'}
+  ]},
+ {k:'cl-kit',n:'사안 기록 카드·체크리스트',short:'기록·체크리스트',em:'📋',col:'#0F5E58',
+  g0:'육하원칙 기록 카드 + 당일 10분·3일·7일 체크(저장됨)',
+  sum:'해석을 빼고 사실만 적는 기록 카드와, 당일 10분·3일·7일에 확인할 것을 모았습니다. 체크는 이 브라우저에 저장됩니다.',
+  kw:'기록 육하원칙 사안카드 체크리스트 템플릿 문자 자기보호',
+  body:[
+   {sub:'사안 기록 카드 (육하원칙 · 붙여넣기용)'},
+   {p:'해석과 평가를 빼고 사실만 적습니다. 사안조사에서 살아남는 것은 "계속 괴롭혔다"가 아니라 "3회에 걸쳐 발로 걷어찼다"입니다.'},
+   {tpl:'cl-record'},
+   {sub:'사건 당일 10분 체크'},
+   {ck:{k:'cl0',n:'당일 10분 체크',items:[
+     {t:'다친 아이 상태 확인 / 보건실·119',h:'상태·시간·조치를 그 자리에서 메모'},
+     {t:'관련 학생 물리적 분리, 동선 분리'},
+     {t:'목격 학생 2명 이상 개별 진술',h:'단체 진술은 눈치를 봅니다'},
+     {t:'시각·장소·한 말·행동 기록',h:'해석·평가 없이'},
+     {t:'학교장(또는 학폭 담당) 보고',h:'구두라도 즉시'},
+     {t:'교육지원청 사안 보고',h:'인지 후 48시간 이내 — 학폭 담당과 함께'},
+     {t:'보호자 1차 연락',h:'사실과 현재 조치만'},
+     {t:'사안 기록 카드 작성 시작'}
+   ]}},
+   {sub:'3일 안에'},
+   {ck:{k:'cl3',n:'3일 안에',items:[
+     {t:'피해측 분리의사 확인서'},
+     {t:'분리 시행(필요시) 및 양측 통보'},
+     {t:'전담기구 심의 일정 확정'},
+     {t:'자체해결 4요건 체크'},
+     {t:'(안전사고) 공제회 사고 통지·보호자 안내문'},
+     {t:'(아동학대) 신고 접수번호·담당자 확보'}
+   ]}},
+   {sub:'일주일 안에'},
+   {ck:{k:'cl7',n:'일주일 안에',items:[
+     {t:'학부모 면담은 관리자 배석으로 1회'},
+     {t:'지도·상담 기록 시간순 정리'},
+     {t:'위클래스·상담 연계 신청'},
+     {t:'교사 본인 상태 점검',h:'수면·식사·동료와 대화'}
+   ]}},
+   {sub:'교사 자기보호 5종'},
+   {ol:[
+     '<b>혼자 응대하지 않는다</b> — 관리자 배석, 동료 공유.',
+     '<b>모든 접점을 기록한다</b> — 통화 일시·요지, 문자 원본, 지도 순간.',
+     '<b>창구를 좁힌다</b> — 개인 번호 비공개, 학교 대표번호.',
+     '<b>공식 절차를 먼저 밟는다</b> — 신고·분리·공제·교권 모두 "늦게"가 문제.',
+     '<b>지원 창구를 미리 알아 둔다</b> — 교육지원청 학폭 담당·상주 변호사, 교원치유지원센터, 교원노조 법률지원, 109·1393.'
+   ]},
+   {tone:'ok',note:'체크는 이 브라우저에만 저장됩니다. 사안이 끝나면 체크 초기화로 비우면 됩니다.'},
+   {ask:'오늘 학급에서 사안이 생겼습니다. 기록 카드에 무엇을 어떤 순서로 적고, 3일·7일 안에 무엇을 챙겨야 할까요?'}
+  ]}
+];
+/* 각 상황 카드에 그 상황의 통념 2건 안내를 자동으로 붙입니다 */
+const CLASS_MYTH_AT={};
+CLASS_MYTH.forEach(m=>{(CLASS_MYTH_AT[m.k]=CLASS_MYTH_AT[m.k]||[]).push(m)});
+CLASS_SEC.forEach(s=>{
+  const ms=CLASS_MYTH_AT[s.k];if(!ms)return;
+  const i=s.body.findIndex(b=>b.ask);
+  s.body.splice(i<0?s.body.length:i,0,{sub:'흔한 오해 바로잡기'},{myth:ms});
+});
+function rkClassGlanceHTML(){
+  return '<div class="cl-glance">'+CLASS_SEC.slice(0,6).map(s=>
+    '<button type="button" class="cl-g" style="--g:'+s.col+'" data-rkjump="'+s.k+'">'
+     +'<span class="em" aria-hidden="true">'+s.em+'</span>'
+     +'<span class="cx"><b>'+esc(s.short)+'</b><small>'+esc(s.g0)+'</small></span>'
+     +'<span class="go" aria-hidden="true">→</span></button>').join('')+'</div>';
+}
+function rkClassHTML(){
+  return '<div class="rk-note ok cl-gold"><b>D+0 골든타임 공통 골격</b> — ① 아이 먼저(안전·분리) → ② 사실만 기록 → ③ 학교장 보고 → ④ 보호자 통보 → ⑤ 공식 절차(접수·공제·신고). 가장 흔한 실수는 ①·②를 건너뛰고 ⑤부터 하는 것입니다. 인디스쿨 선배 교사 답변이 한목소리로 말하는 순서예요.</div>'
+   +rkClassGlanceHTML()
+   +'<div class="rk-tools"><button type="button" class="btn sm" data-rkjump="cl-myth">⚖️ 잘못된 통념 10선</button><button type="button" class="btn sm" data-rkjump="cl-kit">📋 기록 카드·체크리스트</button></div>'
+   +CLASS_SEC.map((s,i)=>rkSec(s,i,i<2)).join('')
+   +'<p class="rk-p" style="color:#7A7466;font-size:12.4px;margin-top:18px">※ 인디스쿨 지식창고·게시판 19건(2025.12~2026.12)을 확인했고, 이 중 6건은 본문과 답변을 모두 읽었습니다. 카드마다 <b>정독</b>·<b>요지만</b>·<b>질문만 확인</b>을 구분해 표시했어요. 링크는 인디스쿨 로그인 후에 열립니다. 공식 기준은 법령 원문과 2026년 교육부·충북교육청 지침·가이드북 페이지를 붙였고, 개별 사안의 판단은 교육지원청 담당 부서·법률지원단과 상의하세요.</p>';
+}
+
 const RK_TABS=[
+  {k:'class',n:'학급 문제 대처',e:'🏫'},
   {k:'abuse',n:'아동학대·분쟁 대응',e:'🛡️'},
   {k:'audit',n:'감사 대비 주의사항',e:'🔍'},
   {k:'tips',n:'업무 팁·주의사항',e:'💡'}
@@ -2956,8 +3412,17 @@ function rkBlock(b){
   if(b.g2)return '<div class="rk-grid2">'+b.g2.map(x=>'<div class="rk-box '+(x.tone||'')+'"><h4>'+x.h+'</h4><ul>'+x.ul.map(y=>'<li>'+y+'</li>').join('')+'</ul></div>').join('')+'</div>';
   if(b.cases)return '<div class="rk-cases">'+b.cases.map(c=>'<div class="rk-case"><div class="ch"><span class="cn">'+c.n+'</span><span class="cb '+(c.bad?'bad':'')+'">'+c.r+'</span></div>'
     +'<p class="cl"><b>사실</b> '+c.f+'</p><p class="cl"><b>판단</b> '+c.j+'</p>'+(c.m?'<p class="cm">→ '+c.m+'</p>':'')+'</div>').join('')+'</div>';
+  if(b.inds)return '<div class="cl-inds">'+b.inds.map(q=>'<div class="cl-i"><div class="ih"><b>'+esc(q.t)+'</b>'
+    +(q.d?'<span class="tag">'+esc(q.d)+'</span>':'')+(q.a?'<span class="tag">'+esc(q.a)+'</span>':'')
+    +(q.s?'<span class="tag '+(q.s==='정독'?'full':q.s==='요지만'?'':'only')+'">'+esc(q.s)+'</span>':'')
+    +'</div>'+(q.q?'<p>'+q.q+'</p>':'')
+    +(q.u?'<a class="lnk" href="'+esc(q.u)+'" target="_blank" rel="noopener">인디스쿨에서 보기 · 로그인 필요</a>':'')
+    +'</div>').join('')+'</div>';
+  if(b.myth||b.mythAll){const ms=b.mythAll?(typeof CLASS_MYTH!=='undefined'?CLASS_MYTH:[]):b.myth;
+    return '<div class="cl-myth">'+ms.map(m=>'<div class="cl-m"><div class="x"><i aria-hidden="true">✕</i><span>'+m.m+'</span></div>'
+    +'<div class="o"><i aria-hidden="true">✓</i><span>'+m.c+'</span></div><div class="src">'+m.r+'</div></div>').join('')+'</div>';}
   if(b.steps)return '<ol class="rk-steps '+(b.alt?'alt':'')+'">'+b.steps.map(s=>'<li data-t="'+s.t+'"><b>'+s.h+'</b><span class="p">'+s.p+'</span></li>').join('')+'</ol>';
-  if(b.tpl){const T=(typeof WK_TPL!=='undefined')?WK_TPL[b.tpl]:null;if(T)return '<div class="wk-tpl"><div class="wk-tpl-h"><b>'+esc(T.n)+'</b><small>'+esc(T.d)+'</small><button type="button" class="btn sm" data-tplcopy="'+esc(b.tpl)+'">'+IC('copy')+'복사</button></div><pre class="wk-pre">'+esc(T.body)+'</pre></div>';return '';}
+  if(b.tpl){const T=(typeof WK_TPL!=='undefined'&&WK_TPL[b.tpl])||(typeof CLASS_TPL!=='undefined'&&CLASS_TPL[b.tpl])||null;if(T)return '<div class="wk-tpl"><div class="wk-tpl-h"><b>'+esc(T.n)+'</b><small>'+esc(T.d)+'</small><button type="button" class="btn sm" data-tplcopy="'+esc(b.tpl)+'">'+IC('copy')+'복사</button></div><pre class="wk-pre">'+esc(T.body)+'</pre></div>';return '';}
   if(b.ck){const ck=b.ck;let n=0;ck.items.forEach((_,i)=>{if(WK.done[ck.k+'-'+i])n++});
     return '<div class="wk-ckl" data-wkckg="'+esc(ck.k)+'"><div class="wk-ckl-h"><b>'+esc(ck.n)+'</b><span class="wk-ckl-p"><b>'+n+'</b>/'+ck.items.length+'</span><button type="button" class="btn sm ghost" data-wkreset="1">체크 초기화</button></div><ul class="rk-ckl">'
      +ck.items.map((it,i)=>'<li class="'+(WK.done[ck.k+'-'+i]?'done':'')+'"><input type="checkbox" id="wkck-'+esc(ck.k+'-'+i)+'" data-wkck="'+esc(ck.k+'-'+i)+'"'+(WK.done[ck.k+'-'+i]?' checked':'')+' aria-label="'+esc(it.t)+'"><label for="wkck-'+esc(ck.k+'-'+i)+'">'+esc(it.t)+(it.h?'<span class="h">'+esc(it.h)+'</span>':'')+'</label></li>').join('')
@@ -5027,9 +5492,9 @@ function rkTipsHTML(){
 function renderRisk(keepScroll){
   $$('#rkSeg [data-rktab]').forEach(b=>{const on=b.dataset.rktab===RK.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
   const body=$('#rkBody');if(!body)return;
-  body.innerHTML=RK.tab==='audit'?rkAuditHTML():RK.tab==='tips'?rkTipsHTML():rkAbuseHTML();
+  body.innerHTML=RK.tab==='audit'?rkAuditHTML():RK.tab==='tips'?rkTipsHTML():RK.tab==='class'?rkClassHTML():rkAbuseHTML();
   const h=$('#rkHint');
-  if(h)h.textContent=RK.tab==='audit'?'체크는 이 브라우저에 저장돼요':RK.tab==='tips'?'실무 순서·팁 모음':'판례·절차·대응 문구·지원 창구';
+  if(h)h.textContent=RK.tab==='audit'?'체크는 이 브라우저에 저장돼요':RK.tab==='tips'?'실무 순서·팁 모음':RK.tab==='class'?'상황별 D+0 순서·문자 템플릿·체크리스트':'판례·절차·대응 문구·지원 창구';
   if(!keepScroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function rkJump(k){
@@ -5037,9 +5502,10 @@ function rkJump(k){
   let el=find();
   if(!el){
     const inAbuse=ABUSE_SEC.some(x=>x.k===k);
+    const inClass=CLASS_SEC.some(x=>x.k===k);
     const inTips=TIP_SEQ.concat(TIP_SECTIONS).some(x=>x.k===k);
     const inAudit=AUDIT_GROUPS.some(g=>g.k===k)||k==='prep';
-    const tab=inAbuse?'abuse':inTips?'tips':inAudit?'audit':null;
+    const tab=inAbuse?'abuse':inClass?'class':inTips?'tips':inAudit?'audit':null;
     if(!tab)return;
     if(tab!==RK.tab){RK.tab=tab;LS.set('guide.rkTab',tab);renderRisk()}
     el=find();
@@ -5068,6 +5534,13 @@ function initRisk(){
   const body=$('#rkBody');
   if(body)body.addEventListener('toggle',e=>{const d=e.target.closest('details.rk-sec,details.rk-grp');if(!d||!d.id)return;RK.openSec[d.id.replace(/^rk-/,'')]=d.open},true);
   if(body)body.addEventListener('change',e=>{
+    const wc=e.target.closest('[data-wkck]');
+    if(wc){const id=wc.dataset.wkck;if(wc.checked)WK.done[id]=1;else delete WK.done[id];LS.set('guide.wkDone',WK.done);
+      const li=wc.closest('li');if(li)li.classList.toggle('done',wc.checked);
+      const box=wc.closest('[data-wkckg]');
+      if(box){const all=box.querySelectorAll('[data-wkck]'),dn=box.querySelectorAll('[data-wkck]:checked');
+        const pr=box.querySelector('.wk-ckl-p');if(pr)pr.innerHTML='<b>'+dn.length+'</b>/'+all.length}
+      return}
     const ck=e.target.closest('[data-rkck]');if(!ck)return;
     const id=ck.dataset.rkck;
     if(ck.checked)RK.done[id]=1;else delete RK.done[id];
@@ -5079,6 +5552,18 @@ function initRisk(){
   });
   if(body)body.addEventListener('click',e=>{
     const j=e.target.closest('[data-rkjump]');if(j){rkJump(j.dataset.rkjump);return}
+    const tp=e.target.closest('[data-tplcopy]');
+    if(tp){const T=(typeof CLASS_TPL!=='undefined'&&CLASS_TPL[tp.dataset.tplcopy])||(typeof WK_TPL!=='undefined'&&WK_TPL[tp.dataset.tplcopy]);
+      if(T)copyText(T.body).then(ok=>toast(ok?'템플릿을 복사했어요':'복사하지 못했어요'));return}
+    const wr=e.target.closest('[data-wkreset]');
+    if(wr){if(!wr.dataset.sure){wr.dataset.sure='1';wr.textContent='정말 지울까요?';setTimeout(()=>{if(wr.isConnected){delete wr.dataset.sure;wr.textContent='체크 초기화'}},2600);return}
+      const g=wr.closest('[data-wkckg]');const key=g?g.dataset.wkckg:'';
+      if(key)Object.keys(WK.done).forEach(x=>{if(x.indexOf(key+'-')===0)delete WK.done[x]});
+      LS.set('guide.wkDone',WK.done);
+      if(g){g.querySelectorAll('[data-wkck]').forEach(i=>{i.checked=false});
+        g.querySelectorAll('li').forEach(l=>l.classList.remove('done'));
+        const pr=g.querySelector('.wk-ckl-p');if(pr)pr.innerHTML='<b>0</b>/'+g.querySelectorAll('[data-wkck]').length}
+      toast('체크를 지웠어요');return}
     const rg=e.target.closest('[data-rkreg]');if(rg){RK.region=rg.dataset.rkreg;LS.set('guide.rkRegion',RK.region);RK.openSec['bureau']=true;renderRisk(true);rkJump('bureau');return}
     const a=e.target.closest('[data-rkask]');if(a){const q=a.dataset.rkask;closeRisk();if(typeof askQ==='function')askQ(q);return}
     const rs=e.target.closest('[data-rkreset]');
@@ -5158,7 +5643,7 @@ function myMonthBannerHTML(){
 }
 function searchHomeHTML(){
   return '<button type="button" class="srchome" data-srchome="1">'+IC('search')
-   +'<span>통합 검색 — 업무표·분쟁·감사·신규교사·공문·회계·출장을 한 번에</span><kbd>/</kbd><kbd>Ctrl K</kbd></button>';
+   +'<span>통합 검색 — 업무표·분쟁·학급 문제·감사·신규교사·공문·회계·출장을 한 번에</span><kbd>/</kbd><kbd>Ctrl K</kbd></button>';
 }
 /* ── 즐겨찾기(★) ── */
 let PINS=(()=>{const a=LS.get('guide.pins',[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]})();
@@ -5211,12 +5696,16 @@ function rkPlainBody(body){
     else if(b.g2)b.g2.forEach(g=>{out.push('['+stripTags(g.h)+']');out.push(...g.ul.map(x=>'· '+stripTags(x)))});
     else if(b.cases)b.cases.forEach(c=>{out.push(stripTags(c.n)+' ('+stripTags(c.r)+')');out.push('사실: '+stripTags(c.f));out.push('판단: '+stripTags(c.j));if(c.m)out.push('→ '+stripTags(c.m))});
     else if(b.steps)out.push(...b.steps.map(s=>s.t+'. '+stripTags(s.h)+' — '+stripTags(s.p)));
+    else if(b.inds)b.inds.forEach(q=>{out.push('Q. '+stripTags(q.t)+(q.d?' ('+q.d+(q.a?', '+q.a:'')+')':''));if(q.q)out.push(stripTags(q.q));if(q.u)out.push(q.u)});
+    else if(b.myth||b.mythAll){const ms=b.mythAll?(typeof CLASS_MYTH!=='undefined'?CLASS_MYTH:[]):b.myth;ms.forEach(m=>{out.push('통념: '+stripTags(m.m));out.push('현행: '+stripTags(m.c)+' ['+stripTags(m.r)+']')})}
+    else if(b.tpl){const T=(typeof WK_TPL!=='undefined'&&WK_TPL[b.tpl])||(typeof CLASS_TPL!=='undefined'&&CLASS_TPL[b.tpl]);if(T)out.push('['+T.n+']\n'+T.body)}
+    else if(b.ck)out.push('['+b.ck.n+']\n'+b.ck.items.map((it,i)=>(i+1)+'. '+stripTags(it.t)+(it.h?' - '+stripTags(it.h):'')).join('\n'));
     else if(b.ask)out.push('묻기: '+stripTags(b.ask));
   });
   return out.join('\n');
 }
-function rkSectionByK(k){return ABUSE_SEC.find(x=>x.k===k)||TIP_SEQ.find(x=>x.k===k)||TIP_SECTIONS.find(x=>x.k===k)||null}
-function rkTabOf(k){if(ABUSE_SEC.some(x=>x.k===k))return 'abuse';if(TIP_SEQ.concat(TIP_SECTIONS).some(x=>x.k===k))return 'tips';return 'audit'}
+function rkSectionByK(k){return ABUSE_SEC.find(x=>x.k===k)||TIP_SEQ.find(x=>x.k===k)||TIP_SECTIONS.find(x=>x.k===k)||CLASS_SEC.find(x=>x.k===k)||null}
+function rkTabOf(k){if(ABUSE_SEC.some(x=>x.k===k))return 'abuse';if(CLASS_SEC.some(x=>x.k===k))return 'class';if(TIP_SEQ.concat(TIP_SECTIONS).some(x=>x.k===k))return 'tips';return 'audit'}
 function nwSectionByK(k){for(const [tk] of NW_TABS){const d=NW_DATA[tk];if(!d)continue;const s=(d.secs||[]).find(x=>x.k===k);if(s)return s}return null}
 function nwTabOf(k){for(const [tk] of NW_TABS){const d=NW_DATA[tk];if(d&&(d.secs||[]).some(x=>x.k===k))return tk}return 'start'}
 function secKey(k){return nwSectionByK(k)?'n:'+k:'r:'+k}
@@ -5249,7 +5738,7 @@ function pinInfo(k){
   if(type==='a'){const t=ANN_TASKS_A.find(x=>x.id===key);return t?{t:t.t,s:'연간 업무표 · '+annRole(t.r).n+' '+t.m+'월'}:null}
   if(type==='r'){
     const s=rkSectionByK(key);
-    if(s)return {t:s.n,s:(rkTabOf(key)==='tips'?'업무 팁':'분쟁·감사')+' · '+stripTags(s.sum).slice(0,48)};
+    if(s)return {t:s.n,s:(rkTabOf(key)==='tips'?'업무 팁':rkTabOf(key)==='class'?'학급 문제 대처':'분쟁·감사')+' · '+stripTags(s.sum).slice(0,48)};
     const g=AUDIT_GROUPS.find(x=>x.k===key);
     if(g)return {t:g.n,s:'감사 대비 체크리스트 · '+g.items.length+'개 점검'};
     if(key==='prep')return {t:'감사 3주 전 준비 5가지',s:'감사 대비 체크리스트'};
@@ -5323,6 +5812,7 @@ function buildSearchIndex(){
   const ann=ANN_TASKS_A.map(t=>({k:'a:'+t.id,t:t.t,s:stripTags(t.d).slice(0,78)+' · '+annRole(t.r).n+' '+t.m+'월',hay:cleanHay(t.t+' '+t.d+' '+t.u+' '+annRole(t.r).n)}));
   const rk=[];
   ABUSE_SEC.forEach(s=>rk.push({k:'r:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}));
+  CLASS_SEC.forEach(s=>rk.push({k:'r:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+(s.kw||'')+' '+s.sum+' '+rkPlainBody(s.body))}));
   TIP_SEQ.concat(TIP_SECTIONS).forEach(s=>rk.push({k:'r:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}));
   AUDIT_GROUPS.forEach(g=>rk.push({k:'r:'+g.k,t:g.n,s:'감사 대비 체크리스트 · '+g.items.length+'개 항목',hay:cleanHay(g.n+' '+g.items.map(x=>x.t+' '+x.h).join(' '))}));
   rk.push({k:'r:prep',t:'감사 3주 전 준비 5가지',s:'감사 통보를 받으면 먼저 확인할 다섯 가지',hay:cleanHay('감사 3주 전 준비 '+AUDIT_PREP.join(' '))});
@@ -5370,7 +5860,7 @@ function srRender(q){
   const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length+r.wk.length;
   if(!n){out.innerHTML='<p class="sr-none">‘<b>'+esc(String(q).trim())+'</b>’에 맞는 것이 없어요. 낱말을 짧게 바꿔 보세요. (예: ‘생존수영’ → ‘수영’)</p>';return}
   out.innerHTML='<p class="sr-sum">‘<b>'+esc(String(q).trim())+'</b>’ — 모두 <b>'+n+'</b>건</p>'
-   +srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·업무 팁',r.rk,q)
+   +srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·학급 문제·업무 팁',r.rk,q)
    +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('공문·문서·회계·출장',r.wk,q)+srGroupHTML('참고 자료',r.ref,q);
 }
 function openSearch(q){
