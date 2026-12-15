@@ -4037,6 +4037,7 @@ const ANN={
   done:LS.get('guide.annDone',{})
 };
 if(!ANN.done||typeof ANN.done!=='object'||Array.isArray(ANN.done))ANN.done={};
+let annPrintKeep=null;
 if(['month','table','matrix','grade'].indexOf(ANN.view)<0)ANN.view='month';
 if(!ANN_ROLES.some(r=>r.k===ANN.role))ANN.role='all';
 
@@ -4310,7 +4311,11 @@ function closeAnn(){
 function initAnnual(){
   const v=$('#btnAnnual');if(v)v.onclick=()=>{document.body.classList.contains('ann-on')?closeAnn():openAnn()};
   const c=$('#annClose');if(c)c.onclick=closeAnn;
-  const pr=$('#annPrint');if(pr)pr.onclick=()=>window.print();
+  const pr=$('#annPrint');if(pr)pr.onclick=()=>{
+    /* 인쇄·PDF는 고른 달과 상관없이 3월~이듬해 2월을 다 찍고, 끝나면 보던 달로 돌아간다. */
+    annPrintKeep=(ANN.view==='month'&&ANN.month!=='all')?ANN.month:null;
+    if(annPrintKeep){ANN.month='all';renderAnn()}
+    setTimeout(()=>window.print(),80)};
   const seg=$('#annViewSeg');
   if(seg)seg.addEventListener('click',e=>{const b=e.target.closest('[data-anview]');if(!b)return;
     ANN.view=b.dataset.anview;LS.set('guide.annView',ANN.view);renderAnn()});
@@ -4369,6 +4374,9 @@ function initAnnual(){
   });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&document.body.classList.contains('ann-on'))closeAnn();
+  });
+  window.addEventListener('afterprint',()=>{
+    if(annPrintKeep){ANN.month=annPrintKeep;annPrintKeep=null;renderAnn()}
   });
 }
 initAnnual();
