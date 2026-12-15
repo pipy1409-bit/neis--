@@ -1609,14 +1609,30 @@ const COLLOQ=[[/갑질|괴롭|부당하게|부당한|막말|폭언|무시|차별
  /* 4차 반영(2026-12-15): 졸업사정위원회·품의 세부의 주제를 공식 근거로 잇는 입말 */
  [/졸업사정|졸업 ?사정회|졸업 ?사정위원회/,'졸업사정위원회 졸업사정회 위원장 교감 교무부장 6학년 담임 학업성적관리위원회 심의 회의록 사정표 내부결재 졸업대장 확정 졸업장 번호 수료증 명예졸업 조기졸업 유예 면제 정원외 학적'],
  [/산출기초|원가통계비목|품의서|품의 ?메모|성립전 ?예산/,'품의서 산출기초 원가통계비목 세부사업 세부항목 성립전 예산요구서 품목 규격 지출방법 장바구니 가격조사표 견적서'],
- [/비교견적|1인 ?견적|2인 ?이상 ?견적/,'비교견적 1인 견적 2인 이상 견적 추정가격 수의계약 지정정보처리장치 나라장터 학교장터']];
+ [/비교견적|1인 ?견적|2인 ?이상 ?견적/,'비교견적 1인 견적 2인 이상 견적 추정가격 수의계약 지정정보처리장치 나라장터 학교장터'],
+ /* 5차 반영(2026-12-15): 일상 구어체(케이크·밥·택시·반차)를 회계·복무 공식 용어로 잇는 입말 */
+ [/(케이크|빵|간식|과자|디저트|마카롱|쿠키|도넛|치킨|피자|도시락|떡|과일|음료|커피|다과|아메리카노|음료비)[\s\S]{0,16}(사|결제|품의|예산|공금|카드|집행|돈|써|올렸|샀)|(결제|품의|예산|공금|카드|집행|돈|써|올렸|샀)[\s\S]{0,16}(케이크|간식|과자|디저트|음료|커피|다과|음료비)|회식|술자리|접대/,'다과비 간식비 협의회비 업무추진비 식사 다과 음료 지출 품의 산출기초 품목 목적 외 사용 영수증 집행 정산 반려 감사'],
+ [/사도 ?(되|돼|될)|사면 ?(되|돼)|살 ?수 ?있|사야 ?(되|하)|사려면|사도 ?괜|구매|결제|써도 ?(되|돼)|쓰면 ?(안|되)|카드로|현금으로|법인카드/,'품의 지출 집행 정산 증빙 영수증 법인카드 사전 계획 반려 감사 원인행위'],
+ [/품의.{0,12}(없|안 ?적|빠|다른|추가|더|못 ?넣)|품의.{0,8}(바꾸|변경|고치)/,'품의 품목 산출기초 목적 외 사용 변경 재품의 정산 반려 감사'],
+ [/택시|택시비|대리운전|주차비|버스비|교통비|차량 ?(대절|임차|지원)/,'여비 교통비 차량임차 임차료 출장 여비 정산 증빙'],
+ [/반차|반일|반나절|오전 ?반|오후 ?반/,'반일연가 연가 13:00 오전 오후 8시간 연가 1일 환산 지각 조퇴 외출'],
+ [/밥 ?(사|먹|값|한 ?끼)|식대|점심 ?값|밥값/,'협의회비 업무추진비 식사 다과 1인 1회당 급식비 출장 식비']];
 const CONFLICT_RE=/(교장|교감|관리자|부장|선배).{0,30}(안 ?해|않|거부|갑질|막말|폭언|차별|무시|억지|강요|부당|미루|결재 안|승인 안|반말|망신|면박|눈치|몰아|사과하(래|라)|시켜|떠넘)|갑질|괴롭힘|부당한 (지시|대우|일)|억지로|떠맡|몰아(줘|주|서)|안 하고 싶|나만.{0,15}(안|결재|승인)|결재를? 안|승인을? 안|상신.{0,8}(안|결재)|눈치를? (줘|주)|불이익/;
 const FOLLOW_RE=/^(그럼|그러면|그래도|그래서|만약|만일|근데|그런데|그 경우|이 경우|그건|그거|이건|그때|그리고)/;const isFollow=(q,prev)=>prev.length>0&&(FOLLOW_RE.test(q.trim())||q.trim().length<12);
 function isConflict(q,prev){return CONFLICT_RE.test(q)||(isFollow(q,prev)&&CONFLICT_RE.test(prev[prev.length-1].q))}
 function colloq(q){return COLLOQ.filter(([re])=>re.test(q)).map(([,w])=>w).join(' ')}
+/* ── 조사·어미 떼기 (2026-12-15) ─────────────────────────
+   “품의를”, “출장지는”, “반차를”처럼 조사가 붙은 말도 낱말 그대로 찾게 한다.
+   두 글자 낱말(품의·협의)은 떼지 않는다 — 낱말이 망가지는 걸 막는다. */
+const JOSA_RE=/(으로서|으로써|에서는|에게서|이라고|이라는|이라도|에서|에게|한테|부터|까지|보다|처럼|라고|으로|라도|이나|인데|인가|해도|되나|할까|돼요|되요|하나|나요|까요|냐|나|까|은|는|이|가|을|를|에|의|도|로|와|과|만|요)$/;
+function normQ(q){return String(q||'').replace(/[?？!.,~ㆍ]/g,' ').split(/\s+/).map(w=>{
+    if(!/[가-힣]/.test(w)||w.length<3)return w;
+    let x=w;
+    for(let i=0;i<2;i++){const y=x.replace(JOSA_RE,'');if(y.length>=2&&y!==x)x=y;else break}
+    return x}).filter(Boolean).join(' ')}
 const DISPUTE_RE=/징계|소청|견책|감봉|정직|해임|파면|강등|불문경고|직위해제|처분|불복|재심|행정심판|소송|교권|교육활동 ?침해|침해|괴롭힘|갑질|고소|명예훼손|손해배상|성희롱|성비위|음주|품위|복종|겸직|아동학대|학대|체벌|폭언|재임용|전보|승진|임용|휴직|복직|면직|직권/;
 function search(q,k=8,extra='',opt={}){
-  if(!IDX)return [];const qt=[...new Set(toks(q))].filter(t=>!STOP.has(t));const et=[...new Set(toks(extra))].filter(t=>!STOP.has(t)&&!qt.includes(t));
+  if(!IDX)return [];const qt=[...new Set(toks(normQ(q)))].filter(t=>!STOP.has(t));const et=[...new Set(toks(extra))].filter(t=>!STOP.has(t)&&!qt.includes(t));
   const onDoc=KB.docs.map(d=>d.on!==false);const k1=1.4,b=.72;const acc=new Map();
   const add=(t,w)=>{const id=IDX.vocab.get(t);if(id===undefined)return;const arr=IDX.post[id];const n=arr.length/2;const idf=Math.log(1+(IDX.N-n+.5)/(n+.5));
     for(let j=0;j<arr.length;j+=2){const i=arr[j];const di=KB.chunks[i][0];if(opt.only?!isCase(di):!onDoc[di])continue;const f=arr[j+1];acc.set(i,(acc.get(i)||0)+w*idf*(f*(k1+1))/(f+k1*(1-b+b*IDX.len[i]/IDX.avg)))}};
@@ -2597,10 +2613,31 @@ const FIELD_TIPS=[
   t:'품의 뒤에는 계약 → 검수 → 지출요청 순서를 지켜요',
   b:'물건이 오면 검수조서를 쓰고 나서 지출요청을 해요. 검수 전에 먼저 써버리면 지출이 막히고, 비품이면 물품대장 등록까지 끝내야 해요.',
   q:'품의 후 계약 검수 검수조서 지출요청 물품대장 등록 순서',
-  sec:'hg-ask'}
+  sec:'hg-ask'},
+ /* 5차 반영(2026-12-15): 품의에 없던 품목(케이크·간식)을 같이 결제한 경우 */
+ {k:'hps-item-extra',
+  tag:'회계',
+  t:'품의에 없던 품목(케이크·다과)을 같이 결제하면 정산에서 걸려요',
+  b:'K-에듀파인 지출품의에 적은 품목·산출기초와 실제 영수증 품목은 맞아야 해요. 음료비로만 올린 품의로 케이크·다과까지 결제하면 정산이 반려되거나 감사에서 목적 외 집행으로 지적될 수 있어요. 충북 학교회계 실무매뉴얼도 식사와 다과·음료 제공은 사전에 별도 행으로 계획(품의)한 경우에만 집행할 수 있고, 사전에 계획되지 않은 용도로는 쓸 수 없다고 안내해요. 결제 전이면 행정실에 말해 품의를 ‘음료 및 다과비’처럼 품목을 넣어 변경·재품의한 뒤 집행하고, 급하면 음료만 공금 카드로 결제하고 케이크는 개인 카드로 따로 결제해 영수증을 분리해요. 이미 결제했다면 혼자 금액을 맞추지 말고 행정실과 상의해 변경품의·정정이 가능한지 확인해요.',
+  ex:[{v:'음료 및 다과비',d:'품의 품목 예'},{v:'음료 20잔 90,000원 / 다과 1식 35,000원',d:'행을 나눠 산출기초'},{v:'음료만 공금 · 케이크는 개인 카드',d:'급할 때 분리 결제'}],
+  q:'케이크 빵 간식 과자 디저트 마카롱 쿠키 커피 음료 다과 음료비 사도 써도 결제 구매 집행 품의 품목 산출기초 영수증 정산 반려 감사 목적외 변경 재품의 추가 카페',
+  sec:'hg-ask',
+  ask:'품의를 음료비로만 올렸는데 케이크도 사도 되나요?'},
+ {k:'hps-meal',
+  tag:'회계',
+  t:'협의회·행사 식사비는 업무추진비로, 1인 1회 4만원 기준을 봐요',
+  b:'충북 예산집행지침은 간담회 등 참석자에게 제공하는 식사(다과·음료 포함)를 특별한 사유가 없으면 1인 1회당 4만원 이하로 집행하고, 불가피하면 사유를 증빙에 적어 넘길 수 있다고 정해요. 청탁금지법 적용 대상이면 그 가액을 넘지 못해요. 품의에는 식사와 다과·음료를 각각 행으로 나눠 계획하고, 참석 인원이 바뀌면 실제 인원에 맞춰 집행해요.',
+  ex:[{v:'1인 1회 4만원 이하',d:'간담회 식사(다과·음료 포함)'},{v:'식사 1행 / 다과·음료 1행',d:'품의는 나눠서'}],
+  q:'밥 식사 점심 저녁 식대 회식 협의회 업무추진비 다과 음료 급식비 출장 식비 4만원 참석 인원',
+  sec:'hg-lect',
+  ask:'협의회 식사비는 어디서 얼마까지 쓸 수 있나요?'},
 ];
-function fieldTips(q,n=3){
-  const qt=new Set(toks(q).filter(t=>!STOP.has(t)&&t.length>1));if(!qt.size)return[];
+function fieldTips(q,n=3){const r=ftScore(q,n);if(r.length)return r;
+  /* 짧은 구어체(“밥 사도 돼”)는 낱말이 하나뿐이라 팁에 안 걸린다 — 뜻으로 편 공식 용어로 한 번 더 찾는다 */
+  const ex=colloq(q);if(!ex)return[];
+  return ftScore(q+' '+ex,n)}
+function ftScore(q,n=3){
+  const qt=new Set(toks(normQ(q)).filter(t=>!STOP.has(t)&&t.length>1));if(!qt.size)return[];
   return FIELD_TIPS.map(t=>{const hy=t.tag+' '+t.t+' '+t.b+' '+(t.q||'')+' '+(t.ex||[]).map(e=>e.v+' '+(e.d||'')).join(' ');
     const tk=new Set(toks(hy));let s=0;qt.forEach(x=>{if(tk.has(x))s++});
     return [s/Math.sqrt(qt.size),t]}).filter(x=>x[0]>=.62).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
@@ -2711,10 +2748,52 @@ function hiText(t,q){const words=[...new Set(String(q).replace(/[?？.,!]/g,' ')
   let h=esc(t);words.forEach(w=>{h=h.split(esc(w)).join(`<mark>${esc(w)}</mark>`)});return h}
 const docName=(s,names)=>(names&&names[s.d])||(KB.docs[s.d]&&KB.docs[s.d].name)||'자료';
 const pageLabel=(p,l)=>typeof l==='string'&&l?l:!p?'본문':l?`${l}쪽 (PDF ${p}쪽)`:`${p}쪽`;
+/* ── 못 찾았을 때: 분야 카드 + 현장 판단 원칙 (2026-12-15) ──────
+   “근거를 찾지 못했어요”로 끝내지 않고 가까운 분야의 판단 기준을 먼저 보여 준다. */
+const FIELD_CARDS=[
+ {k:'hg',e:'🧾',n:'회계·품의·물품',sec:'hg-ask',
+  kw:/품의|지출|정산|예산|회계|영수증|카드|집행|간식|다과|음료|커피|케이크|물품|비품|소모품|업무추진비|협의회|급식비|강사비|계약|견적/,
+  p:'공금은 품의에 적은 품목·산출기초와 실제 결제가 맞아야 해요. 품의에 없던 품목을 그대로 결제하면 정산이 반려되거나 감사에서 목적 외 집행으로 지적될 수 있어요. 결제 전이면 행정실에 품목 변경(재품의)을 먼저 물어보세요.',
+  ask:'품의에 없는 품목을 사도 되나요?'},
+ {k:'bok',e:'🕘',n:'복무·휴가·수당',sec:'ns-leave',
+  kw:/연가|휴가|병가|조퇴|외출|지각|반차|반일|출산|육아|수당|초과근무|보결|당직/,
+  p:'휴가는 교원이 원하는 시기에 쓰되 수업·교육활동에 지장이 없어야 하고, 나이스(또는 근무상황부)에 신청해 학교장 승인을 받아요. 반일연가는 13:00을 기준으로 오전·오후로 나누고, 지각·조퇴·외출·반일연가는 시간을 합쳐 8시간을 연가 1일로 계산해요.',
+  ask:'반차는 어떻게 올리나요?'},
+ {k:'chul',e:'🚗',n:'출장·여비',sec:'cj-flow',
+  kw:/출장|여비|복명|택시|대리운전|주차|교통비|차량|일원|자택/,
+  p:'출장은 가기 전에 신청해 결재를 받고, 다녀온 뒤 복명과 여비 정산을 함께 내요. 영수증·승차권·카드 승인내역을 붙여야 하고, 사후 결재는 감사 지적 대상이 돼요.',
+  ask:'출장복명과 여비 정산은 언제까지 내나요?'},
+ {k:'hak',e:'📕',n:'학적·생기부·학사',sec:'rec-ck',
+  kw:/생기부|생활기록부|성적|평가|출결|결석|체험학습|졸업|진급|배정|전출|전입|반편성|자율시간/,
+  p:'기재·마감은 학업성적관리 시행지침과 학교생활기록부 기재요령이 기준이에요. 마감 뒤 정정은 원칙적으로 막히고 증빙과 위원회 심의가 필요하니, 마감 전에 원자료와 대조해 두세요.',
+  ask:'생활기록부 마감 뒤에 정정하려면 어떻게 해야 하나요?'},
+ {k:'gm',e:'📝',n:'공문·기안·기록물',sec:'gm-dot',
+  kw:/공문|기안|결재|수신|발송|붙임|기록물|비전자|보존|공개구분/,
+  p:'기안문은 제목·본문·붙임·끝. 표기와 공개구분이 맞아야 반려가 없어요. 결재선과 전결 규정은 학교마다 다르니 우리 학교 기준을 먼저 확인하세요.',
+  ask:'공문이 표로 끝날 때 끝.은 어디에 찍나요?'},
+ {k:'safe',e:'🛡️',n:'안전·민원·학폭',sec:'malicious',
+  kw:/학폭|학교폭력|아동학대|민원|안전|사고|초상권|개인정보|분리|보호조치/,
+  p:'사안은 시간이 생명이에요. 인지한 때부터 기록하고(일시·장면·목격자), 관리자에게 바로 알리고, 정해진 절차와 기한을 지켜야 해요. 혼자 판단해 합의·종결하지 마세요.',
+  ask:'학교폭력 사안을 인지하면 48시간 안에 무엇을 해야 하나요?'}
+];
+function fieldGuess(q,n=2){const s=String(q||'');const ex=colloq(s);
+  return FIELD_CARDS.map(f=>{let sc=0;
+      (s.match(new RegExp(f.kw.source,'g'))||[]).forEach(()=>sc+=2);
+      if(f.kw.test(ex))sc+=1;
+      return {f,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.f)}
+function fieldCardHTML(F){
+  return '<div class="tip" style="margin-top:6px"><b><span class="tg">'+esc(F.n)+'</span>'+esc(F.n)+' 분야 — 지금 판단 기준은 이래요</b><p>'+esc(F.p)+'</p>'
+    +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">'
+    +'<button class="btn sm" data-gotowk="'+esc(F.sec)+'">실무 화면에서 보기</button>'
+    +'<button class="chip" data-q="'+esc(F.ask)+'">이렇게 다시 묻기</button></div></div>'}
+function fallbackCardsHTML(q){
+  const fs=fieldGuess(q,2);if(!fs.length)return '';
+  return '<div class="related"><span class="note">분야로 먼저 짚어 드릴게요 <small>매뉴얼에서 딱 맞는 문장은 못 찾았지만, 같은 분야의 판단 기준은 이래요</small></span>'
+    +fs.map(fieldCardHTML).join('')+'</div>'}
 function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div>${pk&&x.a?`<div class="who">${avatar(pk)}<span><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span></div>`:''}<div class="a">${x.a?mdToHTML(x.a,(x.src||[]).length):'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>'}
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div>${pk&&x.a?`<div class="who">${avatar(pk)}<span><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span></div>`:''}<div class="a">${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note">올려 둔 자료에서 질문과 딱 맞는 문장을 찾지 못했어요. 낱말을 바꿔 다시 물어보거나, AI 연결을 켜면 일반 원리로 추론해 답해 드려요.</p>'+fallbackCardsHTML(x.q))}
     ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
     ${webHTML(x)}${x.disp||DISPUTE_RE.test(x.q)?caseLinks(x):''}
@@ -6660,7 +6739,8 @@ function initWork(){
       LS.set('guide.wkDone',WK.done);renderWork(true);toast('체크를 지웠어요');return}
     const qb=e.target.closest('[data-rkqb]');if(qb){const q2=$('#btnQB');if(q2)q2.click();return}
   });
-  document.addEventListener('click',e=>{const o=e.target&&e.target.closest&&e.target.closest('[data-openwork]');if(o){e.preventDefault();openWork(o.dataset.openwork||'gongmun')}});
+  document.addEventListener('click',e=>{const o=e.target&&e.target.closest&&e.target.closest('[data-openwork]');if(o){e.preventDefault();openWork(o.dataset.openwork||'gongmun')}
+    const g=e.target&&e.target.closest&&e.target.closest('[data-gotowk]');if(g){e.preventDefault();gotoWork(g.dataset.gotowk)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('work-on'))closeWork()});
 }
 
