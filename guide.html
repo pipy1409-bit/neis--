@@ -1641,7 +1641,9 @@ function search(q,k=8,extra='',opt={}){
    [/교육안전종합계획/,/안전|재난/,1.15]];
   const docB=di=>{if(!YEAR_Q.test(qAll))return 1;const nm=(KB.docs[di]||{}).name||'';
     for(const [dn,qre,w] of DOC_HINT){if(dn.test(nm)&&qre.test(qAll))return w}return 1};
-  let sc=[...acc].map(([i,v])=>[v*regB(KB.chunks[i][0])*docB(KB.chunks[i][0]),i]).sort((a,b)=>b[0]-a[0]).slice(0,300);
+  /* 자료 이름에 질문 낱말이 들어 있으면 조금 앞세운다 — 긴 공식 이름(지방계약실무매뉴얼·물품 ON 등)으로 물어도 그 자료가 먼저 오게 */
+  const nameB=di=>{const nm=(KB.docs[di]||{}).name||'';if(!nm)return 1;let n=0;qt.forEach(t=>{if(nm.includes(t))n++});return 1+Math.min(.5,n*.14)};
+  let sc=[...acc].map(([i,v])=>[v*regB(KB.chunks[i][0])*docB(KB.chunks[i][0])*nameB(KB.chunks[i][0]),i]).sort((a,b)=>b[0]-a[0]).slice(0,300);
   sc=sc.map(([v,i])=>{const raw=KB.chunks[i][2].replace(/\s/g,'');qq.forEach(w=>{if(raw.includes(w))v*=1.08});return [v,i]}).sort((a,b)=>b[0]-a[0]);
   const cap=opt.only?1e9:(opt.caseCap??1);let nc=0;
   const out=[],seen=new Set();for(const [s,i] of sc){const c=KB.chunks[i];const key=c[0]+':'+c[1];if(seen.has(key)&&out.length>=3)continue;if(isCase(c[0])){if(nc>=cap)continue;nc++}seen.add(key);out.push({i,s,d:c[0],p:c[1],t:c[2],l:c[3]||0});if(out.length>=k)break}
@@ -1681,10 +1683,52 @@ function importPack(o,remote){if(!o||!Array.isArray(o.docs)||!Array.isArray(o.ch
   if(remote&&o.built)LS.set('guide.kbBuilt',o.built);return n}
 /* 저장소(GitHub·jsDelivr)에서 기본 자료 받아오기 — 로더가 주소를 넘겨주면 그 주소, 아니면 아래 기본 주소 */
 const KB_SOURCES=(window.__KB_SOURCES&&window.__KB_SOURCES.length)?window.__KB_SOURCES:['https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/guide-kb.json','https://raw.githubusercontent.com/pipy1409-bit/neis--/main/guide-kb.json'];
+/* 116권 = 기존 97권(guide-kb.json) + 충북 19권(guide-kb-extra.json). 한 파일이 20MB(jsDelivr 한도)를 넘어 나눠 두었다. */
+const KB_EXTRA_SOURCES=KB_SOURCES.map(u=>u.replace(/guide-kb\.json/,'guide-kb-extra.json'));
+const bust=u=>u+(u.includes('raw.githubusercontent')?'?t='+Date.now():'');
+async function fetchJSON(u){try{const r=await fetch(bust(u),{cache:'no-store'});if(!r.ok)return{ok:false,err:r.status};return{ok:true,data:await r.json()}}catch(e){return{ok:false,err:e.message||'연결 실패'}}}
+async function fetchPackSet(u){const m=await fetchJSON(u);if(!m.ok)return m;
+  const x=await fetchJSON(u.replace(/guide-kb\.json/,'guide-kb-extra.json'));
+  return {ok:true,main:m.data,extra:x.ok?x.data:null,extraErr:x.ok?'':x.err}}
+async function applyPackSet(s){if(!s.extra&&KB.docs.length>97)return 0;   /* 한쪽만 들어와 문서 순서가 어긋나는 것을 막는다 */
+  let n=importPack(s.main,true);if(s.extra)n+=importPack(s.extra,true);return n}
 async function fetchRemoteKB(manual){let lastErr='';
-  for(const u of KB_SOURCES){try{const r=await fetch(u+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(!r.ok){lastErr=r.status;continue}
-      const o=await r.json();const n=importPack(o,true);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}catch(e){lastErr=e.message||'연결 실패'}}
+  for(const u of KB_SOURCES){const s=await fetchPackSet(u);if(!s.ok){lastErr=s.err;continue}
+    const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}
   if(manual)toast('저장소에서 자료를 받지 못했어요('+lastErr+'). 지식 파일을 직접 넣어 주세요.');return false}
+/* ===== WIKI 주제 요약 인덱스 (분야별 99주제) =====
+   질문 낱말과 맞는 상위 2~3개 주제의 summary·refs 를 프롬프트에 함께 넣어,
+   질문 표현과 원문 표현이 달라도 규정·숫자·출처를 놓치지 않게 한다. */
+const WIKI={topics:[],docs:[],ready:false,built:''};
+let WIKI_P=null,WIKI_TI=null;
+const WIKI_SOURCES=KB_SOURCES.map(u=>u.replace(/guide-kb\.json/,'wiki-index.json')).concat(['wiki-index.json']);
+function wikiApply(o){if(!o||!Array.isArray(o.topics)||!o.topics.length)return false;
+  WIKI.topics=o.topics;WIKI.docs=o.docs||[];WIKI.built=o.built||'';WIKI.ready=true;WIKI_TI=null;return true}
+function fetchWiki(){if(WIKI_P)return WIKI_P;
+  WIKI_P=(async()=>{for(const u of WIKI_SOURCES){try{const r=await fetch(bust(u),{cache:'no-store'});if(!r.ok)continue;if(wikiApply(await r.json()))return true}catch(e){}}return false})();
+  return WIKI_P}
+function wikiIndexCache(){if(WIKI_TI&&WIKI_TI.n===WIKI.topics.length)return WIKI_TI;
+  WIKI_TI={n:WIKI.topics.length,items:WIKI.topics.map(t=>{const kws=(t.keywords||[]).slice();
+    const strong=new Set(toks(t.title||'').filter(x=>!STOP.has(x)));
+    const all=new Set([...strong]);kws.forEach(k=>toks(k).filter(x=>!STOP.has(x)).forEach(x=>all.add(x)));
+    return {t,strong,all,kws}})};
+  return WIKI_TI}
+function wikiMatch(q,n=3){if(!WIKI.ready||!WIKI.topics.length)return[];
+  const qs=String(q||'');const qt=new Set(toks(qs).filter(x=>!STOP.has(x)&&x.length>1));if(!qt.size)return[];
+  const H=wikiIndexCache();
+  return H.items.map(({t,strong,all,kws})=>{let s=0,keys=0;
+      kws.forEach(k=>{if(k.length>1&&qs.includes(k)){s+=Math.min(6,2+k.length*0.45);keys++}});
+      let st=0;strong.forEach(x=>{if(qt.has(x))st++});if(strong.size)s+=2.4*(st/strong.size);
+      let ov=0;all.forEach(x=>{if(qt.has(x))ov++});if(all.size)s+=1.4*(ov/all.size);
+      return {t,s,keys,ov}})
+    .filter(x=>x.s>=2.4&&(x.keys>0||x.ov>=2)).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.t)}
+function wikiRefName(r){const d=WIKI.docs&&WIKI.docs[r.d];return r.n||(d&&(d.short||d.name))||(KB.docs[r.d]&&KB.docs[r.d].name)||'자료'}
+function wikiRefTxt(r){return `《${wikiRefName(r)}》 ${r.p?r.p+'쪽':(r['h']||'본문')}`}
+function wikiBlock(q,n=3){const ms=wikiMatch(q,n);if(!ms.length)return '';
+  return `\n[WIKI 주제 요약 — 같은 분야 공식 자료를 미리 주제별로 정리한 것. 질문 낱말이 발췌와 달라도 규정·숫자·절차를 놓치지 않도록 함께 본다]\n`+
+    ms.map((t,i)=>`${i+1}. ${t.title}\n`+(t.summary||[]).map(s=>`   - ${s}`).join('\n')+
+      ((t.refs||[]).length?`\n   근거: ${t.refs.slice(0,4).map(wikiRefTxt).join(' · ')}`:'')).join('\n')+
+    `\n- 요약은 원문을 줄인 것이니 숫자·기한·조문은 [자료 발췌]와 대조해 확인하고, 발췌에 없으면 요약만 보고 단정하지 않는다.\n`}
 function removeDoc(i,silent){KB.chunks=KB.chunks.filter(c=>c[0]!==i).map(c=>[c[0]>i?c[0]-1:c[0],...c.slice(1)]);KB.docs.splice(i,1);if(!silent){buildIndex();saveKB();renderDocs();renderThread()}}
 function progBox(){let el=$('#progToast');if(!el){el=document.createElement('div');el.id='progToast';el.style.cssText='position:fixed;right:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:150;min-width:260px;font-size:13px';document.body.appendChild(el)}
   el.style.display='block';return{set(t,p){el.innerHTML=`${esc(t)}<div class="prog"><i style="width:${Math.round((p||0)*100)}%"></i></div>`},done(){el.style.display='none'}}}
@@ -2671,6 +2715,7 @@ function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
   return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div>${pk&&x.a?`<div class="who">${avatar(pk)}<span><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span></div>`:''}<div class="a">${x.a?mdToHTML(x.a,(x.src||[]).length):'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>'}
+    ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
     ${webHTML(x)}${x.disp||DISPUTE_RE.test(x.q)?caseLinks(x):''}
     ${x.follow&&x.follow.length?`<div class="follow"><span class="note">${IC('message')} 이어서 물어보기</span>${x.follow.map(f=>`<button class="chip" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div>`:''}
@@ -2730,8 +2775,7 @@ function caseLinks(x){const k=caseQ(x);if(!k)return '';const e=encodeURIComponen
 function webHTML(x){if(!x.web||!x.web.length)return '';
   return `<details class="srcs websrcs" open><summary>${IC('search')} 웹에서 찾은 근거 ${x.web.length}개 <small class="note">(답에 ‘(웹)’으로 표시된 내용)</small></summary>${x.web.map((w,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span><a href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.t)}</a></div></div>`).join('')}${x.wq&&x.wq.length?`<p class="note" style="margin:6px 2px 0">검색한 말: ${x.wq.map(esc).join(' · ')}</p>`:''}<p class="note" style="margin:4px 2px 0">웹 자료는 구글 검색 결과라 틀릴 수 있어요. 판례 번호는 국가법령정보센터에서 꼭 다시 확인하세요.</p></details>`}
 function buildPrompt(q,src,prev,pk){const P=PERSONAS[pk]||PERSONAS[PERSONA];const rl=MY_ROLES.find(r=>r[0]===MYROLE);
-  const noSrc=!src||!src.length;
-  const ex=noSrc?'[자료 발췌 없음]':src.map((s,i)=>`[${i+1}] 《${docName(s)}》${docRegion(s)?` (${docRegion(s)})`:''} ${pageLabel(s.p,s.l)}\n${s.t}`).join('\n\n');
+  const noSrc=!src||!src.length;  const ex=noSrc?'[자료 발췌 없음]':src.map((s,i)=>`[${i+1}] 《${docName(s)}》${docRegion(s)?` (${docRegion(s)})`:''} ${pageLabel(s.p,s.l)}\n${s.t}`).join('\n\n');
   const noSrcTxt=noSrc?'\n[이번 질문은 자료 발췌 없이 들어왔다]\n- 올려 둔 매뉴얼에서 이 질문에 맞는 발췌를 찾지 못했다. [사소한 질문도 추론해서 답하기] 규칙대로 일반 원리로 추론해 답한다. 근거 번호 [1] 표시는 쓰지 않는다.\n':'';
   const ctx=prev.length?`\n[앞선 대화]\n${prev.map(x=>`질문: ${x.q}\n답(요약): ${String(x.a||'').slice(0,400)}`).join('\n')}\n`:'';
   const brief=$('#style').value==='brief';const tips=relatedTips(q,3);const tipTxt=tips.length?`\n[동료 교사 꿀팁 — 매뉴얼이 아닌 현장 경험. 관련 있을 때만 "현장 팁으로는 …"이라고 밝히고 덧붙인다. 근거 번호는 붙이지 않는다]\n${tips.map(t=>`- (${t.tag}) ${t.t}: ${t.body}`).join('\n')}\n`:'';
@@ -2789,7 +2833,7 @@ ${P.voice}
 - 놓치면 안 되는 기한·금지 사항·반드시 거쳐야 하는 절차가 있으면 "꼭 확인: "으로 시작하는 한 줄로 따로 쓴다(1~3줄, 없으면 쓰지 않는다). 이 줄에도 근거 번호를 붙인다.
 - 제목(#), 표, 이모지는 쓰지 않는다. ${brief?'전체를 4~6문장 안으로 짧게 쓴다.':'필요한 만큼 충분히, 그러나 군더더기 없이 쓴다.'}
 - 맨 끝에 한 줄을 띄우고 "### 💬 이어서"라는 줄 다음에, 이 교사가 이어서 궁금해할 만한 짧은 질문 2~3개를 "- "로 시작해 한 줄씩 쓴다.
-${ctx}${ftTxt}${tipTxt}${noSrcTxt}
+${ctx}${ftTxt}${tipTxt}${wikiBlock(q)}${noSrcTxt}
 [질문]
 ${q}
 
@@ -2810,6 +2854,8 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
   let found=search(q,8,extra,{caseCap:disp?3:conf?2:1});
   if(disp&&found.filter(s=>isCase(s.d)).length<2){const cs=search(q,3,extra,{only:true}).filter(c=>!found.some(f=>f.i===c.i));const need=Math.min(cs.length,3-found.filter(s=>isCase(s.d)).length);if(need>0){const keep=found.filter(s=>!isCase(s.d)).slice(0,8-need-found.filter(s=>isCase(s.d)).length);found=[...keep,...found.filter(s=>isCase(s.d)),...cs.slice(0,need)]}}if(pin!=null&&KB.chunks[pin]&&!found.some(s=>s.i===+pin)){const c=KB.chunks[pin];found=[{i:+pin,d:c[0],p:c[1],t:c[2],l:c[3]||0},...found.slice(0,7)]}
   const src=found.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l,i:s.i})).sort((a,b)=>a.d-b.d||a.p-b.p||a.i-b.i).map(({i,...s})=>s);item.src=src;item.docNames=Object.fromEntries(src.map(s=>[s.d,KB.docs[s.d]&&KB.docs[s.d].name]));
+  if(!WIKI.ready){try{await Promise.race([fetchWiki(),new Promise(r=>setTimeout(r,1500))])}catch(e){}}
+  item.wiki=wikiMatch(q,3).map(t=>({id:t.id,title:t.title,refs:(t.refs||[]).slice(0,3)}));
   if(!useAI){if(!src.length){const fts=fieldTips(q,3);item.a=fts.length?'자료에서 딱 맞는 근거는 못 찾았어요. 그래도 현장에서 쓰는 표기·순서는 아래에 정리했어요.': '올려 둔 자료에서 관련 내용을 찾지 못했어요. 다른 낱말로 물어보거나 ‘참고 자료’ 체크를 확인해 주세요.'}H.push(item);saveH();renderThread();renderDocs();return}
   const node=$('#thread .qa:last-child .a');node.innerHTML=`<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> ${pk==='kyogam'?'김교감 선생님이 규정을 확인하고 있어요…':'김교무 선생님이 매뉴얼을 넘겨 보고 있어요…'}</p>`;
   const wantWeb=$('#webQ').checked&&aiEffective()==='gemini';
@@ -2830,14 +2876,14 @@ async function init(){
   await IDB.open();const saved=await IDB.get('kb');
   if(saved&&Array.isArray(saved.chunks)){KB.docs=saved.docs;KB.chunks=saved.chunks}
   const hs=await IDB.get('hist');if(Array.isArray(hs)){const have=new Set(hs.map(x=>x.ts));H=[...hs,...H.filter(x=>!have.has(x.ts))].sort((a,b)=>a.ts-b.ts)}if(H.length)IDB.set('hist',H);
-  buildIndex();renderDocs();renderThread();
-  if(!KB.chunks.length){$('#thread').innerHTML='<div class="onboard"><div class="obicon">'+IC('inbox','lg')+'</div><h2 style="margin:6px 0">업무 자료를 받는 중이에요…</h2><p class="note">처음 한 번만 받아요(약 13MB). 다음부터는 바로 열려요.</p></div>';
+  buildIndex();renderDocs();renderThread();fetchWiki();
+  if(!KB.chunks.length){$('#thread').innerHTML='<div class="onboard"><div class="obicon">'+IC('inbox','lg')+'</div><h2 style="margin:6px 0">업무 자료를 받는 중이에요…</h2><p class="note">처음 한 번만 받아요(약 23MB). 다음부터는 바로 열려요.</p></div>';
     let ok=false;try{const r=await fetch('kb.json');if(r.ok){importPack(await r.json(),true);buildIndex();await saveKB();ok=true}}catch(e){}
     if(!ok)ok=await fetchRemoteKB(false);renderDocs();renderThread()}
   else{const today=new Date().toDateString();if(LS.get('guide.kbChecked','')!==today){LS.set('guide.kbChecked',today);
     (async()=>{for(const u of KB_SOURCES){try{try{const vr=await fetch(u.replace('guide-kb.json','guide-kb.ver.json')+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(vr.ok){const v=await vr.json();if(v&&v.built&&v.built===LS.get('guide.kbBuilt',''))return}}catch(e){}
-      const r=await fetch(u,{cache:'no-store'});if(!r.ok)continue;const o=await r.json();
-      if(o.built&&o.built!==LS.get('guide.kbBuilt','')){const n=importPack(o,true);if(n){buildIndex();await saveKB();renderDocs();if(!cur.length)renderThread();toast('새 업무 자료가 들어왔어요')}}return}catch(e){}}})()}}
+      const s=await fetchPackSet(u);if(!s.ok)continue;
+      if(s.main.built&&s.main.built!==LS.get('guide.kbBuilt','')){const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();if(!cur.length)renderThread();toast('새 업무 자료가 들어왔어요')}}return}catch(e){}}})()}}
   $('#btnAdd').onclick=()=>$('#fileIn').click();
   $('#fileIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
   bindDrop($('#side'));
