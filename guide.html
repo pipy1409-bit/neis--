@@ -458,6 +458,20 @@ body.ann-on #riskView{display:none}
 .an-mh small{font-size:12.4px;color:#8A908C}
 .an-mh .cnt{margin-left:auto;font-size:11.5px;font-weight:800;color:#3F6B64;background:#EEF4F1;border:1px solid #DCE8E3;
   border-radius:6px;padding:3px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 월 선택 — 접속한 날의 이번 달이 처음부터 선택돼 있어요 */
+.an-months{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 12px}
+.an-months[hidden]{display:none}
+.an-mo{font:800 12.6px/1 inherit;color:#5A625D;background:#fff;border:1px solid var(--an-line);border-radius:999px;
+  padding:9px 13px;min-height:34px;cursor:pointer;position:relative;transition:background 140ms,border-color 140ms,color 140ms}
+.an-mo:hover{background:#F4F8F6;border-color:#CFE0DA}
+.an-mo:focus-visible{outline:2px solid #8FBDB4;outline-offset:1px}
+.an-mo.on{background:var(--an-teal);border-color:var(--an-teal);color:#fff;box-shadow:0 1px 2px rgba(15,94,88,.18)}
+.an-mo.now::after{content:"";position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:#D97706}
+.an-mo.on.now::after{background:#FFD8A6}
+.an-mo-all{padding-left:15px;padding-right:15px}
+.an-mh .an-now{font-size:10.8px;font-weight:800;color:#8A3308;background:#FFF3E8;border:1px solid #F0C79F;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.an-mgroup.sel .an-mh{border-bottom-color:#CFE0DA}
+@media(max-width:560px){.an-months{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;-webkit-overflow-scrolling:touch}.an-mo{flex:0 0 auto}}
 .an-list{display:grid;gap:7px;margin-top:10px}
 .an-t{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:3px 10px;align-items:start;background:#fff;
   border:1px solid var(--an-line);border-left:3px solid #DCD6C6;border-radius:4px 13px 13px 4px;padding:12px 13px 12px 14px;
@@ -1173,22 +1187,487 @@ body.bigtext .sr-item b{font-size:15.6px}
 body.bigtext .sr-item small{font-size:13.2px}
 body.bigtext .srchome{font-size:14.8px}
 @media print{.tabbar,.srchome,.mybar,.mypins,.mybanner{display:none!important}}
+
+/* ==========================================================================
+   ✨ 2026-12 UI 정돈 — 여백·위계·카드 결을 한 번 더 (덧붙이는 층)
+   기존 화면의 뼈대(변수·클래스·JS)는 그대로 두고 겉만 다듬습니다.
+   ========================================================================== */
+:root{
+  --u-paper:#F7F5EF; --u-paper2:#FDFCF8; --u-white:#fff;
+  --u-ink:#152420; --u-ink2:#33413D; --u-mut:#6B7570; --u-faint:#8A918C;
+  --u-hair:#E6E1D4; --u-hair2:#EFEADD;
+  --u-teal:#0F5E58; --u-teal-d:#0A4741; --u-teal-soft:#EAF3EF; --u-teal-line:#CFE2DC;
+  --u-ember:#C2410C; --u-ember-soft:#FBEFE6;
+  --u-r-sm:10px; --u-r:14px; --u-r-lg:20px;
+  --u-sh1:0 1px 2px rgba(21,36,32,.05);
+  --u-sh2:0 1px 2px rgba(21,36,32,.04),0 10px 24px rgba(21,36,32,.06);
+  --u-sh3:0 2px 6px rgba(21,36,32,.05),0 20px 48px rgba(21,36,32,.09);
+  --headh:64px;
+}
+/* ── 기본 결 ───────────────────────────────────────────────── */
+html,body{background:var(--u-paper)}
+body{color:var(--u-ink);line-height:1.7;letter-spacing:-.006em}
+::selection{background:#D7EAE4;color:#0A3F3A}
+
+/* ── 머리줄 ───────────────────────────────────────────────── */
+header.top{
+  min-height:var(--headh);padding:10px 22px;gap:10px;flex-wrap:nowrap;align-items:center;
+  background:rgba(253,252,248,.9);-webkit-backdrop-filter:saturate(150%) blur(12px);backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--u-hair);box-shadow:0 1px 0 rgba(21,36,32,.03);
+}
+header.top .brand{gap:11px;min-width:0}
+header.top h1{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--u-teal);line-height:1.2}
+header.top .brand .tag{font-size:11.4px;color:#8A8372;letter-spacing:-.01em;margin-top:2px}
+header.top .sp{flex:1 1 auto;min-width:8px}
+.hnav{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:14px;background:#EFEBE0;border:1px solid #E6E0D2;flex:none}
+.hnav .btn{
+  background:transparent;border:0;box-shadow:none;border-radius:11px;min-height:34px;padding:6px 12px;
+  font-size:13.2px;font-weight:700;color:#5D645F;letter-spacing:-.015em;
+}
+.hnav .btn:hover{background:rgba(255,255,255,.7);color:var(--u-ink);border-color:transparent}
+.hnav .btn[aria-pressed="true"]{background:#fff;color:var(--u-teal);box-shadow:0 1px 2px rgba(21,36,32,.13),0 0 0 1px rgba(15,94,88,.08)}
+.top-tools{display:flex;align-items:center;gap:7px;flex:none;flex-wrap:nowrap;min-width:max-content}
+.top-tools>*{flex:none;width:max-content}
+header.top .btn{
+  min-height:38px;padding:7px 13px;border-radius:11px;font-size:13.4px;font-weight:600;
+  background:#fff;border:1px solid var(--u-hair);color:var(--u-ink2);
+  transition:background var(--t),border-color var(--t),color var(--t),box-shadow var(--t);
+}
+header.top .btn:hover{background:#F8FBF9;border-color:#C9DAD4;color:var(--u-teal-d)}
+header.top .btn .i{width:17px;height:17px}
+header.top .btn.icon{width:38px;padding:0;justify-content:center;flex:none}
+#aiPill{flex:none}
+header.top .regsel{
+  max-width:118px;min-height:38px;border-radius:11px;background:#fff;border:1px solid var(--u-hair);
+  font-size:12.6px;font-weight:700;color:var(--u-teal);padding:6px 9px;
+}
+header.top .regsel:hover{border-color:#C9DAD4}
+#aiPill{min-height:36px;padding:0 13px;border-radius:999px;font-size:12.4px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#aiPill .i{width:15px;height:15px}
+#aiPill.on{background:#E9F6EF;border-color:#B7E2C9;color:#14663C}
+#aiPill.off{background:#FEF6E7;border-color:#F0DDB6;color:#8A5A0B}
+#btnNew{background:var(--u-teal);border-color:var(--u-teal);color:#fff;font-weight:800;padding:7px 15px;box-shadow:0 2px 10px rgba(15,94,88,.2)}
+#btnNew:hover{background:var(--u-teal-d);border-color:var(--u-teal-d);color:#fff}
+#btnBig{font-weight:800;letter-spacing:-.02em}
+
+/* ── 창(모달) ──────────────────────────────────────────────── */
+.modal .box{border-radius:20px;border:1px solid var(--u-hair);box-shadow:var(--u-sh3);padding:26px 26px 22px;background:#FDFCF8}
+.modal h2{font-size:19px;font-weight:800;color:#152420;letter-spacing:-.02em;margin:0 0 12px}
+.modal .note{font-size:13.4px;line-height:1.7;color:#6E7672}
+.modal textarea,.modal input[type=text],.modal select{border-radius:12px;border-color:#DCD5C5;font-size:14.6px}
+.modal .btn{border-radius:11px}
+.modal .box>.row:last-child,.modal .box .row.between{margin-top:14px}
+
+/* ── 왼쪽 기록 서랍 ────────────────────────────────────────── */
+aside{background:var(--u-paper2)!important;border-right:1px solid var(--u-hair)!important;padding:18px 14px 24px!important;gap:20px!important}
+.sb-h{font-size:11px;font-weight:800;letter-spacing:.14em;color:#8E8776;padding:0 4px 7px;border-bottom:1px solid var(--u-hair);margin-bottom:6px}
+.sb-h .btn{font-size:11.5px;min-height:28px;padding:2px 8px;border-radius:8px}
+.sb-cnt{font-size:11px;font-weight:800;color:var(--u-teal);background:var(--u-teal-soft);border:1px solid var(--u-teal-line);border-radius:999px;padding:1px 8px}
+.hist{gap:1px}
+.hist button{font-size:13.4px;color:#3A3A32;padding:9px 10px;border-radius:10px;line-height:1.45;transition:background 120ms,color 120ms}
+.hist button:hover{background:#F2EFE5;color:var(--u-teal-d)}
+.docrow{padding:7px 8px;border-radius:9px;gap:9px;font-size:12.8px}
+.docrow:hover{background:#F2EFE5}
+.docrow .ct{font-size:10.5px;color:#98A09B;background:#F4F1E8;border-radius:5px;padding:0 5px}
+
+/* ── 본문 틀 ──────────────────────────────────────────────── */
+main{height:calc(100vh - var(--headh))}
+#thread{padding:26px clamp(16px,3.2vw,52px) 44px}
+.welcome{max-width:1080px;margin:0 auto;text-align:left}
+
+/* 첫 화면: 인사 + 그림 나란히 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:clamp(18px,3vw,44px);align-items:center;margin:4px 0 22px}
+.hero-copy{min-width:0;text-align:left}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#9A7B4F;text-transform:uppercase}
+.hero .eyebrow::after{content:'';width:26px;height:1px;background:#D9CBB0}
+.welcome .hero h2{
+  font-family:"Noto Serif KR","Nanum Myeongjo","나눔명조","Batang","바탕",serif;font-weight:400;
+  font-size:clamp(29px,2.9vw,40px);line-height:1.26;letter-spacing:-.03em;color:#123B36;margin:0 0 10px;
+}
+.hero .note{font-size:14.4px;color:#6F6A5D;line-height:1.75;margin:0;max-width:36em}
+.hero .stats{display:flex;flex-wrap:wrap;justify-content:flex-start;margin:18px 0 0;gap:0}
+.hero .stats span{padding:2px 16px;border-left:1px solid var(--u-hair);font-size:12.4px;color:#7C7668;white-space:nowrap}
+.hero .stats span:first-child{border-left:0;padding-left:0}
+.hero .stats b{font-size:19px;font-weight:800;color:var(--u-teal);margin-right:4px;font-variant-numeric:tabular-nums}
+.welcome .hero-art{
+  width:100%;max-width:400px;margin:0 0 0 auto;border-radius:22px;border:1px solid #E7E1D3;background:#FAF7F0;
+  box-shadow:var(--u-sh2);overflow:hidden;line-height:0;
+}
+.welcome .hero-art img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:center 42%}
+
+/* 첫 화면: 카드들 */
+.welcome .mybar{
+  max-width:none;margin:0 0 14px;padding:11px 14px;border-radius:16px;background:#fff;
+  border:1px solid var(--u-hair);box-shadow:var(--u-sh1);
+}
+.welcome .srchome{
+  max-width:none;margin:0;min-height:52px;padding:0 16px;border-radius:14px;font-size:14.4px;color:#6B6557;
+  background:#fff;border:1px solid var(--u-hair);box-shadow:var(--u-sh1);
+}
+.welcome .srchome:hover{border-color:#BED4CD;box-shadow:0 10px 22px rgba(15,94,88,.07);color:var(--u-teal-d)}
+.welcome .suggrow{margin:12px 0 0;gap:6px}
+.welcome .suggrow .note{font-size:11.6px;letter-spacing:.02em;color:#8A918C}
+.welcome .suggrow .chip{min-height:32px;font-size:12.6px;border-color:var(--u-hair);background:#fff;padding:5px 12px}
+
+/* 이번 달 · 학기말 카드 두 칸 */
+.dashrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0 0;align-items:start}
+.dashrow>:only-child{grid-column:1/-1}
+.welcome .mybanner,.welcome .endbanner{max-width:none;margin:0;border-radius:16px;box-shadow:var(--u-sh1)}
+.welcome .mybanner{border-left:3px solid var(--u-ember);padding:14px 16px 8px}
+.welcome .endbanner{background:linear-gradient(180deg,#FFFCF5,#fff);border-color:#EDDFC6;padding:14px 16px;align-items:center;align-self:start}
+.welcome .mypins{max-width:none;margin:12px 0 0;border-radius:16px;background:#FFFDF7;border-color:#EFE3C8}
+
+/* 바로가기 카드 여섯 */
+.home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.home-tiles .tl{
+  display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:13px;row-gap:2px;align-items:start;
+  text-align:left;background:#fff;border:1px solid var(--u-hair);border-radius:16px;padding:16px;min-height:108px;
+  cursor:pointer;font-family:inherit;color:inherit;box-shadow:var(--u-sh1);
+  transition:border-color 140ms,box-shadow 160ms,transform 140ms;
+}
+.home-tiles .tl:hover{border-color:#C6DAD4;box-shadow:0 12px 26px rgba(15,94,88,.09);transform:translateY(-2px)}
+.home-tiles .tl:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,94,88,.26)}
+.home-tiles .tl .ic{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;
+  background:var(--u-teal-soft);color:var(--u-teal);border:1px solid #DDEAE6}
+.home-tiles .tl .ic .i{width:21px;height:21px;margin:0}
+.home-tiles .tl.amber .ic{background:#FDF0E3;border-color:#F1DCC4;color:#B45309}
+.home-tiles .tl.rose .ic{background:#FBEDEA;border-color:#F2D9D3;color:#A6432B}
+.home-tiles .tl.indigo .ic{background:#EEEFFA;border-color:#DCDDF2;color:#4338CA}
+.home-tiles .tl b{display:block;font-size:15px;font-weight:800;color:#152420;letter-spacing:-.02em;line-height:1.42}
+.home-tiles .tl small{display:block;font-size:12.5px;color:#707A75;line-height:1.6;margin-top:3px}
+
+/* 안내 두 칸 (AI 연결 · 내 자료) */
+.home-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0;align-items:stretch}
+.home-notes .apiguide,.home-notes .ownkb{max-width:none;margin:0;height:100%}
+.welcome .apiguide{border-radius:16px;border:1px solid var(--u-hair);background:#fff;box-shadow:var(--u-sh1);overflow:hidden}
+.welcome .apiguide>summary{padding:13px 15px;min-height:62px;gap:11px}
+.welcome .apiguide>summary>.i{width:20px;height:20px;color:var(--u-teal);background:var(--u-teal-soft);border-radius:9px;padding:9px;box-sizing:content-box;border:1px solid #DDEAE6}
+.welcome .apiguide b{font-size:14px}
+.welcome .apiguide small{font-size:12.2px;line-height:1.5}
+.welcome .ownkb{border-radius:16px;border:1px solid var(--u-hair);border-style:solid;background:#fff;box-shadow:var(--u-sh1);padding:13px 15px;gap:11px}
+.welcome .ownkb>.i{width:20px;height:20px;color:var(--u-teal);background:var(--u-teal-soft);border-radius:9px;padding:9px;box-sizing:content-box;border:1px solid #DDEAE6}
+.welcome .ownkb b{font-size:14px}
+.welcome .ownkb small{font-size:12.2px;line-height:1.55}
+
+/* 구역 제목 */
+.rk-seg button,.an-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rk-seg .i{width:15px;height:15px;color:#7E908B;margin:0;flex:none;stroke-width:1.9}
+.rk-seg button.on .i{color:var(--u-teal)}
+@media(max-width:900px){.rk-seg .i{width:14px;height:14px}}
+.welcome .qb-title{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-size:12px;font-weight:800;
+  letter-spacing:.13em;color:#8E8776;text-transform:uppercase}
+.welcome .qb-title::after{content:'';flex:1;height:1px;background:var(--u-hair)}
+.welcome .qb-desc{font-size:13.4px;color:#6E7672;margin:-4px 0 14px;text-align:left}
+.welcome .rp-grid{gap:10px;margin-top:12px}
+.welcome .rp{border-radius:14px;border-color:var(--u-hair);box-shadow:var(--u-sh1);padding:14px 15px;min-height:80px}
+.welcome .rp b{font-size:15px}
+.welcome .rp small{font-size:12.4px}
+.welcome .pp-b{border-radius:14px;border-color:var(--u-hair)}
+.welcome .qb{margin-top:16px}
+.welcome .qb-tabs{border-bottom:1px solid var(--u-hair);gap:4px}
+.welcome .qb-tabs button{padding:9px 13px;font-size:14px;color:#6B6557}
+.welcome .qb-tabs button.on{color:var(--u-teal);border-bottom-color:var(--u-teal)}
+.welcome .qb-list{gap:8px}
+.welcome .qb-list>button{background:#fff;border:1px solid var(--u-hair);border-left:3px solid var(--u-teal);border-radius:4px 12px 12px 4px;padding:12px 15px;font-size:15.2px;line-height:1.55;transition:border-color 120ms,box-shadow 140ms,transform 120ms}
+.welcome .qb-list>button:hover{box-shadow:0 8px 20px rgba(15,94,88,.09);transform:translateY(-1px)}
+
+/* ── 대화 · 답 ─────────────────────────────────────────────── */
+.qa{max-width:980px;margin:0 auto 34px}
+.q{
+  background:linear-gradient(180deg,#12625B,#0F5E58);color:#fff;border-radius:18px 18px 6px 18px;
+  padding:12px 18px;font-size:16.2px;font-weight:700;line-height:1.6;letter-spacing:-.015em;
+  box-shadow:0 6px 18px rgba(15,94,88,.18);
+}
+.a{
+  background:#fff;border:1px solid var(--u-hair);border-radius:20px;padding:0;margin-top:14px;
+  box-shadow:var(--u-sh2);font-size:16.2px;line-height:1.82;color:#1B2A27;overflow:hidden;
+}
+.a > .who{
+  display:flex;align-items:center;gap:11px;margin:0;padding:15px 26px 14px;
+  border-bottom:1px solid var(--u-hair2);background:linear-gradient(180deg,#FCFBF6,#fff);
+}
+.a > .who .av{width:38px;height:38px;font-size:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.a > .who .who-tx b{display:block;font-size:14.6px;font-weight:800;color:#152420;line-height:1.3}
+.a > .who .who-tx small{display:block;font-size:12.2px;color:#7C8580;margin-top:2px;letter-spacing:.01em}
+.a > .who .who-badge{
+  margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:11.2px;font-weight:800;color:var(--u-teal);background:var(--u-teal-soft);
+  border:1px solid var(--u-teal-line);border-radius:999px;padding:4px 10px;letter-spacing:.01em;
+}
+.a > .who .who-badge .i{width:13px;height:13px}
+.a-body{padding:22px 26px 4px}
+.a-body>:first-child{margin-top:0}
+.a p{margin:.55em 0}
+.a .lead{
+  background:linear-gradient(180deg,#F1F7F4,#F8FBF9);border:1px solid #DCEAE5;border-left:4px solid var(--u-teal);
+  border-radius:3px 14px 14px 3px;padding:14px 18px;margin:0 0 18px;color:#0B3F3B;font-weight:800;
+  font-size:17.2px;line-height:1.66;letter-spacing:-.015em;
+}
+.a h4.ah{margin:24px 0 8px;font-size:15.4px;font-weight:800;color:#152420;gap:8px;letter-spacing:-.01em}
+.a h4.ah .i{color:var(--u-teal);width:17px;height:17px}
+.a h4.ah:first-child{margin-top:0}
+.a ol,.a ul{margin:.5em 0;padding-left:1.35em}
+.a li{margin:.3em 0}
+.a ol.steps>li{background:#FBFAF5;border:1px solid var(--u-hair2);border-radius:12px;padding:11px 15px 11px 47px;margin:8px 0;line-height:1.8}
+.a ol.steps>li::before{left:12px;top:12px;width:26px;height:26px;background:var(--u-teal);font-size:12.4px;box-shadow:0 2px 6px rgba(15,94,88,.22)}
+.a blockquote{
+  margin:14px 0;padding:13px 18px 14px;border:1px solid #EAE2D0;border-left:3px solid #C7B893;
+  background:#FCFAF3;border-radius:3px 12px 12px 3px;color:#3B3830;
+  font-family:"Noto Serif KR","Nanum Myeongjo","나눔명조","Batang",serif;font-size:15.4px;line-height:1.85;
+}
+.a .must{
+  display:flex;gap:11px;align-items:flex-start;background:#FFF8F0;border:1px solid #F3D6BC;
+  border-left:4px solid var(--u-ember);border-radius:3px 12px 12px 3px;padding:12px 16px;margin:14px 0;
+  color:#7A2E08;font-weight:700;font-size:15.4px;line-height:1.75;
+}
+.a .must .i{color:var(--u-ember);flex:none;margin-top:4px}
+.a .nb{background:#FCEFD9;color:#6B3A07;border-radius:3px;padding:0 2px;font-weight:700;font-variant-numeric:tabular-nums}
+.a .askwho{margin-top:14px;padding:10px 14px;border:1px dashed #DAD3C2;border-radius:12px;color:#3F4A47;font-size:14px;background:#FBFAF5}
+.cite{
+  min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:#E9F3EF;color:var(--u-teal);
+  font-size:10.6px;font-weight:800;vertical-align:2px;margin:0 0 0 2px;border:0;line-height:18px;
+}
+.cite:hover{background:var(--u-teal);color:#fff}
+.a .cw{white-space:nowrap}
+
+/* 출처 */
+.a-body .srcs{margin-top:22px;border-top:1px solid var(--u-hair2);padding-top:14px}
+.a-body .srcs summary{
+  cursor:pointer;font-size:12.4px;font-weight:800;color:#5F6A64;letter-spacing:.02em;
+  display:flex;align-items:center;gap:8px;min-height:38px;
+}
+.a-body .srcs summary::before{content:'▸';color:#A8ADA6;font-weight:400;font-size:11px}
+.a-body .srcs[open]>summary::before{content:'▾'}
+.a-body .src{
+  background:#FBFAF5;border:1px solid var(--u-hair2);border-left:3px solid #D6E3DE;
+  border-radius:3px 12px 12px 3px;padding:11px 14px;margin-top:8px;
+}
+.a-body .src .h{font-size:12.4px;color:#40534E;gap:8px;font-weight:800}
+.a-body .src .h .n{background:#fff;border:1px solid #D8E4DF;color:var(--u-teal);border-radius:6px;min-width:20px;text-align:center;font-size:10.8px;padding:0 5px}
+.a-body .src .h .btn{min-height:28px;padding:2px 8px;font-size:11.4px;border-radius:7px}
+.a-body .src .body{font-size:13.2px;line-height:1.85;color:#4E5854;max-height:8.4em;font-family:inherit}
+.a-body .src.open .body{max-height:none}
+
+/* 함께 보기 */
+.related{margin-top:24px;padding-top:16px;border-top:1px solid var(--u-hair2)}
+.related>.note{display:flex;align-items:center;gap:7px;font-size:12.2px;font-weight:800;letter-spacing:.02em;color:#6E7672;margin:0 0 10px}
+.related>.note .i{width:15px;height:15px;color:#9AA79F}
+.related>.note small{font-weight:600;color:#98A09B;margin-left:2px}
+.related button{background:#FBFAF5;border:1px solid var(--u-hair);border-radius:11px;padding:10px 13px;margin-top:7px;font-size:14.4px;line-height:1.5}
+.related button:hover{border-color:#C3D6D0;background:#F6FAF8}
+
+/* 현장 실무 팁 카드 */
+.tip{
+  position:relative;border:1px solid #F0E2C8;border-left:3px solid #D9A24A;background:linear-gradient(180deg,#FFFDF7,#FFFEFC);
+  border-radius:4px 14px 14px 4px;padding:15px 16px 14px;margin-top:10px;box-shadow:var(--u-sh1);
+}
+.tip .tip-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.tip .tg{
+  display:inline-block;font-size:10.6px;font-weight:800;color:#8A4B12;background:#FCEFDC;
+  border:1px solid #F0DCC0;border-radius:6px;padding:2px 8px;letter-spacing:.02em;line-height:1.5;
+}
+.tip .tip-src{font-size:10.8px;font-weight:700;color:#A08A62;letter-spacing:.03em}
+.tip .tip-cp{margin-left:auto}
+.tip b.tip-t{display:block;font-size:15.8px;font-weight:800;color:#2A2118;line-height:1.52;letter-spacing:-.015em;margin:0 0 6px}
+.tip p{margin:0;font-size:15px;line-height:1.82;color:#3A3A34;white-space:pre-wrap}
+.tip .row{margin-top:11px;gap:6px;flex-wrap:wrap}
+.tip .btn,.tip .btn.sm{display:inline-flex;width:auto;text-align:center;background:#fff;border-color:#E6D8BE;color:#5F4A22;border-radius:9px;min-height:32px;font-size:12.4px;padding:4px 10px;gap:5px}
+.tip .btn:hover{background:#FFF7E8;border-color:#DCC49A;color:#7A3E08}
+.tip .btn.ghost{border-color:transparent;background:transparent;color:#8A918C}
+.tip .rk-ex{margin:10px 0 2px}
+
+/* 복사 칩 */
+.rk-ex{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 6px}
+.rk-ex>button{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #DDD5C4;border-radius:10px;
+  padding:8px 11px;font-size:12.6px;font-weight:700;color:#2C4E48;cursor:pointer;font-family:inherit;
+  min-height:38px;text-align:left;line-height:1.4;box-shadow:var(--u-sh1);
+  transition:border-color 120ms,background 120ms,color 120ms;
+}
+.rk-ex>button:hover{border-color:#B9CFC9;background:#F6FAF8;color:var(--u-teal-d)}
+.rk-ex>button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,94,88,.24)}
+.rk-ex>button .i{width:14px;height:14px;color:#8FA39D;flex:none;margin:0}
+.rk-ex>button small{display:block;font-size:11px;font-weight:600;color:#828984;margin-top:1px}
+.rk-ex>button em{font-style:normal;font-size:10.4px;font-weight:800;color:#8A918C;background:#F6F3EA;border-radius:5px;padding:2px 6px;margin-left:3px;white-space:nowrap}
+
+/* 답 아래 도구 */
+.a-body .tools{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0 18px;padding-top:16px;border-top:1px solid var(--u-hair2)}
+.a-body .tools .btn{background:#fff;border-color:var(--u-hair);border-radius:11px;min-height:38px;font-weight:700;color:#3F4A47;font-size:13px}
+.a-body .tools .btn:hover{border-color:#C3D6D0;background:#F7FAF9;color:var(--u-teal-d)}
+
+/* ── 입력줄 ────────────────────────────────────────────────── */
+.composer{background:linear-gradient(180deg,rgba(247,245,239,0),var(--u-paper) 38%);border-top:0;padding:12px clamp(16px,3.2vw,52px) 18px}
+.composer .inner{
+  max-width:980px;background:#fff;border:1px solid var(--u-hair);border-radius:20px;padding:9px 10px 9px 16px;
+  box-shadow:0 1px 2px rgba(21,36,32,.04),0 14px 34px rgba(21,36,32,.07);
+}
+.composer .inner:focus-within{border-color:#BFD8D1;box-shadow:0 0 0 3px rgba(15,94,88,.12),0 14px 34px rgba(21,36,32,.07)}
+.composer textarea{font-size:16px;line-height:1.55;padding:9px 4px}
+#btnAsk{min-width:84px;min-height:46px;border-radius:13px;background:var(--u-ember);border-color:var(--u-ember);
+  font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(194,65,12,.22)}
+#btnAsk:hover{background:#A93A0B;border-color:#A93A0B}
+.composer .scope{font-size:11.8px;color:#8A918C;letter-spacing:.01em}
+.composer select{
+  width:auto;min-height:32px;padding:4px 8px;font-size:12.2px;font-weight:700;color:#5F6A64;
+  border-radius:9px;border-color:var(--u-hair);background:#FBFAF5;
+}
+.composer .row.note{
+  font-size:12.2px;font-weight:700;color:#5F6A64;gap:6px;padding:5px 11px;min-height:32px;
+  border:1px solid var(--u-hair);background:#FBFAF5;border-radius:999px;transition:background 120ms,border-color 120ms,color 120ms;
+}
+.composer .row.note:hover{border-color:#C9DAD4;background:#F6FAF8}
+.composer .row.note:has(input:checked){background:#EFF6F3;border-color:#CFE2DC;color:var(--u-teal-d)}
+.composer .row.note input{width:14px;height:14px;margin:0;accent-color:var(--u-teal)}
+
+/* ── 모바일 하단 탭 ────────────────────────────────────────── */
+@media(max-width:768px){
+  :root{--headh:58px}
+  .tabbar{
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;
+    background:rgba(253,252,248,.97);border-top:1px solid var(--u-hair);
+    box-shadow:0 -6px 24px rgba(21,36,32,.08);
+  }
+  .tabbar button{position:relative;font-size:10.6px;font-weight:700;gap:3px;min-height:50px;border-radius:12px;color:#6E7672;letter-spacing:-.01em}
+  .tabbar button .i{width:21px;height:21px;stroke-width:1.8}
+  .tabbar button.on{background:#EAF3EF;color:var(--u-teal)}
+  .tabbar button.on .i{stroke-width:2.1}
+  .tabbar button.on::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:0 0 4px 4px;background:var(--u-teal)}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ── 머리줄·첫 화면 반응형 ─────────────────────────────────── */
+@media(max-width:1550px){
+  #btnBig,#btnQB{display:none}
+  header.top .regsel{max-width:104px}
+  .top-tools{gap:6px}
+  header.top .btn.icon{width:36px}
+  header.top{padding:10px 18px}
+}
+@media(max-width:1400px){
+  .hnav .btn{padding:6px 9px;font-size:12.6px}
+  #btnNew{padding:7px 12px}
+  header.top .sp{min-width:4px}
+}
+@media(max-width:1320px){
+  header.top{padding:10px 16px;gap:8px}
+  .hnav .btn{padding:6px 10px;font-size:12.8px}
+  #btnWork .lbl{display:none}
+}
+@media(max-width:1180px){
+  header.top .btn.icon{width:36px}
+  .hnav .btn .lbl{display:none}
+  .hnav .btn{padding:6px 10px}
+  #btnQB{display:none}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(240px,330px)}
+  .home-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:981px){
+  header.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}
+  header.top .sp{display:none}
+  header.top .brand{grid-column:1}
+  .hnav{grid-column:2;justify-self:start;max-width:100%;overflow:hidden}
+  .top-tools{grid-column:3;justify-self:end}
+}
+@media(max-width:980px){
+  .hnav{display:none}
+  .home-tiles{grid-template-columns:1fr 1fr}
+  .home-notes{grid-template-columns:1fr}
+  .dashrow{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  main{height:auto;min-height:0}
+  .center{min-height:calc(100vh - 58px - 64px)}
+  .composer{flex:none;position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:8;
+    background:linear-gradient(180deg,rgba(247,245,239,0),var(--u-paper) 30%);
+    border-top:1px solid var(--u-hair);box-shadow:0 -10px 26px rgba(21,36,32,.06)}
+  .welcome .suggrow{margin-bottom:4px}
+  header.top{position:sticky;flex-wrap:nowrap;overflow:visible;padding:8px 13px;min-height:58px;gap:7px}
+  header.top .brand .tag{display:none}
+  header.top h1{font-size:16.5px}
+  #thread{padding:18px 14px 32px}
+  .hero{grid-template-columns:1fr;gap:14px;margin:0 0 16px}
+  .welcome .hero-art{order:-1;max-width:none;margin:0;border-radius:18px}
+  .welcome .hero-art img{max-height:176px;object-position:center 44%}
+  .welcome .hero h2{font-size:29px;margin-bottom:8px}
+  .hero .note{font-size:13.8px}
+  .hero .stats{margin-top:14px}
+  .hero .stats span{padding:2px 12px;font-size:11.8px}
+  .hero .stats b{font-size:17px}
+  .home-tiles{grid-template-columns:1fr;gap:10px}
+  .home-tiles .tl{min-height:0;padding:13px 14px;grid-template-columns:40px minmax(0,1fr);column-gap:12px}
+  .home-tiles .tl .ic{width:40px;height:40px;border-radius:12px}
+  .home-tiles .tl b{font-size:14.6px}
+  .home-tiles .tl small{font-size:12.2px}
+  .qa{max-width:none}
+  .q{font-size:15.4px;border-radius:16px 16px 6px 16px}
+  .a{border-radius:18px;font-size:15.6px;line-height:1.8}
+  .a > .who{padding:13px 16px 12px}
+  .a-body{padding:16px 16px 4px}
+  .a .lead{font-size:16.2px;padding:12px 14px}
+  .a ol.steps>li{padding:10px 12px 10px 42px}
+  .a ol.steps>li::before{left:10px;top:10px;width:24px;height:24px}
+  .a blockquote{font-size:14.6px;padding:11px 14px}
+  .a-body .tools{margin-top:18px}
+  .a-body .tools .btn{flex:1 1 auto;justify-content:center}
+  .composer{padding:8px 10px 10px}
+  .composer .inner{padding:6px 8px 6px 12px;border-radius:16px}
+  .composer textarea{min-height:40px;padding:6px 4px;font-size:15px}
+  .composer .row.between{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;margin-top:4px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .composer .row.between::-webkit-scrollbar{display:none}
+  .composer .row.between{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .composer .row.between>span{flex-wrap:nowrap;gap:6px}
+  .composer .scope{display:none}
+  .composer select{min-height:30px;font-size:12px;flex:none}
+  .composer .row.note{min-height:30px;padding:3px 9px;font-size:11.6px;white-space:nowrap;flex:none}
+  #btnAsk{min-width:66px;min-height:40px;font-size:14px;flex:none}
+  .welcome .mybanner{padding:12px 13px 6px}
+  .welcome .endbanner{padding:12px 13px}
+  .tip{padding:13px 14px}
+  .tip b.tip-t{font-size:15px}
+  .tip p{font-size:14.4px}
+}
+@media(max-width:560px){
+  header.top .btn.icon{width:34px;min-height:34px}
+  header.top .regsel{max-width:88px;font-size:12px;padding:5px 6px}
+  #btnNew{padding:7px 11px}
+  #btnNew .lbl2{display:none}
+  #btnQB,#btnBig{display:none}
+  #aiPill{font-size:0;padding:0 11px;gap:0}
+  #aiPill .i{width:17px;height:17px;vertical-align:0}
+  .composer .inner .row.between{flex-wrap:wrap}
+  .composer .row.between>span{width:100%;justify-content:flex-start;gap:6px}
+}
+@media(max-width:400px){
+  header.top h1{font-size:15.5px}
+  .hero .stats span{padding:2px 10px}
+}
+@media print{
+  .hero-art,.home-tiles,.home-notes,.dashrow,.srchome,.suggrow{display:none!important}
+}
+
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0F5E58"/><circle cx="20" cy="20" r="14" fill="none" stroke="#F6F4EE" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1 2.2"/><path d="M20 6 L22.2 20 L20 22 L17.8 20 Z" fill="#E8672E"/><path d="M20 34 L22.2 20 L20 18 L17.8 20 Z" fill="#F6F4EE" fill-opacity=".75"/><circle cx="20" cy="20" r="1.8" fill="#0F5E58" stroke="#F6F4EE" stroke-width=".8"/></svg><div><h1>학교업무 길잡이</h1><span class="tag">충북 업무 매뉴얼에서 찾아 쉽게 풀어 드려요</span></div></div>
+  <div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0F5E58"/><circle cx="20" cy="20" r="14" fill="none" stroke="#F6F4EE" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1 2.2"/><path d="M20 6 L22.2 20 L20 22 L17.8 20 Z" fill="#E8672E"/><path d="M20 34 L22.2 20 L20 18 L17.8 20 Z" fill="#F6F4EE" fill-opacity=".75"/><circle cx="20" cy="20" r="1.8" fill="#0F5E58" stroke="#F6F4EE" stroke-width=".8"/></svg><div><h1>학교업무 길잡이</h1><span class="tag">충북 업무 매뉴얼로 답해요</span></div></div>
   <span class="sp"></span>
-  <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
-  <button class="btn sm" id="btnSearch" title="통합 검색 — 업무표·분쟁·감사·신규교사·공문·회계·출장·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="lbl">검색</span></button>
-  <button class="btn sm" id="btnMe" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="lbl">내 설정</span></button>
-  <button class="btn sm" id="btnNewbie" aria-pressed="false" title="신규교사 첫걸음 — 담임·교무·연구·체육·정보"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="lbl">신규교사</span></button>
-  <button class="btn sm" id="btnAnnual" aria-pressed="false" title="직무별 연간 업무표 (3월~이듬해 2월)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
-  <button class="btn sm" id="btnRisk" aria-pressed="false" title="학급 문제·아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>분쟁·감사</button>
-  <button class="btn sm" id="btnWork" aria-pressed="false" title="공문 작성·한글PPT·학교회계·출장·복무·나이스 실무 (기안문 템플릿 4종)" aria-label="공문·문서·회계·출장·복무 실무"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="lbl">실무 문서</span></button>
-  <button class="btn sm" id="btnEnd" aria-pressed="false" title="12월 학기말·학년말 마감 (충북 기준)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>학기말</button>
-  <button class="aipill off" id="aiPill">AI</button>
-  <button class="btn sm" id="btnQB"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>질문 모음</button><button class="btn sm" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+<span class="lbl"> 글자 크게</span></button><button class="btn dark sm" id="btnNew"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>새 질문</button>
+  <nav class="hnav" aria-label="업무 화면">
+    <button class="btn" id="btnNewbie" aria-pressed="false" title="신규교사 첫걸음 — 담임·교무·연구·체육·정보"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span class="lbl">신규교사</span></button>
+    <button class="btn" id="btnAnnual" aria-pressed="false" title="직무별 연간 업무표 (3월~이듬해 2월)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span class="lbl">연간 업무표</span></button>
+    <button class="btn" id="btnRisk" aria-pressed="false" title="학급 문제·아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span class="lbl">분쟁·감사</span></button>
+    <button class="btn" id="btnWork" aria-pressed="false" title="공문 작성·한글PPT·학교회계·출장·복무·나이스 실무 (기안문 템플릿 4종)" aria-label="공문·문서·회계·출장·복무 실무"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="lbl">실무</span></button>
+    <button class="btn" id="btnEnd" aria-pressed="false" title="12월 학기말·학년말 마감 (충북 기준)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span class="lbl">학기말</span></button>
+  </nav>
+  <span class="sp"></span>
+  <div class="top-tools">
+    <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
+    <button class="btn icon" id="btnSearch" aria-label="통합 검색" title="통합 검색 — 업무표·분쟁·감사·신규교사·공문·회계·출장·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="sr">검색</span></button>
+    <button class="btn icon" id="btnMe" aria-label="내 설정" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="sr">내 설정</span></button>
+    <button class="btn icon" id="btnQB" aria-label="질문 모음" title="질문 모음 — 자주 묻는 질문·업무 꿀팁"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="sr">질문 모음</span></button>
+    <button class="btn icon" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+</button>
+    <button class="aipill off" id="aiPill">AI</button>
+    <button class="btn" id="btnNew" title="새 질문"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span class="lbl2">새 질문</span></button>
+  </div>
 </header>
 <main>
 <aside id="side"><button class="btn block sb-toggle" id="sbToggle" aria-expanded="false" aria-controls="side">내 기록·참고 자료</button>
@@ -1226,10 +1705,10 @@ body.bigtext .srchome{font-size:14.8px}
   </div>
   <div class="rk-bar">
     <div class="rk-seg" id="rkSeg" role="tablist" aria-label="내용 선택">
-      <button role="tab" data-rktab="class" aria-selected="false">🏫 학급 문제 대처</button>
-      <button role="tab" data-rktab="abuse" class="on" aria-selected="true">🛡️ 아동학대·분쟁</button>
-      <button role="tab" data-rktab="audit" aria-selected="false">🔍 감사 대비</button>
-      <button role="tab" data-rktab="tips" aria-selected="false">💡 업무 팁</button>
+      <button role="tab" data-rktab="class" aria-selected="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>학급 문제 대처</button>
+      <button role="tab" data-rktab="abuse" class="on" aria-selected="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg>아동학대·분쟁</button>
+      <button role="tab" data-rktab="audit" aria-selected="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>감사 대비</button>
+      <button role="tab" data-rktab="tips" aria-selected="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>업무 팁</button>
     </div>
     <span class="grow"></span>
     <span class="rk-hint" id="rkHint"></span>
@@ -1244,7 +1723,7 @@ body.bigtext .srchome{font-size:14.8px}
       <p>3월부터 이듬해 2월까지, 맡은 직무가 언제 무엇을 해야 하는지 한 표로 봅니다. 학교 학사일정과 교육청 공문에 맞춰 시기를 조정해 쓰세요.</p>
     </div>
     <span class="grow"></span>
-    <button class="btn sm" id="annAudit" title="감사 대비 체크리스트 열기">🔍 감사 대비</button>
+    <button class="btn sm" id="annAudit" title="감사 대비 체크리스트 열기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>감사 대비</button>
     <button class="btn sm" id="annPrint">인쇄·PDF</button>
     <button class="btn sm dark" id="annClose">질문 화면으로</button>
   </div>
@@ -1259,11 +1738,12 @@ body.bigtext .srchome{font-size:14.8px}
     <label class="an-sw"><input type="checkbox" id="annMust"> 중요만 보기</label>
     <label class="an-sw" title="내 학년·보직 업무만 골라 봐요"><input type="checkbox" id="annMine"> 내 직무만 보기</label>
   </div>
+  <div class="an-months" id="annMonths" role="group" aria-label="월 선택 — 접속한 날의 이번 달이 처음 선택돼요"></div>
   <div class="an-roles" id="annRoles" role="group" aria-label="직무 선택"></div>
   <div class="an-prog" id="annProg"></div>
   <div id="annBody" aria-live="polite"></div>
   <details class="an-refs" id="annRefs">
-    <summary><span aria-hidden="true">📚</span><b>참고 자료·영상</b><span class="an-rf-sub" id="annRefSub"></span></summary>
+    <summary><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><b>참고 자료·영상</b><span class="an-rf-sub" id="annRefSub"></span></summary>
     <div class="an-refchips" id="annRefChips" role="group" aria-label="참고 자료 분야"></div>
     <div class="an-reflist" id="annRefList"></div>
     <p class="an-reffoot">교육부·시도교육청 누리집과 공식 유튜브 채널에서 확인한 것만 실었어요(2026. 12. 확인). 링크는 새 창에서 열리고, 주소가 바뀌면 아래 이름으로 검색해 주세요.</p>
@@ -1273,12 +1753,12 @@ body.bigtext .srchome{font-size:14.8px}
 <section id="newView" aria-label="신규교사 첫걸음">
   <div class="rk-head">
     <div>
-      <span class="nw-badge">🌱 신규교사 첫걸음</span>
+      <span class="nw-badge">신규교사 첫걸음</span>
       <h2>처음 학교에 왔을 때 — 담임·교무·연구·체육·정보</h2>
       <p>발령 직후부터 3월 첫 주까지, 그리고 <b>처음 맡은 담임·부서</b>에서 바로 해야 하는 일을 순서대로 모았습니다. 계정 만들기부터 학급운영비·PAPS·정보공시까지, 실제 서식과 메뉴 경로로 적었습니다.</p>
     </div>
     <span class="grow"></span>
-    <button class="btn sm" id="nwAnn">📅 연간 업무표</button>
+    <button class="btn sm" id="nwAnn"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
     <button class="btn sm" id="nwPrint">인쇄·PDF</button>
     <button class="btn sm dark" id="nwClose">질문 화면으로</button>
   </div>
@@ -1312,7 +1792,7 @@ body.bigtext .srchome{font-size:14.8px}
 <section id="endView" aria-label="12월 학기말·학년말 마감 (충북 기준)" aria-hidden="true">
   <div class="rk-head">
     <div>
-      <span class="ed-badge">📅 12월 학기말 · 학년말</span>
+      <span class="ed-badge">12월 학기말 · 학년말</span>
       <h2>학기말·학년말 마감</h2>
       <p>2학기말 성적부터 생기부 마감, 6학년 졸업·중학교 배정, 학교자율시간, 학년말 회계·인사까지 — 12월·2월에 마감하는 일을 <b>순서·근거·체크리스트</b>로 모았습니다. 충북 자료를 먼저 근거로 쓰고, 날짜는 학교 학사일정과 학업성적관리규정에서 확인하도록 안내합니다.</p>
     </div>
@@ -2644,13 +3124,22 @@ function ftScore(q,n=3){
     const tk=new Set(toks(hy));let s=0;qt.forEach(x=>{if(tk.has(x))s++});
     return [s/Math.sqrt(qt.size),t]}).filter(x=>x[0]>=.62).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
 function fieldTipByK(k){return FIELD_TIPS.find(t=>t.k===k)||null}
+const SEG_ICON={'🏫':'users','🛡️':'scale','🛡':'scale','⚖️':'scale','🔍':'search','🔎':'search','💡':'star','🚩':'compass','🧾':'file-text','⚽':'ruler','💻':'settings','🖥️':'settings','🖥':'settings','📝':'pencil','📄':'file-text','💰':'folder','🚗':'compass','🗓️':'clock-fit','🗓':'clock-fit','📅':'clock-fit','📕':'book','📊':'list','🎓':'book-open','🧩':'sparkles','📚':'book','📌':'star','🌱':'sparkles','📎':'file-text','🗂️':'folder','🧭':'compass','💼':'inbox','⏰':'clock-fit','✍️':'pencil'};
+function segLabel(l){const s=String(l);const i=s.indexOf(' ');if(i>0){const p=s.slice(0,i);const ic=SEG_ICON[p];if(ic)return IC(ic)+esc(s.slice(i+1))}return esc(s)}
+function tipCard(t){
+  const tag=esc(t.tag||'기타'),title=esc(t.t||''),body=esc(t.b||t.body||'');
+  const ex=(t.ex&&t.ex.length)?exHTML(t.ex):'';
+  const plain=(String(t.t||'')+' — '+String(t.b||t.body||'')).trim();
+  const cp=plain?`<button class="btn sm tip-cp" data-cpex="${esc(plain)}" title="이 팁을 그대로 복사">${IC('copy')}복사</button>`:'';
+  return `<div class="tip"><div class="tip-h"><span class="tg">${tag}</span><span class="tip-src">현장 경험</span>${cp}</div>`
+   +`<b class="tip-t">${title}</b><p>${body}</p>${ex}</div>`}
 function exHTML(ex){if(!ex||!ex.length)return '';
-  return '<div class="rk-ex">'+ex.map(e=>'<button type="button" data-cpex="'+esc(e.v)+'" title="'+esc(e.d||e.v)+' 복사">'+IC('copy')+'<span>'+esc(e.v).replace(/\n/g,'<br>')+(e.d?'<small>'+esc(e.d)+'</small>':'')+'</span></button>').join('')+'</div>'}
+  return '<div class="rk-ex">'+ex.map(e=>'<button type="button" data-cpex="'+esc(e.v)+'" title="'+esc(e.d||e.v)+' 복사">'+IC('copy')+'<span>'+esc(e.v).replace(/\n/g,'<br>')+(e.d?'<small>'+esc(e.d)+'</small>':'')+'</span><em>복사</em></button>').join('')+'</div>'}
 function relatedTips(q,n=2){const qt=new Set(toks(q).filter(t=>!STOP.has(t)));if(!qt.size)return[];
   return allTips().map(t=>{const tk=new Set(toks(t.tag+' '+t.t+' '+t.body));let s=0;qt.forEach(x=>{if(tk.has(x))s++});return[s/Math.sqrt(qt.size),t]}).filter(x=>x[0]>=.6).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
 function tipListHTML(find){const ws=find.trim().split(/\s+/).filter(Boolean);const L=allTips().filter(t=>ws.every(w=>(t.tag+t.t+t.body).includes(w)));
   return `<div class="tipform" id="tipForm" hidden><div class="grid3" style="grid-template-columns:140px 1fr"><input id="tipTag" placeholder="분야 (예: 에듀파인)" aria-label="분야"><input id="tipT" placeholder="한 줄 제목" aria-label="꿀팁 제목"></div><textarea id="tipBody" rows="3" placeholder="어떻게 하면 되는지 적어 주세요" aria-label="꿀팁 내용"></textarea><div class="row"><button class="btn pri sm" id="tipSave">저장</button><button class="btn sm" id="tipCancel">취소</button></div></div>`+
-   (L.length?L.map(t=>`<div class="tip"><b><span class="tg">${esc(t.tag||'기타')}</span>${esc(t.t)}</b><p>${esc(t.body)}</p><div class="row"><button class="btn sm" data-tipcopy="${t.id}">${IC('copy')}복사</button>${String(t.id).startsWith('d')?'':`<button class="btn sm ghost" data-tipedit="${t.id}">고치기</button><button class="btn sm ghost" data-tipdel="${t.id}">지우기</button>`}</div></div>`).join(''):'<p class="note">찾는 꿀팁이 없어요.</p>')}
+   (L.length?L.map(t=>`<div class="tip"><div class="tip-h"><span class="tg">${esc(t.tag||'기타')}</span><span class="tip-src">현장 경험</span></div><b class="tip-t">${esc(t.t)}</b><p>${esc(t.body)}</p><div class="row"><button class="btn sm" data-tipcopy="${t.id}">${IC('copy')}복사</button>${String(t.id).startsWith('d')?'':`<button class="btn sm ghost" data-tipedit="${t.id}">고치기</button><button class="btn sm ghost" data-tipdel="${t.id}">지우기</button>`}</div></div>`).join(''):'<p class="note">찾는 꿀팁이 없어요.</p>')}
 let FAQ=null,FAQkey='';
 function getFAQ(){const key=KB.chunks.length+':'+KB.docs.length;if(FAQ&&FAQkey===key)return FAQ;FAQkey=key;FAQ=[];const seen=new Set();
   const re=/Q\s?0?(\d{1,2})\s*[.)]?\s*(?:Q1\.\s*)?([^?？]{6,140}[?？])/g;
@@ -2734,7 +3223,7 @@ const NUMRE=/(\d+(?:[.,]\d+)?\s*(?:일|시간|주|개월|년|%|명|회|차시|�
 function mdToHTML(t,nSrc){let h=esc(String(t||'').trim());
   h=h.split('\n').map(l=>l.replace(NUMRE,'<span class="nb">$1</span>')).join('\n');
   h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-  h=h.replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g,(m,g)=>g.split(/\s*,\s*/).map(n=>+n<=nSrc&&+n>0?`<button class="cite" data-n="${n}">${n}</button>`:'').join(''));
+  h=h.replace(/[ \t]*\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\][ \t]*([.,。]?)/g,(m,g,p)=>"<span class=\"cw\">"+g.split(/\s*,\s*/).map(n=>+n<=nSrc&&+n>0?`<button class=\"cite\" data-n=\"${n}\">${n}</button>`:'').join('')+p+"</span>");
   const lines=h.split('\n');let out='',list=null;
   const close=()=>{if(list){out+=`</${list}>`;list=null}};
   lines.forEach(l=>{const ol=l.match(/^\s*\d+[.)]\s+(.*)/),ul=l.match(/^\s*[-•·*]\s+(.*)/),hd=l.match(/^\s*#{1,4}\s+(.*)/),bq=l.match(/^\s*&gt;\s?(.*)/);
@@ -2784,7 +3273,7 @@ function fieldGuess(q,n=2){const s=String(q||'');const ex=colloq(s);
       if(f.kw.test(ex))sc+=1;
       return {f,sc}}).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,n).map(x=>x.f)}
 function fieldCardHTML(F){
-  return '<div class="tip" style="margin-top:6px"><b><span class="tg">'+esc(F.n)+'</span>'+esc(F.n)+' 분야 — 지금 판단 기준은 이래요</b><p>'+esc(F.p)+'</p>'
+  return '<div class="tip"><div class="tip-h"><span class="tg">'+esc(F.n)+'</span><span class="tip-src">판단 기준</span></div><b class="tip-t">'+esc(F.n)+' 분야 — 지금 판단 기준은 이래요</b><p>'+esc(F.p)+'</p>'
     +'<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">'
     +'<button class="btn sm" data-gotowk="'+esc(F.sec)+'">실무 화면에서 보기</button>'
     +'<button class="chip" data-q="'+esc(F.ask)+'">이렇게 다시 묻기</button></div></div>'}
@@ -2795,15 +3284,15 @@ function fallbackCardsHTML(q){
 function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div>${pk&&x.a?`<div class="who">${avatar(pk)}<span><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span></div>`:''}<div class="a">${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note">올려 둔 자료에서 질문과 딱 맞는 문장을 찾지 못했어요. 낱말을 바꿔 다시 물어보거나, AI 연결을 켜면 일반 원리로 추론해 답해 드려요.</p>'+fallbackCardsHTML(x.q))}
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}AI 종합 답변</span></div>`:''}<div class="a-body">${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note">올려 둔 자료에서 질문과 딱 맞는 문장을 찾지 못했어요. 낱말을 바꿔 다시 물어보거나, AI 연결을 켜면 일반 원리로 추론해 답해 드려요.</p>'+fallbackCardsHTML(x.q))}
     ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
     ${webHTML(x)}${x.disp||DISPUTE_RE.test(x.q)?caseLinks(x):''}
     ${x.follow&&x.follow.length?`<div class="follow"><span class="note">${IC('message')} 이어서 물어보기</span>${x.follow.map(f=>`<button class="chip" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div>`:''}
     ${(()=>{const r=relatedFAQ(x.q);return r.length?`<div class="related"><span class="note">${IC('book-open')} 공식 Q&A에 있는 비슷한 질문</span>${r.map(f=>`<button data-q="${esc(f.q)}" data-pin="${f.ci}">${esc(f.q)}<small>${esc(KB.docs[f.d]?KB.docs[f.d].name.replace(/^2026\.?\s*/,''):'')} · ${pageLabel(f.p,f.l)}</small></button>`).join('')}</div>`:''})()}
-    ${(()=>{const r=relatedTips(x.q);return r.length?`<div class="related"><span class="note">${IC('star')} 관련 업무 꿀팁 (현장 경험)</span>${r.map(t=>`<div class="tip" style="margin-top:5px"><b><span class="tg">${esc(t.tag||'기타')}</span>${esc(t.t)}</b><p>${esc(t.body)}</p></div>`).join('')}</div>`:''})()}
-    ${(()=>{const r=fieldTips(x.q,3);return r.length?`<div class="related" id="ft-${idx}"><span class="note">${IC('pencil')} 현장 실무 팁 <small>(눌러서 그대로 복사)</small></span>${r.map(t=>`<div class="tip" style="margin-top:6px"><b><span class="tg">${esc(t.tag||'기타')}</span>${esc(t.t)}</b><p>${esc(t.b)}</p>${exHTML(t.ex)}</div>`).join('')}</div>`:''})()}
-    <div class="tools">${x.a?`<button class="btn sm" data-askas="${idx}" data-p="${other}">${avatar(other,20)}${PERSONAS[other].name}께도 묻기</button>`:''}<button class="btn sm" data-copy="${idx}">${IC('copy')}답 복사</button><button class="btn sm" data-more="${idx}">${IC('search')}근거 더 찾기</button><button class="btn sm ${isSaved(x)?'saved':''}" data-star="${idx}" aria-pressed="${isSaved(x)}">${IC('star')}${isSaved(x)?'저장됨':'답 저장'}</button></div></div></div>`}
+    ${(()=>{const r=relatedTips(x.q);return r.length?`<div class="related"><span class="note">${IC('star')} 관련 업무 꿀팁 <small>현장 경험</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
+    ${(()=>{const r=fieldTips(x.q,3);return r.length?`<div class="related" id="ft-${idx}"><span class="note">${IC('pencil')} 현장 실무 팁 <small>눌러서 그대로 복사</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
+    <div class="tools">${x.a?`<button class="btn sm" data-askas="${idx}" data-p="${other}">${avatar(other,20)}${PERSONAS[other].name}께도 묻기</button>`:''}<button class="btn sm" data-copy="${idx}">${IC('copy')}답 복사</button><button class="btn sm" data-more="${idx}">${IC('search')}근거 더 찾기</button><button class="btn sm ${isSaved(x)?'saved':''}" data-star="${idx}" aria-pressed="${isSaved(x)}">${IC('star')}${isSaved(x)?'저장됨':'답 저장'}</button></div></div></div></div>`}
 function renderThread(){const th=$('#thread');
   if(!KB.chunks.length){th.innerHTML=`<div class="onboard"><div class="obicon">${IC('book','lg')}</div><h2 style="margin:6px 0">먼저 참고 자료를 넣어 주세요</h2>
     <p class="note">받은 <b>업무자료 지식파일(.json)</b>을 넣으면 60여 권 자료가 한 번에 들어가요. PDF·hwpx도 바로 넣을 수 있어요.<br>이 브라우저에 저장되니 PC마다 처음 한 번만 넣으면 돼요.</p>
@@ -2811,9 +3300,7 @@ function renderThread(){const th=$('#thread');
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div id="myHome">${endBannerHTML()+myMonthBannerHTML()+pinsHTML()+searchHomeHTML()}</div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p>
-      <div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div>
-      <details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -2823,9 +3310,7 @@ function renderThread(){const th=$('#thread');
           </ol>
           <div class="ag-warn">${IC('alert')}<span>키는 이 브라우저에만 저장돼요. 다른 사람에게 알려 주지 말고, 여럿이 쓰는 PC라면 다 쓴 뒤 AI 연결에서 키를 지워 주세요. 무료 사용량으로 쓰면 질문과 답 내용이 Google 서비스 개선에 쓰일 수 있으니 학생 이름 같은 개인정보는 넣지 마세요.</span></div>
           <button class="btn sm pri" data-openai="1">${IC('plug')}AI 연결 열기</button>
-        </div></details>
-      <div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div><button type="button" class="ancta" data-opennew="start">${IC('sparkles')}<span><b>🌱 신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></span></button><button type="button" class="ancta" data-annual="1">${IC('clock-fit')}<span><b>📅 직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></span></button>
-<button type="button" class="ancta" data-openrisk="class">${IC('users')}<span><b>🏫 학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></span></button><button type="button" class="ancta shield" data-openrisk="abuse">${IC('scale')}<span><b>🛡️ 아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></span></button><button type="button" class="ancta" data-openend="dec">${IC('clock-fit')}<span><b>📅 12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></span></button><button type="button" class="ancta" data-openwork="gongmun">${IC('file-text')}<span><b>📝 공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></span></button>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
+        </div></details><div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div></div>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
   th.innerHTML=cur.map(qaHTML).join('');th.scrollTop=1e9}
 function renderDocs(){
   $('#docList').innerHTML=KB.docs.length?KB.docs.map((d,i)=>`<label class="docrow"><input type="checkbox" data-doc="${i}" ${d.on!==false?'checked':''}><span class="nm">${esc(d.name)}</span>${regTagHTML(d)}<span class="ct">${KB.chunks.filter(c=>c[0]===i).length}</span><button class="x" data-del="${i}" title="자료 빼기" aria-label="${esc(d.name)} 자료 빼기">${IC('x')}</button></label>`).join(''):'<p class="note">아직 자료가 없어요.</p>';
@@ -3547,6 +4032,8 @@ const ANN={
   must:LS.get('guide.annMust',false)===true,
   mine:LS.get('guide.annMine',false)===true,
   q:'',
+  /* 열 때마다 접속한 날의 이번 달(예: 12월)을 기본으로 고른다. 3월 고정이 아니다. */
+  month:(()=>{const m=new Date().getMonth()+1;return ANN_MONTHS.indexOf(m)>=0?m:3})(),
   done:LS.get('guide.annDone',{})
 };
 if(!ANN.done||typeof ANN.done!=='object'||Array.isArray(ANN.done))ANN.done={};
@@ -3589,15 +4076,18 @@ function annTaskHTML(t,showRole){
    +'<div class="an-howbox" id="anh-'+t.id+'" hidden></div></div>';
 }
 function annMonthHTML(){
-  const out=[];
-  ANN_MONTHS.forEach(m=>{
+  const out=[],nowM=new Date().getMonth()+1,all=ANN.month==='all';
+  const months=all?ANN_MONTHS:ANN_MONTHS.filter(m=>m===ANN.month);
+  months.forEach(m=>{
     const L=ANN_TASKS_A.filter(t=>t.m===m&&annMatch(t));
     if(!L.length)return;
     const st=annStats(L);
-    out.push('<section class="an-mgroup" id="anm-'+m+'"><div class="an-mh"><b>'+m+'월</b><small>'+(ANN_MNOTE[m]||'')+'</small><span class="cnt">'+st.d+'/'+st.n+' 완료</span></div>'
+    out.push('<section class="an-mgroup'+(m===nowM?' sel':'')+'" id="anm-'+m+'"><div class="an-mh"><b>'+m+'월</b>'+(m===nowM?'<span class="an-now">이번 달</span>':'')+'<small>'+(ANN_MNOTE[m]||'')+'</small><span class="cnt">'+st.d+'/'+st.n+' 완료</span></div>'
      +'<div class="an-list">'+L.map(t=>annTaskHTML(t,true)).join('')+'</div></section>');
   });
-  return out.length?out.join(''):annEmptyHTML();
+  if(out.length)return out.join('');
+  if(!all)return '<div class="an-empty"><b>'+ANN.month+'월</b>에는 조건에 맞는 업무가 없어요. 위에서 <b>전체</b>를 누르면 3월~이듬해 2월을 한 번에 볼 수 있어요.</div>';
+  return annEmptyHTML();
 }
 function annTableHTML(){
   const ridx=k=>ANN_ROLES.findIndex(r=>r.k===k);
@@ -3749,9 +4239,19 @@ function renderAnnBody(){
   const b=$('#annBody');if(!b)return;
   b.innerHTML=ANN.view==='table'?annTableHTML():ANN.view==='matrix'?annMatrixHTML():ANN.view==='grade'?annGradeHTML():annMonthHTML();
 }
+function renderAnnMonths(){
+  const box=$('#annMonths');if(!box)return;
+  box.hidden=ANN.view!=='month';
+  if(box.hidden)return;
+  const now=new Date().getMonth()+1;
+  box.innerHTML='<button type="button" class="an-mo an-mo-all'+(ANN.month==='all'?' on':'')+'" data-anmonth="all" aria-pressed="'+(ANN.month==='all')+'" title="3월~이듬해 2월 전체 업무">전체</button>'
+   +ANN_MONTHS.map(m=>'<button type="button" class="an-mo'+(ANN.month===m?' on':'')+(m===now?' now':'')+'" data-anmonth="'+m+'" aria-pressed="'+(ANN.month===m)+'" title="'+m+'월 업무'+(ANN_MNOTE[m]?' · '+ANN_MNOTE[m]:'')+'"'+(m===now?' aria-current="date"':'')+'>'+m+'월</button>').join('');
+  const onb=box.querySelector('.an-mo.on');
+  if(onb&&box.scrollWidth>box.clientWidth+2)box.scrollLeft=Math.max(0,onb.offsetLeft-box.clientWidth/2+onb.offsetWidth/2);
+}
 function renderAnn(){
   $$('#annViewSeg [data-anview]').forEach(b=>{const on=b.dataset.anview===ANN.view;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
-  renderAnnRoles();renderAnnProg();renderAnnBody();renderRefs();
+  renderAnnRoles();renderAnnProg();renderAnnMonths();renderAnnBody();renderRefs();
 }
 /* ── 업무 하는 법: 자료에서 찾아 카드 아래에 펼친다(한 번 본 답은 저장) ── */
 let ANN_HOW=LS.get('guide.annHow',{});
@@ -3827,6 +4327,11 @@ function initAnnual(){
     ANN.role=b.dataset.anrole;LS.set('guide.annRole',ANN.role);
     if(ANN.mine){ANN.mine=false;LS.set('guide.annMine',false);const mn=$('#annMine');if(mn)mn.checked=false}
     if(Object.prototype.hasOwnProperty.call(REF_ROLE_CAT,ANN.role))REFCAT=REF_ROLE_CAT[ANN.role];
+    renderAnn()});
+  const mob=$('#annMonths');
+  if(mob)mob.addEventListener('click',e=>{const b=e.target.closest('[data-anmonth]');if(!b)return;
+    ANN.month=b.dataset.anmonth==='all'?'all':+b.dataset.anmonth;
+    if(ANN.view!=='month'){ANN.view='month';LS.set('guide.annView',ANN.view)}
     renderAnn()});
   const rch=$('#annRefChips');
   if(rch)rch.addEventListener('click',e=>{const b=e.target.closest('[data-refcat]');if(!b)return;REFCAT=b.dataset.refcat;renderRefs()});
@@ -5658,7 +6163,7 @@ function nwHTML(){
 }
 function renderNew(keepScroll){
   const seg=$('#nwSeg');
-  if(seg)seg.innerHTML=NW_TABS.map(([k,l])=>'<button role="tab" data-nwtab="'+k+'" class="'+(NW.tab===k?'on':'')+'" aria-selected="'+(NW.tab===k)+'">'+l+'</button>').join('');
+  if(seg)seg.innerHTML=NW_TABS.map(([k,l])=>'<button role="tab" data-nwtab="'+k+'" class="'+(NW.tab===k?'on':'')+'" aria-selected="'+(NW.tab===k)+'">'+segLabel(l)+'</button>').join('');
   const body=$('#nwBody');if(!body)return;
   body.innerHTML=nwHTML();
   const h=$('#nwHint');if(h)h.textContent=NW_HINT[NW.tab]||'';
@@ -6673,7 +7178,7 @@ function wkSecHTML(s,i){
 }
 function renderWork(keepScroll){
   const seg=$('#wkSeg');
-  if(seg&&!seg.children.length)seg.innerHTML=WK_TABS.map(([k,l])=>'<button role="tab" data-wktab="'+k+'" class="'+(WK.tab===k?'on':'')+'" aria-selected="'+(WK.tab===k)+'">'+l+'</button>').join('');
+  if(seg&&!seg.children.length)seg.innerHTML=WK_TABS.map(([k,l])=>'<button role="tab" data-wktab="'+k+'" class="'+(WK.tab===k?'on':'')+'" aria-selected="'+(WK.tab===k)+'">'+segLabel(l)+'</button>').join('');
   if(seg)$$('#wkSeg [data-wktab]').forEach(b=>{const on=b.dataset.wktab===WK.tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
   const body=$('#wkBody');if(!body)return;
   body.innerHTML=(WK_DATA[WK.tab]||[]).map(wkSecHTML).join('');
@@ -6986,7 +7491,7 @@ function pinsHTML(){
 }
 function refreshMyHome(){
   const a=$('#myHomeTop');if(a)a.innerHTML=myBarHTML();
-  const b=$('#myHome');if(b)b.innerHTML=endBannerHTML()+myMonthBannerHTML()+pinsHTML()+searchHomeHTML();
+  const b=$('#myHome');if(b)b.innerHTML=searchHomeHTML()+'<div class="dashrow">'+endBannerHTML()+myMonthBannerHTML()+'</div>'+pinsHTML();
 }
 
 /* ── 복사용 글 ── */
@@ -7073,6 +7578,7 @@ function flashEl(el){if(!el)return;el.classList.remove('flash');void el.offsetWi
 function gotoAnnTask(id){
   openAnn();
   ANN.view='month';ANN.role='all';ANN.must=false;ANN.q='';ANN.mine=false;
+  ANN.month=(ANN_TASKS_A.find(x=>x.id===id)||{}).m||'all';
   const f=$('#annFind');if(f)f.value='';
   const ms=$('#annMust');if(ms)ms.checked=false;
   const mn=$('#annMine');if(mn)mn.checked=false;
@@ -7745,7 +8251,7 @@ function endSecHTML(s,i){
 const endKey=k=>'e:'+k;
 function renderEnd(){
   const seg=$('#endSeg');if(!seg)return;
-  seg.innerHTML=END_TABS.map(([k,l])=>'<button role="tab" data-endtab="'+k+'" aria-selected="'+(END.tab===k)+'" class="'+(END.tab===k?'on':'')+'">'+l+'</button>').join('');
+  seg.innerHTML=END_TABS.map(([k,l])=>'<button role="tab" data-endtab="'+k+'" aria-selected="'+(END.tab===k)+'" class="'+(END.tab===k?'on':'')+'">'+segLabel(l)+'</button>').join('');
   const d=END_DATA[END.tab];const body=$('#endBody');if(!body||!d)return;
   const m=new Date().getMonth()+1;
   body.innerHTML='<div class="rk-lead">'+d.lead.map(([a,b,c])=>'<div class="rk-card"><b>'+esc(a)+'</b><span><strong>'+esc(b)+'</strong>'+(c?'<br>'+esc(c):'')+'</span></div>').join('')+'</div>'
