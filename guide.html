@@ -1742,6 +1742,96 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
   font-size:12.2px;line-height:1.66;color:var(--mj-mut)}
 #mjView .mj-note b{color:var(--mj-ink2)}
 #mjView .mj-foot{margin:14px 0 0;font-size:11.8px;line-height:1.7;color:var(--mj-mut)}
+
+/* 🧭 부서별 업무 가이드 · 📅 2027학년도 대비 (mjView 안) */
+#mjView .mj-modes{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+#mjView .mj-modes button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--mj-line);background:#fff;border-radius:12px;padding:9px 14px;font:inherit;font-size:13.4px;font-weight:800;color:var(--mj-ink2);cursor:pointer;min-height:42px}
+#mjView .mj-modes button:hover{border-color:#CFE2DC;background:#F7FAF9;color:var(--mj-teal)}
+#mjView .mj-modes button.on{background:var(--mj-teal);border-color:var(--mj-teal);color:#fff;box-shadow:0 6px 16px rgba(15,94,88,.18)}
+#mjView .mj-modes button .n{font-size:11px;font-weight:800;opacity:.75}
+#mjView .mg-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px}
+#mjView .mg-findwrap{display:flex;align-items:center;gap:4px;border:1px solid var(--mj-line);border-radius:12px;background:#fff;padding:0 4px 0 10px;flex:1 1 240px;max-width:460px}
+#mjView .mg-find{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:13.4px;padding:9px 2px;color:var(--mj-ink)}
+#mjView .mg-clr{border:0;background:#F3F1E9;color:#6E7672;border-radius:8px;width:26px;height:26px;font-size:12px;font-weight:800;cursor:pointer;line-height:1}
+#mjView .mg-count{font-size:12px;color:var(--mj-mut)}
+#mjView .mg-count b{color:var(--mj-teal)}
+#mjView .mg-depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:0 0 14px}
+#mjView .mg-dept{display:flex;gap:9px;align-items:center;text-align:left;border:1px solid var(--mj-line);background:#fff;border-radius:13px;padding:9px 11px;font:inherit;cursor:pointer;color:var(--mj-ink2);min-height:54px}
+#mjView .mg-dept:hover{border-color:#CFE2DC;background:#F7FAF9}
+#mjView .mg-dept.on{border-color:var(--mj-teal);box-shadow:0 0 0 2px rgba(15,94,88,.14);background:#F4FAF8}
+#mjView .mg-dept.dim{opacity:.42}
+#mjView .mg-dept .em{font-size:20px;line-height:1}
+#mjView .mg-dept b{display:block;font-size:13.4px;font-weight:900;color:var(--mj-ink);line-height:1.35}
+#mjView .mg-dept small{display:block;font-size:11.2px;color:var(--mj-mut);line-height:1.4;word-break:keep-all}
+#mjView .mg-card{border:1px solid var(--mj-line);background:#fff;border-radius:16px;padding:clamp(14px,2.4vw,22px);box-shadow:0 2px 10px rgba(27,42,40,.04)}
+#mjView .mg-hero{display:flex;gap:12px;align-items:flex-start;margin-bottom:4px}
+#mjView .mg-hero .em{font-size:30px;line-height:1.1}
+#mjView .mg-hero h3{margin:0 0 2px;font-size:20px;font-weight:900;color:var(--mj-ink);letter-spacing:-.02em}
+#mjView .mg-sub{margin:0;font-size:12.4px;font-weight:800;color:var(--mj-teal)}
+#mjView .mg-lead{margin:7px 0 0;font-size:13.4px;line-height:1.68;color:var(--mj-ink2)}
+#mjView .mg-tags{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 4px}
+#mjView .mg-tag{font-size:11px;font-weight:800;color:#5F6B66;background:#F5F3EC;border:1px solid var(--mj-line);border-radius:999px;padding:2px 9px}
+#mjView .mg-block{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--mj-line)}
+#mjView .mg-block h4{margin:0 0 8px;font-size:14px;font-weight:900;color:var(--mj-ink);letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+#mjView .mg-ul{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--mj-ink2)}
+#mjView .mg-ul li{margin:3px 0}
+#mjView .mg-flow{display:grid;gap:7px}
+#mjView .mg-mo{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;padding:8px 10px;border:1px solid var(--mj-line2);border-radius:11px;background:var(--mj-paper)}
+#mjView .mg-mo .mm{font-size:12px;font-weight:900;color:var(--mj-teal);line-height:1.6}
+#mjView .mg-mo ul{margin:0;padding-left:16px;font-size:12.7px;line-height:1.62;color:var(--mj-ink2)}
+#mjView .mg-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px}
+#mjView .mg-doc{border:1px solid var(--mj-line2);border-radius:11px;padding:9px 11px;background:#fff}
+#mjView .mg-doc b{display:block;font-size:12.9px;font-weight:800;color:var(--mj-ink);line-height:1.45}
+#mjView .mg-doc em{display:inline-block;font-style:normal;font-size:10.8px;font-weight:800;color:#9A4B10;background:#FFF4E4;border:1px solid #F0DFC2;border-radius:999px;padding:1px 7px;margin:3px 0 2px}
+#mjView .mg-doc span{display:block;font-size:11.8px;color:var(--mj-mut);line-height:1.5}
+#mjView .mg-traps{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+#mjView .mg-traps li{font-size:12.8px;line-height:1.62;color:var(--mj-ink2);background:#FFFBF5;border:1px solid #F0E3CF;border-radius:10px;padding:8px 11px}
+#mjView .mg-traps li::before{content:'⚠ ';font-weight:900}
+#mjView .mg-hits{display:grid;gap:8px;margin-top:4px}
+#mjView .mg-hit{display:block;text-align:left;border:1px solid var(--mj-line);background:#fff;border-radius:13px;padding:11px 13px;cursor:pointer;font:inherit;color:var(--mj-ink2)}
+#mjView .mg-hit:hover{border-color:#CFE2DC;box-shadow:0 8px 18px rgba(15,94,88,.08)}
+#mjView .mg-hit b{display:block;font-size:14px;font-weight:900;color:var(--mj-ink)}
+#mjView .mg-hit small{display:block;font-size:11.6px;color:var(--mj-mut);margin-bottom:4px}
+#mjView .mg-hit span{display:block;font-size:12.4px;line-height:1.55;color:var(--mj-ink2);padding:2px 0;border-top:1px dashed var(--mj-line2)}
+#mjView .mg-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+#mjView .mg-links button{border:1px dashed #CFE2DC;background:#FBFDFC;color:#0F5E58;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;min-height:34px}
+#mjView .mg-links button:hover{background:var(--mj-teal-soft);border-style:solid}
+#mjView .mg-links button.ask{border-style:solid;background:var(--mj-teal);color:#fff;border-color:var(--mj-teal)}
+#mjView .mg-ck{background:#fff;border:1px solid var(--mj-line);border-radius:12px;overflow:hidden;margin:0}
+#mjView .mg-ck .wk-ckl-h{background:#F4FAF8}
+#mjView .y27-lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:8px 0 14px}
+#mjView .y27-lc{border:1px solid var(--mj-line);border-radius:13px;background:#fff;padding:11px 13px}
+#mjView .y27-lc b{display:block;font-size:12.6px;font-weight:900;color:var(--mj-teal);margin-bottom:2px}
+#mjView .y27-lc span{display:block;font-size:12.4px;line-height:1.6;color:var(--mj-ink2)}
+#mjView .y27-sec{margin:16px 0 0}
+#mjView .y27-sec>h3{margin:0 0 8px;font-size:15.5px;font-weight:900;color:var(--mj-ink);letter-spacing:-.01em}
+#mjView .y27-sec>p.note{margin:0 0 8px;font-size:12.3px;line-height:1.6;color:var(--mj-mut)}
+#mjView .y27-list{display:grid;gap:6px}
+#mjView .y27-row{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:8px;align-items:start;border:1px solid var(--mj-line2);border-radius:11px;padding:9px 11px;background:#fff}
+#mjView .y27-row .dt{font-size:12.4px;font-weight:900;color:var(--mj-ink);line-height:1.5;font-variant-numeric:tabular-nums}
+#mjView .y27-row .ev{font-size:12.9px;font-weight:800;color:var(--mj-ink2);line-height:1.5;min-width:0}
+#mjView .y27-row .ev small{display:block;font-weight:500;font-size:11.6px;color:var(--mj-mut);line-height:1.5;margin-top:2px}
+#mjView .y27-st{font-size:10.8px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;align-self:start}
+#mjView .y27-st.chodraft{color:#8A5410;background:#FFF4E4;border:1px solid #F0DFC2}
+#mjView .y27-st.conf{color:#0F5E58;background:#E7F1EC;border:1px solid #CFE2DC}
+#mjView .y27-st.guess{color:#5F6B66;background:#F3F1E9;border:1px solid var(--mj-line)}
+#mjView .y27-mons{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px}
+#mjView .y27-mon{border:1px solid var(--mj-line);border-radius:14px;background:#fff;padding:12px 13px}
+#mjView .y27-mon h4{margin:0 0 6px;font-size:13.4px;font-weight:900;color:var(--mj-ink)}
+#mjView .y27-mon h4 small{display:block;font-size:11.4px;font-weight:700;color:var(--mj-teal);margin-top:1px}
+#mjView .y27-mon ul{margin:0;padding-left:17px;font-size:12.4px;line-height:1.65;color:var(--mj-ink2)}
+#mjView .y27-diff{margin:0;padding:0;display:grid;gap:6px}
+#mjView .y27-diff li{list-style:none;font-size:12.8px;line-height:1.65;color:var(--mj-ink2);padding:7px 10px;border:1px solid var(--mj-line2);border-radius:10px;background:#FBFDFC}
+#mjView .y27-diff li b{color:var(--mj-ink)}
+#mjView .y27-cnt{font-size:12px;color:var(--mj-mut);margin:8px 0 0}
+#mjView .mg-askwrap{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:520px){
+  #mjView .mg-mo{grid-template-columns:1fr;gap:2px}
+  #mjView .y27-row{grid-template-columns:minmax(0,1fr) auto}
+  #mjView .y27-row .dt{grid-column:1/-1}
+  #mjView .y27-row .ev{grid-column:1}
+}
+
 /* 명지초 자료 탭이 늘어난 만큼 하단 탭·머리줄 폭을 맞춘다 */
 @media(max-width:768px){
   .tabbar{grid-template-columns:repeat(7,1fr)}
@@ -1835,6 +1925,8 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
       <p>3월부터 이듬해 2월까지, 맡은 직무가 언제 무엇을 해야 하는지 한 표로 봅니다. 학교 학사일정과 교육청 공문에 맞춰 시기를 조정해 쓰세요.</p>
     </div>
     <span class="grow"></span>
+    <button class="btn sm" data-openmjview="dept" title="명지초 부서별 업무 가이드 (교무·연구·정보체육·생활안전·과학자치·보건 등)">🧭 부서별 가이드</button>
+    <button class="btn sm" data-openmjview="y2027" title="2027학년도 대비 — 학사일정 초안·달라지는 점·신학기 전 체크리스트">📅 2027 대비</button>
     <button class="btn sm" id="annAudit" title="감사 대비 체크리스트 열기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>감사 대비</button>
     <button class="btn sm" id="annPrint">인쇄·PDF</button>
     <button class="btn sm dark" id="annClose">질문 화면으로</button>
@@ -1909,6 +2001,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
       <p>2학기말 성적부터 생기부 마감, 6학년 졸업·중학교 배정, 학교자율시간, 학년말 회계·인사까지 — 12월·2월에 마감하는 일을 <b>순서·근거·체크리스트</b>로 모았습니다. 충북 자료를 먼저 근거로 쓰고, 날짜는 학교 학사일정과 학업성적관리규정에서 확인하도록 안내합니다.</p>
     </div>
     <span class="grow"></span>
+    <button class="btn sm" data-openmjview="y2027" title="2027학년도 대비 — 학사일정 초안·달라지는 점·신학기 전 체크리스트">📅 2027 대비</button>
     <button class="btn sm" id="endPrint">인쇄·PDF</button>
     <button class="btn sm dark" id="endClose">질문 화면으로</button>
   </div>
@@ -1995,26 +2088,49 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
   <button type="button" data-tab="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>검색</span></button>
 </nav>
 
-<section id="mjView" aria-label="명지초 2026학년도 현행 자료" aria-hidden="true">
+<section id="mjView" aria-label="명지초 2026학년도 현행 자료·부서별 업무 가이드·2027학년도 대비" aria-hidden="true">
   <div class="mj-head">
     <div>
-      <span class="mj-badge">제천 명지초 · 2026학년도 현행 자료</span>
+      <span class="mj-badge">제천 명지초 · 2026 현행 자료 · 부서별 업무 가이드 · 2027학년도 대비</span>
       <h2>🏫 명지초 자료</h2>
-      <p>부서·학년 폴더에 남아 있는 <b>2026학년도 현행 문서</b>를 그대로 모았어요. 카드를 누르면 드라이브 폴더·문서가 열리고, 위 칸에 <b>업무 이름</b>(평가계획·학폭·졸업·시정표…)을 넣으면 바로 걸러져요. <b>이수증·명단·성적처럼 개인정보가 담긴 자료는 싣지 않았습니다.</b></p>
+      <p>① <b>2026학년도 현행 문서</b>를 드라이브에서 바로 찾고(카탈로그), ② <b>교무·연구·정보체육·생활안전·과학자치·보건 등 부서별 업무 가이드</b>로 2026 실제 흐름·필수 문서·감사 포인트·인수인계를 보고, ③ <b>2027학년도 대비</b>로 학사일정 초안·달라지는 점·2~3월 신학기 준비를 챙겨요. <b>이수증·명단·성적·실명처럼 개인정보가 담긴 자료는 싣지 않았습니다.</b></p>
     </div>
     <span class="grow"></span>
     <button class="btn sm" id="mjPrint">인쇄·PDF</button>
     <button class="btn sm dark" id="mjClose">질문 화면으로</button>
   </div>
-  <div class="mj-bar">
-    <div class="mj-seg" id="mjSeg" role="tablist" aria-label="부서 고르기"></div>
-    <div class="mj-find"><input id="mjFind" type="search" placeholder="자료 이름·업무로 찾기 (예: 평가계획, 학폭, 졸업)" aria-label="자료 검색"><button type="button" id="mjFindClear" aria-label="검색어 지우기">✕</button></div>
+  <div class="mj-modes" id="mjModes" role="tablist" aria-label="명지초 화면 고르기">
+    <button type="button" role="tab" data-mjmode="catalog" class="on" aria-selected="true">🗂️ 2026 자료 카탈로그</button>
+    <button type="button" role="tab" data-mjmode="dept" aria-selected="false">🧭 부서별 업무 가이드<span class="n">9</span></button>
+    <button type="button" role="tab" data-mjmode="y2027" aria-selected="false">📅 2027학년도 대비</button>
   </div>
-  <div class="mj-quick" id="mjQuick"></div>
-  <div class="mj-sum" id="mjSum"></div>
-  <div id="mjBody"></div>
-  <p class="mj-note"><b>드라이브 링크 안내</b> — 링크는 자료를 올린 계정으로 로그인했을 때 열립니다. 다른 계정에서는 접근 권한이 없어 열리지 않아요. 권한이 필요한 자료는 담당 선생님께 공유를 요청하세요. 목록에서 뺀 개인자료(이수증·명단·성적·출근부)는 드라이브에서 직접 확인합니다.</p>
-  <p class="mj-foot">※ 폴더 이름·문서명은 2026-12-16 기준 드라이브 상태입니다. 학년도가 바뀌면 폴더 안 문서가 먼저 바뀌고, 이 목록은 다음 정리 때 함께 갱신합니다.</p>
+  <div id="mjCatalog">
+    <div class="mj-bar">
+      <div class="mj-seg" id="mjSeg" role="tablist" aria-label="부서 고르기"></div>
+      <div class="mj-find"><input id="mjFind" type="search" placeholder="자료 이름·업무로 찾기 (예: 평가계획, 학폭, 졸업)" aria-label="자료 검색"><button type="button" id="mjFindClear" aria-label="검색어 지우기">✕</button></div>
+    </div>
+    <div class="mj-quick" id="mjQuick"></div>
+    <div class="mj-sum" id="mjSum"></div>
+    <div id="mjBody"></div>
+    <p class="mj-note"><b>드라이브 링크 안내</b> — 링크는 자료를 올린 계정으로 로그인했을 때 열립니다. 다른 계정에서는 접근 권한이 없어 열리지 않아요. 권한이 필요한 자료는 담당 선생님께 공유를 요청하세요. 목록에서 뺀 개인자료(이수증·명단·성적·출근부)는 드라이브에서 직접 확인합니다.</p>
+    <p class="mj-foot">※ 폴더 이름·문서명은 2026-12-16 기준 드라이브 상태입니다. 학년도가 바뀌면 폴더 안 문서가 먼저 바뀌고, 이 목록은 다음 정리 때 함께 갱신합니다.</p>
+  </div>
+  <div id="mjDept" hidden>
+    <div class="mg-top">
+      <div class="mg-findwrap"><input id="mgFind" class="mg-find" type="search" placeholder="부서 가이드 검색 (예: 학폭, 시정표, 생존수영, 인수인계)" aria-label="부서 가이드 검색"><button type="button" class="mg-clr" id="mgFindClear" aria-label="검색어 지우기">✕</button></div>
+      <span class="mg-count" id="mgCount"></span>
+    </div>
+    <div id="mgBody"></div>
+    <p class="mj-note"><b>근거</b> — 2026학년도 명지초 부서 폴더(01~12)·2026.3.1. 담임 및 담당업무 조직·부장회의·학년 평가협의록·행사 시트에서 확인한 내용입니다. 학생·교사 실명과 연락처는 넣지 않았어요. 날짜·기준은 2월 확정본과 공문을 다시 확인하세요.</p>
+  </div>
+  <div id="mjY27" hidden>
+    <div class="mg-top">
+      <div class="mg-findwrap"><input id="y27Find" class="mg-find" type="search" placeholder="2027 대비 검색 (예: 재량휴업, 예술강사, 정보공시, 인수인계)" aria-label="2027 대비 검색"><button type="button" class="mg-clr" id="y27FindClear" aria-label="검색어 지우기">✕</button></div>
+      <span class="mg-count" id="y27Count"></span>
+    </div>
+    <div id="y27Body"></div>
+    <p class="mj-note"><b>확정·초안 구분</b> — <span class="y27-st conf">확정</span> 법령·지침·공문으로 확인된 일정, <span class="y27-st chodraft">2027 초안</span> 부장회의(2026.11.23.) 초안으로 2월 확정 전, <span class="y27-st guess">2026 기준 예상</span> 전년도 운영 기준으로 반드시 공문·확정 학사일정을 확인할 날짜입니다. 2027학년도 세부 일정은 2월 확정본으로 확인하세요.</p>
+  </div>
 </section>
 <div id="toast" role="status"></div>
 
@@ -3966,7 +4082,7 @@ function renderThread(){const th=$('#thread');
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -8397,7 +8513,12 @@ function buildSearchIndex(){
   const end=[];
   (typeof END_TABS!=='undefined'?END_TABS:[]).forEach(([tk])=>{const d=END_DATA[tk];if(!d)return;(d.secs||[]).forEach(s=>end.push({k:'e:'+s.k,t:s.n,s:s.sum,hay:cleanHay(s.n+' '+s.sum+' '+rkPlainBody(s.body))}))});
   const ft=(typeof FIELD_TIPS!=='undefined'?FIELD_TIPS:[]).map(t=>({k:'x:'+t.k,t:t.t,s:t.tag+' · '+stripTags(t.b).slice(0,64),hay:cleanHay(t.tag+' '+t.t+' '+t.b+' '+(t.q||'')+' '+(t.ex||[]).map(e=>e.v+' '+(e.d||'')).join(' '))}));
-  SIDX={ann,rk,nw,ref,wk,end,ft};return SIDX;
+  const mg=[];
+  if(typeof MJ_DEPTS!=='undefined'){
+    MJ_DEPTS.forEach(d=>mg.push({k:'g:'+d.k,t:d.em+' '+d.n+' — '+d.sub,s:'부서별 업무 가이드 · 월별 흐름·필수 문서·감사 포인트·2027 준비',hay:cleanHay(d.n+' '+d.sub+' '+d.lead+' '+mgHay(d))}));
+    mg.push({k:'g:y2027',t:'📅 2027학년도 대비 — 학사일정 초안·달라지는 점·2~3월 신학기 준비',s:'2027 초안(5.4·7.16·9.13·9.17·1.6) · 2027 시행 변경 · 신학기 전 체크리스트',hay:cleanHay('2027학년도 대비 '+JSON.stringify(MJ_Y27))});
+  }
+  SIDX={ann,rk,nw,ref,wk,end,ft,mg};return SIDX;
 }
 function searchAll(q){
   const toks=String(q||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -8407,7 +8528,7 @@ function searchAll(q){
     toks.forEach(t=>{const n=h.split(t).length-1;if(n){hit++;s+=Math.min(n,6)*2}});
     return hit<toks.length?0:s+8};
   const pick=list=>list.map(it=>({it,sc:sc(it)})).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).map(x=>x.it);
-  return {ann:pick(idx.ann),rk:pick(idx.rk),nw:pick(idx.nw),ref:pick(idx.ref),wk:pick(idx.wk),end:pick(idx.end||[]),ft:pick(idx.ft||[])};
+  return {ann:pick(idx.ann),rk:pick(idx.rk),nw:pick(idx.nw),ref:pick(idx.ref),wk:pick(idx.wk),end:pick(idx.end||[]),ft:pick(idx.ft||[]),mg:pick(idx.mg||[])};
 }
 function markQ(text,q){
   let h=esc(text);
@@ -8425,14 +8546,20 @@ function srGroupHTML(title,list,q){
    +list.slice(0,8).map(x=>'<button type="button" class="sr-item" data-sr="'+esc(x.k)+'"><b>'+markQ(x.t,q)+'</b><small>'+markQ(x.s,q)+'</small></button>').join('')
    +(list.length>8?'<p class="sr-foot">'+(list.length-8)+'건 더 있어요 — 검색어를 좁혀 보세요.</p>':'')+'</section>';
 }
+function srMgGroupHTML(list,q){
+  if(!list.length)return '';
+  return '<section class="sr-grp"><h3>\uD83E\uDDED 부서별 가이드·\uD83D\uDCC5 2027 대비<span>'+list.length+'</span></h3>'
+   +list.slice(0,8).map(x=>'<button type="button" class="sr-item" data-mgkey="'+esc(x.k.slice(2))+'"><b>'+markQ(x.t,q)+'</b><small>'+markQ(x.s,q)+'</small></button>').join('')
+   +(list.length>8?'<p class="sr-foot">'+(list.length-8)+'건 더 있어요 — 검색어를 좁혀 보세요.</p>':'')+'</section>';
+}
 function srRender(q){
   const out=$('#srOut');if(!out)return;
   const r=searchAll(q);
   if(!r){out.innerHTML='<p class="sr-none">무엇을 찾으세요? 업무 이름·직무·시기(<b>12월</b>)·자료 이름으로 찾아요. 예: <b>생존수영</b>, <b>PAPS</b>, <b>출장지</b>, <b>끝.</b></p>';return}
-  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length+r.wk.length+r.end.length+r.ft.length+searchMj(q).length;
+  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length+r.wk.length+r.end.length+r.ft.length+(r.mg?r.mg.length:0)+searchMj(q).length;
   if(!n){out.innerHTML='<p class="sr-none">‘<b>'+esc(String(q).trim())+'</b>’에 맞는 것이 없어요. 낱말을 짧게 바꿔 보세요. (예: ‘생존수영’ → ‘수영’)</p>';return}
   out.innerHTML='<p class="sr-sum">‘<b>'+esc(String(q).trim())+'</b>’ — 모두 <b>'+n+'</b>건</p>'
-   +srGroupHTML('현장 실무 팁 — 사소한 표기·순서',r.ft,q)+srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·학급 문제·업무 팁',r.rk,q)
+   +srGroupHTML('현장 실무 팁 — 사소한 표기·순서',r.ft,q)+srMgGroupHTML(r.mg||[],q)+srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·학급 문제·업무 팁',r.rk,q)
    +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('학기말·학년말',r.end,q)+srGroupHTML('공문·문서·회계·출장·복무',r.wk,q)+srMjGroup(q)+srGroupHTML('참고 자료',r.ref,q);
 }
 function openSearch(q){
@@ -9181,6 +9308,15 @@ TIP_IDS.push('mj23','mj24','mj25','mj26');
 /* 2026-12-16 3차 — 다채움 진단 매뉴얼·2026 학폭 가이드북·범교과 맵핑·안전계획·인성교육·성취수준·서논술형 */
 TIPS_DEFAULT.push(...[{"id": "mj27", "tag": "명지초 기초학력", "t": "다채움 온·오프라인 진단 — 9월 진단은 8.24~9.23, 온라인은 시작 5분 전 [준비하기]", "body": "2026년 9월 기초학력 진단검사는 8.24(월)~9.23(수), 표집 시행은 8.24~8.27입니다. 학교 관리자가 학년별 응시기간을 정하고, 담임은 과목·학생별로 온라인(CBT)과 오프라인을 나눠 설정합니다. 온라인은 5분 전에 [준비하기]를 눌러 검사지를 내려받고 정각에 [평가시작하기]를 누르며, 듣기는 1회만 재생됩니다. 오제출·미제출은 [답안제출현황조회]에서 삭제하면 그 학생을 재응시 상태로 바꿀 수 있습니다. 오프라인은 [답안일괄등록서식]을 내려받아 답안을 넣는데, 서식은 고치지 말고 숫자만 넣어야 하며 미풀이는 0 또는 빈칸으로 두면 오답이 됩니다. 기본진단은 3·9월, 향상도는 6·12월이고, 통계는 전날까지 집계되며 기준점수는 검사 뒤 공개됩니다(2026년 9월은 9.1.(화) 공개)."}, {"id": "mj28", "tag": "명지초 생활", "t": "2026 학폭 가이드북 — 인지 후 14일 안에 조사·심의·자체해결 결정까지, 필요하면 7일 연기", "body": "2026년도 일부개정 「학교폭력 사안처리 가이드북」은 사건 인지 후 14일 이내에 ① 사안조사 ② 전담기구 심의 ③ 학교장 자체해결 여부 결정·시행 ④ 자체해결이 아니면 심의위원회 개최 요청까지 끝내도록 하고, 필요하면 학교장이 7일 이내에서 연기할 수 있다고 적습니다. 연수 자료의 '접수일로부터 2주 이내 전담기구 심의'와 함께 기억하세요. 자체해결은 4요건을 모두 충족하고 피해학생·보호자가 서면으로 동의해야 하며, 동의하지 않으면 관계회복 프로그램을 권유할 수 있습니다. 피해학생이 1명이고 가해학생이 여러 명이면 피해학생이 모든 가해학생에 대해 동의해야 자체해결이 되고, 가해자가 학생이 아니면 자체해결 대상이 아닙니다. 조치 결정은 14일 이내 서면 통보, 3개월 내 미이행은 명단 보고, 교육장은 21일 이내 1개월 내 이행을 서면 안내합니다."}, {"id": "mj29", "tag": "명지초 생활", "t": "신규·저경력 생활지도 연수 — 학교폭력은 '학생을 대상으로' 한 행위만", "body": "2026 신규·저경력 학생생활지도 담당교사 역량강화 연수(제천교육지원청)의 핵심입니다. 학교폭력 정의는 학생을 대상으로 발생한 행위이므로 교사가 폭행·모욕을 당한 경우는 학교폭력이 아니고(교원지위법·징계 등 별도 절차), 졸업 유예·휴학 학생은 해당 학년도 말까지 학생 신분이 유지되며, 졸업한 학생이 후배를 폭행한 경우는 가해자가 학생이 아니어서 학교폭력이 아닙니다. 인지·접수 때는 누가·무엇을·어디서·언제·어떻게·목격자를 확인해 최초 확인서·증거자료(SNS·CCTV·사진·음성)를 남기고, 보호자 안내와 접수대장 기록 뒤 48시간 이내 사안접수보고를 합니다. 전담조사관이 배정되면 '일단 급한 불은 꺼둡시다'며 학생·학부모 면담으로 신뢰를 쌓고, 자체해결 가능성을 섣불리 단정하지 않습니다. 갈등의 매듭을 푸는 과정도 수업이라는 메시지를 기억하세요."}, {"id": "mj30", "tag": "명지초 연구", "t": "2026 충북 범교과 맵핑 — 이 자료로 범교과 학습 주제 지도계획을 대체할 수 있어요", "body": "2026학년도 충북 초등학교 범교과 학습 주제와 교과 교육과정 연결 맵핑자료는 10개 주제(안전·건강, 인성, 진로, 민주시민, 인권, 다문화, 통일, 독도, 경제·금융, 환경·지속가능발전)와 사이버중독 예방(11)을 2022 개정 성취기준·교과 내용요소·세부 활동주제·학습활동·시수 예시로 연결했습니다. 충북 도내 초등학교는 이 맵핑자료로 범교과 학습 주제별 지도계획을 대체할 수 있고(별도 지도계획 생략), 학교·학년·학급 특화 주제는 별도 계획을 세우면 됩니다. 맵핑자료의 성취기준을 이수하면 해당 범교과 주제를 이수한 것으로 판단합니다. 시수 기준 예: 안전교육 생활안전 12·교통 11·폭력·신변 8·약물 5·사이버 5·재난 6·직업 2·응급 2, 아동학대 4(학기 1회 이상), 장애이해 2(학기 1회 이상), 노동인권 3~6학년 연 2, 기후위기·환경 학년별 연 6, 지능정보 서비스 과의존 2(학기 1회 이상)."}, {"id": "mj31", "tag": "명지초 안전", "t": "2026 학교안전계획 — 7대 안전교육 51시간과 4~11월 재난훈련", "body": "2026학년도 학교안전사고 예방에 관한 학교계획(명지초)의 7대 표준 안전교육은 생활안전 12·교통안전 11·폭력예방 및 신변보호 8·약물중독 예방 5·사이버중독 예방 5·재난안전 6·직업안전 2·응급처치 2로 연 51시간입니다(1·2학기 나눠 교과·창체). 재난 대비 훈련은 4월 황사·미세먼지 교육, 5월 재난대응 안전한국훈련(화재·지진 현장훈련 2회 포함), 6월 체험학습 버스사고 대응, 10월 화재, 11월 실험·실습안전 훈련입니다. 안전사고 보고 기준은 교육활동 중이면 병원치료가 필요한 중상 이상, 교육활동 외이면 사망 1명 또는 부상 5명 이상입니다. 2024년 24건은 쉬는 시간·점심시간 놀이 중 손가락 부상과 발목 낙상이 많았고, 등하굣길 교통 혼잡에 대한 지도가 필요하다고 분석했습니다."}, {"id": "mj32", "tag": "명지초 연구", "t": "제3차 인성교육 종합계획(2026~2030) — 핵심 가치는 예·효·정직·책임·존중·배려·소통·협동", "body": "충북교육청 제3차 인성교육 종합계획(안)(2026~2030)은 '인간다움과 공동체 의식의 회복'을 핵심 과제로 두고 6개 추진 과제(미래 사회 대비 인성교육 다양화, 구성원 상호 존중·협력적 소통, 공동체 기반 협력 체계, 학교 인성교육 내실화·교원 역량, 영유아·대학·성인, 추진 체계·환류 고도화)를 세웁니다. 핵심 가치·덕목은 예·효·정직·책임·존중·배려·소통·협동이고, 2022 개정 교육과정의 인간상은 '자기주도적인 사람', 핵심역량은 '협력적 소통 역량'입니다. 9월 4주~10월 2주는 학생 언어문화 개선 교육주간이며, AI 윤리·디지털 책임, 사회정서·생명존중 교육과 연계해 운영합니다."}, {"id": "mj33", "tag": "명지초 평가", "t": "2022 개정 성취수준은 A·B·C 3수준 — 성취율 80%·60%·40%가 기준", "body": "2022 개정 교육과정에 따른 초등 성취수준(1~2·3~4·5~6학년군)은 성취기준별 성취수준과 영역별 성취수준을 모두 A·B·C 3수준으로 제시합니다. 성취율은 A 80% 이상, B 60% 이상 80% 미만, C 40% 이상 60% 미만이고, 영역별 성취수준은 지식·이해, 과정·기능, 가치·태도 범주로 진술합니다. 학교의 학기 단위 성취수준 개발과 평가 준거, 학생 맞춤형 수업·기초학력 지도, 학생 평가 결과 보고·기록의 근거로 쓰며, 예시 평가 도구(서·논술형 포함)도 함께 제시합니다. 교과학습발달상황 문장은 학생의 실제 성취수준보다 높게 표현하지 않습니다."}, {"id": "mj34", "tag": "명지초 평가", "t": "서·논술형 평가 도움자료 — 탐구 질문 → 단계형 문항 → 서·논술형 문항", "body": "「탐구 질문과 함께하는 서·논술형 평가 도움자료」(서울특별시교육청, 3~4·5~6학년군)는 교육과정 분석·평가 정보표 → 교수·학습 재구성 → 단계형 문항(채점 기준·피드백) → 서·논술형 문항(채점 기준·피드백) 순서입니다. 채점은 평가요소별 능숙·보통·도움 필요 3척도로 하고, 학급에 맞게 척도·배점을 바꿔 쓸 수 있으며, 피드백은 다음 단계 학습에 연결합니다. 5~6학년군 주제는 사회 인권(두 주제), 과학 생물과 환경·식물의 구조와 기능·빛과 렌즈·우리 몸의 구조와 기능, 학교자율시간 편견·고정관념, 도덕 봉사 등이고, 3~4학년군은 교통수단 발달·물질의 성질·우리 반 의견·학교 문제·지역 문제입니다. 충북 지침상 5~6학년은 1개 이상 교과에서 학기별 1회 이상 실시합니다."}, {"id": "mj35", "tag": "명지초 안전", "t": "과학실 안전 — MSDS는 과학준비실 입구 정면 싱크대 위, 실험 전 '5분 안전교육'", "body": "2025학년도 과학실 안전 연수(명지초) 내용입니다. MSDS(물질안전보건자료)는 과학준비실 입구 정면 싱크대 위에 비치하고, 실험 전 사전 실험으로 위험요소를 확인한 뒤 안전서약서와 '5분 안전교육'(지능형과학실 ON 실험안전 자료)을 실시합니다. 적절한 보호장구 착용, 약품 출납 관리대장·폐수(폐시약) 관리대장 기록, 폐수·폐시약은 지정된 처리방법으로 처리, 응급조치·사고 대처법 숙지까지가 실험실 안전 지도입니다."}, {"id": "mj36", "tag": "명지초 자치", "t": "2025 해피바이러스·전교임원선거 운영 — 부스 수와 투표 절차는 학년도마다 공지로 확인", "body": "2025 제9회 해피바이러스 페스티벌은 공연마당·활동마당·행복상점 3개 마당이었고, 부스는 4학년 학급별 1개, 5학년 2개, 6학년 3~5개, 학부모 3개였습니다. 운영 피드백은 '쓰레기 줄이기·기존 물품 활용, 주제 또는 교과 연계, 공연 2분 이내, 공포 부스 줄이기, 부스 안내판·예비 방송 필요'입니다. 2025학년도 전교임원선거는 3~5학년이 무기명 비밀투표로 참여하고, 전교어린이회장·부회장(5학년 팀)과 전교어린이부회장(4학년 1명)을 뽑으며 임기는 2026.3.1.~종업일입니다. 투표는 명부 서명 → 흰색·노란색 투표용지 2장 수령 → 기표소에서 용지별 1명에게 기표 → 투표함에 넣기 순서이고, 두 명에게 기표·기표 외 표시·선에 걸침 등은 무효표입니다. 2026학년도 일정·인원은 공지로 확인하세요."}]);
 TIP_IDS.push('mj27','mj28','mj29','mj30','mj31','mj32','mj33','mj34','mj35','mj36');
+TIPS_DEFAULT.push(...[
+ {"id":"mj37","tag":"명지초 2027","t":"2027학년도 학사일정 초안 — 5.4·9.13·9.17 재량휴업, 7.16 여름방학식, 1.6 겨울방학식","body":"부장회의(2026.11.23.) 초안입니다. 1학기 재량휴업일 5.4.(화), 여름방학식 7.16.(금), 2학기 재량휴업일 9.13.(월)·9.17.(금), 겨울방학식 2028.1.6.(목). 5학년 숙박형 수련회는 넣지 않았습니다. 2월에 확정되니 확정본과 나이스 학사일정으로 다시 확인하세요. 「🏫 명지초 자료」 탭의 「📅 2027학년도 대비」에서 전체 일정과 2~3월 준비를 볼 수 있어요."},
+ {"id":"mj38","tag":"명지초 2027","t":"2027학년도에 달라지는 것 — 학폭예방의 날·초1~4 조치상황관리 일원화·정보공시 성취수준","body":"2027.1.1.부터 매년 5월 넷째 월요일(2027.5.24.)이 학교폭력예방의 날, 그날부터 1주간이 예방주간입니다. 2027.3.1.부터 생기부 「학교폭력 조치 상황관리」가 초1~4로 확대됩니다(2026 초1~3 → 2027 초1~4 → 2028 초1~5 → 2029 전체). 2027년 3월부터 학교정보공시에 '성취수준 및 특기사항'이 포함됩니다(2026은 선택 → 2027.3월부터 필수). 2027.3.1. 초등교육공무원 인사관리기준 일부개정본도 시행되어 전보·승진에 적용됩니다."},
+ {"id":"mj39","tag":"명지초 부서","t":"명지초 부서별 업무 가이드 — 교무·연구·정보체육·생활안전·과학자치·보건 등 9개 부서","body":"「🏫 명지초 자료」 탭의 「🧭 부서별 업무 가이드」에서 부서를 고르면 2026 담당 업무, 월별 핵심 흐름, 필수 계획서·기안·보고서, 자주 놓치는 감사·점검 포인트, 2027 인수인계 체크리스트를 한 화면에서 볼 수 있습니다. 부서: 교무부·연구부·정보체육부·생활안전부·과학자치부·보건실·도서·상담·영양·늘봄·방과후·특수교육. 부서 이름으로 AI에게 물으면 2026 실제 자료와 2027 준비를 함께 짚어 줍니다."},
+ {"id":"mj40","tag":"명지초 2027","t":"2~3월 신학기 전 챙길 것 — 2월 설계·세팅, 3월 시업 첫 주","body":"2월: 2027 학사일정 확정→나이스 등록, 학교교육과정·학년 교육과정 편성, 시정표·편성시수, 담임 및 담당업무 조직표(3.1자)·반편성, 새학년 준비 워크숍, 학업성적관리규정·위원회, 학폭·안전·인성·기초학력·늘봄 계획, 나이스 권한부여, K-에듀파인 세팅. 3월: 시업식·입학식(2026 기준 3.3.), 진단활동 주간(3.3~13.), 학급학생회 선거(3.12.), 교육과정 설명회(3.19.), 정서행동특성검사(1·4학년), 제1차 학업성적관리위원회. 2027학년도 대비 화면의 체크리스트로 하나씩 지워 보세요."},
+ {"id":"mj41","tag":"명지초 2027","t":"2027 예술강사 — 국악 전 학년 학급당 10차시, 연극 5·6학년 7차시","body":"부장회의(11.23) 결정입니다. 2026 2학기 운영 차시는 1학년 7·2학년 6·3학년 6·4학년 7·5학년 6·6학년 10차시였습니다. 2027학년도에는 국악 전 학년 학급당 10차시, 연극 5·6학년 학급당 7차시로 신청했습니다. 예술강사 수업은 학년군 시정표 기준으로 담임 시간표와 겹치지 않게 잡습니다."},
+ {"id":"mj42","tag":"명지초 2027","t":"2027학년도 확정 일정 — 예비소집 12.29, 중학교 입학등록 1.4, 봉사 기한 2.28","body":"2026.12.29.(화) 2027학년도 취학아동 예비소집일, 2027.1.4.(월) 14:00 중학교 입학 등록(재배정원서 1.25~29, 재배정 추첨·발표·등록 2.2.), 2027.2.28.(일) 1~5학년 봉사활동 실적 입력 기한, 2027.3.1.(월) 2027학년도 시작입니다. 3.3. 시업식·입학식, 3.3~13. 진단활동 주간 등은 2026학년도 기준 예상이니 확정 학사일정·공문으로 확인하세요."}
+]);
+TIP_IDS.push('mj37','mj38','mj39','mj40','mj41','mj42');
 
 /* 2026-12-16 2차 — 명지초 이전 자료(2018~2024) 반영 */
 END_DATA.dec.secs.push({"k": "mj-legacy", "n": "명지초 이전 자료(2018~2024) — 평가회·자체평가·축제·진단활동 양식", "sum": "교육과정 평가회 서식 1~11(2023) · 학교자체평가 보고서 구조(2020~2022) · 2022 정보공시 3종 · 2021~2022 진단활동·1인 1역 · 2023 해피바이러스 운영", "body": [{"p": "2026-12-16 15:49 드라이브에 올라온 「명지초 자료」의 23년 이전 자료(2018~2024) 가운데 다시 쓸 만한 양식·구조만 뽑았습니다. 연도별 규정·일정은 달라질 수 있으니 2026학년도 기준은 위의 2026 자료 섹션을 먼저 보세요."}, {"sub": "① 교육과정 평가회(2023학년도) — 3차 운영과 서식 1~11"}, {"ul": ["<b>3차 운영</b> — 1차 평가회(부장협의)는 다모임 평가·기초학력 및 교실 학습 지원 방안·학교 공간 평가·학교 조직 평가(교육활동지원팀 업무 배정 등), 2차 평가회는 학년교육과정 평가 결과와 1차 평가회 내용 공유, 3차 평가회는 제안·질문 결과 공유와 차년도 반영 사항 정리입니다.", "<b>학년·팀별 평가회</b>(2023.11.21~12.19) — 교직원의 윤리적 약속·생활교육 공동약속 점검, 질문·건의사항 협의, 학년 교육과정 평가. 서식1~5·7·8은 12.8까지, 개인 소감문 서식6은 12.22까지, 3차 제안·질문 서식9~11은 12.14까지 냈습니다(제출: 공유폴더/02 연구부).", "<b>서식 구성</b> — 서식1 교직원 다모임(교직원 협의회) 운영 평가, 서식4 학교 공간 평가, 서식5 학교 조직 평가(교육활동지원팀 운영·의사소통·개선 방향), 서식6 개인별 한 해 소감(즐겁고 보람 있었던 점·어렵고 힘들었던 점, 글이나 만화·그림·노래가사·사자성어도 허용), 서식9~11 제안·질문 정리.", "<b>예산</b> — 간식비 1,500원×50명×2회 = 150,000원(연구학교 운영비의 협의회비 항목)."]}, {"note": "위 날짜·차수는 2023학년도 계획의 예시입니다. 2026학년도 평가회 일정·제출 기한은 위의 2026 자료(12.16 1차·12.22 2차 등)와 공지를 확인하세요.", "tone": ""}, {"sub": "② 학교자체평가 결과보고서 구조(2020~2022)"}, {"ul": ["<b>한 지표의 구성</b> — 평가 영역(예: 학교운영구조)·평가 요소(의사결정·교육목표)·혁신 영역·평가 내용(문항) → 5단계 선택(매우 우수 / 우수 / 보통 / 노력 필요 / 매우 노력 필요), 평가지표 달성 사업·평가 근거, 정량(5점)·정성(2차 진단 후 변화), 원인 분석, 개선 사항, 우수 사항.", "<b>조직진단 환산 척도</b> — 5점 척도: 3.8 이상 매우 우수 / 3.1 이상 우수 / 2.5 이상 보통 / 1.9 이상 노력 필요 / 1.9 미만 매우 노력 필요. 1차 조직진단(3~4월)과 2차 조직진단(11~12월) 값을 나란히 적습니다.", "<b>근거로 많이 쓰는 것</b> — 부장 협의회(주 1회 월요일)·학년 협의회(주 1회 목요일)·전교직원 협의회(다모임, 월 1회), 학습공동체, 교육과정 평가회, 학교조직진단시스템 설문값, 학교자체평가 길라잡이.", "<b>2021·2022 실제 값</b> — 2021년 조직진단 4.74(1차)→4.84(2차), 2022년 4.7→4.6으로 모두 '매우 우수' 선택. 2021 보고서는 명지초등학교-894호 공문(연구부장→교감→교장)으로 보고했고, 2020 보고서에는 학교 현황·교육목표·경영중점·학교 특성(학생/교직원/지역)을 앞부분에 정리했습니다."]}, {"sub": "③ 2022학년도 정보공시 제출자료 3종 구조"}, {"tbl": {"h": ["자료", "담는 칸"], "r": [["과정중심평가 계획", "교과별 평가 영역·단원·교육과정 성취기준·평가기준(◎○△)·평가 방법·평가 시기"], ["과정중심평가 협의록", "협의주제·일시·장소·참석자·협의안건, 평가 범위(과목·영역), 평가 영역·방법·시기와 그 이유(관찰·구술·자기평가·동료평가·포트폴리오 등)"], ["교과진도계획", "월·주·공휴일 및 주요행사, 교과별(국어·수학·통합 등) 단원과 차시, 창의적 체험활동(안전·전래놀이·책놀이 등)"]]}}, {"sub": "④ 새 학기 진단활동·학급 세우기 자료(2021~2022)"}, {"ul": ["<b>진단 검사·활동</b> — 문장완성형검사(‘내가 가장 행복한 때는…’ 같은 문장 20개 내외를 완성), 친구 이름 빙고, 비석치기 놀이(던지기→한발뛰기→세발차기→발등→발목→무릎→손등 단계), 4학년 수학 진단활동(3·4학년 1·2학기 사칙연산 범위), 5학년 자리배치도, 글친구 안내·이름표.", "<b>1인 1역</b> — 글친구 검사관, 안내장 관리자, 수업 질서 보안관, 우유 전문가, 수학 능력자(답을 알려주거나 대신 풀어주지 않고 설명), 손소독 도우미, 학급문고 사서, 보드게임 관리자, 학습준비물 관리자 등 역할마다 담당 업무를 적은 표.", "<b>우리들의 약속</b> — 수업 시간 / 친구와의 관계 / 선생님과의 관계 / 쉬는 시간·급식 시간별로 학생이 정한 약속을 적어 학급 규칙으로 붙입니다."]}, {"sub": "⑤ 2023 해피바이러스 페스티벌 운영 구조(2023.10.17~19)"}, {"ul": ["<b>틀</b> — 3일(첫날 전학년, 18~19일 학년별 자율), 하루 흐름은 여는 마당 08:40~08:50 / 활동 마당 08:50~14:00 / 닫는 마당·정리 14:00~14:30. 블록타임으로 1~3학년은 6교시, 4~6학년은 7교시 수업으로 운영.", "<b>공연마당</b> — 시청각실, 개인·반·동아리 희망자. 공연자와 관람자에게 각 스탬프 2개. 신청서(서식1) 칸: 참가 종목(춤·개인기·노래·기타), 참가자·학년반·팀명, 공연 내용, 소요 예상 시간, 필요 물품.", "<b>활동마당</b> — 부스 30개 내외(학부모회 부스 포함), 5·6학년 각 학급 2개 중 1개는 자기 교실 배정. 스탬프를 쓰는 부스(+)와 버는 부스(-)로 나누고, 모든 교사가 부스 1개 이상 지도. 신청서(서식2) 칸: 부스명·진행자·학년반·장소·운영 내용·스탬프 수·준비물.", "<b>급식</b> — 2023년에는 1·2학년+5학년 / 3·4학년+6학년으로 나눠 2타임만 운영하고 3타임은 없앴습니다. 2026학년도는 10.20 하루 운영이라 이 구조는 참고용입니다."]}, {"note": "<b>앱에 넣지 않은 것</b> — 2018~2021학년도 6학년 1학기 교과서 수업자료(과학·수학·국어 학습지·수업도우미·형성평가·단원평가·지도서 PDF 약 380개)는 구 교육과정(2015 개정) 자료라 2026학년도 6학년과 맞지 않아 넣지 않았습니다. 2022학년도 코로나19 등교중지 출결·평가·기록 가이드라인(12판)도 당시 한정 지침이라 현행 기준으로 쓰지 않습니다. 학생 실명이 있는 명단·신청서·학급편성 자료도 제외했습니다.", "tone": "warn"}, {"ask": "명지초 교육과정 평가회 서식과 학교자체평가·정보공시 구조는 어떻게 되어 있나요?", "al": "명지초 이전 자료 양식 묻기"}]});
@@ -9477,7 +9613,8 @@ const MJ_ITEMS=[["g6", "6학년 교육과정", "1uPDC68fXXbKg8eKKL6vPFXQDXJDil1D
 ["cs", "[알림] MS 365 계정 가입 사이트 변경 안내", "1_2uIoDykW8iY3Sc5m19MdCIG4d_t-jt-", "d", "2026-06-25", "2026 오피스365 가입 안내", "오피스365"],
 ["cs", "(27.3.31까지) 2026년 알툴즈 통합팩 설치 안내", "1Jw6D_G49LLwbzd59eh_c1k1kP22MmMsJ", "d", "2026-03-27", "2026 알툴즈 설치 안내", "알툴즈"]].map(r=>({c:r[0],n:r[1],id:r[2],t:r[3],d:r[4],s:r[5],k:r[6]}));
 const MJ_QUICK=['평가계획','생기부','주안','학폭','졸업','시정표','체험학습','안전계획','기초학력','반성문'];
-const MJ={cat:LS.get('guide.mjCat','all'),q:''};
+const MJ={cat:LS.get('guide.mjCat','all'),q:'',mode:LS.get('guide.mjMode','catalog'),dept:LS.get('guide.mgDept','kyomu')};
+if(['catalog','dept','y2027'].indexOf(MJ.mode)<0)MJ.mode='catalog';
 if(!MJ_CATS.some(c=>c[0]===MJ.cat))MJ.cat='all';
 const mjUrl=it=>it.t==='f'?'https://drive.google.com/drive/folders/'+it.id:'https://drive.google.com/file/d/'+it.id+'/view';
 function mjHi(text,toks){
@@ -9502,7 +9639,7 @@ function mjItemHTML(it,toks){
    +'<span class="mj-tx"><b>'+mjHi(it.n,toks)+'</b>'+(it.s?'<em>'+mjHi(it.s,toks)+'</em>':'')+'</span>'
    +'<span class="mj-meta '+(fold?'f':'')+'">'+(fold?'폴더':(it.d?it.d.slice(0,7):'문서'))+'</span></a>';
 }
-function renderMj(){
+function renderMjCatalog(){
   const seg=$('#mjSeg');if(!seg)return;
   const cnt=c=>c==='all'?MJ_ITEMS.length:MJ_ITEMS.filter(i=>i.c===c).length;
   seg.innerHTML=MJ_CATS.map(([k,l])=>'<button type="button" role="tab" data-mjcat="'+k+'" aria-selected="'+(MJ.cat===k)+'" class="'+(MJ.cat===k?'on':'')+'">'+esc(l)+'<span class="n">'+cnt(k)+'</span></button>').join('');
@@ -9532,9 +9669,156 @@ function renderMj(){
       +(MJ.q?'<span>‘'+esc(MJ.q)+'’ 검색</span>':'<span>2026-12-16 드라이브 기준</span>');
   }
 }
-function openMj(cat){
+
+/* ==========================================================================
+   🧭 부서별 업무 가이드 · 📅 2027학년도 대비
+   2026학년도 명지초 실제 자료(부서 폴더·조직표·부장회의·평가협의록·행사 시트) 기준.
+   개인정보(학생·교사 실명, 연락처, 이수증)는 넣지 않았다.
+   ========================================================================== */
+const MJ_DEPTS = [{"k": "kyomu", "n": "교무부", "em": "🧾", "sub": "학적·학사일정·시정표·교무분장·생기부 총괄", "lead": "교무부는 학교가 굴러가는 뼈대(학사일정·시정표·학적·출결·교무분장·각종 위원회)를 잡는 부서예요. 2026 조직표 기준 교무부장이 교무기획·학사일정·학적·학교생활기록부·출결·교원역량개발·교육활동보호 등을 맡고, 교무실무사가 나이스·K-에듀파인·권한부여·정보공시·문서접수를 받쳐 줍니다.", "duties": ["교무기획, 학교행사·월중행사, 포상, 교무위원회, 교직원회의, 다모임, 대외기관업무, 교육기부사업", "취학·학적, 학업중단, 전출입, 학교생활기록부 총괄, 일과표, 출결 및 결석신고서", "교원역량개발지원, 교육활동보호, 그 밖에 지정되지 않은 업무", "교무실무사: 나이스·K-에듀파인 관리, 나이스 권한부여(졸업·진급·담임편성·담당교과개설·학사일정), 학교정보공시·교육통계, 홈페이지·방송·행사 사진, 문서접수·가정통신문 발송·전출입·채용(성범죄·결격사유 조회), 결보강, 학교일지"], "flow": [{"m": "2월", "t": ["다음 학년도 학사일정 초안·교육과정 편성표 준비, 학교교육과정위원회·학운위 일정", "담임·담당업무 조직표·반편성·시정표 밑그림, 신학년 준비 워크숍"]}, {"m": "3월", "t": ["3.1자 시정표·담임 및 담당업무 조직·반편성 확정 → 나이스 등록", "시업식·입학식(2026: 3.3), 학급학생회 선거(3.12), 학교 교육과정 설명회(3.19)", "출결 지침 통일, 위임전결 규정, 보결수업 계획, 교무분장 확정·공지"]}, {"m": "4~5월", "t": ["학부모 공개수업(5.22) 운영 지원, 학교환경개선 예산·시설 요청 취합", "전출입·학적 변동 처리, 각종 위원회 구성·회의록"]}, {"m": "6월", "t": ["지방선거 휴업(6.3) 안내, 1학기말 생활통지표(7.13)·학부모 통지 정리", "1학기 교육과정 평가회(7.8 전체·7.15 부장) 준비"]}, {"m": "7~8월", "t": ["여름방학식(7.21), 2학기 학년별 교수학습·평가계획 9.1 제출 관리", "2027 공모·신청사업 사전조사, 2학기 개학 준비"]}, {"m": "9~10월", "t": ["인사자문위원회, 2027 열린인사(10월), 교원포상 추천", "교직원회의·다모임 운영, 부서별 안건 취합"]}, {"m": "11월", "t": ["2027학년도 학사일정 초안(부장회의 11.23): 재량휴업 5.4·9.13·9.17, 여름방학식 7.16, 겨울방학식 1.6", "2027 열린인사 사무분장 희망서, 2027 전교학생회 임원선거(12.15~16) 지원", "예비소집일(12.29) 준비, 군 복직자 12월 발령 인수인계"]}, {"m": "12월", "t": ["2학기 교육과정 평가회(12.16 1차·12.22 2차), 교차 점검·종합일람표(12.18)·수행평가도구(12.24)·통지표(12.30) 취합", "1.5 졸업식·종업식(급식 없는 날), 12.29 예비소집일"]}, {"m": "1월", "t": ["졸업사정위원회·졸업 확정, 졸업대장 수기 결재, 중학교 배정 결과 확인", "2026학년도 교육과정 운영 보고서, 학년도 기록 정리(준영구), 연말정산 안내"]}, {"m": "2월", "t": ["2027학년도 학사일정 확정·나이스 등록, 인수인계·개인파일 정리", "신학년 준비: 반편성·시정표·권한부여·입학식 준비"]}], "docs": [{"t": "2027학년도 학사일정(확정본) 나이스 등록", "when": "2월 확정", "note": "11.23 초안 → 2월 확정본·공문 확인 후 등록"}, {"t": "시정표 · 담임 및 담당업무 조직표(3.1자) · 반편성 · 교실배치도", "when": "2월 말~3월 초", "note": "2026 시정표는 학년군 3종(1~2 / 3~4 / 5~6)"}, {"t": "학교교육과정 운영계획(학교요람) — 연구부 협업", "when": "2~3월", "note": "학운위·교육과정위원회 심의"}, {"t": "위임전결 규정 · 출결 지침 · 보결수업 계획 · 교무분장", "when": "3월 초", "note": "학교 내부결재 기준"}, {"t": "학적 문서: 취학유예·면제, 의무교육관리위원회, 정원 외 학적, 전출입", "when": "수시", "note": "증빙 보관"}, {"t": "각종 회의록(교무위원회·교직원회의·다모임) · 포상 추천서", "when": "수시", "note": ""}, {"t": "사무인수인계서", "when": "2월", "note": "2026년분은 드라이브에 없음 — 서식 폴더에서 직접 작성"}, {"t": "학교정보공시 · 교육통계", "when": "연중", "note": "교무실무사 담당 · 2027년 3월부터 성취수준·특기사항 포함"}, {"t": "2027학년도 취학아동 예비소집 안내(12.29)", "when": "12월", "note": "입학 안내문·준비물·돌봄 안내 함께 배부"}], "traps": ["출결: 결석·지각·조퇴·결과 입력 누락과 증빙(결석신고서) 보관. 결석신고서는 학부모–담임–교무만 열람하는 민감정보예요. 기타결석·개근은 담임이 반드시 입력합니다.", "수업일수(2026: 190일)·학사일정과 실제 운영 일치, 단축수업 시작일(2026: 6학년 12.14, 1·3·5학년 12.21, 4학년 1.4) 공지 누락.", "편성 시수와 시간표 편차 0, 교과 시수 누계 대조 — 행정감사 지적 단골 항목.", "담임·담당업무 조직표와 실제 분장 일치, 전출입·보직 변경 시 나이스 권한 회수·재부여 누락.", "위임전결 규정·품의·계약 절차, 보결수업 대장 기록 누락.", "학적 문서(취학유예·정원 외·전출입) 증빙의 보존과 개인정보 파일 파기."], "prep": ["2026 학사일정·수업일수 운영 결과와 부서 문서 폴더 정리(인수인계서 초안)", "2027 학사일정 초안 확인(5.4·9.13·9.17 재량휴업, 7.16 여름방학식, 1.6 겨울방학식) → 2월 확정 후 나이스 등록", "2027 시정표·편성시수 개정 여부 확인(2026 학년군 3종 시정표 기준)", "3.1자 담임·담당업무 조직표, 반편성, 교실배치도 준비", "나이스 권한부여 목록(졸업·진급·담임편성·담당교과개설·학사일정) 정리", "2027학년도 전교학생회 임원(12.15~16 선출)과 예비소집(12.29) 신입생 자료 인수인계"], "check": [{"t": "2027학년도 학사일정 확정본 받아 나이스에 등록", "h": "초안: 5.4·9.13·9.17 재량휴업, 7.16 여름방학식, 1.6 겨울방학식"}, {"t": "시정표·담임 및 담당업무 조직표(3.1자)·반편성·교실배치도 확정", "h": "3월 초 공지"}, {"t": "출결 지침·위임전결 규정·보결수업 계획 정리", "h": "결석신고서 열람 범위 포함"}, {"t": "나이스 권한부여(졸업·진급·담임편성·담당교과개설·학사일정)", "h": "전출입·보직 변경 때마다 회수"}, {"t": "사무인수인계서 받기·쓰기", "h": "서식 폴더에 있음"}, {"t": "예비소집(12.29)·입학식·졸업식 준비", "h": "1.5 졸업·종업식(2026학년도)"}, {"t": "2026학년도 기록(학사일정·회의록·학적 문서) 정리", "h": "준영구 보관"}], "links": [{"l": "시정표", "q": "시정표"}, {"l": "담임 및 담당업무", "q": "담임 및 담당업무"}, {"l": "반편성·교실배치", "q": "반편성"}, {"l": "학적·생활기록부", "q": "학적"}, {"l": "학교 규칙", "q": "규정"}], "ask": "명지초 교무부 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "yeongu", "n": "연구부", "em": "📚", "sub": "교육과정·평가·학업성적관리위원회·기초학력", "lead": "연구부는 학교교육과정 편성·운영과 평가(교수학습·수행평가·총괄평가), 학습공동체·동료장학, 학업성적관리위원회, 기초학력(다채움·더배움·두드림), 예술강사·공모사업을 맡아요. 2026 조직표 기준 연구부장이 총괄하고 기초학력전담·교과전담이 함께 받칩니다.", "duties": ["연구기획, 학교교육계획·학교요람, 교육과정 운영 및 평가, 교육과정운영보고서", "학생평가, 학업성적관리위원회, 맞춤형자율장학, 수업공개, 동료장학, 학습공동체 운영", "새학년 준비 워크숍, 학년업무지원, 학교자체·조직관리평가, 예술강사지원사업, 교육경비보조사업(놀이교육), 온마을배움터, 학급운영비, 공모신청사업", "기초학력전담: 기초학력 지도, 학습클리닉·더배움·두드림, 진단평가·총괄평가(맞춤형자율학력평가 포함), 제천시교육경비보조 협력강사"], "flow": [{"m": "2~3월", "t": ["새학년 준비 워크숍, 학교교육과정·학년 교육과정 편성(편성 시수 배당)", "학업성적관리규정 개정·제1차 학업성적관리위원회(3월), 3월 말 2차 위원회에서 결시·전출 처리 확인", "3월 다채움 진단검사(응시기간 설정·온/오프라인), 1학기 교수학습·평가계획·수행평가 기준안 제출", "2026 범교과 학습 주제·교과 연결 맵핑으로 지도계획 대체, 기초학력 맞춤형 지원계획·더배움 교실"]}, {"m": "4~5월", "t": ["전체·학년 학습공동체 운영(4월 시작), 동료장학·수업공개(5.22 학부모 공개수업)", "다채움 결과 확인·학습지원대상 명단, 예술강사 추가 신청"]}, {"m": "6월", "t": ["2학기 예술강사 차시 확정(6.15): 1학년 7·2학년 6·3학년 6·4학년 7·5학년 6·6학년 10차시", "6월 다채움 향상도검사, 기초학력 2차 지원예산"]}, {"m": "7월", "t": ["1학기 교육과정 평가회(7.8 전체·7.15 부장), 1학기말 협의록", "1~6학년 연간 시간 운영 결과(7.22), 2학기 교수학습·평가계획 9.1까지 제출"]}, {"m": "8~9월", "t": ["9월 다채움 진단검사(2026: 8.24~9.23, 표집 8.24~8.27), 제5차 학업성적관리위원회", "2학기 교수학습 및 평가계획·수행평가 기준안·과정중심평가 협의록 9.1 제출", "학습공동체 질문 4개로 좁혀 연수·학년 교류 중심 운영"]}, {"m": "10~11월", "t": ["2학기 동료장학(2026: 10.26~12.11), 수업안·수업공개", "생활기록부 기재요령 연수(11.17, 다면평가 연수 포함)", "2027 예술강사 신청(국악 전 학년 학급당 10차시, 연극 5·6학년 7차시), 공모사업 신청"]}, {"m": "12월", "t": ["2학기 교육과정 평가회(12.16 1차·12.22 2차), 교차 점검(12.16)", "12월 다채움 향상도검사 결과·미도달자 명단, 종합일람표(12.18)·수행평가도구(12.24)·통지표(12.30)", "2022 개정 성취수준·서·논술형 평가 점검"]}, {"m": "1~2월", "t": ["2026학년도 교육과정 운영 보고서 작성, 차년도 교육과정 편성 준비", "인수인계·새학년 워크숍, 2027 교수학습·평가계획 틀 준비"]}], "docs": [{"t": "학교교육과정 운영계획(학교요람) · 학년 교육과정", "when": "2~3월", "note": "학운위 심의 후 확정"}, {"t": "학업성적관리규정(개정) · 학업성적관리위원회 심의록", "when": "3월~연중(연 5~6회)", "note": "규정·평가계획·정정 심의"}, {"t": "1·2학기 교수학습 및 평가계획 · 수행평가 기준안 · 과정중심평가 협의록", "when": "학기 초(3월·9.1)", "note": "학년별 4종 세트 대조"}, {"t": "교과 진도계획(교육과정 운영 계획) · 연간 시간 운영 계획·결과", "when": "3월·7월", "note": "편성 시수 대비 운영 결과 대조"}, {"t": "총괄평가 문항지·답안지·정답지·기준점수(5·6학년)", "when": "1·2학기말", "note": "2026 1학기 기준점수 자료 있음"}, {"t": "생활통지표 양식 · 학기말 종합의견 · 학기말 평가도구", "when": "학기말", "note": ""}, {"t": "학습공동체 운영 계획 · 동료장학·수업공개 계획", "when": "4월·10월", "note": ""}, {"t": "예술강사 지원사업 신청·운영(차시) · 공모사업 신청서", "when": "6월·11월", "note": "2027: 국악 10차시·연극 5·6학년 7차시"}, {"t": "기초학력 지원계획(더배움·두드림·학습클리닉) · 다채움 결과·학습지원대상 명단", "when": "3·6·9·12월", "note": "기준점수 이상이면 도달"}, {"t": "교육과정 운영 보고서", "when": "1월", "note": "연간 시간 운영 결과 근거"}], "traps": ["편성 시수·운영 시수 일치와 연간 시간 운영 결과 제출, 창체·학교자율시간 편성 기준(2026 6학년 온작품읽기 32차시).", "평가 계획·기준안·평가도구·협의록 4종 대조(평가 시기·성취기준 코드·평가요소), 제출 기한 준수.", "5~6학년 서·논술형 학기별 1회 이상, 성취수준 A·B·C(80·60·40%) 근거, 이의신청·재평가 기록 보관.", "학업성적관리위원회 심의(규정 개정·평가계획·정정) 누락, 심의록 미비.", "교과 진도계획·주안의 일치와 시수 누계, 주간 학습계획 누락.", "학습공동체·동료장학 실시 증빙, 예술강사 출근부·차시 확인.", "다채움 응시·미도달 지도 기록과 기준점수 확인(기준점수 이상이면 도달, 중복자는 중복 제외)."], "prep": ["2027학년도 학교교육과정·학년 교육과정 편성(2026 틀 활용, 2022 개정 유지)", "학업성적관리규정 개정 여부·2027 학업성적관리위원회 일정 확정", "2027년 3월부터 학교정보공시에 '성취수준 및 특기사항' 포함 — 수행평가 기반 성취수준 작성 준비", "2027 예술강사 운영: 국악 전 학년 학급당 10차시, 연극 5·6학년 학급당 7차시", "1·2학기 평가계획·기준안·협의록 서식(2026 양식 재사용)과 새학년 워크숍 자료", "다채움 2027 응시기간·기준점수 공문 확인, 2026 교육과정 운영 결과·평가회 건의 반영"], "check": [{"t": "2027 학교교육과정·학년 교육과정 편성, 편성 시수 배당", "h": "2026: 1학년 860·2학년 884·3·4학년 986·5·6학년 1,088"}, {"t": "학업성적관리규정 개정·제1차 학업성적관리위원회 준비", "h": "3월 초"}, {"t": "1학기 교수학습·평가계획·수행평가 기준안·협의록 서식 준비", "h": "학년별 4종 세트"}, {"t": "예술강사 2027 운영 계획 확인", "h": "국악 전학년 10차시, 연극 5·6학년 7차시"}, {"t": "다채움 2027 응시기간·기준점수 확인", "h": "3·6·9·12월, 학교 관리자 응시기간 설정"}, {"t": "정보공시 성취수준·특기사항(2027.3월부터) 작성 준비", "h": "2026년은 선택 → 2027년 3월부터 필수"}, {"t": "2026 교육과정 운영 보고서·평가회 건의 정리", "h": "1월"}], "links": [{"l": "평가계획", "q": "평가계획"}, {"l": "교육과정", "q": "교육과정"}, {"l": "다채움", "q": "다채움"}, {"l": "총괄평가", "q": "총괄평가"}, {"l": "예술강사", "q": "예술강사"}, {"l": "생기부", "q": "생기부"}], "ask": "명지초 연구부 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "jeongbo", "n": "정보체육부", "em": "💻", "sub": "정보기기·스마트기기·나이스 권한·체육·체육관", "lead": "정보체육부는 정보(정보기기·정보교육·스마트기기·교단선진화·나이스 권한·정보공시)와 체육 일반(체육 기자재·대회·체육관·생존수영 홍보·PAPS)을 함께 맡아요. 2026 조직표 기준 정보체육부장 아래 교무실무사가 정보업무를 지원합니다.", "duties": ["정보총괄(정보기기·정보교육 일체), 스마트기기 관리, 교단선진화, 교육정보화(PC·노트북) 지원", "교원안심번호서비스, 안심알리미, 체험학습 일반(나이스플러스 학부모서비스)", "체육일반, 체육기자재·체육관련대회·체육관 관리, 생존수영 홍보(소식지·보도자료)", "교무실무사 지원: 나이스 권한부여, 학교정보공시·교육통계, 서버실·컴퓨터실·방송실, 정품SW·PC 불용처리, 내PC지키미"], "flow": [{"m": "3월", "t": ["스마트기기·교단선진화·교원안심번호·안심알리미 점검", "나이스 권한부여(졸업·진급·담임편성·담당교과개설·학사일정)", "정품SW 사용 실태 점검, 정보공개제도 연수, 정보통신윤리·사이버폭력 예방 교육자료 배부"]}, {"m": "4~5월", "t": ["생존수영(2026: 5학년 4.28~30, 4·5학년 5.6~8, 4학년 5.11~13) 운영·홍보", "학부모 공개수업(5.22) 체육 수업 자료, PAPS 5~6학년 정시측정"]}, {"m": "6월", "t": ["동아리 축구 도대회(6.11), 1학기 체육 평가·기자재 정리"]}, {"m": "7~8월", "t": ["여름방학 전 스마트기기·PC 정리, 방학 중 계정 점검", "2학기 시간표·담당교과 확인"]}, {"m": "9월", "t": ["2학기 스마트기기·교단선진화 점검, 3학년 생존수영(9.30~10.8)"]}, {"m": "10월", "t": ["6학년 학년 체육대회(10.30), 5학년 티볼리그", "구글 워크스페이스 계정 정리(10월 부서별 안건), PAPS 수시측정", "사이버폭력 예방·정보통신윤리 교육(딥페이크 예방은 생활안전부와 함께)"]}, {"m": "11~12월", "t": ["PAPS 입력 마감, 정품SW·정보공시 점검", "시험지 출력·컴퓨터실 관리, 졸업·전출 계정·공용 계정 정리"]}, {"m": "1~2월", "t": ["학년말 계정·기기 인수인계, PC 불용처리", "2027 교육정보화 사업·기자재 수요 확인"]}], "docs": [{"t": "스마트기기 관리대장 · 교단선진화 장비 점검표 · 안심번호 현황", "when": "3월·9월", "note": ""}, {"t": "정품SW 사용 실태 점검 결과 · 정보공개제도 연수 이수", "when": "연중", "note": ""}, {"t": "체육 기자재 신청 · 체육관 사용 신청 · 대회 인솔·안전계획", "when": "수시", "note": "체육관 사용 대장과 함께"}, {"t": "생존수영 운영 계획(학년별 일정·차량·강사비·예산)", "when": "4~10월", "note": "2026 차량·강사비 24,725,000원(예산 25,080,000원)"}, {"t": "PAPS 측정·입력 결과(5~6학년)", "when": "5~11월", "note": "정시 1회 + 4~5등급 수시측정"}, {"t": "정보통신윤리·사이버폭력·딥페이크 예방 교육 실시 기록", "when": "학기별", "note": ""}, {"t": "나이스 권한부여 정리표 · 구글 워크스페이스 계정 정리", "when": "3월·10~12월", "note": ""}, {"t": "체험학습 일반(나이스플러스 학부모서비스) 안내 · 정보공시·교육통계", "when": "연중", "note": ""}], "traps": ["스마트기기·노트북 보유·대여 대장과 실물 일치, 미반납·분실 확인.", "정품SW 라이선스(한글·MS·알툴즈 등) 점검 결과 보관, PC 불용처리 절차.", "개인정보·계정 권한 회수(전출·졸업·보직 변경), 나이스 권한부여 적정성.", "체육 시설·기자재 안전 점검과 체육관 사용 대장, 안전요원·응급처치 계획.", "생존수영 이론 2차시 이상·실기 10차시 이상 기준, 강사·차량 자격 확인.", "PAPS 5·6학년 측정·입력 누락, 정보통신윤리 교육 학기별 실시 기록."], "prep": ["2027학년도 스마트기기·PC·교단선진화 기기 인수인계와 유지보수 계획", "나이스 2027 학사일정·권한 세팅(3월 초: 담임편성·담당교과개설·졸업·진급)", "구글 워크스페이스 계정 정리(졸업생·전출·공용·학생)", "2027학년도 체육관·체육 기자재·생존수영 계획(일정은 공문 확인)", "학기 초 안심번호·안심알리미 안내, 정보공개제도 연수", "2027년 3월부터 정보공시 '성취수준 및 특기사항' 일정 확인"], "check": [{"t": "스마트기기·교단선진화·교원안심번호·안심알리미 점검", "h": "3월 초·9월"}, {"t": "나이스 권한부여(담임편성·담당교과개설·졸업·진급·학사일정)", "h": "3월 초 일괄 정리"}, {"t": "정품SW 사용 실태 점검·정보공개제도 연수", "h": ""}, {"t": "2027학년도 체육 기자재·체육관 사용 계획", "h": "체육관 사용 대장"}, {"t": "생존수영 계획(학년별 일정·차량·강사비·예산)", "h": "2026: 4~10월 학년별 분산"}, {"t": "구글 워크스페이스 계정 정리", "h": "졸업·전출·공용·학생 계정"}, {"t": "PAPS 5~6학년 측정·입력 일정 확인", "h": "정시 1회 + 수시측정"}], "links": [{"l": "정보부", "q": "정보부"}, {"l": "사이버폭력", "q": "사이버폭력"}, {"l": "체육", "q": "체육"}, {"l": "스마트기기", "q": "스마트기기"}, {"l": "생존수영", "q": "생존수영"}], "ask": "명지초 정보체육부 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "saenghwal", "n": "생활안전부", "em": "🛡️", "sub": "생활지도·학교폭력·안전교육·인성", "lead": "생활안전부는 생활인성(생활지도 일반), 학교폭력(전담기구·사안처리·예방교육), 안전교육(7대 안전교육·재난훈련·소방), 아동학대 예방·인성교육·위기대응·배움터지킴이를 맡아요. 2026 조직표 기준 생활안전부장이 총괄하고, 상담교사·보건교사와 협업합니다.", "duties": ["생활인성(생활지도 일반), 학교폭력, 안전교육", "학교문화 책임규약, 학교 위기대응팀, 아동학대 예방(신고의무자 교육), 학생 도박 예방교육, 세대공감 인성교육", "마리모 놀이공간 안전점검·운영, 등하굣길 교통안전, CCTV, 배움터지킴이(학생보호인력), 소방 대피·재난훈련", "생활교육 담당교사 수업시수 경감 지원, 학폭 예방·해결 기여교원 승진가산점"], "flow": [{"m": "3월", "t": ["정서행동특성검사(1·4학년) 안내·실시, 상담주간·또래상담자교육", "2026 인성교육 계획(학운위 심의), 학교안전사고 예방 학교계획 수립", "학교문화 책임규약 확인, 아동학대 신고의무자 교육, 개학기 위해요소 안전점검(3.27)", "어린이보호구역 교통안전 시설물 전수조사(서식3, 3.27 제출)"]}, {"m": "4~5월", "t": ["1차 학교폭력 실태 전수조사(4월), 학폭 전담기구 운영", "재난대응 안전한국훈련(5월, 화재·지진 현장훈련 2회 포함), 황사·미세먼지 교육(4월)"]}, {"m": "6월", "t": ["자체 소방훈련(6.29), 체험학습 버스사고 대응 훈련(6월)", "1학기 생활교육 마무리, 여름방학 생활지도·안전 안내"]}, {"m": "8~9월", "t": ["8.27 소방 대피 교육계획, 개학기 위해요소 안전점검(8.26)", "2학기 학교폭력 실태조사(9월), 위기대응팀 물품 점검(전자 호루라기·방검복·3단봉)", "학교문화 책임규약 재확인, 생활지도 시설 요청(화장실 등)"]}, {"m": "10~11월", "t": ["합동소방훈련(10.26 09:50), 학폭예방 전래놀이 연수(10.28 저학년·11.19 고학년)", "생활기록부 기재요령 연수(11.17), 학폭 예방·해결 기여교원 승진가산점(신청 11.13 → 제출 11.25)", "인사자문위원회(11.16) 학폭 가산점 선정위원회 구성·심의"]}, {"m": "12월", "t": ["학폭 사안·조치사항 관리대장 정리, 생기부 「학교폭력 조치 상황관리」 점검", "2학기 생활교육 평가·동료장학(12.11), 겨울방학 생활지도 계획"]}, {"m": "1~2월", "t": ["겨울방학 생활지도·안전 안내, 학년말 기록 정리(학폭 관리대장 졸업 후 4년 보존)", "2027학년도 안전·인성·학폭 계획 초안, 전담기구 구성 준비"]}], "docs": [{"t": "2026 인성교육 계획(학운위 심의) · 학생생활교육 기본계획 · 학교문화 책임규약 운영 계획", "when": "3월", "note": ""}, {"t": "2026 학교안전사고 예방 학교계획(7대 안전교육 51시간·재난훈련 연간계획)", "when": "3월", "note": "2025 계획서·(안)은 비교 참고"}, {"t": "학교폭력 전담기구 구성·운영 계획 · 사안처리 A to Z 서식모음 · 조치사항·기재유보 관리대장", "when": "3월·수시", "note": "2026 가이드북 기준"}, {"t": "아동학대 신고의무자 교육 계획 · 학생 도박 예방교육 계획 · 세대공감 인성교육 운영계획", "when": "3월", "note": ""}, {"t": "학교 위기대응팀 운영 계획 · 배움터지킴이 운영 계획 · 마리모 놀이공간 안전관리 계획", "when": "3월", "note": ""}, {"t": "개학기 위해요소 안전점검·단속 계획(1학기 3.27·2학기 8.26) · 소방 대피 교육 계획", "when": "3월·8월", "note": ""}, {"t": "생활교육 담당교사 수업시수 경감 지원 계획", "when": "3월", "note": ""}, {"t": "학폭 예방·해결 기여교원 승진가산점 시행계획(신청서·이의신청서·선정위원회)", "when": "11월", "note": "2026: 신청 11.13 → 제출 11.25"}], "traps": ["학폭 처리 기한: 인지 후 48시간 이내 교육지원청 보고 → 접수 후 2주 이내 전담기구 심의 → 인지 후 14일 이내 절차 완료(7일 연기 가능) → 조치 통보 14일 → 미이행 3개월 보고.", "자체해결 4요건 충족 + 피해측 서면 동의, 조치 1~9호·조치사항 관리대장·조건부 기재유보 대장(보존 졸업 후 4년).", "2026.3.1. 초1~3 → 2027.3.1. 초1~4 → 2028.3.1. 초1~5 → 2029.3.1. 전체 「학교폭력 조치 상황관리」 일원화.", "7대 안전교육 연 51시간(생활12·교통11·폭력·신변8·약물5·사이버5·재난6·직업2·응급2) 편성·실시 기록.", "안전사고 보고기준: 교육활동 중 병원치료 중상 이상, 교육활동 외 사망 1명·부상 5명 이상.", "재난훈련 연간계획: 4월 황사·미세먼지, 5월 안전한국훈련, 6월 버스사고, 10월 화재, 11월 실험·실습.", "아동학대 신고의무자 교육(연 1회)·장애이해교육(연 2회), 마리모 놀이공간 정기 점검표·CCTV 현황 갱신.", "승진가산점 절차·공정성(교원정원 40% 이내, 담임·학폭담당 80% 이상, 1회 0.1점)."], "prep": ["2027.1.1.부터 학교폭력예방의 날(5월 넷째 월요일 = 2027.5.24.)·예방주간 시행", "2027.3.1.부터 초1~4 「학교폭력 조치 상황관리」 일원화", "2027학년도 인성교육 계획(학운위 심의)·생활교육 기본계획·학교안전계획 초안", "2027학년도 학폭 전담기구 구성(교감·생활부장·전문상담·보건·학부모위원 2)", "7대 안전교육 51시간 학년 배분과 재난훈련 연간계획", "등하굣길 교통안전 점검·CCTV 설치 현황 갱신, 2026 학폭 사안·가산점 자료 인수인계"], "check": [{"t": "2027학년도 인성교육 계획(학운위 심의)·생활교육 기본계획", "h": "3월"}, {"t": "학교안전사고 예방 학교계획(7대 안전교육 51시간·재난훈련)", "h": "3월"}, {"t": "학폭 전담기구 구성·예방교육 계획", "h": "학교폭력예방의 날 2027.5.24. 시행"}, {"t": "2027.3.1. 초1~4 학폭 조치 상황관리 일원화 반영 확인", "h": "생기부 기재 점검"}, {"t": "학교문화 책임규약·아동학대 신고의무자 교육·도박예방교육 계획", "h": ""}, {"t": "개학기 위해요소 안전점검·교통안전 시설물 전수조사", "h": "2026: 3.27 제출"}, {"t": "위기대응팀·배움터지킴이·CCTV·마리모 놀이공간 안전 점검", "h": ""}, {"t": "2026 학폭 사안·조치사항 관리대장·가산점 자료 정리", "h": "관리대장 졸업 후 4년 보존"}], "links": [{"l": "학폭", "q": "학폭"}, {"l": "안전계획", "q": "안전계획"}, {"l": "인성교육", "q": "인성교육"}, {"l": "아동학대", "q": "아동학대"}, {"l": "책임규약", "q": "책임규약"}, {"l": "소방", "q": "소방"}], "ask": "명지초 생활안전부 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "science", "n": "과학자치부", "em": "🔬", "sub": "과학·환경·예술·진로·축제·학생자치·학부모자치", "lead": "과학자치부는 과학총괄(과학실·과학기구·과학대회), 예술교육, 진로교육, 학교축제(해피바이러스), 학부모자치, 학생자치, 원어민관리, 영재업무와 환경교육을 맡아요. 2026 조직표 기준 과학자치부장이 총괄합니다.", "duties": ["과학총괄(과학실 관리·과학기구·과학대회), 예술교육(각종 대회 포함), 진로교육", "학교축제(해피바이러스), 학부모자치(학부모동아리·녹색학부모회), 학생자치(전교학생자치회·다모임), 원어민관리(방학 영어캠프), 영재업무", "교과전담 연계: 환경교육(탄소중립·학교숲·청소물품·환경용품), 방송, 학생맞춤형통합지원(교육비지원·장학생), 다문화"], "flow": [{"m": "3월", "t": ["지능형 과학실 사업·과학실 전자칠판(부서 안건), 과학실 안전 점검", "전교학생자치회 구성·당선증, 다모임 디자인, 학급 임원선거(3.12)", "환경교육(탄소중립) 예산, 찾아오는 농경체험 신청"]}, {"m": "4~5월", "t": ["식목행사, 운동장 텃밭, 환경프로젝트(4.23 제천시네마 「호퍼스」+플로깅)", "과학의 날 행사·자연관찰캠프·발명·탐구대회", "다모임 일정(6.10·6.17), 예술강사 추가 신청(국악 전학년·연극 3학년 15차시)"]}, {"m": "6월", "t": ["세대공감 동요대회, 환경 프로젝트(4~6월: 기후변화·해수면 상승 모형·자원순환 화분·병뚜껑 키링)", "2학기 예술강사 차시(1학년 7·2·3·5학년 6·4학년 7·6학년 10)"]}, {"m": "7~8월", "t": ["여름방학 전 과학실 정리·안전 점검, 축제 TF 준비", "2학기 축제 부스 기획(부스별 17만원)"]}, {"m": "9~10월", "t": ["해피바이러스 축제 준비(4·2학년 매칭 연습, 포스터·영상), 걷기캠페인·전학공 책 나눔", "해피바이러스 축제(10.20), 독도의 날 계기교육, 학부모자치"]}, {"m": "11월", "t": ["공모사업(여학생 체육·마음챙김동아리·마음건강챙김학교), 2027 예술강사 신청", "2027 전교학생회 임원선거(12.15 소견발표·12.16 투표) 준비"]}, {"m": "12월", "t": ["2027 전교학생회 임원선거(12.15~16), 2학기 동아리·축제 평가", "과학실·자치 문서 정리, 2026 사업 정산"]}, {"m": "1~2월", "t": ["2026 사업 정산, 2027 공모사업 신청·준비", "과학실·자치·축제 문서 인수인계"]}], "docs": [{"t": "과학실 안전 점검·실험실 안전 계획(MSDS·안전서약서·5분 안전교육·약품 출납·폐수 대장)", "when": "3월·학기별", "note": "2026 MSDS 게시 위치: 과학준비실 입구 정면 싱크대 위"}, {"t": "전교학생자치회 구성·당선증, 임원선거 계획·투표용지·결과, 학급 임원 선출·운영 계획", "when": "3월·12월", "note": "2027 전교 임원은 12.15~16 선출"}, {"t": "해피바이러스 축제 기본계획·부스 배치도·팜플렛·공연마당 안내·정산", "when": "9~10월", "note": "부스별 예산 17만원(2026)"}, {"t": "학부모자치(학부모동아리·녹색학부모회) 운영 계획", "when": "3월", "note": ""}, {"t": "환경교육 계획(탄소중립·학교숲·청소물품·환경용품) · 찾아오는 농경체험 계획", "when": "3~4월", "note": "3학년 찾아오는 농경체험 7.14"}, {"t": "진로교육 계획 · 영재업무 · 예술강사(국악·연극) 신청·운영", "when": "연중", "note": "2027: 국악 10차시·연극 5·6학년 7차시"}, {"t": "과학의 날·자연관찰캠프·발명·탐구대회 계획", "when": "4~5월", "note": ""}], "traps": ["과학실 안전: MSDS 게시·보호장구·폐수·폐시약 관리대장, 5분 안전교육·안전서약서.", "학생자치회 임원선거 절차(후보 등록·소견발표·투표·개표), 예산 집행·정산.", "축제 예산(부스별 17만원) 집행·정산·물품 구매 기록.", "범교과 시수: 환경교육 학년별 연 6시간, 독도교육 10시간, 진로교육 2시간.", "예술강사 차시·출근부·강사 변경 절차(연구부와 협업).", "학부모자치 회계·회의록, 공모사업 정산·성과보고."], "prep": ["2027학년도 해피바이러스 축제(10년 전통) — 부스 확정·물품 구입 일정 앞당기기, 학년 운영 노하우 인계", "2027 전교학생회 임원(임기 3.1~종업일) 인수인계, 학급 임원선거(3월) 준비", "2027 예술강사 운영: 국악 전 학년 학급당 10차시, 연극 5·6학년 7차시", "2027 과학실 안전 계획·지능형 과학실 사업", "2027학년도 공모사업(여학생 체육·마음챙김동아리·마음건강챙김학교)", "2026 축제·동아리·자치 운영 평가 정리"], "check": [{"t": "2027학년도 과학실 안전 점검·실험실 안전 계획", "h": "MSDS·안전서약서·약품 출납·폐수 대장"}, {"t": "2027 전교학생회 임원 인수인계·학급 임원선거(3월)", "h": "12.15 소견발표·12.16 투표"}, {"t": "해피바이러스 축제 계획·부스 배정·예산", "h": "2026: 10.20, 부스별 17만원"}, {"t": "2027 예술강사 운영 계획", "h": "국악 전학년 10차시·연극 5·6학년 7차시"}, {"t": "환경교육·진로교육·독도교육 편성", "h": "범교과 맵핑 기준"}, {"t": "학부모자치·공모사업 신청·정산", "h": ""}, {"t": "2026 축제·동아리·자치 운영 평가 정리", "h": ""}], "links": [{"l": "자치", "q": "자치"}, {"l": "해피바이러스 축제", "q": "축제"}, {"l": "과학실험실 안전", "q": "과학"}, {"l": "학부모자치", "q": "학부모"}, {"l": "마리모 놀이공간", "q": "마리모"}], "ask": "명지초 과학자치부 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "health", "n": "보건실", "em": "🩺", "sub": "보건교육·건강검사·응급처치·양성평등·성교육", "lead": "보건실은 보건업무·보건교육, 양성평등·성교육, 학생 건강조사·건강검진·구강검진, 응급처치, 감염병·약물·흡연 예방을 맡아요. 2026년 드라이브에는 보건 문서가 적게 남아 있고(건강조사·응급처치 동의 안내, 교직원 잠복결핵검진 안내) 대부분 나이스·교육청 시스템에서 처리합니다.", "duties": ["보건업무·보건교육, 양성평등, 성교육", "학생 건강조사·응급처치 동의서, 건강검진·구강검진 안내와 미검진자 관리", "보건실 이용·약품 관리, 감염병 예방, 응급처치·심폐소생술 교육", "교직원 잠복결핵감염검진 지원사업 안내, 보건실 비품·약품 점검"], "flow": [{"m": "3월", "t": ["2026 학생건강조사 및 응급처치 동의 안내문 배부, 보건실 이용 안내", "정서행동특성검사(1·4학년) 안내·상담교사 연계, 교직원 잠복결핵감염검진 안내"]}, {"m": "4~5월", "t": ["보건교육·성교육·양성평등 교육 편성", "재난대응 안전한국훈련 응급처치 지원, 심폐소생술 교육"]}, {"m": "6~7월", "t": ["구강검진(2026: 2·3·5·6학년 7.2), 건강검진(1학년 7.7, 4학년 7.9)", "1학기 보건 기록 정리, 여름방학 건강 안내"]}, {"m": "9~10월", "t": ["2학기 보건교육, 건강검사 결과 안내·미검진자 재안내", "흡연·약물 예방 교육, 응급처치 교육"]}, {"m": "11~12월", "t": ["2학기 감염병 예방·보건 기록 마감", "다음 해 검진·보건교육 계획"]}, {"m": "1~2월", "t": ["보건실 약품·비품 유효기간 점검·인수인계", "2027 학생 건강조사·응급처치 동의서 양식 준비"]}], "docs": [{"t": "2026 학생건강조사 및 응급처치 동의 안내문", "when": "3월", "note": "연 1회 회수·보관"}, {"t": "보건교육 계획(보건 17시간·양성평등·성폭력 15시간)", "when": "3월", "note": "범교과 맵핑 기준"}, {"t": "건강검진·구강검진 실시 안내·미검진자 관리 기록", "when": "6~7월", "note": "2026: 구강검진 7.2, 1학년 7.7, 4학년 7.9"}, {"t": "심폐소생술 등 응급처치 교육(연 2시간)", "when": "연중", "note": ""}, {"t": "교직원 잠복결핵감염검진 지원사업 안내", "when": "3월", "note": "2026 안내문 있음"}, {"t": "보건실 이용 대장·약품 관리대장·감염병 보고 기록", "when": "연중", "note": ""}], "traps": ["응급처치 동의서·학생 건강조사 회수율과 보관(개인정보).", "보건교육 17시간(최소 1개 학년)·양성평등·성폭력 15시간(성폭력 2·디지털 1 포함) 편성.", "약품 유효기간·보건실 이용 기록, 응급처치 사고 일지.", "검진 미수검자 재안내·증빙, 감염병 발생 보고 절차.", "교직원 건강검진·잠복결핵 검진 이수."], "prep": ["2027 학생 건강조사·응급처치 동의서 양식(3월 배부)", "2027 검진 일정(2026 기준: 1·4학년 건강검진, 2·3·5·6학년 구강검진 — 공문 확인)", "2027 보건교육 편성(보건 17시간)과 응급처치 교육 2시간", "보건실 비품·약품 인수인계 및 유효기간 점검", "2026 보건 기록·응급처치 사고 일지 정리"], "check": [{"t": "2027 학생건강조사·응급처치 동의서 양식 준비", "h": "3월 배부"}, {"t": "2027 검진 일정 확인(건강검진·구강검진)", "h": "2026: 1·4학년 건강검진, 2·3·5·6학년 구강검진"}, {"t": "보건교육 17시간·양성평등·성폭력 15시간 편성", "h": "범교과 맵핑 기준"}, {"t": "응급처치·심폐소생술 교육(연 2시간) 계획", "h": ""}, {"t": "보건실 약품·비품 유효기간 점검·인수인계", "h": ""}, {"t": "교직원 잠복결핵검진·건강검진 안내", "h": ""}, {"t": "2026 보건 기록·응급처치 일지 정리", "h": ""}], "links": [{"l": "보건실", "q": "보건"}, {"l": "학생건강조사", "q": "건강조사"}, {"l": "응급처치", "q": "응급처치"}], "ask": "명지초 보건실 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "support", "n": "도서·상담·영양", "em": "📖", "sub": "도서관·위클래스 상담·급식·영양·교과서", "lead": "사서교사(도서업무·독서교육·교과서), 상담교사(상담·어울림·정서행동특성검사·자살·자해 예방·또래상담자교육·과의존 집단상담), 영양교사(급식·영양교육·학교위생)가 함께 움직이는 학생지원 축이에요. 비교과 선생님들이라 학급·학년과 협업할 일을 중심으로 정리했습니다.", "duties": ["도서: 도서업무 일반, 독서교육, 도서관관리, 교과서", "상담(위클래스): 상담, 어울림, 상담주간, 정서행동특성검사, 자살·자해 예방관리, 또래상담자교육, 인터넷·스마트폰 과의존 집단상담", "영양(급식): 급식업무 일반, 영양교육, 학교위생, 산업안전보건분임담당", "급식실: 조리·위생관리, 배식"], "flow": [{"m": "3월", "t": ["교과서 배부·확인, 도서관 이용 안내, 독서교육 계획", "상담주간·또래상담자교육, 정서행동특성검사(1·4학년) 안내", "급식 시작, 급식 제안, 위생 점검"]}, {"m": "4~6월", "t": ["1학기 학부모 상담 주간, 어울림·상담 프로그램", "급식 위생 점검·영양교육, 도서 구입·정산"]}, {"m": "7월", "t": ["1학기말 학급문고·도서 정리, 여름방학 독서 안내", "1학기 상담·급식 기록 정리"]}, {"m": "9~10월", "t": ["2학기 학부모 상담 주간, 인터넷·스마트폰 과의존 집단상담", "독서 행사·도서관 운영, 급식 위생·영양교육"]}, {"m": "11~12월", "t": ["도서관 장서점검(2026: 12.21~1.4 도서관 이용 불가), 교과서 정리·다음 학년도 교과서 주문", "상담 기록 마감, 12월 영양수업(2026 6학년 1~5반 확인)"]}, {"m": "1~2월", "t": ["교과서 배부 준비, 다음 학년도 도서 구입", "상담·급식·도서 문서 인수인계"]}], "docs": [{"t": "도서관 운영 계획·독서교육 계획 · 교과서 수급 계획 · 장서점검 결과", "when": "3월·12월", "note": "2026 장서점검 12.21~1.4"}, {"t": "상담 주간 계획 · 또래상담자교육 · 정서행동특성검사 안내·결과", "when": "3월·9월", "note": "관심군은 위클래스 연계"}, {"t": "어울림 프로그램 · 인터넷·스마트폰 과의존 집단상담 계획", "when": "학기별", "note": ""}, {"t": "급식 운영 계획·위생 점검표·영양교육 계획", "when": "연중", "note": ""}, {"t": "가정통신문·학부모 소식지", "when": "수시", "note": ""}], "traps": ["장서점검·교과서 수량 대조(2026: 12.21~1.4 도서관 이용 불가), 도서 구입 정산.", "상담 일지·상담 기록의 별도 보관과 비밀 보장(개인정보).", "정서행동특성검사 관심군 연계·관리 기록, 자살·자해 예방관리.", "급식 위생 점검 기록·검수·알레르기 식단·조리종사자 위생.", "영양교육·식생활 교육 연 2시간, 학생 건강·위생 관리."], "prep": ["2027학년도 교과서 주문·배부 일정(2월)", "2026 장서점검 결과·도서 구입 계획 인수인계", "2027 상담 주간·정서행동특성검사(1·4학년) 일정", "2027 급식 운영 계획·식단·알레르기 안내", "상담·도서·급식 문서 인수인계"], "check": [{"t": "2027학년도 교과서 주문·배부 일정", "h": "2월"}, {"t": "도서관 장서점검 결과·다음 학년도 도서 구입", "h": "2026: 12.21~1.4"}, {"t": "2027 상담 주간·정서행동특성검사(1·4학년) 안내", "h": "3월"}, {"t": "급식 운영 계획·위생 점검·영양교육 계획", "h": ""}, {"t": "상담·도서·급식 문서 인수인계", "h": ""}], "links": [{"l": "도서", "q": "도서"}, {"l": "상담", "q": "상담"}, {"l": "급식", "q": "급식"}, {"l": "교과서", "q": "교과서"}], "ask": "명지초 도서·상담·영양(학생지원) 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "after", "n": "늘봄·방과후", "em": "⏰", "sub": "늘봄·돌봄교실·방과후·자유수강권", "lead": "늘봄실장·늘봄실무사·돌봄전담(2)이 늘봄 기획·연간운영계획·학운위 심의·맞춤형 보결계획, 아침늘봄·맞춤형·선택형·특수늘봄, 수익자부담 회계, 돌봄교실 운영·간식 품의를 맡고, 방과후 공개수업·자유수강권도 챙깁니다.", "duties": ["늘봄 기획·연간운영계획·학운위 심의·맞춤형 보결계획", "아침늘봄·맞춤형·선택형·특수늘봄 프로그램, 돌봄교실 2실 운영·간식 품의", "수익자부담 회계, 방과후 공개수업·강사 출근부·수업일지, 자유수강권 신청·선정"], "flow": [{"m": "2~3월", "t": ["늘봄 연간운영계획 학운위 심의, 아침늘봄·맞춤형·선택형·특수늘봄 편성", "돌봄교실 이용 신청·반편성, 수익자부담 회계"]}, {"m": "4월", "t": ["방과후 공개수업, 강사 출근부·수업일지 점검, 자유수강권 신청·선정"]}, {"m": "6~7월", "t": ["1학기 방과후·돌봄 만족도 조사, 여름방학 늘봄 운영 계획"]}, {"m": "9월", "t": ["2학기 늘봄 시간표(성장1·2, 함께1·2), 방과후 시간표(50분/80분반)", "수업 장소 확인(미술실·다목적·과학실·영어전담실2·음악실·컴퓨터실·체육관)"]}, {"m": "12~1월", "t": ["겨울방학 늘봄 운영, 수익자부담 정산", "2027 늘봄 연간운영계획·강사 모집 준비"]}, {"m": "2월", "t": ["2027 늘봄 계획 학운위 심의·예산 편성, 돌봄·방과후 인수인계"]}], "docs": [{"t": "늘봄 연간운영계획 · 학운위 심의안 · 맞춤형 보결계획", "when": "2~3월", "note": ""}, {"t": "방과후 운영계획 · 공개수업 계획 · 강사 출근부·수업일지", "when": "3월·4월", "note": ""}, {"t": "자유수강권 신청·선정", "when": "4월", "note": ""}, {"t": "수익자부담 회계 · 간식 품의 · 돌봄교실 운영·만족도", "when": "연중", "note": ""}], "traps": ["수익자부담 회계 정산·증빙, 강사 출근부·수업일지 점검.", "자유수강권 선정 기준·공개, 돌봄교실 안전·간식 관리.", "시간표·수업 장소 겹침 확인(미술실·다목적·과학실·영어전담실2·음악실·컴퓨터실·체육관).", "늘봄 학운위 심의·계약 절차."], "prep": ["2027 늘봄 연간운영계획·학운위 심의(2~3월)", "아침늘봄·맞춤형·선택형·특수늘봄 편성, 강사 재계약·모집", "방과후 프로그램 수요조사·강사 모집", "2027학년도 예산·수익자부담 회계 준비", "돌봄교실·방과후 인수인계"], "check": [{"t": "2027 늘봄 연간운영계획·학운위 심의", "h": "2~3월"}, {"t": "아침늘봄·맞춤형·선택형·특수늘봄 편성", "h": ""}, {"t": "방과후 강사 모집·재계약·프로그램 수요조사", "h": ""}, {"t": "수익자부담 회계·자유수강권 기준 확인", "h": ""}, {"t": "돌봄교실·방과후 인수인계", "h": ""}], "links": [{"l": "늘봄", "q": "늘봄"}, {"l": "방과후", "q": "방과후"}], "ask": "명지초 늘봄·방과후 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}, {"k": "special", "n": "특수교육", "em": "🤝", "sub": "특수학급 2(꿈자람·꿈나래)·통합교육·IEP", "lead": "특수교사 2명이 꿈자람반·꿈나래반을 맡아 특수교육 총괄, 개별화교육지원팀(IEP), 특수교육대상자 선정·배치, 행동중재지원, 장애이해·인권·성교육, 통합교육, 통학비·치료지원·맞춤형 방과후를 담당합니다.", "duties": ["특수교육 총괄, 개별화교육지원팀(IEP), 특수교육대상자 선정·배치, 행동중재지원 계획", "장애이해·인권·성교육, 장애인학대 신고의무자 교육", "통합교육 운영 계획, 특수교육 통계, 사회적응훈련(현장체험학습)", "자원봉사자 위촉·관리, 특수교육실무사 관리, 통학비 지원, 맞춤형 방과후 운영지원, 치료지원"], "flow": [{"m": "3월", "t": ["IEP 회의·개별화교육지원팀 구성, 특수교육대상자 배치 확인", "장애이해교육(1차), 통학비·치료지원 안내"]}, {"m": "4~5월", "t": ["사회적응훈련 계획·사전답사, 통합교육 프로그램"]}, {"m": "6~7월", "t": ["1학기 IEP 평가·2학기 IEP 계획, 특수교육 통계"]}, {"m": "9~10월", "t": ["2학기 IEP, 장애이해교육(2차), 특수교육대상자 선정·배치 신청(2027)"]}, {"m": "11~1월", "t": ["IEP 학년말 평가, 특수교육 통계·예산 정산, 2027 IEP 준비"]}, {"m": "2월", "t": ["새학년 IEP·통학비·치료지원·맞춤형 방과후 안내, 인수인계"]}], "docs": [{"t": "개별화교육지원팀(IEP) 계획·회의록, 특수교육대상자 선정·배치 신청서", "when": "3월·10~11월", "note": ""}, {"t": "행동중재지원 계획 · 통합교육 운영 계획 · 특수교육 통계", "when": "학기별", "note": ""}, {"t": "통학비 지원 · 치료지원 · 맞춤형 방과후 운영지원 · 자원봉사자 위촉", "when": "연중", "note": ""}, {"t": "사회적응훈련 계획·안전계획 · 장애이해교육(학기별 1회)·장애인학대 신고의무자 교육", "when": "학기별", "note": ""}], "traps": ["IEP 회의록·학부모 동의, 특수교육대상자 선정·배치 절차와 기한(2027학년도 신청은 10~11월).", "통학비·치료지원 증빙과 정산, 장애이해교육 연 2회(학기별 1회).", "장애인학대 신고의무자 교육 이수, 특수교육 관련 개인정보 보호.", "사회적응훈련 안전계획·인솔 인원·동의서."], "prep": ["2027학년도 특수교육대상자 선정·배치 신청 결과 확인(10~11월 신청)", "2027학년도 IEP 준비, 통학비·치료지원 예산", "특수학급 교실·물품·특수교육실무사 인수인계", "2027 맞춤형 방과후 운영 계획"], "check": [{"t": "2027 특수교육대상자 선정·배치 결과 확인", "h": "선정 신청 10~11월"}, {"t": "2027학년도 IEP·개별화교육지원팀 준비", "h": "3월 회의"}, {"t": "통학비·치료지원·맞춤형 방과후 예산 확인", "h": ""}, {"t": "장애이해교육(학기별 1회)·장애인학대 신고의무자 교육", "h": ""}, {"t": "특수학급 교실·물품·실무사 인수인계", "h": ""}], "links": [{"l": "특수", "q": "특수"}, {"l": "장애이해", "q": "장애이해"}], "ask": "명지초 특수교육 업무를 2026 실제 자료와 2027학년도 준비까지 알려줘"}];
+const MJ_Y27 = {"lead": [{"b": "2027학년도 학사일정", "s": "부장회의(2026.11.23.) 초안 — 2월 확정 전이에요. 확정본은 2월 공문과 나이스 학사일정으로 확인하세요."}, {"b": "지금(12월)~3월", "s": "2026 마무리 → 1월 학년말·인수인계 → 2월 신학기 설계·세팅 → 3월 시업·첫 주 순서로 챙겨요."}, {"b": "2027에 달라지는 것", "s": "2027.1.1. 학교폭력예방의 날·예방주간, 3.1. 초1~4 학폭 조치 상황관리 일원화, 3월부터 정보공시 성취수준·특기사항."}], "dates": [{"d": "2026.12.29.(화)", "e": "2027학년도 취학아동 예비소집일", "st": "conf", "sl": "확정", "note": "부장회의 11월 · 입학 안내문·준비물·돌봄 안내 함께 배부"}, {"d": "2027.1.1.(금)", "e": "학교폭력예방의 날·예방주간 시행", "st": "conf", "sl": "확정", "note": "매년 5월 넷째 월요일 — 2027.5.24.(월), 그날부터 1주간 예방주간"}, {"d": "2027.1.4.(월) 14:00", "e": "2027학년도 제천 중학교 입학 등록", "st": "conf", "sl": "확정", "note": "2026학년도 6학년 대상 · 1.25.~29. 재배정원서 접수, 2.2.(화) 재배정 추첨·발표·등록"}, {"d": "2027.2.28.(일)", "e": "1~5학년 봉사활동 실적 입력 기한", "st": "conf", "sl": "확정", "note": "2026학년도 기준 · 생기부 관리역량강화 연수자료"}, {"d": "2027.3.1.(월)", "e": "2027학년도 시작 · 인사관리기준 일부개정 시행", "st": "conf", "sl": "확정", "note": "2027.3.1. 시행 개정본은 전보·승진에 적용 · 학폭 조치 상황관리 초1~4 일원화"}, {"d": "2027.3.3.(수) 예상", "e": "시업식·입학식 (2026학년도 기준)", "st": "guess", "sl": "2026 기준 예상", "note": "2026학년도 3.3.(화) — 2027 학사일정 확정본·공문 확인"}, {"d": "2027.3.3.~13. 예상", "e": "진단활동 주간 (2026학년도 기준)", "st": "guess", "sl": "2026 기준 예상", "note": "한글·수·자기규제·소근육 진단, 1학년 한글 해득 34차시와 연계"}, {"d": "2027.3월 2주 예상", "e": "학급학생회 선거 (2026학년도 3.12.)", "st": "guess", "sl": "2026 기준 예상", "note": "4~6학년 학급학생회 · 공문 확인"}, {"d": "2027.3월 중 예상", "e": "학교 교육과정 설명회 (2026학년도 3.19.)", "st": "guess", "sl": "2026 기준 예상", "note": "학교교육과정 안내·학부모 상담 주간과 함께"}, {"d": "2027.5.4.(화)", "e": "1학기 재량휴업일", "st": "chodraft", "sl": "2027 초안", "note": "부장회의 11.23 초안 — 2월 확정본 확인"}, {"d": "2027.5.24.(월)", "e": "학교폭력예방의 날 (5월 넷째 월요일)", "st": "conf", "sl": "확정", "note": "2027.1.1. 시행 — 예방주간 운영 계획에 반영"}, {"d": "2027.7.16.(금)", "e": "여름방학식", "st": "chodraft", "sl": "2027 초안", "note": "부장회의 11.23 초안 — 2026학년도는 7.21."}, {"d": "2027.9.13.(월)·9.17.(금)", "e": "2학기 재량휴업일", "st": "chodraft", "sl": "2027 초안", "note": "부장회의 11.23 초안 — 2월 확정본 확인"}, {"d": "2028.1.6.(목)", "e": "겨울방학식 (2027학년도)", "st": "chodraft", "sl": "2027 초안", "note": "부장회의 11.23 초안 — 2026학년도는 1.5. 졸업·종업식"}, {"d": "2027학년도 연중", "e": "예술강사: 국악 전 학년 학급당 10차시, 연극 5·6학년 학급당 7차시", "st": "conf", "sl": "확정", "note": "부장회의 11.23 결정 · 2027 예술강사 신청"}, {"d": "2027학년도 학사일정", "e": "수업일수·1학기 개학일·2학기 개학일은 아직 미정", "st": "guess", "sl": "2월 확정", "note": "2026학년도: 1학기 3.1~8.17(95일), 2학기 8.18~2027.1.5(95일), 연간 190일"}], "diff": ["<b>2027.1.1.</b> 학교폭력예방의 날(매년 5월 넷째 월요일 = 2027.5.24.)과 예방주간 신설 — 2027학년도 예방교육·행사 계획에 반영.", "<b>2027.3.1.</b> 생기부 「학교폭력 조치 상황관리」 초1~4 일원화(2026 초1~3 → 2027 초1~4 → 2028 초1~5 → 2029 전체).", "<b>2027년 3월부터</b> 학교정보공시에 '성취수준 및 특기사항' 포함 — 2026년은 선택이었지만 2027년 3월부터 반드시 작성. 성취수준은 교과 수행평가를 바탕으로 영역을 골고루.", "<b>2027.3.1.</b> 충북 초등교육공무원 인사관리기준 일부개정본 시행(2026.7.6 개정) — 전보·승진에 적용.", "<b>2027학년도 예술강사</b>: 국악 전 학년 학급당 10차시, 연극 5·6학년 학급당 7차시(2026 2학기: 1학년 7·2학년 6·3학년 6·4학년 7·5학년 6·6학년 10차시).", "<b>2027 전교학생회 임원</b>: 2026.12.15. 소견발표·12.16. 투표로 선출, 임기 2027.3.1.~종업일. 학급 임원선거는 3월.", "<b>2027학년도 학사일정</b>에는 5학년 숙박형 수련회를 넣지 않음(부장회의 11.23).", "<b>2027학년도 학사일정 초안</b>: 1학기 재량휴업 5.4., 여름방학식 7.16., 2학기 재량휴업 9.13.·9.17., 겨울방학식 1.6. — 2월 확정 전."], "months": [{"h": "지금 ~ 12월", "s": "2026학년도 마무리", "items": ["12.16 2학기 교육과정 평가회 1차·교차 점검, 12.18 종합일람표, 12.22 평가회 2차·총괄평가, 12.24 수행평가도구, 12.30 통지표", "12.29 2027학년도 취학아동 예비소집일 — 입학 안내문·준비물·돌봄 안내", "2027 학사일정 초안 확인(부장회의 11.23) — 5.4·7.16·9.13·9.17·1.6", "2027 예술강사 신청 결과(국악 10차시·연극 5·6학년 7차시) 확인", "12.15~16 2027 전교학생회 임원선거 완료 — 임기 2027.3.1.부터"]}, {"h": "1월", "s": "2026 마감 · 2027 밑그림", "items": ["1.5 졸업식·종업식(급식 없는 날) — 2026학년도 수업일수 190일 마감", "졸업사정·졸업대장 수기 결재, 중학교 배정·입학 등록(1.4)·재배정(1.25~29, 2.2)", "2026학년도 교육과정 운영 보고서(연간 시간 운영 결과 근거)", "학년말 기록 정리·인수인계서 초안, 2027학년도 예산·공모사업", "2027학년도 학사일정 확정본·새 매뉴얼 확인 준비 — 2월 23일 09:00 매뉴얼 점검 알림 예약", "2027 교과서·학용품·물품 수요 확인"]}, {"h": "2월", "s": "신학기 설계 · 시스템 세팅", "items": ["2027학년도 학사일정 확정 → 나이스 학사일정 등록", "학교교육과정·학년 교육과정 편성, 편성 시수 배당(연간 시간 운영 계획)", "시정표(학년군 3종)·담임 및 담당업무 조직표(3.1자)·반편성·교실배치도", "새학년 준비 워크숍·학년 협의, 학업성적관리규정·학업성적관리위원회 준비", "학폭·안전·인성·기초학력·늘봄 계획 수립(학운위 심의 일정 포함)", "나이스 권한부여(졸업·진급·담임편성·담당교과개설·학사일정)·학급편성, K-에듀파인 세팅", "교과서·학용품·교실 환경 정비, 입학식·시업식 준비"]}, {"h": "3월", "s": "시업 · 첫 주", "items": ["시업식·입학식(2026 기준 3.3.), 진단활동 주간(3.3~13.)", "학급학생회 선거(3.12.), 학교 교육과정 설명회(3.19.)", "정서행동특성검사(1·4학년), 학부모 상담 주간", "제1차 학업성적관리위원회(규정·평가계획 심의), 3월 다채움 진단검사", "범교과 지도계획(맵핑)·7대 안전교육 51시간 편성, 1학기 교수학습·평가계획·기준안 제출"]}], "groups": [{"k": "cur", "n": "교육과정·시수", "items": [{"t": "2027학년도 학사일정 확정본 받아 나이스에 등록", "h": "초안: 5.4·9.13·9.17 재량휴업, 7.16 여름방학식, 1.6 겨울방학식"}, {"t": "학교교육과정 운영계획·학년 교육과정 편성", "h": "2026 편성 시수: 1학년 860·2학년 884·3·4학년 986·5·6학년 1,088"}, {"t": "시정표 3종(1~2 / 3~4 / 5~6학년) 개정 확인·게시", "h": "1~2학년은 3교시 뒤 점심, 5~6학년은 5교시 뒤 점심"}, {"t": "연간 시간 운영 계획·주간 시수표 작성", "h": "연간 시간 운영 결과와 대조"}, {"t": "창체·학교자율시간 편성 확인", "h": "2026 6학년 온작품읽기 32차시(1학기)"}]}, {"k": "org", "n": "업무분장·인수인계", "items": [{"t": "담임 및 담당업무 조직표(3.1자) 작성, 부서별 인수인계서 받기", "h": "사무인수인계서 서식 폴더 있음"}, {"t": "반편성·교실 배치도 확정", "h": "2026: 1·4·5학년 6반, 2·3·6학년 5반, 33학급"}, {"t": "부서별 폴더·계정·물품 인수인계", "h": "개인정보 파일은 규정대로 파기"}, {"t": "2027학년도 사무분장·열린인사 반영 확인", "h": "11월 사무분장 희망서 → 2월 조직표"}]}, {"k": "plan", "n": "계획 수립", "items": [{"t": "학업성적관리규정 개정 여부 확인·학업성적관리위원회 일정", "h": "3월 제1차 위원회"}, {"t": "학교안전계획(7대 안전교육 51시간·재난훈련 연간계획)", "h": "생활12·교통11·폭력신변8·약물5·사이버5·재난6·직업2·응급2"}, {"t": "인성교육 계획(학운위 심의)·학생생활교육 기본계획", "h": "3월"}, {"t": "학교폭력 전담기구 구성·예방교육 계획", "h": "예방의 날 2027.5.24. · 3.1. 초1~4 조치상황관리 일원화"}, {"t": "기초학력 지원계획·다채움 응시기간 확인", "h": "3·6·9·12월 검사"}, {"t": "늘봄·방과후 연간운영계획(학운위 심의)", "h": "2~3월"}, {"t": "예술강사 운영 계획", "h": "국악 전학년 10차시 · 연극 5·6학년 7차시"}]}, {"k": "nais", "n": "나이스·에듀파인·기기", "items": [{"t": "나이스 학사일정·학급편성·담임편성·담당교과개설 권한부여", "h": "3월 초 일괄, 전출입 시 회수·재부여"}, {"t": "K-에듀파인 예산·품의·학교회계 세팅", "h": "2027 본예산 확인"}, {"t": "학생 명단·보호자 연락처·알레르기·건강 정보 확인", "h": "비상 연락 체계 포함"}, {"t": "스마트기기·교단선진화·교원안심번호·안심알리미 점검", "h": "3월·9월"}, {"t": "구글 워크스페이스 계정·졸업생 계정 정리", "h": "10~12월 정리분 확인"}]}, {"k": "first", "n": "첫 주 준비", "items": [{"t": "시업식·입학식 식순·안내문·좌석 준비", "h": "2026 기준 3.3."}, {"t": "진단활동 주간(한글·수·자기규제·소근육) 자료", "h": "3.3~13. 기준"}, {"t": "학부모 안내문·준비물·상담 주간 준비", "h": "첫날 배부 서류 참고"}, {"t": "교직원회의·학급 시간표·급식 시간표 게시", "h": "특별실 시간표는 학년군 단위로"}]}], "links": ["시정표", "평가계획", "학사", "다채움", "예술강사", "생존수영", "체험학습", "학폭"]};
+const MG = {dept: LS.get('guide.mgDept','kyomu'), q: ''};
+const Y27 = {q: ''};
+if(!MJ_DEPTS.some(d=>d.k===MG.dept)) MG.dept = MJ_DEPTS[0].k;
+function mgDone(){let d=LS.get('guide.mgDone',{});if(!d||typeof d!=='object'||Array.isArray(d))d={};return d;}
+function mgSaveDone(d){LS.set('guide.mgDone',d);}
+function mgHay(d){
+  return [d.n,d.sub,d.lead,(d.duties||[]).join(' '),
+    (d.flow||[]).map(x=>x.m+' '+x.t.join(' ')).join(' '),
+    (d.docs||[]).map(x=>x.t+' '+(x.when||'')+' '+(x.note||'')).join(' '),
+    (d.traps||[]).join(' '),(d.prep||[]).join(' '),
+    (d.check||[]).map(x=>x.t+' '+(x.h||'')).join(' '),
+    (d.links||[]).map(x=>x.l+' '+x.q).join(' ')].join(' ').toLowerCase();
+}
+function mgSnippets(d,toks){
+  const out=[];
+  const add=s=>{if(s&&out.length<4&&!out.some(x=>x===s))out.push(s)};
+  const m=s=>toks.every(t=>String(s).toLowerCase().includes(t));
+  (d.flow||[]).forEach(f=>{f.t.forEach(x=>{if(m(x))add('['+f.m+'] '+x)})});
+  (d.traps||[]).forEach(x=>{if(m(x))add('⚠ '+x)});
+  (d.prep||[]).forEach(x=>{if(m(x))add('2027 준비 · '+x)});
+  (d.docs||[]).forEach(x=>{if(m(x.t+' '+(x.note||'')))add('문서 · '+x.t)});
+  (d.check||[]).forEach(x=>{if(m(x.t+' '+(x.h||'')))add('체크 · '+x.t)});
+  return out;
+}
+function renderMg(){
+  const box=$('#mgBody');if(!box)return;
+  const q=MG.q.trim().toLowerCase();
+  const toks=q.split(/\s+/).filter(Boolean);
+  const hitsDept=MJ_DEPTS.filter(d=>!toks.length||toks.every(t=>mgHay(d).includes(t)));
+  const cnt=$('#mgCount');
+  if(cnt)cnt.innerHTML='부서 <b>'+MJ_DEPTS.length+'</b>개'+(toks.length?' · 검색 <b>'+hitsDept.length+'</b>곳':' · 2026 실제 기준');
+  const chips=MJ_DEPTS.map(d=>{
+    const hit=!toks.length||toks.every(t=>mgHay(d).includes(t));
+    return '<button type="button" class="mg-dept'+(d.k===MG.dept?' on':'')+(hit?'':' dim')+'" data-mgdept="'+d.k+'" aria-pressed="'+(d.k===MG.dept)+'"><span class="em">'+d.em+'</span><span><b>'+esc(d.n)+'</b><small>'+esc(d.sub)+'</small></span></button>';
+  }).join('');
+  let out='<div class="mg-depts" role="group" aria-label="부서 선택">'+chips+'</div>';
+  if(toks.length){
+    const hits=hitsDept.map(d=>({d,sn:mgSnippets(d,toks)})).filter(h=>h.sn.length||toks.every(t=>mgHay(h.d).includes(t)));
+    if(!hits.length){
+      out+='<div class="mj-empty">‘'+esc(MG.q)+'’에 맞는 부서 가이드가 없어요.<br>다른 말로 찾아보거나 <b>2026 자료 카탈로그</b>에서 찾아보세요.<div class="mg-askwrap"><button type="button" class="btn sm" data-mgjump="'+esc(MG.q)+'">2026 자료 카탈로그에서 찾기</button></div></div>';
+    }else{
+      out+='<div class="mg-hits">'+hits.map(h=>'<button type="button" class="mg-hit" data-mgdept="'+h.d.k+'"><b>'+h.d.em+' '+esc(h.d.n)+'</b><small>'+esc(h.d.sub)+'</small>'+(h.sn.length?h.sn.map(x=>'<span>'+markQ(x,MG.q)+'</span>').join(''):'<span>'+esc(h.d.lead)+'</span>')+'</button>').join('')+'</div>';
+    }
+    box.innerHTML=out;return;
+  }
+  const d=MJ_DEPTS.find(x=>x.k===MG.dept)||MJ_DEPTS[0];
+  const done=mgDone();
+  out+='<div class="mg-card"><div class="mg-hero"><span class="em">'+d.em+'</span><div><h3>'+esc(d.n)+'</h3><p class="mg-sub">'+esc(d.sub)+'</p><p class="mg-lead">'+esc(d.lead)+'</p></div></div>'
+    +'<div class="mg-tags"><span class="mg-tag">2026 실제 기준</span><span class="mg-tag">실명·연락처 제외</span><span class="mg-tag">2027 준비 포함</span></div>';
+  out+='<div class="mg-block"><h4>📌 2026 담당 업무 (조직표 기준)</h4><ul class="mg-ul">'+d.duties.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  out+='<div class="mg-block"><h4>🗓️ 2026 월별 핵심 흐름</h4><div class="mg-flow">'+d.flow.map(f=>'<div class="mg-mo"><span class="mm">'+esc(f.m)+'</span><ul>'+f.t.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('')+'</div></div>';
+  out+='<div class="mg-block"><h4>📄 필수 계획서·기안·보고서</h4><div class="mg-docs">'+d.docs.map(x=>'<div class="mg-doc"><b>'+esc(x.t)+'</b>'+(x.when?'<em>'+esc(x.when)+'</em>':'')+(x.note?'<span>'+esc(x.note)+'</span>':'')+'</div>').join('')+'</div></div>';
+  out+='<div class="mg-block"><h4>🔍 자주 놓치는 감사·점검 포인트</h4><ul class="mg-traps">'+d.traps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  const cg='mg-'+d.k;
+  const dn=d.check.filter((_,i)=>done[cg+'-'+i]).length;
+  out+='<div class="mg-block"><h4>✅ 2027학년도 인수인계·준비 체크리스트</h4>'
+    +'<div class="mg-ck"><div class="wk-ckl-h"><b>'+esc(d.n)+' 2027 준비</b><span class="wk-ckl-p"><b>'+dn+'</b>/'+d.check.length+'</span><button type="button" class="btn sm ghost" data-mgreset="'+cg+'">체크 초기화</button></div><ul class="rk-ckl">'
+    +d.check.map((x,i)=>'<li class="'+(done[cg+'-'+i]?'done':'')+'"><input type="checkbox" id="mgck-'+esc(cg+'-'+i)+'" data-mgck="'+esc(cg+'-'+i)+'"'+(done[cg+'-'+i]?' checked':'')+' aria-label="'+esc(x.t)+'"><label for="mgck-'+esc(cg+'-'+i)+'">'+esc(x.t)+(x.h?'<span class="h">'+esc(x.h)+'</span>':'')+'</label></li>').join('')
+    +'</ul></div><ul class="mg-ul" style="margin-top:8px">'+d.prep.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  out+='<div class="mg-links">'+d.links.map(l=>'<button type="button" data-mgjump="'+esc(l.q)+'">📁 카탈로그: '+esc(l.l)+'</button>').join('')
+    +'<button type="button" class="ask" data-mgask="'+esc(d.ask)+'">💬 AI에게 '+esc(d.n)+' 업무 묻기</button></div>';
+  out+='</div>';
+  box.innerHTML=out;
+}
+function y27HayRow(r){return (r.d+' '+r.e+' '+(r.sl||'')+' '+(r.note||'')).toLowerCase();}
+function renderY27(){
+  const box=$('#y27Body');if(!box)return;
+  const q=Y27.q.trim().toLowerCase();
+  const toks=q.split(/\s+/).filter(Boolean);
+  const m=s=>!toks.length||toks.every(t=>String(s).toLowerCase().includes(t));
+  const dt=MJ_Y27.dates.filter(r=>m(y27HayRow(r)));
+  const df=MJ_Y27.diff.filter(x=>m(x));
+  const mo=MJ_Y27.months.map(x=>({...x,items:x.items.filter(i=>m(i))})).filter(x=>x.items.length);
+  let ckCount=0,ckDone=0;const done=mgDone();
+  MJ_Y27.groups.forEach(g=>g.items.forEach((it,i)=>{ckCount++;if(done['y27-'+g.k+'-'+i])ckDone++}));
+  const cnt=$('#y27Count');
+  if(cnt)cnt.innerHTML='2027 대비 · 일정 <b>'+dt.length+'</b>개 · 체크 <b>'+ckDone+'</b>/'+ckCount;
+  let out='<div class="y27-lead">'+MJ_Y27.lead.map(x=>'<div class="y27-lc"><b>'+esc(x.b)+'</b><span>'+esc(x.s)+'</span></div>').join('')+'</div>';
+  // 날짜
+  out+='<div class="y27-sec"><h3>📅 2027학년도 주요 날짜 — 확정·초안·예상 구분</h3><p class="note">2027학년도 학사일정은 2026.11.23. 부장회의 초안이고 2월에 확정됩니다. 아래 ‘확정’은 법령·지침·지원청 계획으로 확인된 날짜예요.</p>';
+  out+=dt.length?'<div class="y27-list">'+dt.map(r=>'<div class="y27-row"><span class="dt">'+esc(r.d)+'</span><span class="ev">'+esc(r.e)+'<small>'+esc(r.note||'')+'</small></span><span class="y27-st '+r.st+'">'+esc(r.sl)+'</span></div>').join('')+'</div>':'<div class="mj-empty">‘'+esc(Y27.q)+'’에 맞는 날짜가 없어요.</div>';
+  out+='</div>';
+  // 달라지는 것
+  if(df.length){
+    out+='<div class="y27-sec"><h3>🔄 2027학년도에 달라지는 것</h3><ul class="y27-diff">'+df.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+  }
+  // 월별
+  if(mo.length){
+    out+='<div class="y27-sec"><h3>🗓️ 지금(12월)~3월, 신학기 전에 미리 챙길 것</h3><div class="y27-mons">'+mo.map(x=>'<div class="y27-mon"><h4>'+esc(x.h)+'<small>'+esc(x.s)+'</small></h4><ul>'+x.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('')+'</div></div>';
+  }
+  // 체크리스트 groups
+  out+='<div class="y27-sec"><h3>✅ 2027학년도 신학기 전 체크리스트</h3>';
+  let anyGrp=false;
+  MJ_Y27.groups.forEach(g=>{
+    const items=g.items.map((it,i)=>({it,i})).filter(o=>m(o.it.t+' '+(o.it.h||'')));
+    if(!items.length)return;anyGrp=true;
+    const gk='y27-'+g.k;
+    const dn=g.items.filter((_,i)=>done[gk+'-'+i]).length;
+    out+='<div class="mg-block" style="margin-top:10px;padding-top:10px"><h4>'+esc(g.n)+'</h4><div class="mg-ck"><div class="wk-ckl-h"><b>'+esc(g.n)+'</b><span class="wk-ckl-p"><b>'+dn+'</b>/'+g.items.length+'</span><button type="button" class="btn sm ghost" data-mgreset="'+gk+'">체크 초기화</button></div><ul class="rk-ckl">'
+      +items.map(o=>{const id=gk+'-'+o.i;return '<li class="'+(done[id]?'done':'')+'"><input type="checkbox" id="y27ck-'+esc(id)+'" data-mgck="'+esc(id)+'"'+(done[id]?' checked':'')+' aria-label="'+esc(o.it.t)+'"><label for="y27ck-'+esc(id)+'">'+esc(o.it.t)+(o.it.h?'<span class="h">'+esc(o.it.h)+'</span>':'')+'</label></li>'}).join('')
+      +'</ul></div></div>';
+  });
+  if(!anyGrp&&toks.length)out+='<div class="mj-empty">‘'+esc(Y27.q)+'’에 맞는 체크 항목이 없어요.</div>';
+  out+='</div>';
+  // 카탈로그·AI
+  out+='<div class="y27-sec"><h3>📁 2026 기준 참고 자료</h3><div class="mg-links">'+MJ_Y27.links.map(l=>'<button type="button" data-mgjump="'+esc(l)+'">📁 카탈로그: '+esc(l)+'</button>').join('')
+    +'<button type="button" class="ask" data-mgask="2027학년도 학사일정 초안과 2~3월 신학기 전에 챙길 일을 알려줘">💬 AI에게 2027 대비 묻기</button></div></div>';
+  box.innerHTML=out;
+}
+function mjCatalogSearch(q){
+  setMjMode('catalog');
+  document.body.classList.add('mj-on');
+  const v=$('#mjView');if(v)v.setAttribute('aria-hidden','false');
+  const b=$('#btnMj');if(b)b.setAttribute('aria-pressed','true');
+  const el=$('#mjFind');if(el)el.value=q||'';
+  MJ.q=q||'';MJ.cat='all';LS.set('guide.mjCat','all');
+  renderMj();window.scrollTo({top:0,behavior:'smooth'});
+}
+function mjSetMode(mode){
+  if(['catalog','dept','y2027'].indexOf(mode)<0)mode='catalog';
+  MJ.mode=mode;LS.set('guide.mjMode',mode);
+}
+function mjModeHTML(){
+  $$('#mjModes [data-mjmode]').forEach(b=>{const on=b.dataset.mjmode===(MJ.mode||'catalog');b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+}
+function renderMj(){
+  const mode=MJ.mode||'catalog';
+  const c=$('#mjCatalog'),d=$('#mjDept'),y=$('#mjY27');
+  if(c)c.hidden=mode!=='catalog';
+  if(d)d.hidden=mode!=='dept';
+  if(y)y.hidden=mode!=='y2027';
+  mjModeHTML();
+  if(mode==='dept')renderMg();
+  else if(mode==='y2027')renderY27();
+  else renderMjCatalog();
+}
+
+function openMj(cat, mode){
   ['closeAnn','closeRisk','closeNew','closeWork','closeEnd'].forEach(f=>{try{if(typeof window[f]==='function')window[f]()}catch(e){}});
-  if(cat&&MJ_CATS.some(c=>c[0]===cat)){MJ.cat=cat;LS.set('guide.mjCat',cat)}
+  if(cat==='dept'||cat==='y2027'||cat==='catalog'){mode=cat;cat='all'}
+  else if(cat&&MJ_CATS.some(c=>c[0]===cat)){MJ.cat=cat;LS.set('guide.mjCat',cat);if(!mode)mode='catalog'}
+  if(mode&&['catalog','dept','y2027'].indexOf(mode)>=0)mjSetMode(mode);
   document.body.classList.add('mj-on');
   const v=$('#mjView');if(v)v.setAttribute('aria-hidden','false');
   const b=$('#btnMj');if(b)b.setAttribute('aria-pressed','true');
@@ -9548,7 +9832,7 @@ function closeMj(){
   if(typeof refreshMyHome==='function')refreshMyHome();
 }
 function mjSearch(q){
-  openMj();
+  openMj('all');
   const el=$('#mjFind');if(el){el.value=q||''}
   MJ.q=q||'';renderMj();
 }
@@ -9566,7 +9850,50 @@ function mjPromptBlock(q){
    +(scored.length?'- 이 질문과 가까운 자료: '+scored.map(it=>`${it.n}${it.t==='f'?'(폴더)':'(문서)'}`).join(' / ')+'\n':'')
    +'- 자료 위치를 말할 때는 위에 있는 이름만 쓴다. 없는 폴더·파일 이름을 만들지 않는다.\n'
    +'- 이 자료는 담임 선생님 계정의 드라이브라 그 계정으로 로그인했을 때만 열린다. \'공유 드라이브\'라고 말하지 말고 「우리 학교 업무 드라이브(자료 올린 계정에서 열림)」 정도로 말한다.\n'
-   +'- "어디서 봐?"라고 물으면 「🏫 명지초 자료」 탭에서 같은 이름으로 찾으면 드라이브로 바로 열린다고 알려 준다.\n';
+   +'- "어디서 봐?"라고 물으면 「🏫 명지초 자료」 탭에서 같은 이름으로 찾으면 드라이브로 바로 열린다고 알려 준다.\n'
+   +(typeof mjDeptPromptBlock==='function'?mjDeptPromptBlock(q):'')
+   +(typeof mj2027PromptBlock==='function'?mj2027PromptBlock():'');
+}
+/* ── 부서별 업무 가이드·2027 대비 프롬프트 컨텍스트 ── */
+function mgMatchDepts(q){
+  const t=String(q||'').toLowerCase();
+  const alias={
+    kyomu:['교무','교무부','학적','시정표','출결','학사일정','반편성','교무분장','교무실무'],
+    yeongu:['연구','연구부','교육과정','평가','시험','총괄평가','다채움','기초학력','학습공동체','동료장학','수업공개','학업성적관리','예술강사','교육과정평가회'],
+    jeongbo:['정보','정보체육','체육','스마트기기','교단선진화','PAPS','생존수영','정보공시','안심번호','체육관','정품SW'],
+    saenghwal:['생활','생활안전','안전','학폭','학교폭력','인성','아동학대','소방','마리모','책임규약','가산점','배움터','재난훈련','교통안전'],
+    science:['과학','자치','과학자치','축제','해피바이러스','학생자치','학부모자치','진로','환경','동아리','영재'],
+    health:['보건','보건실','건강검진','구강검진','응급처치','성교육','양성평등','건강조사','잠복결핵'],
+    support:['도서','도서관','상담','위클래스','영양','급식','정서행동','교과서','독서','어울림'],
+    after:['늘봄','방과후','돌봄','자유수강권','아침늘봄'],
+    special:['특수','특수교육','통합교육','IEP','개별화교육','특수학급']
+  };
+  return MJ_DEPTS.filter(d=>alias[d.k]&&alias[d.k].some(a=>t.includes(a.toLowerCase())));
+}
+function mjDeptPromptBlock(q){
+  const hit=mgMatchDepts(q);
+  const desc=MJ_DEPTS.map(d=>d.em+d.n+'('+d.sub+')').join(' / ');
+  let out='\n[명지초 부서별 업무 가이드 — 2026 실제 조직·부서 자료 기준, 「🏫 명지초 자료」 탭 → 「🧭 부서별 업무 가이드」]\n';
+  out+='- 부서: '+desc+'\n';
+  hit.slice(0,2).forEach(d=>{
+    out+='- 질문에 맞는 부서: '+d.n+' — 담당: '+(d.duties||[]).join('; ')+'\n';
+    out+='  2026 월별 흐름: '+(d.flow||[]).map(f=>f.m+' '+f.t.join(' ')).join(' | ').slice(0,1000)+'\n';
+    out+='  필수 문서: '+(d.docs||[]).map(x=>x.t).join(', ').slice(0,420)+'\n';
+    out+='  감사·점검 포인트: '+(d.traps||[]).join(' / ').slice(0,520)+'\n';
+    out+='  2027 준비·인수인계: '+(d.prep||[]).join(' / ').slice(0,520)+'\n';
+  });
+  if(!hit.length)out+='- 부서가 분명하지 않으면 위 9개 부서 중 어디인지 짧게 되묻거나, 질문에 가까운 부서의 2026 실제 흐름과 2027 준비를 함께 짚는다.\n';
+  out+='- 부서 업무를 물으면 2026 실제 흐름(월별) → 필수 문서 → 감사·점검 포인트 → 2027 준비 순으로, 「부서별 업무 가이드」 화면에서 더 본다고 알려 준다.\n';
+  return out;
+}
+function mj2027PromptBlock(){
+  return '\n[2027학년도 대비 — 2026 실제 자료 + 2027 학사일정 초안(부장회의 2026.11.23), 「🏫 명지초 자료」 탭 → 「📅 2027학년도 대비」]\n'
+   +'- 2027학년도 학사일정 초안(2월 확정 전): 1학기 재량휴업일 5.4.(화), 여름방학식 7.16.(금), 2학기 재량휴업일 9.13.(월)·9.17.(금), 겨울방학식 2028.1.6.(목). 확정본은 2월 공문·나이스 학사일정으로 확인해야 한다고 말한다. 5학년 숙박형 수련회는 2027 학사일정에 넣지 않았다.\n'
+   +'- 2027 시행·변경: 2027.1.1.부터 학교폭력예방의 날(매년 5월 넷째 월요일 = 2027.5.24.)·예방주간 시행 / 2027.3.1.부터 생기부 「학교폭력 조치 상황관리」 초1~4 일원화 / 2027년 3월부터 학교정보공시에 성취수준 및 특기사항 포함(2026년은 선택) / 2027.3.1. 충북 초등교육공무원 인사관리기준 일부개정본 시행 / 2027학년도 예술강사 국악 전 학년 학급당 10차시·연극 5·6학년 학급당 7차시 / 2027 전교학생회 임원은 2026.12.15. 소견발표·12.16. 투표로 선출(임기 3.1.~종업일).\n'
+   +'- 2027 확정 일정: 2026.12.29.(화) 2027학년도 취학아동 예비소집일 / 2027.1.4.(월) 14:00 중학교 입학 등록, 1.25.~29. 재배정원서 접수, 2.2.(화) 재배정 추첨·발표·등록 / 2027.2.28.(일) 1~5학년 봉사활동 실적 입력 기한 / 2027.3.1.(월) 2027학년도 시작.\n'
+   +'- 2026학년도 기준 예상(확정 아님, 공문 확인): 3.3. 시업식·입학식, 3.3.~13. 진단활동 주간, 3월 2주 학급학생회 선거, 3.19. 교육과정 설명회, 4.23. 환경프로젝트, 6.22.~23. 진로교육원, 7.2.·7.15. 평가회, 7.21. 여름방학식, 8.18. 개학식, 9.17. 졸업앨범 촬영, 10.20. 축제, 10.22. 국립중앙박물관, 10.30. 6학년 체육대회, 12.15.~16. 전교학생회 선거, 12.16.·12.22. 평가회, 12.18. 종합일람표, 12.24. 수행평가도구, 12.30. 통지표, 1.5. 졸업식·종업식.\n'
+   +'- 2~3월 신학기 전 준비(2026 실제 흐름): 1월—2026 교육과정 운영 보고서, 학년말 기록·인수인계, 2027 예산·공모사업 / 2월—2027 학사일정 확정·나이스 등록, 학교교육과정·학년 교육과정 편성, 시정표·편성시수, 담임 및 담당업무 조직표(3.1자)·반편성, 새학년 준비 워크숍, 학업성적관리규정·위원회, 학폭·안전·인성·기초학력·늘봄 계획, 나이스 권한부여(졸업·진급·담임편성·담당교과개설·학사일정), K-에듀파인 세팅 / 3월—시업식·입학식, 진단활동 주간, 학급학생회 선거, 교육과정 설명회, 정서행동특성검사(1·4학년), 제1차 학업성적관리위원회, 범교과 지도계획·안전교육 51시간 편성.\n'
+   +'- 날짜를 말할 때 2027 초안·확정(시행)·2026 기준 예상을 구분하고, 확정 전 날짜에는 "2027학사일정 확정본(2월)과 공문을 확인하세요"를 붙인다. 자료에 없는 2027 학사일정 날짜를 지어내지 않는다.\n';
 }
 function searchMj(q){
   const toks=String(q||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -9602,9 +9929,64 @@ function initMj(){
   },true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mj-on'))closeMj()});
   const so=$('#srOut');
-  if(so)so.addEventListener('click',e=>{const b=e.target.closest('[data-mjq2]');if(!b)return;
+  if(so)so.addEventListener('click',e=>{
+    const g=e.target.closest('[data-mgkey]');
+    if(g){try{if(typeof closeSearch==='function')closeSearch()}catch(_){}
+      const k=g.dataset.mgkey;
+      if(k==='y2027')openMj('y2027');
+      else{openMj('dept');MG.dept=k;LS.set('guide.mgDept',k);MG.q='';const mi=$('#mgFind');if(mi)mi.value='';renderMj();}
+      return;}
+    const b=e.target.closest('[data-mjq2]');if(!b)return;
     try{if(typeof closeSearch==='function')closeSearch()}catch(_){}
-    const q=b.dataset.mjq2;const el=$('#mjFind');if(el)el.value=q;MJ.q=q;MJ.cat='all';openMj('all');renderMj();});
+    const q=b.dataset.mjq2;const el=$('#mjFind');if(el)el.value=q;openMj('all');renderMj();});
+  const modes=$('#mjModes');
+  if(modes)modes.addEventListener('click',e=>{const b=e.target.closest('[data-mjmode]');if(!b||b.dataset.mjmode===MJ.mode)return;mjSetMode(b.dataset.mjmode);renderMj();window.scrollTo({top:0,behavior:'smooth'})});
+  const mgIn=$('#mgFind');if(mgIn)mgIn.addEventListener('input',()=>{MG.q=mgIn.value;renderMg()});
+  const mgCl=$('#mgFindClear');if(mgCl)mgCl.onclick=()=>{if(mgIn){mgIn.value='';mgIn.focus()}MG.q='';renderMg()};
+  const yIn=$('#y27Find');if(yIn)yIn.addEventListener('input',()=>{Y27.q=yIn.value;renderY27()});
+  const yCl=$('#y27FindClear');if(yCl)yCl.onclick=()=>{if(yIn){yIn.value='';yIn.focus()}Y27.q='';renderY27()};
+  document.addEventListener('click',e=>{const o=e.target&&e.target.closest&&e.target.closest('[data-openmjview]');if(o){e.preventDefault();openMj(o.dataset.openmjview)}},true);
+  const mbd=$('#mgBody');
+  if(mbd){
+    mbd.addEventListener('click',e=>{
+      const d=e.target.closest('[data-mgdept]');
+      if(d){MG.dept=d.dataset.mgdept;MG.q='';const mi=$('#mgFind');if(mi)mi.value='';LS.set('guide.mgDept',MG.dept);renderMg();window.scrollTo({top:0,behavior:'smooth'});return;}
+      const j=e.target.closest('[data-mgjump]');if(j){mjCatalogSearch(j.dataset.mgjump);return;}
+      const a=e.target.closest('[data-mgask]');if(a){closeMj();if(typeof askQ==='function')askQ(a.dataset.mgask);return;}
+      const rs=e.target.closest('[data-mgreset]');if(rs){mgReset(rs,renderMg);return;}
+    });
+    mbd.addEventListener('change',e=>{mgToggle(e,renderMg)});
+  }
+  const ybd=$('#y27Body');
+  if(ybd){
+    ybd.addEventListener('click',e=>{
+      const j=e.target.closest('[data-mgjump]');if(j){mjCatalogSearch(j.dataset.mgjump);return;}
+      const a=e.target.closest('[data-mgask]');if(a){closeMj();if(typeof askQ==='function')askQ(a.dataset.mgask);return;}
+      const rs=e.target.closest('[data-mgreset]');if(rs){mgReset(rs,renderY27);return;}
+    });
+    ybd.addEventListener('change',e=>{mgToggle(e,renderY27)});
+  }
+}
+function mgToggle(e,rerender){
+  const c=e.target.closest('[data-mgck]');if(!c)return;
+  const done=mgDone();const id=c.dataset.mgck;
+  if(c.checked)done[id]=1;else delete done[id];
+  mgSaveDone(done);
+  const li=c.closest('li');if(li)li.classList.toggle('done',c.checked);
+  const box=c.closest('[data-mgckg]')||c.closest('.mg-ck');
+  if(box){const all=box.querySelectorAll('[data-mgck]');const dn=box.querySelectorAll('[data-mgck]:checked');const pr=box.querySelector('.wk-ckl-p');if(pr)pr.innerHTML='<b>'+dn.length+'</b>/'+all.length;}
+  if(typeof renderY27==='function'&&c.closest('#y27Body')){const cnt=$('#y27Count');if(cnt){const done2=mgDone();let a=0,b=0;MJ_Y27.groups.forEach(g=>g.items.forEach((_,i)=>{b++;if(done2['y27-'+g.k+'-'+i])a++}));cnt.innerHTML='2027 대비 · 일정 <b>'+MJ_Y27.dates.length+'</b>개 · 체크 <b>'+a+'</b>/'+b;}}
+}
+function mgReset(btn,rerender){
+  if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='정말 지울까요?';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent='체크 초기화'}},2600);return;}
+  const g=btn.closest('[data-mgckg]')||btn.closest('.mg-ck');
+  const box=g||btn.parentElement;
+  const first=box?box.querySelector('[data-mgck]'):null;
+  const prefix=btn.dataset.mgreset;
+  const done=mgDone();
+  if(prefix)Object.keys(done).forEach(k=>{if(k.indexOf(prefix+'-')===0)delete done[k]});
+  mgSaveDone(done);
+  if(typeof rerender==='function')rerender();
 }
 
 initEnhance();
