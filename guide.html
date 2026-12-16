@@ -1673,6 +1673,89 @@ body.bigtext .dr-body{font-size:14.4px}
 .an-t .an-dn{font-size:10.4px;font-weight:800;color:#0F5E58;background:#E7F1EC;border:1px solid #CFE2DC;border-radius:5px;padding:1px 6px;margin-left:5px;vertical-align:1px}
 @media print{.drafts{break-inside:avoid}}
 
+/* ==========================================================================
+   🏫 명지초 자료 — 2026학년도 현행 부서·학년 자료 카탈로그 (드라이브 바로가기)
+   ========================================================================== */
+body.mj-on main{display:none}
+body.mj-on #riskView,body.mj-on #annView,body.mj-on #newView,body.mj-on #workView,body.mj-on #endView{display:none}
+body.mj-on #mjView{display:block}
+#mjView{
+  --mj-ink:#1B2A28; --mj-ink2:#3F4A47; --mj-mut:#6E7672; --mj-line:#E7E2D6; --mj-line2:#F1EDE3;
+  --mj-paper:#FBFAF6; --mj-teal:#0F5E58; --mj-teal-soft:#EAF2EF; --mj-amber:#9A4B10;
+  display:none;max-width:1120px;margin:0 auto;padding:28px clamp(14px,3.2vw,44px) 96px;color:var(--mj-ink2)
+}
+#mjView .mj-head{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:0 0 12px}
+#mjView .mj-badge{display:inline-block;font-size:11.4px;font-weight:800;color:#0F5E58;background:var(--mj-teal-soft);
+  border:1px solid #CFE2DC;border-radius:999px;padding:2px 9px;margin:0 0 8px;letter-spacing:.02em}
+#mjView h2{margin:0 0 6px;font-size:clamp(21px,3.4vw,27px);color:var(--mj-ink);letter-spacing:-.02em;font-weight:900}
+#mjView .mj-head p{margin:0;max-width:64ch;font-size:13.4px;line-height:1.65;color:var(--mj-mut)}
+#mjView .mj-head p b{color:var(--mj-ink2)}
+#mjView .grow{flex:1}
+#mjView .mj-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:linear-gradient(#fff 72%,rgba(255,255,255,.9));
+  padding:8px 0 10px;border-bottom:1px solid var(--mj-line);margin:0 0 6px;position:sticky;top:0;z-index:6}
+#mjView .mj-seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:thin}
+#mjView .mj-seg button{flex:none;border:1px solid var(--mj-line);background:#fff;border-radius:999px;padding:7px 13px;
+  min-height:36px;font-size:13px;font-weight:800;color:var(--mj-ink2);cursor:pointer;white-space:nowrap;transition:.15s}
+#mjView .mj-seg button:hover{border-color:#CFE2DC;background:#F7FAF9;color:var(--mj-teal)}
+#mjView .mj-seg button.on{background:var(--mj-teal);border-color:var(--mj-teal);color:#fff}
+#mjView .mj-seg button .n{font-size:11px;font-weight:800;opacity:.72;margin-left:4px}
+#mjView .mj-find{display:flex;align-items:center;gap:6px;border:1px solid var(--mj-line);border-radius:12px;background:#fff;
+  padding:0 4px 0 10px;min-width:min(320px,100%);flex:1 1 240px;max-width:420px}
+#mjView .mj-find input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:13.4px;padding:9px 2px;color:var(--mj-ink)}
+#mjView .mj-find button{border:0;background:#F3F1E9;color:#6E7672;border-radius:8px;width:26px;height:26px;
+  font-size:12px;font-weight:800;cursor:pointer;line-height:1}
+#mjView .mj-find button:hover{background:#E7E2D6;color:#3F4A47}
+#mjView .mj-quick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+#mjView .mj-quick button{border:1px dashed #CFE2DC;background:#FBFDFC;color:#0F5E58;border-radius:999px;
+  padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;min-height:32px}
+#mjView .mj-quick button:hover{background:var(--mj-teal-soft);border-style:solid}
+#mjView .mj-sum{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 4px;font-size:12.4px;color:var(--mj-mut)}
+#mjView .mj-sum b{color:var(--mj-teal);font-weight:900}
+#mjView .mj-sum .pill{background:#F3F1E9;border:1px solid var(--mj-line);border-radius:999px;padding:2px 9px;font-weight:800;color:#5F6B66}
+.mj-grp{margin:18px 0 4px}
+.mj-grp-h{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;padding:0 2px}
+.mj-grp-h b{font-size:14.4px;font-weight:900;color:var(--mj-ink);letter-spacing:-.01em}
+.mj-grp-h small{font-size:11.8px;color:var(--mj-mut);font-weight:700}
+.mj-grp-h .cnt{margin-left:auto;font-size:11.4px;font-weight:800;color:#0F5E58;background:var(--mj-teal-soft);
+  border:1px solid #CFE2DC;border-radius:999px;padding:1px 8px}
+.mj-list{display:grid;gap:7px}
+@media(min-width:780px){.mj-list{grid-template-columns:1fr 1fr}}
+.mj-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;
+  padding:11px 13px;border:1px solid var(--mj-line);border-radius:13px;background:#fff;text-decoration:none;color:inherit;
+  box-shadow:0 1px 2px rgba(27,42,40,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+.mj-item:hover{border-color:#CFE2DC;box-shadow:0 9px 22px rgba(15,94,88,.09);transform:translateY(-1px)}
+.mj-item:focus-visible{outline:2px solid #0F5E58;outline-offset:2px}
+.mj-item .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--mj-teal-soft);
+  color:var(--mj-teal);border:1px solid #CFE2DC}
+.mj-item .ic svg{width:15px;height:15px}
+.mj-item.doc .ic{background:#FFF4E4;border-color:#F0DFC2;color:var(--mj-amber)}
+.mj-tx{min-width:0}
+.mj-tx b{display:block;font-size:13.6px;font-weight:800;color:var(--mj-ink);line-height:1.42;word-break:keep-all;overflow-wrap:anywhere}
+.mj-tx em{display:block;font-style:normal;font-size:12.1px;line-height:1.52;color:var(--mj-mut);margin-top:3px;word-break:keep-all}
+.mj-meta{font-size:10.8px;font-weight:800;color:#6E7672;background:#F5F3EC;border:1px solid var(--mj-line);
+  border-radius:999px;padding:2px 7px;white-space:nowrap;align-self:start}
+.mj-meta.f{color:#0F5E58;background:var(--mj-teal-soft);border-color:#CFE2DC}
+mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
+#mjView .mj-empty{border:1px dashed #DCD6C7;border-radius:14px;padding:22px;text-align:center;color:var(--mj-mut);
+  font-size:13px;background:var(--mj-paper);line-height:1.7}
+#mjView .mj-note{margin:16px 0 0;padding:12px 14px;border-radius:13px;background:var(--mj-paper);border:1px solid var(--mj-line);
+  font-size:12.2px;line-height:1.66;color:var(--mj-mut)}
+#mjView .mj-note b{color:var(--mj-ink2)}
+#mjView .mj-foot{margin:14px 0 0;font-size:11.8px;line-height:1.7;color:var(--mj-mut)}
+/* 명지초 자료 탭이 늘어난 만큼 하단 탭·머리줄 폭을 맞춘다 */
+@media(max-width:1480px){#btnMj .lbl{display:none}}
+@media(max-width:768px){
+  .tabbar{grid-template-columns:repeat(7,1fr)}
+  .tabbar button{font-size:9.9px;padding:4px 0}
+  .tabbar button .i{width:19px;height:19px}
+}
+@media print{
+  header.top,#tabbar,#mjView .mj-bar,#mjView .mj-head .btn{display:none!important}
+  body.mj-on #mjView{display:block;padding:0;max-width:none}
+  .mj-item{break-inside:avoid;box-shadow:none;border-color:#ddd}
+  .mj-list{grid-template-columns:1fr 1fr}
+}
+
 </style>
 </head>
 <body>
@@ -1685,6 +1768,7 @@ body.bigtext .dr-body{font-size:14.4px}
     <button class="btn" id="btnRisk" aria-pressed="false" title="학급 문제·아동학대·분쟁·감사 대응"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span class="lbl">분쟁·감사</span></button>
     <button class="btn" id="btnWork" aria-pressed="false" title="공문 작성·한글PPT·학교회계·출장·복무·나이스 실무 (기안문 템플릿 4종)" aria-label="공문·문서·회계·출장·복무 실무"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span class="lbl">실무</span></button>
     <button class="btn" id="btnEnd" aria-pressed="false" title="12월 학기말·학년말 마감 (충북 기준)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span class="lbl">학기말</span></button>
+    <button class="btn" id="btnMj" aria-pressed="false" title="명지초 2026 현행 자료 — 부서·학년별 드라이브 문서 바로가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span class="lbl">명지초 자료</span></button>
   </nav>
   <span class="sp"></span>
   <div class="top-tools">
@@ -1908,8 +1992,31 @@ body.bigtext .dr-body{font-size:14.4px}
   <button type="button" data-tab="risk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span>분쟁·감사</span></button>
   <button type="button" data-tab="new"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span>신규교사</span></button>
   <button type="button" data-tab="work"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span>실무</span></button>
+  <button type="button" data-tab="mj"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span>명지초</span></button>
   <button type="button" data-tab="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>검색</span></button>
 </nav>
+
+<section id="mjView" aria-label="명지초 2026학년도 현행 자료" aria-hidden="true">
+  <div class="mj-head">
+    <div>
+      <span class="mj-badge">제천 명지초 · 2026학년도 현행 자료</span>
+      <h2>🏫 명지초 자료</h2>
+      <p>부서·학년 폴더에 남아 있는 <b>2026학년도 현행 문서</b>를 그대로 모았어요. 카드를 누르면 드라이브 폴더·문서가 열리고, 위 칸에 <b>업무 이름</b>(평가계획·학폭·졸업·시정표…)을 넣으면 바로 걸러져요. <b>이수증·명단·성적처럼 개인정보가 담긴 자료는 싣지 않았습니다.</b></p>
+    </div>
+    <span class="grow"></span>
+    <button class="btn sm" id="mjPrint">인쇄·PDF</button>
+    <button class="btn sm dark" id="mjClose">질문 화면으로</button>
+  </div>
+  <div class="mj-bar">
+    <div class="mj-seg" id="mjSeg" role="tablist" aria-label="부서 고르기"></div>
+    <div class="mj-find"><input id="mjFind" type="search" placeholder="자료 이름·업무로 찾기 (예: 평가계획, 학폭, 졸업)" aria-label="자료 검색"><button type="button" id="mjFindClear" aria-label="검색어 지우기">✕</button></div>
+  </div>
+  <div class="mj-quick" id="mjQuick"></div>
+  <div class="mj-sum" id="mjSum"></div>
+  <div id="mjBody"></div>
+  <p class="mj-note"><b>드라이브 링크 안내</b> — 링크는 자료를 올린 계정으로 로그인했을 때 열립니다. 다른 계정에서는 접근 권한이 없어 열리지 않아요. 권한이 필요한 자료는 담당 선생님께 공유를 요청하세요. 목록에서 뺀 개인자료(이수증·명단·성적·출근부)는 드라이브에서 직접 확인합니다.</p>
+  <p class="mj-foot">※ 폴더 이름·문서명은 2026-12-16 기준 드라이브 상태입니다. 학년도가 바뀌면 폴더 안 문서가 먼저 바뀌고, 이 목록은 다음 정리 때 함께 갱신합니다.</p>
+</section>
 <div id="toast" role="status"></div>
 
 <script>
@@ -3860,7 +3967,7 @@ function renderThread(){const th=$('#thread');
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -3931,7 +4038,7 @@ function buildPrompt(q,src,prev,pk){const P=PERSONAS[pk]||PERSONAS[PERSONA];cons
 - 2026 충북 초등 범교과 학습 주제와 교과 교육과정 연결 맵핑: 10개 주제+사이버중독 예방, 2022 개정 성취기준·교과 내용요소·세부 활동주제·학습활동·시수 예시. 충북 초등은 이 맵핑자료로 범교과 지도계획을 대체할 수 있고 특화 주제만 별도 계획. 기준 시수: 생활안전12·교통11·폭력·신변8·약물5·사이버5·재난6·직업2·응급2, 보건17, 양성평등·성폭력15(성폭력2·디지털1 포함), 아동학대4(학기 1회↑), 장애이해2(학기 1회↑), 노동인권 3~6학년 연2, 기후위기·환경 학년별 연6, 지능정보 과의존2(학기 1회↑).
 - 2026 학교안전사고 예방 학교계획(명지초): 7대 표준 안전교육 연 51시간(생활12·교통11·폭력·신변8·약물5·사이버5·재난6·직업2·응급2). 재난훈련 4월 황사·미세먼지, 5월 안전한국훈련(화재·지진 현장 2회), 6월 버스사고, 10월 화재, 11월 실험·실습. 보고기준: 교육활동 중 병원치료 중상 이상, 교육활동 외 사망1·부상5 이상. 2024년 24건은 놀이시간 손가락·발목 낙상이 많음. 2025 과학실 안전: MSDS는 과학준비실 입구 정면 싱크대 위, 안전서약서·5분 안전교육, 보호장구·약품 출납·폐수 대장. 제3차 인성교육 종합계획(2026~2030): 핵심 가치·덕목 예·효·정직·책임·존중·배려·소통·협동, 인간상 '자기주도적인 사람', 핵심역량 '협력적 소통', 언어문화 개선 교육주간 9월 4주~10월 2주.
 - 2022 개정 성취수준(1~2·3~4·5~6학년군): 성취기준별·영역별 A·B·C 3수준, 성취율 A 80%↑·B 60~80%·C 40~60%, 영역별 성취수준은 지식·이해·과정·기능·가치·태도 범주. 학기 단위 성취수준·평가 준거·기록의 근거이며 문장은 실제 성취수준을 넘지 않는다. 서·논술형 평가 도움자료(3~4·5~6학년군): 탐구 질문→단계형 문항→서·논술형 문항, 평가요소별 능숙·보통·도움 필요 3척도와 피드백(척도·배점 변형 가능), 충북 지침상 5~6학년은 1개 이상 교과에서 학기별 1회 이상 실시. 1~2학년은 충북 1~2학년군 수행평가 도움자료(국어·수학·통합).
-- 위 값은 2026학년도 학교 자료(시정표·담임 및 담당업무 조직·연간 시간 운영 결과·2학기 평가 협의록·부장회의)에서 확인한 실제 값이다. 일반론과 다르면 이 학교 값을 먼저 말하고, 확인되지 않은 우리 학교 값(결재선·예산·당해 변경)은 지어내지 말고 "학교 학사일정·공지로 확인"을 붙인다.
+- 위 값은 2026학년도 학교 자료(시정표·담임 및 담당업무 조직·연간 시간 운영 결과·2학기 평가 협의록·부장회의)에서 확인한 실제 값이다. 일반론과 다르면 이 학교 값을 먼저 말하고, 확인되지 않은 우리 학교 값(결재선·예산·당해 변경)은 지어내지 말고 "학교 학사일정·공지로 확인"을 붙인다.${typeof mjPromptBlock==='function'?mjPromptBlock(q):''}
 [적용 기준 — 시도]
 - 이 선생님의 시도는 '${MYREGION}'이다. 시도 지침이 걸린 내용은 ${MYREGION} 기준을 먼저 적용한다.
 - 발췌의 《자료명》 옆에 (교육부)·(전국)이 붙은 자료는 전국 공통 기준으로 쓴다.
@@ -8322,11 +8429,11 @@ function srRender(q){
   const out=$('#srOut');if(!out)return;
   const r=searchAll(q);
   if(!r){out.innerHTML='<p class="sr-none">무엇을 찾으세요? 업무 이름·직무·시기(<b>12월</b>)·자료 이름으로 찾아요. 예: <b>생존수영</b>, <b>PAPS</b>, <b>출장지</b>, <b>끝.</b></p>';return}
-  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length+r.wk.length+r.end.length+r.ft.length;
+  const n=r.ann.length+r.rk.length+r.nw.length+r.ref.length+r.wk.length+r.end.length+r.ft.length+searchMj(q).length;
   if(!n){out.innerHTML='<p class="sr-none">‘<b>'+esc(String(q).trim())+'</b>’에 맞는 것이 없어요. 낱말을 짧게 바꿔 보세요. (예: ‘생존수영’ → ‘수영’)</p>';return}
   out.innerHTML='<p class="sr-sum">‘<b>'+esc(String(q).trim())+'</b>’ — 모두 <b>'+n+'</b>건</p>'
    +srGroupHTML('현장 실무 팁 — 사소한 표기·순서',r.ft,q)+srGroupHTML('연간 업무표',r.ann,q)+srGroupHTML('분쟁·감사·학급 문제·업무 팁',r.rk,q)
-   +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('학기말·학년말',r.end,q)+srGroupHTML('공문·문서·회계·출장·복무',r.wk,q)+srGroupHTML('참고 자료',r.ref,q);
+   +srGroupHTML('신규교사 첫걸음',r.nw,q)+srGroupHTML('학기말·학년말',r.end,q)+srGroupHTML('공문·문서·회계·출장·복무',r.wk,q)+srMjGroup(q)+srGroupHTML('참고 자료',r.ref,q);
 }
 function openSearch(q){
   const m=$('#mSearch');if(!m)return;
@@ -8429,14 +8536,15 @@ function initEnhance(){
       window.scrollTo({top:0,behavior:'smooth'});
       return;
     }
-    if(t==='ann')openAnn();
+    if(t==='ann'){closeMj();openAnn()}
     else if(t==='risk')openRisk();
     else if(t==='new')openNew();
     else if(t==='work')openWork();
+    else if(t==='mj')openMj();
   });
   const syncTabbar=()=>{
     const c=document.body.classList;
-    const on=c.contains('ann-on')?'ann':c.contains('risk-on')?'risk':c.contains('new-on')?'new':c.contains('work-on')?'work':'home';
+    const on=c.contains('mj-on')?'mj':c.contains('end-on')?'end':c.contains('ann-on')?'ann':c.contains('risk-on')?'risk':c.contains('new-on')?'new':c.contains('work-on')?'work':'home';
     $$('#tabbar [data-tab]').forEach(b=>{const o=b.dataset.tab===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'page':'false')});
   };
   syncTabbar();
@@ -9155,12 +9263,336 @@ function initEnd(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('end-on'))closeEnd()});
 }
 
+/* ==========================================================================
+   🏫 명지초 자료 — 부서·학년별 2026 현행 문서 카탈로그
+   자료: 2026-12-16 구글 드라이브 `01_학교업무_명지초`·`02_6학년_학급·졸업` 전수 조회 결과.
+   개인정보(이수증·명단·성적·출근부) 문서는 목록에서 제외했다.
+   ========================================================================== */
+const MJ_CATS=[
+ ['all','전체','모든 부서·학년'],
+ ['g6','6학년','학급·평가·졸업'],
+ ['km','교무','학적·규정·시정표'],
+ ['yg','연구','평가·교육과정·기초학력'],
+ ['sa','생활·안전','학폭·생활지도·안전'],
+ ['jb','정보·체육','정보·체육'],
+ ['gj','과학·자치·보건','과학·자치·보건'],
+ ['cs','공통·서식','프로그램·행사·친목회']];
+const MJ_ICON={g6:'🎓',km:'🧾',yg:'📚',sa:'🛡️',jb:'💻',gj:'🔬',cs:'🗂️'};
+const MJ_ITEMS=[["g6", "6학년 교육과정", "1uPDC68fXXbKg8eKKL6vPFXQDXJDil1DX", "f", "2026-12", "1·2학기 교육과정 운영 계획, 교육과정 틀, 연간 시간 운영, 학교자율시간", "교육과정 운영계획 진도 시수"],
+["g6", "6학년 평가", "1m_QttiNiX3A8shON3YTyTv22yoz5Pnnw", "f", "2026-12", "학기별 교수학습·평가계획, 수행평가 기준안, 평가 통지 양식, 학기말 종합의견", "평가계획 수행평가 기준안 통지 협의록"],
+["g6", "1학기 평가계획", "1UZ3bY9gHqkgxNnb0W9JPe0ZzAelAkkCg", "f", "2026-12", "1학기 교수학습·평가계획, 기준안, 평가도구", "1학기 평가계획 기준안"],
+["g6", "2학기 평가계획", "19k4U10qOrF2HvnGe7_QzJLImx9exH8oI", "f", "2026-12", "2학기 교수학습·평가계획, 수행평가 기준안 통합본, 협의록", "2학기 평가계획 기준안 수행평가"],
+["g6", "학기말 종합의견", "139GYwWhY4rgEPLRtxCQrxbFbl8fyIS61", "f", "2026-12", "학기말 종합의견(국·수·사·실·미), 동아리 생활기록부", "종합의견 생기부 학기말"],
+["g6", "주안", "1bf0Ruqn6zdzwZDl7j4gLZAyw8rDRSfd-", "f", "2026-12", "주간학습계획(교사용) 1·2학기 전체, 주안 자동화 파일, 진도표", "주안 주간학습계획 진도표"],
+["g6", "주안 자동화", "1Z7KREalzLLQkjj-qovK5bezZZvgRK2I8", "f", "2026-12", "나이스 업로드용 진도표, 주안 제작 지침, 교과·창체 운영 계획", "주안 자동화 진도표 나이스"],
+["g6", "동아리", "16u3zpARewwb63RpsaY2dIbL31f5pMJ8R", "f", "2026-12", "6학년 동아리활동 계획서, 활동 일지", "동아리 계획서 일지"],
+["g6", "글친구", "138Je80GNIEiuyc_JYkonJCEWvOQrcv_4", "f", "2026-12", "글친구 안내·주제 추천", "글친구 글쓰기"],
+["g6", "3월 생활지도", "1ZXS3Qk3L8nD-SpGhT5Yg_hCPET_tK-up", "f", "2026-12", "학기초 생활교육, 교실 생활지도, 반성문 양식, 하루한장", "생활지도 학기초 반성문 단톡방"],
+["g6", "6학년 수업", "1GAx70-6PJ22GREQAjUjtue5AB7XGqqWc", "f", "2026-12", "교과별 수업 자료(국·수·사·과·미·실), 수학 요점, 사회 코넬노트", "수업 자료 수학요점 코넬노트"],
+["g6", "학급 임원 선거", "13uerfZc2YqvPaoZklUFTINwSxnS-mg5A", "f", "2026-12", "임원 선출·학생자치회 운영 계획, 선거 용지, 결과", "임원선거 학생자치회"],
+["g6", "현장체험학습", "1_oiSUpw36VjwLcrkiIALRwPA96oTBns8", "f", "2026-12", "환경프로젝트(무비플로깅), 국립중앙박물관, 요리 체험, 진로교육원", "체험학습 답사 계획 무비플로깅"],
+["g6", "학교자율시간/온작품읽기", "1NRUcFmImabKlHECmsrXF9UHqP3flx_0u", "f", "2026-12", "학교자율시간 운영 계획, 해리엇 온작품읽기 활동지·역할극", "학교자율시간 온작품읽기 해리엇"],
+["g6", "졸업", "1ySoCGPoQRtru57_i6D6aRmdjWZ65glCM", "f", "2026-12", "졸업사정자료(공로상·명지어린이상), 졸업영상 자료", "졸업 졸업사정 공로상"],
+["g6", "졸업앨범 2026", "1vmgua-5Qdy3hKHb5iOPFPkCNAkF8yv7m", "f", "2026-12", "졸업앨범 제작 계획(안), 선정위원회 회의록·등록부", "졸업앨범 선정위원회"],
+["g6", "중학교 진학·배정", "1UUcAou2CnS9XImxGi0YwUwwtbeum8xgW", "f", "2026-12", "2027학년도 제천시 중학교 학교군 추첨 배정 계획, 배정원서 안내, 제출서식", "진학 배정 중학교 추첨 원서"],
+["g6", "공개수업", "1_bFa7GHQDzebvgV_xr9sATq-cB5DCLE8", "f", "2026-12", "학부모 공개수업 지도안·수업공개 성찰 협의록(2026)", "공개수업 지도안 성찰"],
+["g6", "동료장학", "1rtaif9FWNWaivmkczp6DTJ-Fnhkw25ft", "f", "2026-12", "동료장학 수업 자료·지도안", "동료장학 수업"],
+["g6", "생기부 참고자료(md)", "1j6ytrjGltI9M4cp6zTXFHyPPtFj-bZU7", "f", "2026-12", "2026 기재요령, 6학년 1~5반 기재 규칙, 학기말 성적처리 검사기준", "생기부 기재요령 기재규칙 검사기준"],
+["g6", "9월 기초학력 검사지(6학년)", "1T4lf7LU2qAHHmDvw04072wk49v2Q1efX", "f", "2026-12", "2026년 9월 다채움 기초학력 진단 검사지·정답표", "기초학력 다채움 검사지"],
+["g6", "2학기 교육과정 발표회 사진", "1r6r9jgwQ7xvTVZqrsCsS0Je4dAMpebpy", "f", "2026-12", "공책·국악·동아리·연극·디지털 결과물 사진", "발표회 사진"],
+["g6", "온작품읽기 참고자료", "1qXlT9tSoWyYuxneYgmbUQz4UFexYspQV", "f", "2026-12", "해리엇 활동지·역할극 대본·독서골든벨", "해리엇 역할극 골든벨"],
+["g6", "첫날 배부 서류", "1Y58l5K51XFQGVmlt7FCN2on2Mo-arIgH", "f", "2026-12", "학부모 편지·준비물 안내, 진단활동(사물함번호표)", "첫날 학부모 편지 준비물 진단활동"],
+["g6", "2026. 6학년 1학기 교육과정 운영 계획", "1zImGVjGT19JZooz7TarzfMuJmvKMSxA4", "d", "2026-04-03", "1학기 교육과정 운영 계획", "교육과정 1학기"],
+["g6", "2026. 6학년 2학기 교육과정 운영 계획(수정)", "17Hg3kg_BGGtNAEluQqZQZ8I_ioQcfNoY", "d", "2026-08-31", "2학기 교육과정 운영 계획", "교육과정 2학기"],
+["g6", "2026. 학교자율시간", "1WxwB-NDLZsbpA0w6GPIcC5W2Lu1sq8cq", "d", "2026-03-06", "학교자율시간 편제", "학교자율시간"],
+["g6", "2026학년도 연간 시간 운영 계획(6학년)", "1vufmELWub-X3Xox9hZ8rXRte0SZpW5f-", "d", "2026-03-10", "연간 시수 계획", "연간시수 시간운영"],
+["g6", "2022 교육과정 평가영역(1학기 반영)", "1maVSSOS29HwLQIrHF63HXPjvySgH85oa", "d", "2026-08-13", "교과 평가영역", "평가영역"],
+["g6", "2026. 6학년 1학기 평가 통지 양식", "1HdrSC7vdC9CkLXq3OQuJC-6b5R0owhBc", "d", "2026-06-25", "1학기 평가 통지 양식", "통지양식"],
+["g6", "2026학년도 6학년 2학기 교수학습 및 평가계획", "1rcn1EQabVyDEjCcT_XgFz8g1wYiywaXG", "d", "2026-09-02", "2학기 평가계획 본문", "2학기 평가계획"],
+["g6", "2026학년도 6학년 2학기 수행평가 기준안 통합본", "1WOYQbOTJVxfpou-Td-3YrBVtbyG93rcd", "d", "2026-09-02", "수행평가 기준안 통합본", "수행평가 기준안"],
+["g6", "2026학년도 6학년 2학기 과정중심평가 협의록", "1C4abnsMKaGFOw4JTd-yIvtHtJiZObxl_", "d", "2026-08-27", "평가 협의록", "협의록 과정중심평가"],
+["g6", "2학기 학기말 종합의견(국·수·사·실·미)", "1JVq0L1SdFoiXlaavQFCS3B1lzpTscIlB", "d", "2026-09-28", "학기말 종합의견 예시", "종합의견"],
+["g6", "주간학습계획(12월 4주·12월 5주, 교사용)", "1VbgtLwwLodSealfJSt_JslGwmuEyVBRP", "d", "2026-12-15", "최신 주간학습계획", "주안 12월"],
+["g6", "명지초 주안 제작 지침 v3(md)", "1zyUNhV3a6odjYXh1y3FZFw9RfoHr3nG0", "d", "2026-04-30", "주안 자동화 규칙", "주안 자동화 지침"],
+["g6", "2026. 6학년 1학기 교과 및 창체 운영 계획", "10k07NmnBwPY60vedlzq5hyP1Ts6FJglI", "d", "2026-04-06", "교과·창체 시수 운영", "창체 운영계획"],
+["g6", "6학년 1학기 동아리 활동 일지", "1FGjCmf8p2P1snF-OErNOpN7hYbjjibCc", "d", "2026-04-02", "동아리 활동 일지", "동아리 일지"],
+["g6", "6학년 동아리활동 계획서", "1Zx1rjGSyRccckBIzVjtJookXJ_kdGANs", "d", "2026-03-06", "동아리 계획서", "동아리 계획서"],
+["g6", "학년초 생활교육 PPT", "1Q5IEbuC55etPx-m8JR9azRVhSw6zXuk_", "d", "2026-02-26", "학기초 생활교육 자료", "생활교육 학기초"],
+["g6", "단톡방-사용해도될까요(6학년)", "1FYPsUdjPNTV3MyBrdtipSrw7YnCzzzNT", "d", "2026-02-26", "단톡방 생활지도 수업", "단톡방"],
+["g6", "하루한장(2026-190일 분량)", "1MSYXJFjxgS1WXXVq2wI38KjjfsmPAc0v", "d", "2026-03-03", "아침 활동 190일", "하루한장"],
+["g6", "6학년 2학기 수학 요점(교사용)", "1CLdbuMWWA8QK9dQCYaQEvDhWiixMIlZg", "d", "2026-11-06", "2학기 수학 요점", "수학 요점"],
+["g6", "6학년 1학기 수학 요점(교사용)", "1oFuMre_Rc2PlzLsZZ2uJZRRJyGgZOHsd", "d", "2026-11-06", "1학기 수학 요점", "수학 요점"],
+["g6", "사회 6-2 코넬노트(세계의 자연환경)", "1aTu_CE5K341PNM-cJjvT35TwL2OOJAay", "d", "2026-09-18", "사회 코넬노트", "코넬노트 사회"],
+["g6", "2026. 학급 학생자치회 임원 선출·운영 계획", "1o7SSoMJX5iJ0TqsMvIpMyIVVFTcqfqiR", "d", "2026-03-09", "임원 선거 계획", "임원선거"],
+["g6", "2026. 현장체험학습계획(환경프로젝트)", "1dmylSGdNCRclHgv9ZkkpccBpy9Pdmuvy", "d", "2026-04-02", "무비플로깅 체험학습 계획", "체험학습 계획"],
+["g6", "국립중앙박물관 워크북 링크", "1VBQyu22CXwfxkP8g2nuJxqIfYzRB6GcF", "d", "2026-10-01", "박물관 체험 학습지", "박물관"],
+["g6", "2026. 명지초 학교자율시간 운영 계획(완성)", "1_wF4v0L6tYnzogRFaZbaOEVp12H9nWIM", "d", "2026-06-04", "학교자율시간 운영 계획", "학교자율시간"],
+["g6", "해리엇 온작품읽기 학습지", "1UGLU8LKPMP1NaMhRqx8XpWlZLqm3G1wc", "d", "2026-05-26", "온작품읽기 학습지", "해리엇 학습지"],
+["g6", "2026 졸업사정자료(공로상·명지어린이상)", "1tSWqUZqaM9o32MSNDKLSZVKXVut9kAxF", "d", "2026-12-15", "졸업사정 자료", "졸업사정"],
+["g6", "2026학년도 졸업앨범 제작 계획(안)", "1zb3y0TSck4VcfKRiQP2631HagPbSrYlv", "d", "2026-04-07", "졸업앨범 계획", "졸업앨범"],
+["g6", "2027학년도 제천시 중학교 학교군 입학 추첨 배정 계획", "1qzZQ6iH-9bocV4mmK7YX3O-kK8-CTpjr", "d", "2026-10-26", "중학교 배정 계획", "배정 추첨"],
+["g6", "제천시 중학교 배정원서 작성 안내", "1nayFF6P8muuxPiQ3wtXHwc7C6diNME4e", "d", "2026-10-25", "배정원서 작성", "배정원서"],
+["g6", "2027학년도 중학교 의무취학 제출서식(1~11)", "1pIksYIrScYJPOBjPtTuWZ6Yq-iPTFrmc", "d", "2026-10-29", "제출서식 모음", "제출서식"],
+["g6", "학부모 공개수업 지도안(6학년, 2026)", "1BerSPI5bF70oUtcQHCIpQlWurm4c2Rjw", "d", "2026-05-27", "공개수업 지도안", "공개수업 지도안"],
+["g6", "수업공개 지도안·성찰 협의록(6학년, 2026)", "134MYttmGq8tvlcngmNwmHkVsPfXdnU9A", "d", "2026-05-27", "성찰 협의록", "성찰 협의록"],
+["g6", "2026. 6학년 2학기말 교육과정평가 협의록", "1CFXQaaP_QIF-bBPMZ5G6osfZ4ygMGisY", "d", "2026-12-16", "2학기말 평가회", "평가회 학기말"],
+["g6", "2026. 6학년 1학기말 교육과정평가 협의록", "1_I2gqbty0UuYRxSgw09n4CA4OnKsw4oA", "d", "2026-12-07", "1학기말 평가회", "평가회 학기말"],
+["g6", "2026 6학년 2학기 교육활동 발표", "1iTSOj7mdf2hv0LW3KoeC0I7IBLBQ3vXN", "d", "2026-12-15", "2학기 교육활동 발표 자료", "발표"],
+["g6", "2026학년도 6학년 찾아오는 체험학습 계획", "1_glvQf14qPL_2n2X7prUJKBMQyPNwSQT", "d", "2026-09-17", "찾아오는 체험학습", "체험학습"],
+["g6", "2026학년도 학교생활기록부 기재요령(초등, md)", "1DE8Esrwlf2Ty6ww8kRYhlKgUHZbo_sJr", "d", "2026-12-16", "기재요령 전문", "기재요령"],
+["g6", "6학년 생기부 기재 규칙(1~5반, md)", "1qJ7dzA-nCo5mxGEzpBaShQ4TxBmtdIhh", "d", "2026-12-16", "학년 공통 기재 규칙", "기재규칙"],
+["g6", "학기말 성적처리 검사기준(클로드용 md)", "1NHLPLlGeOCedwn-WtzC1QWYM4t_18XU_", "d", "2026-12-16", "검사 기준", "검사기준"],
+["km", "2026. 교무", "1tDZ_Y721-ZEsRk-tc6DYTLQDQ6wxqMdq", "f", "2026-12", "시정표, 담임·담당업무 조직, 교실배치도, 생기부 연수자료", "시정표 조직 담임 교실배치 생기부"],
+["km", "제 규정(학칙·성적·생활규정)", "1-XvYBLlF2vKzr7SE8tBl-1tA96RZRoZ2", "f", "2026-12", "학칙(학교규칙), 학업성적관리규정, 학생생활규정, 학생 시상 규정, 위임전결·보결수업 규정", "규정 학칙 학업성적관리규정 학생생활규정 시상 위임전결 보결"],
+["km", "학업성적관리규정", "1T0KcY3qyLZv3lrIFdcfVLcEGKhStnFfd", "f", "2026-12", "평가·성적 처리 규정 원문", "학업성적관리규정 성적 규정"],
+["km", "학생생활규정", "1ikoupWzrG9184q3G1k3vsQs6yVgBX84U", "f", "2026-12", "생활지도·징계 기준 규정", "학생생활규정 선도 징계"],
+["km", "학칙(학교규칙)", "1tOhkS7jLAUBdx-b2VzwFbsvLRXCyTaNN", "f", "2026-12", "2026 학교규칙·신구조문 대조표", "학칙 학교규칙"],
+["km", "졸업식·졸업규정", "1J8mYgxysW0DRDkqBzfg16q5HSWzKouzm", "f", "2026-12", "졸업규정, 졸업사정위원회, 졸업식 자료", "졸업규정 졸업사정위원회 졸업식"],
+["km", "복무·휴가", "1k-6cKTkpUTaceVBM-PIOwdIaRDz44w50", "f", "2026-12", "교원 휴가·출장·복무 관련 서식", "복무 휴가 출장 연가 병가"],
+["km", "교권보호", "1dwkdPIxkqRTGIxBOCnf3T6U0XFlZ0G4H", "f", "2026-12", "교육활동 침해·교권보호 관련 자료", "교권보호 침해"],
+["km", "열린인사", "1FjvnMkY3asq47tjozkXV2yN5lZxpYqOy", "f", "2026-12", "교원 인사·전보 관련 자료", "인사 전보 열린인사"],
+["km", "학적·생활기록부", "1JKkLII1wpVT17bo_22pgHs-8VggsgKM6", "f", "2026-12", "학적 매뉴얼·서식, 생활기록부 정정", "학적 생기부 정정 전출입"],
+["km", "학업중단·의무교육", "16-Tj9ZhNQTQgN6I_pmAVHIb2--SLhjCx", "f", "2026-12", "의무교육관리위원회, 취학유예·면제 서식", "의무교육 취학유예 면제 학업중단"],
+["km", "업무전담팀·강사계약", "1EIiUV1VL_52kksQjMtRew9R6qxGf7slc", "f", "2026-12", "업무전담팀 운영, 강사 계약 서류", "강사계약 업무전담"],
+["km", "2026. 반편성", "1H1AqVBgq7Lx4_vUCTGac7C4S0mCLDvOQ", "f", "2026-12", "반편성 확정 자료·나이스 업로드 파일(학생 명단 포함)", "반편성 학급편성"],
+["km", "교표·교기·마크", "13EfL7seNX5dJ9pZZ9T5BaZgTFaMMx6is", "f", "2026-12", "학교 로고·교기·마크 원본 이미지", "교표 교기 로고 마크"],
+["km", "교육활동 침해예방 교육자료", "1C7Do-UPZH1Sdn6PrNnRgcvItj21j3Z75", "f", "2026-12", "학생 대상 침해예방 교육 자료", "침해예방 교육자료"],
+["km", "사무인수인계서", "13K3ctNcp1yRG5DNDuAwckkb3AiU372QZ", "f", "2026-12", "부서별 인수인계서 서식", "인수인계 인계서"],
+["km", "2026. 명지초등학교 시정표", "1MZ7MzWscWPDSM_N7tlzD_Jk9-uqRgjz8", "d", "2026-02-26", "점심·쉬는 시간 포함 시정표", "시정표"],
+["km", "2026.3.1. 담임 및 담당업무 조직", "1L1DmW8RwOsC1bkQQjiCxJNEApvjS3vsi", "d", "2026-02-25", "학년·담당 업무 조직표", "조직 담당업무 분장"],
+["km", "2026. 교실 배치도(확정)", "19wVogCT1sXZuNm0k6Kee1l6b8eAUckVM", "d", "2026-03-12", "교실 배치 확정본", "교실배치도"],
+["km", "2026. 명지초등학교 학교 규칙(2026.2.12.)", "1wRDDM48BjcG5p2K2zXXLB3VVSlGP_u_m", "d", "2026-01-22", "2026 학교규칙 본문", "학교규칙"],
+["km", "2026 초등 생기부 연수자료 추가 설명", "1tOUuLz87UBlk-rNB5UPf7LsPlIkkGHD9", "d", "2026-11-24", "생기부 연수 추가 설명", "생기부 연수"],
+["yg", "2026 연구", "1AGKZEErM82VxbqRvOCCTOwx1ioGs8-is", "f", "2026-12", "2026학년도 평가·교육과정·기초학력 자료 모음", "연구 평가 교육과정 기초학력"],
+["yg", "교수학습 및 평가계획(1·2학기)", "1WuM-EcPV7rwQ30q-u3rhHRa1FOA61-tW", "f", "2026-12", "1~6학년 교수학습·평가계획, 수행평가 기준안, 협의록", "평가계획 수행평가 기준안 협의록"],
+["yg", "교수학습 및 평가계획 1학기", "1BgA_NYRzdM1zeRyH5ZfdhhDd5qg5jadg", "f", "2026-12", "1학기 학년별 교수학습·평가계획·기준안", "1학기 평가계획"],
+["yg", "교수학습 및 평가계획 2학기", "1Opnq06SZRdOREatToz3EzO-B6j5OduPN", "f", "2026-12", "2학기 학년별 교수학습·평가계획·기준안·협의록", "2학기 평가계획 기준안"],
+["yg", "교육과정 운영계획(진도계획)", "1Ng1ABfHRPxT-EjI2l62-dBP4XaRsoR42", "f", "2026-12", "1·2학기 학년별 교육과정 운영 계획", "진도계획 교육과정 운영"],
+["yg", "생활통지표·통지양식", "1M4g2Kv-RRuc2y2djYp9Sl79pF77dpV_l", "f", "2026-12", "통지양식 표지, '우리 아이 학교생활 이야기' 양식", "통지표 통지양식 생활통지"],
+["yg", "연간 시간 운영(시수표)", "1Cb35Jz0Lh8dWd2CXwf2vtl7PnV_knqTi", "f", "2026-12", "학년별 연간 시수 계획·결과", "시수 연간시간 운영"],
+["yg", "총괄평가", "1XwHJLKaKo1FJg6YzM8_fhQKXZ_IV5ukd", "f", "2026-12", "5·6학년 1학기 총괄평가 문항·정답·기준점수·통지양식", "총괄평가 문항지 기준점수"],
+["yg", "학년교육과정", "1Z92UGZgdIEPCcsrPzOLvwDB_g91j1Iz2", "f", "2026-12", "학년교육과정 틀·학기초본", "학년교육과정"],
+["yg", "학년교육과정 틀", "11ZtgKmHX1OtYWyAxVKqHpdDLatLqAg76", "f", "2026-12", "2026 학년별 교육과정 틀", "교육과정 틀"],
+["yg", "다채움 3월 진단검사", "14IGLw1U7BNFmsjUtDn1JBKByz_4hyGt1", "f", "2026-12", "3월 기초학력 진단 검사지·정답표(2·4·5·6학년)", "다채움 기초학력 3월"],
+["yg", "다채움 6월 향상도검사", "1j5rSWlEzflfQrHRVgILxJmZC3uWz2x3E", "f", "2026-12", "6월 향상도검사 검사지·정답표·기준점수", "다채움 향상도 6월"],
+["yg", "다채움 9월 진단검사", "1UfuK6OQga9E1Hk3uAKMxozA9b5uquU5t", "f", "2026-12", "9월 진단 검사지·정답표, 교사용/학생용 매뉴얼", "다채움 기초학력 9월 매뉴얼"],
+["yg", "다채움 12월 향상도검사", "12BRSF23JCSdMAej2rzQxQ5wej2WOgbaL", "f", "2026-12", "12월 향상도검사 기준점수·검사지", "다채움 향상도 12월"],
+["yg", "학업성적관리규정(2025)", "1yDfMsQejJxu71IQHHG3-2Iju74yjd3WF", "f", "2026-12", "2025학년도 학업성적관리규정 원문·서식", "학업성적관리규정"],
+["yg", "교육활동 운영보고서(2025)", "1KkBqTuuz_cbrdEejt2BxEp1I1H_w0BKI", "f", "2026-12", "2025학년도 교육활동 운영 보고서", "교육활동 운영보고서"],
+["yg", "교육활동 운영보고서 모음", "1PpIHrgsJ1AT8gK5OPO-ENrY_Wn-DiTmy", "f", "2026-12", "2018~2025 교육활동 운영 보고서(양식 참고)", "운영보고서 양식"],
+["yg", "전래놀이 사진", "1rht7NOrlhdRv45HnLMjwi7KL87WeOwq_", "f", "2026-12", "학년별 전래놀이 활동 사진", "전래놀이 사진"],
+["yg", "2026. 6학년 2학기 교수학습 및 평가계획.hwp", "1z9fiHAGRW_EwZfgRTUX_XrfKpaD5o87T", "d", "2026-09-07", "2학기 평가계획 6학년", "평가계획 2학기"],
+["yg", "2026. 6학년 2학기 수행평가 기준안.hwp", "1YT63KOEtKjKZDnxyhBVt-KuvIh5dhCY8", "d", "2026-09-08", "2학기 수행평가 기준안", "수행평가 기준안"],
+["yg", "2026. 6학년 1학기 교수학습 및 평가계획(수정본)", "12d7l1jLeUEHqJBnZ_6mH2gD4DldRee4h", "d", "2026-07-12", "1학기 평가계획 6학년", "평가계획 1학기"],
+["yg", "2026. 6학년 2학기 교육과정 운영 계획.hwp", "1HqB4qN10c3T49U173Nzs9VSkhaBwH2R5", "d", "2026-09-09", "2학기 진도계획 6학년", "진도계획"],
+["yg", "2026학년도 1학기 통지양식 표지", "1XvJJTa4f9AiG-abSv1rzO2LWDyLyMIjA", "d", "2026-06-08", "통지표 표지", "통지양식"],
+["yg", "우리 아이 학교생활 이야기(양식)", "1fGqKyK-ReNP36NAnF1JJUR65Zfyv6jxl", "d", "2026-06-09", "생활통지표 양식", "생활통지"],
+["yg", "2026학년도 연간 시간 운영 계획(6학년)(제출).hwpx", "1dtmz-aS321jjwS4ZaZJGTNc8CkAPPcjB", "d", "2026-03-15", "6학년 연간 시수 계획", "시수"],
+["yg", "2026학년도 초등 5, 6학년 1학기 총괄평가 기준점수.hwp", "1l2u8-VCyTWw88kbqbIkozKKG9yls_oDl", "d", "2026-06-23", "5·6학년 1학기 총괄평가 기준점수", "총괄평가 기준점수"],
+["yg", "2026. 6학년 교육과정 틀", "13X-mJqqKO_C6_OR4jxBrVLoWA0fnTsyw", "d", "2026-08-20", "6학년 교육과정 틀", "교육과정 틀"],
+["yg", "1-1. (교사용) 온라인 기초학력 진단 매뉴얼", "1bEreMt51yDg_2lAwsUBORYoYJ3bNFVno", "d", "2026-08-18", "온라인 진단 절차", "매뉴얼 온라인"],
+["yg", "1-2. (교사용) 오프라인 기초학력 진단 매뉴얼", "1LSZENLTTCXNxFwgfDmsAyP_0r9eDsegZ", "d", "2026-08-18", "오프라인 진단 절차", "매뉴얼 오프라인"],
+["yg", "2026년 12월 다채움 기초학력 진단검사 기준점수(초등).pdf", "1LyWANuY0oNXhyOUh0WZ1D2RKZPnG88zO", "d", "2026-11-26", "12월 향상도검사 기준점수", "기준점수 다채움"],
+["sa", "2026. 생활인성", "1EUym_Y5ZRJbKAchwsB-wnYyG2QSftrbt", "f", "2026-12", "학폭·아동학대·인성·책임규약·위기대응팀·배움터지킴이", "생활인성 학폭 아동학대 인성"],
+["sa", "학교폭력", "16TNofm75XmfTt9FY-jld0DTvYDH2eQSd", "f", "2026-12", "학폭 사안처리 가이드북·A to Z 서식·전담기구·처리 흐름도·기재유보 대장", "학폭 학교폭력 사안처리 전담기구"],
+["sa", "아동학대 예방", "1cST4GbrKcNkfe1gU5jtgj0xRoNDATN3n", "f", "2026-12", "아동학대 예방·신고의무자 교육 계획·서식", "아동학대 신고의무자"],
+["sa", "학교문화 책임규약", "1BNmNrR5QOIf5Q8IBVQxAJoAqLF-NEgvT", "f", "2026-12", "책임규약 운영 계획·의견수렴·전체 규약", "책임규약 학교문화"],
+["sa", "학교 위기대응팀", "1FWcARHoCwY4kqICPPBb2fZ7C7Pz2Va98", "f", "2026-12", "위기대응팀 운영 계획·지원 계획·정산 서식", "위기대응팀"],
+["sa", "배움터지킴이", "1OVwT1clujTef4p9pladjxqJ-RtGgCUXm", "f", "2026-12", "학생보호인력 모집·운영 계획·위촉·출근부", "배움터지킴이 학생보호인력"],
+["sa", "도박예방교육", "10tsnc-wRJ1uihG8RvYfuAO186RV8UZ5Q", "f", "2026-12", "학생 도박 예방교육 계획·교육자료", "도박예방"],
+["sa", "세대공감 인성교육", "1iy7LKHQPYOMToq9pl8Y2yAR_-PkoaVeA", "f", "2026-12", "세대공감동행 인성교육 운영계획", "세대공감 인성"],
+["sa", "생활업무 수업시수 경감", "13-V3SKmfdB_WZjsQm1K0q8vy2WFE2u6Q", "f", "2026-12", "생활교육 담당교사 수업시수 경감 지원 계획·지도일지", "수업시수 경감 생활교육"],
+["sa", "학생생활규정 개정", "1iFNHutOr2liu8W8lmprlDgbtQGHw9NxN", "f", "2026-12", "학생생활규정 개정 관련 자료", "학생생활규정 개정"],
+["sa", "2026. 안전", "1N5djXPjK2z_W_sqGMswNfs-Xir_OXZg6", "f", "2026-12", "안전교육·가정통신문·교육활동 참여자 연수", "안전교육 가정통신문"],
+["sa", "딥페이크 대응", "14CxQZSCFtUgZhZYC0vsSWqjYVgeoOy4C", "f", "2026-12", "딥페이크 관련 교육·대응 자료", "딥페이크"],
+["sa", "생활교육 영상", "14XsrdDKmXFDuqB_2t3rftUO2NQUVeM14", "f", "2026-12", "생활교육용 영상 모음", "생활교육 영상"],
+["sa", "'26 학교폭력 사안처리 가이드북", "1vR7dDdhn40gdf-KcRnG0Dr8anXhTNdi5", "d", "2026-03-31", "2026 학폭 사안처리 기본서", "학폭 가이드북"],
+["sa", "2026. 학교폭력 사안처리 세부설명 A to Z(서식모음집)", "1qz1p0QOzBOjNAKB9QqKUNyHp4R0iwLGw", "d", "2026-12-15", "단계별 서식 모음", "A to Z 서식"],
+["sa", "2026. 학교폭력전담기구 구성 및 운영 계획", "1o8vvR_j9lZF15CNFSMZ5j-yjuNpCj3tW", "d", "2026-03-03", "전담기구 구성·운영", "전담기구"],
+["sa", "학교폭력 처리 흐름도", "12fzTKRiuCdHHAL9e5qiu3ZLbi5nTFuL5", "d", "2026-04-01", "신고부터 조치까지 흐름", "흐름도"],
+["sa", "가해학생 조치사항·기재유보 관리 대장", "1e6flHIHJB6PjWUioD-HzyqH79lvMj8ts", "d", "2026-11-25", "조치·기재유보 대장 서식", "기재유보 대장"],
+["sa", "학폭법 일부개정에 따른 사안처리 절차 안내", "1eNBnmx0mXV4R5kOSZXgnzIq28pQQMTxo", "d", "2026-11-30", "2026 개정 법령 절차", "개정 법률"],
+["sa", "2026. 아동학대 예방 및 신고의무자 교육 계획", "15mc8WpPSQv6a_M4ELh-v-MVisaEfKwPh", "d", "2026-03-05", "신고의무자 교육 계획", "아동학대 계획"],
+["sa", "2026. 학교문화 책임규약 운영 계획", "1ulmwjpLHfszG-1LM0i81lTX4XH9Y_OdQ", "d", "2026-03-05", "책임규약 운영 계획", "책임규약 계획"],
+["sa", "2026. 학교 위기대응팀 운영 계획(명지초 수정)", "1_K2JCzq4NT1c6cRBxp4PtyycHcJ3W1Jw", "d", "2026-09-02", "위기대응팀 운영 계획", "위기대응팀 계획"],
+["sa", "2026. 학생보호인력(배움터지킴이) 운영 계획", "1OK6PWUAoSvSyorA74X5zSdlg6-9xctWk", "d", "2026-03-04", "배움터지킴이 운영 계획", "배움터지킴이 계획"],
+["sa", "2026. 학생 도박 예방교육 계획", "1NVdCmi_O9d0rQ1uqxYA99wyRVEb5hzPS", "d", "2026-03-11", "도박예방 계획", "도박예방 계획"],
+["sa", "2026. 세대공감동행 인성교육 운영계획", "1jcUm3szDgpMwzw0inY0yXPccT8XxX6VG", "d", "2026-09-03", "세대공감 운영 계획", "세대공감"],
+["sa", "2026. 생활교육 담당교사 수업시수 경감 지원 계획(명지초)", "1Fv2Zfs_t5zTRCkG1pVYsC4_PUMFpB_IP", "d", "2026-02-20", "경감 지원 계획", "수업시수 경감"],
+["sa", "충북 2026. 학생생활교육 기본 계획", "1l1bW--vrQDPdgDzls6y-d7tlEAOj2ni3", "d", "2026-02-27", "충북 생활교육 기본 계획", "생활교육 기본계획"],
+["sa", "충북 제3차 인성교육 종합계획(안)", "1Mts-eH70NOxGTwFEb4ZwMmOcZAenjQa5", "d", "2026-03-04", "인성교육 종합계획", "인성교육 종합계획"],
+["sa", "2026 충북 범교과 학습 주제·교과 연결 맵핑자료", "1KixGI17b2kfwVl6czzhmq_1Idf0g_fIe", "d", "2026-03-18", "범교과 연계 표", "범교과 맵핑"],
+["sa", "2026. 제천교육지원청 교외생활지도 기본 계획", "1dwFXo7Lof2EZ3_MoQ24uWLqKwVKxZEAs", "d", "2026-04-12", "교외생활지도 계획", "교외생활지도"],
+["sa", "2026. 학생 소방 대피 교육 계획", "1ysWkWnVQjlnNzZU_QTjPdHuFq5U1m9si", "d", "2026-08-27", "소방 대피 훈련 계획", "소방 대피"],
+["sa", "2026. 인성교육 계획(안) 학운위 심의안건", "1JU-eeJTPzDvmk4uxDTSU1OfUrzMO1oAg", "d", "2026-03-04", "인성교육 학운위 안건", "인성교육 계획"],
+["sa", "2026. 학교폭력예방 전래놀이 교사 연수 계획", "17JAs-v3jkqeU9qG3ms5YLdv901CuMimX", "d", "2026-10-22", "전래놀이 연수", "전래놀이 연수"],
+["jb", "정보부", "10u87HkWtkpFAmPi1p7XnZjVPHUllpOkY", "f", "2026-12", "사이버폭력·정보통신윤리 교육자료, 정품SW 점검, 이학습터, 드론·Adobe 안내", "정보부 사이버폭력 정보통신윤리 정품SW 이학습터"],
+["jb", "사이버폭력·정보통신윤리 교육자료", "1xKgj1PjLuUf4PrXPvwbQ8saeGFtnTaqZ", "f", "2026-12", "사이버폭력 이해교육, 인터넷·스마트폰 과의존 예방", "사이버폭력 정보통신윤리 과의존"],
+["jb", "디지털 역량 교육 자료집", "1B5FeXtgWRraydKe_5wOLZmc_Bg68enke", "f", "2026-12", "3~4학년 디지털 역량 교육자료·교사용 PPT", "디지털 역량 교육"],
+["jb", "체육수업 영상", "1E4FkYguGg28uXYm5iGE03sL7Y_OVCfy-", "f", "2026-12", "학년 체육 수업·수행평가 증빙 영상(16GB)", "체육 수업 영상 수행평가"],
+["jb", "스쿨마스터", "1rpdtUD6Xk6HO6ee5sGQOiJO7R7r5TFSn", "f", "2026-12", "스쿨마스터 설치 파일·안내", "스쿨마스터"],
+["jb", "정품SW 점검 프로그램", "1p4S4pnxesy-MoaIEJQKaHGzKvTBnWU5f", "f", "2026-12", "정품소프트웨어 사용 실태 점검 도구", "정품SW 점검"],
+["jb", "이학습터 화상수업", "1CvAY9Hs1uh2jGA9EdpKxOQckIAuOaJmb", "f", "2026-12", "이학습터 화상 수업 개설 안내", "이학습터 화상수업"],
+["gj", "안전(학교안전계획)", "1-DCY3t6LM1rIWSAruAjSy1p7fkI8xc-P", "f", "2026-12", "2026학년도 학교안전사고 예방 학교계획, 피난안내도, 마리모", "안전계획 피난 마리모"],
+["gj", "자치", "11xyCmOnU35jTKumnm-JPp13MWq_3NMtQ", "f", "2026-12", "전교학생자치회·다모임·학생참여 자료", "자치 학생자치회 다모임"],
+["gj", "해피바이러스 축제", "1rc3Dj_slPpSt7UYmMIjY4kLMZ-LiB4Oi", "f", "2026-12", "해피바이러스 축제 공연마당·팜플렛", "해피바이러스 축제"],
+["gj", "학부모자치", "1fn--Lt-Kji-8IppoqC3JwuoJgZ0iBE8C", "f", "2026-12", "학부모회·학부모 연수 자료", "학부모자치 학부모회"],
+["gj", "과학실험실 안전", "1z9aJ0SMx9JvwYrFeOuu-DJsp401prhCQ", "f", "2026-12", "과학실험실 안전 점검·교육 자료", "과학실 안전"],
+["gj", "마리모 놀이공간", "1SnToc0Ydm2Y7aLWZo29SFAK1ZTmEcWNb", "f", "2026-12", "마리모 놀이공간 안전 관리", "마리모 놀이공간"],
+["gj", "안전 영상", "1oAydWJWPVWN3FUk7NW5TKs3RATpA-PNB", "f", "2026-12", "교통·생활·응급처치·재난 안전 영상", "안전 영상 교통 응급처치 재난"],
+["gj", "2026학년도 학교안전사고 예방에 관한 학교계획(안)", "1yQ5OAmRNHdt5xRzCUND9su6jmNkXUT8-", "d", "2026-01-27", "2026 학교안전계획", "학교안전계획"],
+["gj", "보건실", "1riS3VNqDLxBgVw6fqE2UfuJR-bP5OsQy", "f", "", "2026 학생건강조사·응급처치 동의 안내문, 잠복결핵 검진 안내 (이수증은 개인자료라 목록에서 뺐어요)", "보건 건강조사 응급처치 잠복결핵"],
+["gj", "2026. 학생건강조사 및 응급처치 동의 안내문", "13_HlqpgHJjM6qo4gNzHaaRudDG_AWCkJ", "d", "2026-03-03", "학년 초 건강조사·응급처치 동의", "건강조사 응급처치"],
+["gj", "2026년 교직원 잠복결핵감염검진 지원사업 안내문", "1EOo_wjgP0J770tMVNic_G6PKdGiZc-Tq", "d", "2026-03-03", "교직원 결핵검진 안내", "잠복결핵 검진"],
+["cs", "각종 프로그램", "1ivt4UFBftptxQiAnZwaSHjgsnsEU1wRG", "f", "", "정품SW·학교안심 폰트·오피스365 안내·오류 해결·기기 드라이버", "프로그램 정품SW 폰트 오피스365 드라이버 오류"],
+["cs", "정품SW·제품번호", "1nAej15qd6rpl_g8OjJmkyWlbUDIkP6xQ", "f", "2026-12", "한글·MS 오피스 설치본과 제품번호(외부 공유 금지)", "정품SW 제품번호 한글 오피스"],
+["cs", "학교안심 폰트", "1BUtj7EEMg9Ctr5dtJqzOzNeg9i3ZgsdE", "f", "2026-12", "keris 학교안심 폰트(otf·ttf)", "폰트 학교안심"],
+["cs", "오피스365·한컴독스 안내", "1DCdk655zdu9KZXmPbGpaZ-JTYSzOpmKq", "f", "2026-12", "MS 365 계정 가입·한컴독스 안내", "오피스365 한컴독스"],
+["cs", "오류 해결 방법", "1nxw5FQ5Uty1W5BnDuBMakkldE5G4ykRf", "f", "2026-12", "나이스·한글·엑셀·엣지 오류 대처", "오류 나이스 엑셀 한글"],
+["cs", "학교행사사진", "1zvXuOM-U1bDap9cPb3t_BPqMmqj6A-Su", "f", "", "2024·2025·2026 행사사진, 학년 활동사진, 학교전경", "행사사진 학교전경 졸업식 입학식"],
+["cs", "학교친목회", "1WGUB4TOfkuHKuaoktu_BHfI_2A5dnMpf", "f", "", "친목회 규약(2026 확정), 대의원 회의·정산", "친목회 규약 대의원"],
+["cs", "교육활동영상", "1viHFqw7_DvbkoDlQ5ekqEQDEyGdFw9C", "f", "", "학교행사 영상·축제 음원", "영상 축제 음원"],
+["cs", "2026. 명지초 친목회 규약(확정)", "1ljgXPICU8eIZ27XycUrkdudji-axep0c", "d", "2026-04-20", "2026 확정 규약", "친목회 규약"],
+["cs", "[알림] MS 365 계정 가입 사이트 변경 안내", "1_2uIoDykW8iY3Sc5m19MdCIG4d_t-jt-", "d", "2026-06-25", "2026 오피스365 가입 안내", "오피스365"],
+["cs", "(27.3.31까지) 2026년 알툴즈 통합팩 설치 안내", "1Jw6D_G49LLwbzd59eh_c1k1kP22MmMsJ", "d", "2026-03-27", "2026 알툴즈 설치 안내", "알툴즈"]].map(r=>({c:r[0],n:r[1],id:r[2],t:r[3],d:r[4],s:r[5],k:r[6]}));
+const MJ_QUICK=['평가계획','생기부','주안','학폭','졸업','시정표','체험학습','안전계획','기초학력','반성문'];
+const MJ={cat:LS.get('guide.mjCat','all'),q:''};
+if(!MJ_CATS.some(c=>c[0]===MJ.cat))MJ.cat='all';
+const mjUrl=it=>it.t==='f'?'https://drive.google.com/drive/folders/'+it.id:'https://drive.google.com/file/d/'+it.id+'/view';
+function mjHi(text,toks){
+  let s=esc(text);
+  if(!toks.length)return s;
+  toks.forEach(t=>{if(t.length<2)return;
+    try{s=s.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark class="mj-hl">$1</mark>')}catch(e){}});
+  return s;
+}
+function mjFiltered(){
+  const toks=MJ.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const inCat=it=>MJ.cat==='all'||it.c===MJ.cat;
+  const hay=it=>(it.n+' '+it.s+' '+it.k).toLowerCase();
+  const list=MJ_ITEMS.filter(it=>inCat(it)&&toks.every(t=>hay(it).includes(t)));
+  const rank=it=>it.t==='f'?0:1;
+  return {list:list.slice().sort((a,b)=>rank(a)-rank(b)),toks};
+}
+function mjItemHTML(it,toks){
+  const fold=it.t==='f';
+  return '<a class="mj-item '+(fold?'':'doc')+'" href="'+mjUrl(it)+'" target="_blank" rel="noopener">'
+   +'<span class="ic">'+IC(fold?'folder':'file-text')+'</span>'
+   +'<span class="mj-tx"><b>'+mjHi(it.n,toks)+'</b>'+(it.s?'<em>'+mjHi(it.s,toks)+'</em>':'')+'</span>'
+   +'<span class="mj-meta '+(fold?'f':'')+'">'+(fold?'폴더':(it.d?it.d.slice(0,7):'문서'))+'</span></a>';
+}
+function renderMj(){
+  const seg=$('#mjSeg');if(!seg)return;
+  const cnt=c=>c==='all'?MJ_ITEMS.length:MJ_ITEMS.filter(i=>i.c===c).length;
+  seg.innerHTML=MJ_CATS.map(([k,l])=>'<button type="button" role="tab" data-mjcat="'+k+'" aria-selected="'+(MJ.cat===k)+'" class="'+(MJ.cat===k?'on':'')+'">'+esc(l)+'<span class="n">'+cnt(k)+'</span></button>').join('');
+  const qk=$('#mjQuick');
+  if(qk&&!qk.dataset.on){qk.dataset.on='1';
+    qk.innerHTML=MJ_QUICK.map(t=>'<button type="button" data-mjq="'+esc(t)+'">'+esc(t)+'</button>').join('');}
+  const {list,toks}=mjFiltered();
+  const body=$('#mjBody');if(!body)return;
+  if(!list.length){
+    body.innerHTML='<div class="mj-empty">찾는 자료가 없어요.<br>다른 말로 찾아보거나 위에서 <b>전체</b>를 눌러 보세요. (예: 평가계획·생기부·주안·학폭·졸업·시정표)</div>';
+  }else{
+    let out='';
+    MJ_CATS.forEach(([k,l,sub])=>{
+      if(k==='all')return;
+      const part=list.filter(i=>i.c===k);
+      if(!part.length)return;
+      out+='<div class="mj-grp"><div class="mj-grp-h"><b>'+MJ_ICON[k]+' '+esc(l)+'</b><small>'+esc(sub)+'</small><span class="cnt">'+part.length+'</span></div>'
+        +'<div class="mj-list">'+part.map(i=>mjItemHTML(i,toks)).join('')+'</div></div>';
+    });
+    body.innerHTML=out;
+  }
+  const sum=$('#mjSum');
+  if(sum){
+    const folds=list.filter(i=>i.t==='f').length;
+    sum.innerHTML='<span class="pill">'+esc((MJ_CATS.find(c=>c[0]===MJ.cat)||['','전체'])[1])+'</span>'
+      +'<span><b>'+list.length+'</b>개 자료 · 폴더 '+folds+' · 문서 '+(list.length-folds)+'</span>'
+      +(MJ.q?'<span>‘'+esc(MJ.q)+'’ 검색</span>':'<span>2026-12-16 드라이브 기준</span>');
+  }
+}
+function openMj(cat){
+  ['closeAnn','closeRisk','closeNew','closeWork','closeEnd'].forEach(f=>{try{if(typeof window[f]==='function')window[f]()}catch(e){}});
+  if(cat&&MJ_CATS.some(c=>c[0]===cat)){MJ.cat=cat;LS.set('guide.mjCat',cat)}
+  document.body.classList.add('mj-on');
+  const v=$('#mjView');if(v)v.setAttribute('aria-hidden','false');
+  const b=$('#btnMj');if(b)b.setAttribute('aria-pressed','true');
+  renderMj();window.scrollTo(0,0);
+}
+function closeMj(){
+  if(!document.body.classList.contains('mj-on'))return;
+  document.body.classList.remove('mj-on');
+  const v=$('#mjView');if(v)v.setAttribute('aria-hidden','true');
+  const b=$('#btnMj');if(b)b.setAttribute('aria-pressed','false');
+  if(typeof refreshMyHome==='function')refreshMyHome();
+}
+function mjSearch(q){
+  openMj();
+  const el=$('#mjFind');if(el){el.value=q||''}
+  MJ.q=q||'';renderMj();
+}
+/* AI 답변에 '자료가 어디 있는지'를 넣어 준다 */
+function mjPromptBlock(q){
+  const toks=String(q||'').toLowerCase().split(/[^\w가-힣]+/).filter(t=>t.length>1);
+  const scored=MJ_ITEMS.map(it=>{
+    const hay=(it.n+' '+it.s+' '+it.k).toLowerCase();
+    let sc=0;toks.forEach(t=>{if(hay.includes(t))sc+=t.length>=3?2:1});
+    return {it,sc};
+  }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,8).map(x=>x.it);
+  const cats=MJ_CATS.filter(c=>c[0]!=='all').map(c=>c[1]+' '+MJ_ITEMS.filter(i=>i.c===c[0]).length+'개').join(' · ');
+  return '\n[이 학교 자료 위치 — 「🏫 명지초 자료」 탭에 실제로 있는 폴더·문서]\n'
+   +'- 탭 구성: '+cats+' (2026-12-16 드라이브 기준, 개인정보 문서는 제외)\n'
+   +(scored.length?'- 이 질문과 가까운 자료: '+scored.map(it=>`${it.n}${it.t==='f'?'(폴더)':'(문서)'}`).join(' / ')+'\n':'')
+   +'- 자료 위치를 말할 때는 위에 있는 이름만 쓴다. 없는 폴더·파일 이름을 만들지 않는다.\n'
+   +'- "어디서 봐?"라고 물으면 「🏫 명지초 자료」 탭에서 같은 이름으로 찾으면 드라이브로 바로 열린다고 알려 준다.\n';
+}
+function searchMj(q){
+  const toks=String(q||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if(!toks.length)return [];
+  return MJ_ITEMS.filter(it=>{const h=(it.n+' '+it.s+' '+it.k).toLowerCase();return toks.every(t=>h.includes(t))})
+    .sort((a,b)=>(a.t==='f'?0:1)-(b.t==='f'?0:1)).slice(0,8);
+}
+function srMjGroup(q){
+  const L=searchMj(q);if(!L.length)return '';
+  return '<section class="sr-grp"><h3>\uD83C\uDFEB 명지초 자료<span>'+L.length+'</span></h3>'
+   +L.map(it=>'<button type="button" class="sr-item" data-mjq2="'+esc(it.n)+'"><b>'+markQ(it.n,q)+'</b><small>'+markQ((it.t==='f'?'드라이브 폴더 · ':'드라이브 문서 · ')+(it.s||''),q)+'</small></button>').join('')
+   +'</section>';
+}
+function initMj(){
+  const b=$('#btnMj');if(b)b.onclick=()=>document.body.classList.contains('mj-on')?closeMj():openMj();
+  const c=$('#mjClose');if(c)c.onclick=closeMj;
+  const p=$('#mjPrint');if(p)p.onclick=()=>window.print();
+  const seg=$('#mjSeg');
+  if(seg)seg.addEventListener('click',e=>{const t=e.target.closest('[data-mjcat]');if(!t)return;MJ.cat=t.dataset.mjcat;LS.set('guide.mjCat',MJ.cat);renderMj();window.scrollTo({top:0,behavior:'smooth'})});
+  const qk=$('#mjQuick');
+  if(qk)qk.addEventListener('click',e=>{const t=e.target.closest('[data-mjq]');if(!t)return;const v=t.dataset.mjq;const el=$('#mjFind');if(el)el.value=v;MJ.q=v;MJ.cat='all';LS.set('guide.mjCat','all');renderMj()});
+  const fin=$('#mjFind');
+  if(fin)fin.addEventListener('input',()=>{MJ.q=fin.value;renderMj()});
+  const cl=$('#mjFindClear');
+  if(cl)cl.onclick=()=>{const el=$('#mjFind');if(el){el.value='';el.focus()}MJ.q='';renderMj()};
+  document.addEventListener('click',e=>{
+    if(!e.target||!e.target.closest)return;
+    const o=e.target.closest('[data-openmj]');
+    if(o){e.preventDefault();openMj(o.dataset.openmj||'all')}
+  },true);
+  document.addEventListener('click',e=>{
+    if(e.target&&e.target.closest&&e.target.closest('#btnAnnual,#btnNewbie,#btnRisk,#btnWork,#btnEnd'))closeMj();
+  },true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mj-on'))closeMj()});
+  const so=$('#srOut');
+  if(so)so.addEventListener('click',e=>{const b=e.target.closest('[data-mjq2]');if(!b)return;
+    try{if(typeof closeSearch==='function')closeSearch()}catch(_){}
+    const q=b.dataset.mjq2;const el=$('#mjFind');if(el)el.value=q;MJ.q=q;MJ.cat='all';openMj('all');renderMj();});
+}
+
 initEnhance();
 init();
 initRisk();
 initNew();
 initWork();
 initEnd();
+initMj();
+window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
 
 </script>
 </body>
