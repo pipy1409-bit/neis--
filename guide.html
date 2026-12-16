@@ -1852,24 +1852,30 @@ body.bigtext .dr-body{font-size:14.4px}
 <input type="file" id="histFile" accept=".json" hidden><input type="file" id="tipFile" accept=".json" hidden>
 <input type="file" id="fileIn" accept=".json,.pdf,.hwpx,.docx,.txt" multiple hidden>
 
-<div class="modal" id="mAI"><div class="box">
-  <h2>AI 연결</h2>
-  <p class="note" style="margin-top:0">Gemini 캔버스 공유 링크로 열었다면 따로 설정할 것 없이 <b>연결 테스트</b>만 눌러 보세요.</p>
-  <label class="f">AI 방식</label>
+<div class="modal" id="mAI"><div class="box" style="max-width:660px">
+  <div class="row between" style="gap:8px;align-items:center"><h2 style="margin:0">AI 연결 · 멀티 AI</h2><button class="btn sm ghost" id="aiClose" aria-label="닫기">닫기</button></div>
+  <p class="note" style="margin:6px 0">Gemini · Claude · GPT · DeepSeek 중 <b>키를 저장해 둔 제공사를 자동으로 찾아</b> 바로 씁니다. 아무 키도 없으면 서버에 등록된 Gemini로 동작해요. 키는 이 브라우저에만 저장돼요.</p>
+  <div class="alert info" id="aiActiveNow" style="margin:6px 0;font-size:13px"></div>
+  <label class="f" for="aiMode">AI 방식</label>
   <select id="aiMode">
-    <option value="auto">자동 (Gemini 키 → Gemini 캔버스 → Claude → 직접 붙여넣기 순)</option>
+    <option value="auto">자동 (저장된 키 자동 선택 · 우선순위대로, 없으면 Gemini 서버)</option>
+    <option value="claude">Claude (Anthropic API)</option>
+    <option value="openai">GPT (OpenAI API)</option>
+    <option value="deepseek">DeepSeek API</option>
+    <option value="gemini">Gemini (내 API 키)</option>
+    <option value="server">Gemini 서버 연결 (키 입력 없이)</option>
     <option value="canvas">Gemini 캔버스 (gemini.google.com 공유 앱에서 키 없이)</option>
-    <option value="gemini">Gemini API 키</option>
-    <option value="claude">Claude (claude.ai에서 열었을 때)</option>
+    <option value="claudeai">Claude 내장 (claude.ai에서 열었을 때)</option>
     <option value="manual">직접 붙여넣기 (요청문을 다른 AI에 붙여넣고 답을 가져오기)</option>
   </select>
-  <label class="f">Gemini API 키 (이 브라우저에만 저장돼요)</label>
-  <input type="password" id="aiKey" placeholder="AIza…">
-  <label class="f">Gemini 모델 이름</label>
-  <input type="text" id="aiModel" placeholder="gemini-3.8-flash">
-  <div class="row" style="margin-top:8px"><button class="btn sm pri" id="aiProbe"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg>연결 테스트</button><span class="note">Gemini 캔버스에서는 키 없이 연결되고, 되는 모델을 찾아 저장해요</span></div>
+  <div id="maiCards" style="margin-top:10px"></div>
+  <details style="margin-top:6px"><summary class="note" style="cursor:pointer;padding:4px 0">자동 선택 우선순위 · 자동 전환 설정</summary>
+    <div id="maiOrder" style="margin-top:4px"></div>
+    <label class="row" style="gap:6px;margin-top:8px;align-items:flex-start"><input type="checkbox" id="maiFallback" style="margin-top:3px"><span>한도 초과(429)·키 오류가 나면 <b>다른 저장된 제공사 키로 자동 전환</b>해요</span></label>
+  </details>
+  <div class="row" style="margin-top:10px;align-items:center;flex-wrap:wrap;gap:8px"><button class="btn sm pri" id="aiProbe"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg>연결 테스트</button><span class="note">지금 방식으로 실제 확인해요 · 서버 연결이면 키 없이 바로 확인돼요</span></div>
   <p class="note" id="aiDiag"></p>
-  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="aiClose">닫기</button><button class="btn pri" id="aiSave">저장</button></div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn pri" id="aiSave">저장하고 닫기</button></div>
 </div></div>
 <div class="modal" id="mManual"><div class="box">
   <h2>직접 붙여넣기</h2>
@@ -1937,7 +1943,418 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 
-const AI={cfg:LS.get('ai.cfg',{mode:'auto',key:'',model:'gemini-3.8-flash'}),sample:null,calls:0};
+/* ===== MultiAI: Gemini · Claude · GPT · DeepSeek 멀티 AI 공통 모듈 =====
+   - 키 저장(localStorage 'ai.multi.v1'), 자동 감지·우선순위·자동 전환, Worker /api/ai · /api/gemini 호출
+   - 두 앱(학교업무 길잡이 · 학기말 성적처리 도우미)에 같은 코드로 들어간다.
+   - 앱과는 hooks(init)로만 이어 붙인다. */
+(function () {
+  if (window.MultiAI) return;
+  var KEY = 'ai.multi.v1';
+  var PROVIDERS = {
+    claude: { name: 'Claude', tag: 'Anthropic', defaultModel: 'claude-sonnet-4-5', ph: 'sk-ant-…', hint: 'console.anthropic.com → API Keys', models: ['claude-sonnet-4-5', 'claude-opus-4-1', 'claude-haiku-4-5', 'claude-3-7-sonnet-latest', 'claude-3-5-haiku-latest'] },
+    openai: { name: 'GPT', tag: 'OpenAI', defaultModel: 'gpt-4o-mini', ph: 'sk-…', hint: 'platform.openai.com → API keys', models: ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4.1', 'o4-mini'] },
+    deepseek: { name: 'DeepSeek', tag: 'DeepSeek', defaultModel: 'deepseek-chat', ph: 'sk-…', hint: 'platform.deepseek.com → API keys', models: ['deepseek-chat', 'deepseek-reasoner'] },
+    gemini: { name: 'Gemini', tag: 'Google', defaultModel: 'gemini-2.5-flash', ph: 'AIza…', hint: 'aistudio.google.com/apikey', models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-3.5-flash', 'gemini-3.8-flash'] }
+  };
+  var ORDER0 = ['claude', 'openai', 'deepseek', 'gemini'];
+  var LABELS = { server: 'Gemini 서버', canvas: 'Gemini 캔버스', gemini: 'Gemini', claude: 'Claude', openai: 'GPT', deepseek: 'DeepSeek', claudeai: 'Claude 내장', manual: '직접 붙여넣기' };
+  function fresh() { return { keys: { claude: '', openai: '', deepseek: '', gemini: '' }, models: { claude: '', openai: '', deepseek: '', gemini: '' }, order: ORDER0.slice(), fallback: true }; }
+  function normalize(raw) {
+    var c = fresh(); raw = raw && typeof raw === 'object' ? raw : {};
+    if (raw.keys && typeof raw.keys === 'object') ORDER0.forEach(function (p) { c.keys[p] = String(raw.keys[p] || '').trim(); });
+    if (raw.models && typeof raw.models === 'object') ORDER0.forEach(function (p) { c.models[p] = String(raw.models[p] || '').trim(); });
+    if (Array.isArray(raw.order)) { var o = raw.order.filter(function (p) { return !!PROVIDERS[p]; }); ORDER0.forEach(function (p) { if (o.indexOf(p) < 0) o.push(p); }); c.order = o.slice(0, 4); }
+    if (typeof raw.fallback === 'boolean') c.fallback = raw.fallback;
+    return c;
+  }
+  var cfg = normalize((function () { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })());
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
+  var hooks = {};
+  var health = null;
+  var healthTried = false;
+  var serverPossible = false;
+  var bound = false;
+  var lastUsed = null;
+
+  function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function maskKey(k) { k = String(k || ''); return k.length > 10 ? k.slice(0, 4) + '…' + k.slice(-4) : '••••'; }
+  function toastMsg(m) { try { if (hooks.toast) return hooks.toast(m); if (typeof window.toast === 'function') return window.toast(m); } catch (e) {} }
+  function notify() { try { if (hooks.onChange) hooks.onChange(); } catch (e) {} }
+
+  function keyOf(p) {
+    if (p === 'gemini' && typeof hooks.getGeminiKey === 'function') { try { return String(hooks.getGeminiKey() || '').trim(); } catch (e) { return ''; } }
+    return String(cfg.keys[p] || '').trim();
+  }
+  function hasServerGemini() {
+    if (!serverPossible) return false;
+    if (health) return !!health.gemini;
+    return !healthTried; /* health 응답을 기다리는 동안은 낙관적으로 true (기존 서버 연결 동작 유지) */
+  }
+  function serverAvailable(p) {
+    if (!serverPossible) return false;
+    if (p === 'gemini') return hasServerGemini();
+    return !!(health && health[p]);
+  }
+  function modelForProvider(p) { return cfg.models[p] || (PROVIDERS[p] ? PROVIDERS[p].defaultModel : ''); }
+  function modelForEntry(e) {
+    if (e.provider === 'gemini' && e.source === 'server') { try { return typeof hooks.serverModel === 'function' ? String(hooks.serverModel() || '') : ''; } catch (x) { return ''; } }
+    return modelForProvider(e.provider);
+  }
+  function idOf(e) { return e && e.provider === 'gemini' && e.source === 'server' ? 'server' : (e && e.provider) || ''; }
+  function label(p) { return LABELS[p] || p || ''; }
+  function labelOf(e) { return typeof e === 'string' ? label(e) : label(idOf(e)); }
+  function listSavedLabels() { return cfg.order.filter(function (p) { return !!keyOf(p); }).map(function (p) { return PROVIDERS[p].name; }); }
+
+  function availableEntries() {
+    var out = [];
+    cfg.order.forEach(function (p) {
+      if (keyOf(p)) out.push({ provider: p, source: 'user' });
+      else if (serverAvailable(p)) out.push({ provider: p, source: 'server' });
+    });
+    /* 내 Gemini 키가 있어도 Gemini 서버 연결은 마지막 안전망으로 남긴다 */
+    if (keyOf('gemini') && hasServerGemini() && !out.some(function (e) { return e.provider === 'gemini' && e.source === 'server'; })) {
+      out.push({ provider: 'gemini', source: 'server' });
+    }
+    return out;
+  }
+  function planFor(mode) {
+    mode = mode || 'auto';
+    if (mode === 'auto') return { entries: availableEntries(), fallback: !!cfg.fallback };
+    if (mode === 'canvas' || mode === 'claudeai' || mode === 'manual') return { entries: [], fallback: false };
+    var all = availableEntries();
+    var primary = null;
+    if (mode === 'server') {
+      if (!serverPossible) return { entries: [], fallback: false };
+      primary = { provider: 'gemini', source: 'server' };
+    } else if (mode === 'gemini') {
+      if (keyOf('gemini')) primary = { provider: 'gemini', source: 'user' };
+      else if (hasServerGemini()) primary = { provider: 'gemini', source: 'server' };
+    } else if (PROVIDERS[mode]) {
+      if (keyOf(mode)) primary = { provider: mode, source: 'user' };
+      else if (serverAvailable(mode)) primary = { provider: mode, source: 'server' };
+    } else {
+      return { entries: all, fallback: !!cfg.fallback };
+    }
+    if (!primary) return { entries: [], fallback: !!cfg.fallback };
+    var rest = all.filter(function (e) { return !(e.provider === primary.provider && e.source === primary.source); });
+    return { entries: [primary].concat(cfg.fallback ? rest : []), fallback: !!cfg.fallback };
+  }
+  function effectiveId(mode) { var p = planFor(mode); return p.entries.length ? idOf(p.entries[0]) : null; }
+
+  function mkErr(code, msg, extra) {
+    var e = new Error(msg); e.code = code;
+    if (extra) { if (extra.provider) e.provider = extra.provider; if (extra.status) e.status = extra.status; if (extra.detail) e.detail = extra.detail; if (extra.model) e.model = extra.model; }
+    e.retry = !(code === 'format' || code === 'too_long' || code === 'origin' || code === 'tool' || code === 'noserver' || code === 'provider');
+    return e;
+  }
+  function retryable(err) { return !!(err && err.retry !== false); }
+
+  async function callServerGemini(prompt, opts) {
+    var body = { prompt: prompt, json: !!opts.json, web: !!opts.web };
+    var m = opts.model != null && opts.model !== '' ? opts.model : modelForEntry({ provider: 'gemini', source: 'server' });
+    if (m) body.model = m;
+    if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
+    if (opts.maxTokens) body.maxOutputTokens = opts.maxTokens;
+    var r;
+    try { r = await fetch('/api/gemini', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch (e) { throw mkErr('network', 'Gemini 서버에 연결하지 못했어요(네트워크).', { provider: 'gemini' }); }
+    var d = {}; try { d = await r.json(); } catch (e) {}
+    if (r.ok && d && d.ok) return { text: d.text, model: d.model || '', provider: 'gemini', source: 'server', web: d.web || [], queries: d.queries || [] };
+    var code = (d && d.code) || 'upstream';
+    var msg = code === 'key' ? '서버에 Gemini 키가 아직 없어요. AI 설정에서 내 Gemini 키나 다른 제공사 키를 넣어 주세요.'
+      : code === 'quota' ? 'Gemini 사용 한도에 걸렸어요. 잠시 뒤 다시 눌러 주세요.'
+      : code === 'too_long' ? '자료가 너무 길어 서버가 받지 못했어요. 자료를 조금 줄여 주세요.'
+      : code === 'model' ? "Gemini 모델 '" + (body.model || '기본') + "'을 쓸 수 없어요. AI 설정에서 모델을 바꿔 주세요."
+      : (d && d.error) || ('Gemini 서버 오류 (' + r.status + ')');
+    throw mkErr(code, msg, { provider: 'gemini', status: r.status, detail: d && d.detail, model: d && d.model });
+  }
+
+  async function callGemini(prompt, key, opts) {
+    if (!key) throw mkErr('key', 'Gemini API 키가 없어요. AI 설정에서 Gemini 키를 저장해 주세요.', { provider: 'gemini' });
+    var preferred = opts.model || modelForProvider('gemini') || 'gemini-2.5-flash';
+    var models = [preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'].filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+    var last = null;
+    for (var mi = 0; mi < models.length; mi++) {
+      var model = models[mi];
+      var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+      var body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.6 } };
+      if (opts.json) body.generationConfig.responseMimeType = 'application/json';
+      if (opts.web) body.tools = [{ google_search: {} }];
+      var r;
+      try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) }); }
+      catch (e) { throw mkErr('network', 'Gemini 서버에 연결하지 못했어요(네트워크).', { provider: 'gemini' }); }
+      var raw = await r.text(); var d = {}; try { d = JSON.parse(raw); } catch (e) {}
+      if (r.ok) {
+        var c = (d.candidates && d.candidates[0]) || {};
+        var text = ((c.content && c.content.parts) || []).map(function (p) { return p.text || ''; }).join('');
+        if (!text) throw mkErr('empty', 'Gemini가 빈 답을 보냈어요.' + (c.finishReason ? ' (' + c.finishReason + ')' : ''), { provider: 'gemini' });
+        var gm = c.groundingMetadata || {}; var seen = {};
+        var web = (gm.groundingChunks || []).map(function (g) { return g && g.web; }).filter(function (w) { if (!w || !w.uri || seen[w.uri]) return false; seen[w.uri] = 1; return true; }).map(function (w) { return { t: w.title || w.uri, u: w.uri }; }).slice(0, 8);
+        return { text: text, model: model, provider: 'gemini', source: 'user', web: web, queries: gm.webSearchQueries || [] };
+      }
+      var emsg = (d.error && d.error.message) || raw || '';
+      if (r.status === 400 && /API key|API_KEY/i.test(emsg)) throw mkErr('key', 'Gemini API 키가 올바르지 않아요. AI 설정에서 확인해 주세요.', { provider: 'gemini', status: 400 });
+      if (r.status === 404 || ((r.status === 400 || r.status === 403) && /model|not found|not supported|unsupported|permission|not allowed/i.test(emsg))) {
+        last = mkErr('model', "모델 '" + model + "'을 쓸 수 없어요. AI 설정에서 모델 이름을 바꿔 주세요.", { provider: 'gemini', status: r.status });
+        if (mi < models.length - 1) continue;
+        throw last;
+      }
+      if (r.status === 429) throw mkErr('quota', 'Gemini 사용 한도에 걸렸어요. 잠시 뒤 다시 눌러 주세요.', { provider: 'gemini', status: 429 });
+      if ((r.status === 400 || r.status === 403) && /google_search|grounding|tool/i.test(emsg)) throw mkErr('tool', '지금 모델은 웹 검색 근거를 지원하지 않아요. AI 설정에서 다른 모델을 골라 주세요.', { provider: 'gemini' });
+      throw mkErr('upstream', 'Gemini 오류 (' + r.status + ')', { provider: 'gemini', status: r.status, detail: emsg.slice(0, 300) });
+    }
+    throw last || mkErr('model', 'Gemini 모델을 찾지 못했어요.', { provider: 'gemini' });
+  }
+
+  async function callProxy(provider, key, source, prompt, opts) {
+    var def = PROVIDERS[provider];
+    var model = opts.model || modelForProvider(provider);
+    var headers = { 'Content-Type': 'application/json' };
+    if (source === 'user') {
+      if (!key) throw mkErr('key', def.name + ' API 키가 없어요. AI 설정에서 ' + def.name + ' 키를 저장해 주세요.', { provider: provider });
+      headers['X-AI-Key'] = key;
+    }
+    var body = { provider: provider, prompt: prompt, json: !!opts.json, model: model };
+    if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
+    if (opts.maxTokens) body.maxTokens = opts.maxTokens;
+    var r;
+    var ac = new AbortController(); var tid = setTimeout(function () { ac.abort(); }, 115000);
+    try { r = await fetch('/api/ai', { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ac.signal }); }
+    catch (e) {
+      clearTimeout(tid);
+      if (e && e.name === 'AbortError') throw mkErr('timeout', def.name + ' 응답이 오래 걸려 멈췄어요. 다시 눌러 주세요.', { provider: provider });
+      throw mkErr('network', 'AI 서버(/api/ai)에 연결하지 못했어요. 인터넷이나 페이지 주소를 확인해 주세요.', { provider: provider });
+    }
+    clearTimeout(tid);
+    var raw = await r.text(); var d = {}; try { d = JSON.parse(raw); } catch (e) {}
+    if (r.ok && d && d.ok) return { text: d.text, model: d.model || model, provider: provider, source: source };
+    if (r.status === 404 && !d.code) throw mkErr('noserver', '이 주소에는 ' + def.name + ' 서버 중계(/api/ai)가 없어요. Cloudflare 홈페이지에서 쓰거나 Gemini를 골라 주세요.', { provider: provider, status: 404 });
+    var code = (d && d.code) || 'upstream';
+    var msg;
+    if (code === 'key') msg = def.name + ' API 키가 올바르지 않거나 없어요. AI 설정에서 키를 확인해 주세요.';
+    else if (code === 'quota') msg = def.name + ' 사용 한도(또는 요청 한도)에 걸렸어요 (429). 잠시 뒤 다시 시도하거나 다른 제공사 키로 바꿔 주세요.';
+    else if (code === 'overloaded') msg = def.name + ' 서버가 잠시 붐비고 있어요. 잠시 뒤 다시 시도해 주세요.';
+    else if (code === 'model') msg = def.name + " 모델 '" + ((d && d.model) || model) + "'을 쓸 수 없어요. AI 설정에서 모델 이름을 바꿔 주세요.";
+    else if (code === 'too_long') msg = '자료가 너무 길어 AI 서버가 받지 못했어요. 자료를 조금 줄여 주세요.';
+    else if (code === 'format') msg = (d && d.error) || '요청 형식이 올바르지 않아요.';
+    else if (code === 'origin') msg = '이 페이지 주소에서는 서버 중계를 쓸 수 없어요.';
+    else if (code === 'tool') msg = '웹 검색은 Gemini 연결에서만 지원해요.';
+    else msg = (d && d.error) || (def.name + ' 오류 (' + r.status + ')');
+    throw mkErr(code, msg, { provider: provider, status: r.status, detail: d && d.detail, model: d && d.model });
+  }
+
+  async function call(entry, prompt, opts) {
+    opts = opts || {};
+    if (entry.provider === 'gemini') {
+      if (entry.source === 'server') return callServerGemini(prompt, opts);
+      return callGemini(prompt, keyOf('gemini'), opts);
+    }
+    return callProxy(entry.provider, entry.source === 'user' ? keyOf(entry.provider) : '', entry.source, prompt, opts);
+  }
+
+  function missingError(mode) {
+    var names = { claude: 'Claude', openai: 'GPT', deepseek: 'DeepSeek', gemini: 'Gemini', server: 'Gemini 서버' };
+    var nm = names[mode] || label(mode);
+    var msg;
+    if (mode === 'server') msg = '지금 주소에는 Gemini 서버 연결이 없어요. AI 설정에서 내 Gemini 키나 다른 제공사 키를 저장해 주세요.';
+    else if (mode === 'auto') msg = '저장된 AI 키가 없어요. AI 설정에서 Gemini·Claude·GPT·DeepSeek 키를 넣고 저장해 주세요.';
+    else msg = nm + ' API 키가 저장되어 있지 않아요. AI 설정에서 ' + nm + ' 키를 넣고 저장해 주세요.';
+    var alts = listSavedLabels();
+    if (alts.length) msg += ' (저장된 키: ' + alts.join(', ') + ')';
+    var e = new Error(msg); e.code = 'key'; e.retry = false; return e;
+  }
+  function friendlyError(err, mode, errs) {
+    errs = errs || [];
+    var msg = err && err.message ? err.message : String(err || 'AI 오류');
+    if (errs.length > 1) msg = errs.map(function (x) { return labelOf(x.en) + ': ' + ((x.err && x.err.message) || x.err); }).join(' / ');
+    var left = availableEntries().filter(function (e) { return !errs.some(function (x) { return x.en && x.en.provider === e.provider && x.en.source === e.source; }); });
+    if (left.length) {
+      var names = left.map(labelOf).join(', ');
+      if (!cfg.fallback) msg += ' — 저장된 다른 키(' + names + ')가 있어요. AI 설정에서 자동 전환을 켜면 자동으로 넘어가요.';
+      else if (retryable(err)) msg += ' — 다른 저장된 키(' + names + ')도 시도했지만 실패했어요.';
+      else msg += ' — 다른 저장된 키(' + names + ')가 있지만 이 오류는 자동으로 넘어가지 않아요.';
+    }
+    var e = new Error(msg);
+    e.code = (err && err.code) || 'error';
+    e.status = err && err.status;
+    e.tried = errs;
+    e.quota = !!((err && (err.code === 'quota' || err.code === 'overloaded' || err.status === 429 || err.status === 402)) || errs.some(function (x) { return x.err && (x.err.code === 'quota' || x.err.code === 'overloaded' || x.err.status === 429 || x.err.status === 402); }));
+    return e;
+  }
+
+  async function test(mode) {
+    var plan = planFor(mode);
+    if (!plan.entries.length) throw missingError(mode);
+    var errs = [];
+    for (var i = 0; i < plan.entries.length; i++) {
+      var e = plan.entries[i];
+      try {
+        var r = await call(e, '"확인"이라고만 답해.', { json: false, temperature: 0.3 });
+        lastUsed = { provider: e.provider, source: e.source, model: r.model };
+        return { text: r.text, provider: e.provider, source: e.source, model: r.model, switched: i > 0, from: plan.entries[0] };
+      } catch (err) {
+        errs.push({ en: e, err: err });
+        var canNext = i < plan.entries.length - 1 && retryable(err) && plan.fallback;
+        if (!canNext) throw friendlyError(err, mode, errs);
+      }
+    }
+  }
+
+  function fetchHealth() {
+    if (!/^https?:$/.test(location.protocol)) { healthTried = true; return Promise.resolve(null); }
+    return fetch('/api/health', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { healthTried = true; health = null; return null; }
+      return r.json().then(function (d) {
+        healthTried = true;
+        var pv = d.providers || {};
+        health = { gemini: !!(d.hasKey || pv.gemini), claude: !!(d.hasClaude || pv.claude), openai: !!(d.hasOpenAI || pv.openai), deepseek: !!(d.hasDeepSeek || pv.deepseek) };
+        notify();
+        return health;
+      });
+    }).catch(function () { healthTried = true; health = null; return null; });
+  }
+
+  function injectStyle() {
+    if (document.getElementById('mai-css')) return;
+    var st = document.createElement('style'); st.id = 'mai-css';
+    st.textContent = '.mai-card{border:1px solid var(--line,#d9dee8);border-radius:10px;padding:8px 10px;margin-bottom:7px;background:var(--paper,#fff)}'
+      + '.mai-card .mai-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}'
+      + '.mai-card input[type=password],.mai-card input[type=text]{min-width:0}'
+      + '.mai-badge{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line,#d9dee8);white-space:nowrap}'
+      + '.mai-badge.on{background:#E9F6EF;border-color:#B7E2C9;color:#14663C}'
+      + '.mai-badge.auto{background:#EEF2FF;border-color:#C7D2FE;color:#3730A3}'
+      + '.mai-badge.off{background:#F3F4F6;color:#6B7280}'
+      + '.mai-badge.srv{background:#FEF6E7;border-color:#F0DDB6;color:#8A5A0B}'
+      + '.mai-order-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line,#e5e7eb)}';
+    document.head.appendChild(st);
+  }
+
+  function modelOptions(p) {
+    return '<option value=""></option>' + (PROVIDERS[p].models || []).map(function (m) { return '<option value="' + escH(m) + '"></option>'; }).join('');
+  }
+  function cardHTML(p, activeId) {
+    var def = PROVIDERS[p]; var k = keyOf(p); var srv = serverAvailable(p); var isActive = activeId === p || (p === 'gemini' && activeId === 'server');
+    var badge;
+    if (k) badge = '<span class="mai-badge on">✓ 키 저장됨</span>';
+    else if (srv) badge = '<span class="mai-badge srv">서버 키 사용 가능</span>';
+    else badge = '<span class="mai-badge off">키 없음</span>';
+    if (isActive) badge += ' <span class="mai-badge auto">지금 사용</span>';
+    var rank = cfg.order.indexOf(p) + 1;
+    var del = k ? '<button type="button" class="btn sm ghost" data-mai-del="' + p + '" title="저장된 키 지우기">삭제</button>' : '';
+    var gemNote = p === 'gemini' ? 'Gemini 서버(키 없이) ' + (serverAvailable('gemini') ? '사용 가능' : '없음') + ' · ' : '';
+    return '<div class="mai-card" data-mai-card="' + p + '">'
+      + '<div class="mai-h"><b>' + rank + '순위 · ' + def.name + ' <span class="note" style="font-weight:400">' + def.tag + '</span></b><span>' + badge + '</span></div>'
+      + '<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">'
+      + '<input type="password" data-mai-key="' + p + '" placeholder="' + escH(k ? '저장됨 (' + maskKey(k) + ') · 바꾸려면 새 키 붙여넣기' : def.ph) + '" autocomplete="off" spellcheck="false" style="flex:1 1 170px" aria-label="' + def.name + ' API 키">'
+      + '<input type="text" data-mai-model="' + p + '" value="' + escH(cfg.models[p] || '') + '" placeholder="모델: ' + escH(def.defaultModel) + '" list="mai-models-' + p + '" spellcheck="false" style="flex:1 1 150px" aria-label="' + def.name + ' 모델">'
+      + '<datalist id="mai-models-' + p + '">' + modelOptions(p) + '</datalist>'
+      + '</div>'
+      + '<div class="row" style="justify-content:space-between;gap:6px;margin-top:5px;align-items:center;flex-wrap:wrap">'
+      + '<span class="note">' + escH(gemNote + def.hint) + '</span>'
+      + '<span class="row" style="gap:5px">' + del + '<button type="button" class="btn sm pri" data-mai-save="' + p + '">키 저장</button></span>'
+      + '</div></div>';
+  }
+  function activeInfoSafe() { try { return typeof hooks.activeInfo === 'function' ? hooks.activeInfo() : null; } catch (e) { return null; } }
+  function render(els) {
+    els = els || {};
+    var active = activeInfoSafe(); var activeId = active && active.id;
+    if (els.cards) {
+      els.cards.innerHTML = cfg.order.map(function (p) { return cardHTML(p, activeId); }).join('')
+        + '<p class="note" style="margin:4px 0 0">키는 이 브라우저(localStorage)에만 저장돼요. Claude·GPT·DeepSeek 키는 이 홈페이지 Worker의 <b>/api/ai</b> 중계로만 전달되고 응답·화면에 남지 않아요.</p>';
+    }
+    if (els.order) {
+      els.order.innerHTML = cfg.order.map(function (p, i) {
+        return '<div class="mai-order-row"><b>' + (i + 1) + '순위</b> <span>' + PROVIDERS[p].name + '</span><span style="flex:1"></span>'
+          + '<button type="button" class="btn sm" data-mai-up="' + p + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + PROVIDERS[p].name + ' 위로">▲</button>'
+          + '<button type="button" class="btn sm" data-mai-down="' + p + '"' + (i === cfg.order.length - 1 ? ' disabled' : '') + ' aria-label="' + PROVIDERS[p].name + ' 아래로">▼</button></div>';
+      }).join('') + '<p class="note" style="margin:4px 0 0">자동 모드에서 키가 저장된 제공사를 위 순서대로 먼저 쓰고, 모두 없으면 Gemini 서버 연결을 씁니다.</p>';
+    }
+    if (els.fallback) els.fallback.checked = !!cfg.fallback;
+    if (els.active) {
+      if (active) {
+        els.active.innerHTML = '<b>지금 사용:</b> ' + (active.mode === 'auto' ? '자동 선택 → ' : '') + escH(active.label || active.id || '')
+          + (active.model ? ' <span class="note">(' + escH(active.model) + ')</span>' : '')
+          + ' <span class="note">· 저장된 내 키: ' + escH(listSavedLabels().join(', ') || '없음')
+          + (serverAvailable('gemini') ? ' · Gemini 서버 사용 가능' : '') + (serverAvailable('claude') ? ' · Claude 서버 키' : '')
+          + (serverAvailable('openai') ? ' · GPT 서버 키' : '') + (serverAvailable('deepseek') ? ' · DeepSeek 서버 키' : '') + '</span>';
+      } else els.active.textContent = '';
+    }
+  }
+
+  function onSave(p, root) {
+    root = root || document;
+    var kEl = root.querySelector('[data-mai-key="' + p + '"]');
+    var mEl = root.querySelector('[data-mai-model="' + p + '"]');
+    var newKey = (kEl && kEl.value || '').trim();
+    var newModel = (mEl && mEl.value || '').trim();
+    var keyChanged = false;
+    if (newKey) {
+      cfg.keys[p] = newKey; keyChanged = true;
+      if (p === 'gemini' && typeof hooks.setGeminiKey === 'function') { try { hooks.setGeminiKey(newKey); } catch (e) {} }
+    }
+    cfg.models[p] = newModel;
+    persist();
+    notify();
+    if (keyChanged && typeof hooks.onProviderSaved === 'function') { try { hooks.onProviderSaved(p, { keyChanged: true }); } catch (e) {} }
+    if (newKey) toastMsg(PROVIDERS[p].name + ' 키를 저장했어요.' + (keyChanged ? ' 자동 선택에 바로 반영돼요.' : ''));
+    else toastMsg(PROVIDERS[p].name + ' 모델을 저장했어요.');
+  }
+
+  function bind() {
+    if (bound) return; bound = true;
+    injectStyle();
+    document.addEventListener('click', function (e) {
+      var t = e.target && e.target.closest && e.target.closest('[data-mai-save],[data-mai-del],[data-mai-up],[data-mai-down]');
+      if (!t) return;
+      e.preventDefault();
+      if (t.dataset.maiSave) { onSave(t.dataset.maiSave, t.closest('#mAI') || document); return; }
+      if (t.dataset.maiDel) {
+        var p = t.dataset.maiDel;
+        if (!t.dataset.sure) { t.dataset.sure = '1'; var old = t.textContent; t.textContent = '정말 삭제?'; setTimeout(function () { if (t.isConnected) { delete t.dataset.sure; t.textContent = old; } }, 2600); return; }
+        cfg.keys[p] = '';
+        if (p === 'gemini' && typeof hooks.setGeminiKey === 'function') { try { hooks.setGeminiKey(''); } catch (x) {} }
+        persist(); notify();
+        if (typeof hooks.onProviderSaved === 'function') { try { hooks.onProviderSaved(p, { deleted: true }); } catch (x) {} }
+        toastMsg(PROVIDERS[p].name + ' 키를 삭제했어요'); return;
+      }
+      if (t.dataset.maiUp) { reorder(t.dataset.maiUp, -1); return; }
+      if (t.dataset.maiDown) { reorder(t.dataset.maiDown, 1); return; }
+    });
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'maiFallback') {
+        cfg.fallback = !!e.target.checked; persist(); notify();
+        toastMsg(cfg.fallback ? '자동 전환을 켰어요. 한도(429)에 걸리면 다른 저장된 키로 넘어가요.' : '자동 전환을 껐어요. 오류가 나면 그 제공사만 다시 시도해요.');
+      }
+    });
+  }
+  function reorder(p, dir) {
+    var i = cfg.order.indexOf(p); if (i < 0) return; var j = i + dir; if (j < 0 || j >= cfg.order.length) return;
+    var o = cfg.order.slice(); o[i] = o[j]; o[j] = p; cfg.order = o; persist(); notify();
+  }
+
+  function init(opts) {
+    if (opts) { for (var k in opts) if (Object.prototype.hasOwnProperty.call(opts, k)) hooks[k] = opts[k]; }
+    serverPossible = !!hooks.serverPossible;
+    try { var g = String((typeof hooks.getGeminiKey === 'function' ? hooks.getGeminiKey() : '') || '').trim(); if (g) { cfg.keys.gemini = g; persist(); } } catch (e) {}
+    bind();
+    fetchHealth();
+    notify();
+  }
+
+  window.MultiAI = {
+    PROVIDERS: PROVIDERS, LABELS: LABELS,
+    init: init, getCfg: function () { return cfg; }, setFallback: function (v) { cfg.fallback = !!v; persist(); notify(); },
+    key: keyOf, serverAvailable: serverAvailable, hasServer: serverAvailable, serverGeminiAvailable: hasServerGemini,
+    effectiveId: effectiveId, planFor: planFor, availableEntries: availableEntries,
+    listSavedLabels: listSavedLabels, label: label, labelOf: labelOf, idOf: idOf,
+    modelForProvider: modelForProvider, modelForEntry: modelForEntry,
+    call: call, test: test, retryable: retryable, friendlyError: friendlyError, missingError: missingError,
+    render: render, refreshHealth: fetchHealth,
+    get lastUsed() { return lastUsed; }, set lastUsed(v) { lastUsed = v; }
+  };
+})();
+
+const AI={cfg:LS.get('ai.cfg',{mode:'auto',key:'',model:''}),sample:null,calls:0};
 let _claudeTry=null;
 function ensureClaude(wait){
   if(AI.sample)return Promise.resolve(AI.sample);
@@ -1948,12 +2365,30 @@ function ensureClaude(wait){
     _claudeTry=null;renderAIPill();return AI.sample})();
   return _claudeTry;
 }
-function aiEffective(){const m=AI.cfg.mode;
-  if(m==='canvas')return 'canvas';if(m==='gemini')return AI.cfg.key?'gemini':'manual';
-  if(m==='claude')return AI.sample?'claude':'manual';if(m==='manual')return 'manual';
-  return AI.cfg.key?'gemini':IN_CANVAS?'canvas':AI.sample?'claude':(!IN_CLAUDE_HOST&&location.protocol==='https:')?'canvas':'manual'}
-const AI_LABEL={canvas:'Gemini 캔버스',gemini:'Gemini 키',claude:'Claude',manual:'직접 붙여넣기'};
-function renderAIPill(){const p=$('#aiPill');if(!p)return;const e=aiEffective();p.innerHTML=IC(AI.ok===false?'alert':'plug')+'AI 연결: '+AI_LABEL[e]+(AI.ok===true?' '+IC('check'):'');p.setAttribute('aria-label','AI 연결 상태: '+AI_LABEL[e]+(AI.ok===true?', 연결됨':AI.ok===false?', 연결 실패':'')+'. 눌러서 연결 테스트');p.title='눌러서 AI 연결 방식 확인·연결 테스트';p.className='aipill '+(e==='manual'||AI.ok===false?'off':'on')}
+/* 이 홈페이지(Cloudflare Workers)는 /api/gemini(서버 Gemini)와 /api/ai(멀티 AI 중계)를 쓴다.
+   AI_SERVER: 같은 출처에 서버 프록시가 있는 https 배포판이면 서버 Gemini를 기본으로 쓸 수 있다. */
+const AI_SERVER=(()=>{try{return location.protocol==='https:'&&!IN_CANVAS&&!/\.github\.io$/.test(location.hostname)&&!/githubusercontent\.com$/.test(location.hostname)}catch(e){return false}})();
+function aiEffective(){const m=AI.cfg.mode||'auto';const M=window.MultiAI;
+  if(m==='manual')return 'manual';if(m==='canvas')return 'canvas';
+  if(m==='claudeai')return AI.sample?'claudeai':'manual';
+  if(m==='server')return AI_SERVER?'server':((AI.cfg.key||'').trim()?'gemini':'manual');
+  if(m==='gemini')return (AI.cfg.key||'').trim()?'gemini':(AI_SERVER?'server':'manual');
+  if(m==='claude'){if(M&&(M.key('claude')||M.serverAvailable('claude')))return 'claude';return AI.sample?'claudeai':'claude'}
+  if(m==='openai'||m==='deepseek')return m;
+  if(M){const e=M.effectiveId('auto');if(e)return e}
+  if((AI.cfg.key||'').trim())return 'gemini';
+  if(IN_CANVAS)return 'canvas';
+  if(M&&M.hasServer('gemini'))return 'server';
+  if(!M&&AI_SERVER)return 'server';
+  return AI.sample?'claudeai':((!IN_CLAUDE_HOST&&location.protocol==='https:')?'canvas':'manual')}
+const AI_LABEL={server:'Gemini 서버',canvas:'Gemini 캔버스',gemini:'Gemini',claude:'Claude',openai:'GPT',deepseek:'DeepSeek',claudeai:'Claude 내장',manual:'직접 붙여넣기'};
+function renderAIPill(){const p=$('#aiPill');if(!p)return;const e=aiEffective();const mode=AI.cfg.mode||'auto';const M=window.MultiAI;
+  const auto=mode==='auto'&&M&&M.effectiveId('auto')?'자동·':'';
+  const lu=M&&M.lastUsed&&M.idOf(M.lastUsed)===e&&M.lastUsed.model?M.lastUsed.model:'';
+  p.innerHTML=IC(AI.ok===false?'alert':'plug')+'AI 연결: '+auto+(AI_LABEL[e]||e)+(AI.ok===true?' '+IC('check'):'');
+  p.setAttribute('aria-label','AI 연결 상태: '+auto+(AI_LABEL[e]||e)+(AI.ok===true?', 연결됨':AI.ok===false?', 연결 실패':'')+'. 눌러서 연결 테스트');
+  p.title='눌러서 AI 연결 방식 확인·연결 테스트'+(lu?' (모델 '+lu+')':'');
+  p.className='aipill '+(e==='manual'||AI.ok===false?'off':'on')}
 async function geminiCall(prompt,key,model,json){
   const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
   const body={contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.6}};
@@ -1967,37 +2402,54 @@ async function geminiCall(prompt,key,model,json){
     if(r.status===429){last=new Error('Gemini 사용 한도에 걸렸어요. 잠시 뒤 다시 눌러 주세요.');await new Promise(r=>setTimeout(r,2500*(i+1)));continue}
     last=new Error(`Gemini 오류 (${r.status})`);await new Promise(r=>setTimeout(r,800*(i+1)));
   }throw last}
-/* 내 Gemini 키 + 구글 검색 근거(판례·최신 자료). 키 모드에서만 쓴다 */
+/* 내 Gemini 키(또는 서버 Gemini) + 구글 검색 근거(판례·최신 자료) */
+function webEntry(){
+  const gk=(AI.cfg.key||'').trim();
+  if(gk)return {provider:'gemini',source:'user'};
+  if(window.MultiAI&&window.MultiAI.hasServer('gemini'))return {provider:'gemini',source:'server'};
+  return null;
+}
 async function geminiWeb(prompt){
-  if(aiEffective()!=='gemini')throw new Error('웹 검색은 내 Gemini API 키로 연결했을 때만 돼요.');
-  const model=AI.cfg.model||'gemini-3.8-flash';AI.calls++;
-  const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(AI.cfg.key)}`;
-  const body={contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.4}};
-  let last;for(let i=0;i<3;i++){
-    let r;try{r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){last=new Error('Gemini 서버에 연결하지 못했어요(네트워크).');await new Promise(r=>setTimeout(r,800*(i+1)));continue}
-    if(r.ok){const d=await r.json();const c=d.candidates?.[0]||{};const text=(c.content?.parts||[]).map(p=>p.text||'').join('');
-      const gm=c.groundingMetadata||{};const seen=new Set();
-      const web=(gm.groundingChunks||[]).map(g=>g.web).filter(w=>w&&w.uri&&!seen.has(w.uri)&&seen.add(w.uri)).map(w=>({t:w.title||w.uri,u:w.uri})).slice(0,8);
-      if(text)return {text,web,queries:gm.webSearchQueries||[]};last=new Error('Gemini가 빈 답을 보냈어요.');continue}
-    const tx=await r.text().catch(()=>'');
-    if(r.status===400&&/API key|API_KEY/i.test(tx))throw new Error('Gemini API 키가 올바르지 않아요. AI 설정에서 확인해 주세요.');
-    if((r.status===400||r.status===403)&&/google_search|grounding|tool/i.test(tx)){const e=new Error('지금 모델은 웹 검색 근거를 지원하지 않아요. AI 설정에서 다른 모델을 골라 주세요.');e.code='tool';throw e}
-    if(r.status===429){last=new Error('웹 검색 사용 한도에 걸렸어요. 잠시 뒤 다시 하거나 ‘웹 판례도 찾기’를 꺼 주세요.');await new Promise(r=>setTimeout(r,2500*(i+1)));continue}
-    last=new Error(`Gemini 오류 (${r.status})`);await new Promise(r=>setTimeout(r,800*(i+1)));
-  }throw last}
+  const en=webEntry();
+  if(!en)throw new Error('웹 검색은 Gemini(서버 연결 또는 내 Gemini API 키)가 있을 때만 돼요.');
+  AI.calls++;
+  const r=await MultiAI.call(en,prompt,{json:false,temperature:0.4,web:true,model:en.source==='server'?(AI.cfg.model||''):undefined});
+  AI.ok=true;MultiAI.lastUsed={provider:en.provider,source:en.source,model:r.model};renderAIPill();
+  return {text:r.text,web:r.web||[],queries:r.queries||[]};
+}
+
 async function ask(prompt,{json=true}={}){
-  if(AI.cfg.mode==='auto'&&!AI.cfg.key&&!IN_CANVAS||AI.cfg.mode==='claude')await ensureClaude(4000);
-  const e=aiEffective();AI.calls++;
+  const M=window.MultiAI;const mode=AI.cfg.mode||'auto';
+  if(((mode==='auto'&&!M.availableEntries().length&&!IN_CANVAS)||mode==='claudeai'||(mode==='claude'&&!M.key('claude')&&!M.serverAvailable('claude')))&&typeof ensureClaude==='function')await ensureClaude(mode==='auto'?1500:3000);
+  AI.calls++;
+  if(mode==='claudeai'||(mode==='claude'&&!M.key('claude')&&!M.serverAvailable('claude')&&AI.sample)){
+    try{const r=await AI.sample(prompt,{modelTier:'default',cache:false});AI.ok=true;renderAIPill();return r.text}catch(err){const c=err&&err.code;AI.ok=false;renderAIPill();
+      if(c==='not_granted')throw new Error('Claude 사용 허용 창에서 거절됐어요. 다시 누르면 허용 창이 떠요.');
+      if(c==='rate_limited')throw new Error('잠시 요청이 많아요. 1분 뒤 다시 눌러 주세요.');throw new Error(err&&err.message||'Claude 호출 실패')}}
+  const plan=M.planFor(mode);
+  if(plan.entries.length){
+    const errs=[];
+    for(let i=0;i<plan.entries.length;i++){
+      const en=plan.entries[i];
+      try{
+        const r=await M.call(en,prompt,{json});
+        AI.ok=true;AI.lastModel=r.model;M.lastUsed={provider:en.provider,source:en.source,model:r.model};renderAIPill();
+        if(i>0)toast(M.labelOf(plan.entries[0])+' 대신 '+M.labelOf(en)+'로 답했어요');
+        return r.text;
+      }catch(err){
+        errs.push({en,err});
+        const canNext=i<plan.entries.length-1&&M.retryable(err)&&M.getCfg().fallback;
+        if(!canNext){AI.ok=false;renderAIPill();throw M.friendlyError(err,mode,errs)}
+      }
+    }
+  }
+  const e=aiEffective();
   if(e==='canvas'){try{const t=await canvasAsk(prompt,json);AI.ok=true;renderAIPill();return t}
-    catch(err){AI.ok=false;renderAIPill();if(!IN_CANVAS&&AI.cfg.mode==='auto'){toast('Gemini 캔버스가 아닌 곳이라 키 없이 연결되지 않았어요. 직접 붙여넣기로 진행해요.');return manualAsk(prompt)}throw err}}
-  if(false){const first=LS.get('ai.canvasModel','')||CANVAS_MODEL;const cands=[first,CANVAS_MODEL,...CANVAS_MODEL_TRY].filter((m,i,a)=>m&&a.indexOf(m)===i);let last;
-    for(const m of cands){try{const t=await geminiCall(prompt,'',m,json);if(m!==LS.get('ai.canvasModel',''))LS.set('ai.canvasModel',m);return t}catch(err){last=err;if(!/찾지 못했어요/.test(err.message))throw err}}throw last}
-  if(e==='gemini')return geminiCall(prompt,AI.cfg.key,AI.cfg.model||'gemini-3.8-flash',json);
-  if(e==='claude'){try{const r=await AI.sample(prompt,{modelTier:'default',cache:false});return r.text}catch(err){const c=err&&err.code;
-    if(c==='not_granted')throw new Error('Claude 사용 허용 창에서 거절됐어요. 다시 누르면 허용 창이 떠요.');
-    if(c==='rate_limited')throw new Error('잠시 요청이 많아요. 1분 뒤 다시 눌러 주세요.');throw new Error(err&&err.message||'Claude 호출 실패')}}
+    catch(err){AI.ok=false;renderAIPill();if(!IN_CANVAS&&mode==='auto'){toast('Gemini 캔버스가 아닌 곳이라 키 없이 연결되지 않았어요. 직접 붙여넣기로 진행해요.');return manualAsk(prompt)}throw err}}
+  if(['claude','openai','deepseek','gemini','server'].includes(mode)&&!plan.entries.length)throw M.missingError(mode);
   return manualAsk(prompt);
 }
+
 function parseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
   try{return JSON.parse(t)}catch(e){}const a=t.indexOf('{'),b=t.lastIndexOf('}');
   if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw new Error('AI 답을 읽지 못했어요. 한 번 더 눌러 주세요.')}
@@ -2016,20 +2468,40 @@ async function download(name,content,type){
     if(AI.dl){try{await AI.dl.save({filename:name,data:content});toast('파일을 저장했어요')}catch(e){toast('저장하지 않았어요')}return}
     toast('이 화면에서는 파일 저장이 막혀 있어요. 복사 버튼을 써 주세요.');return}
   const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function openAISettings(){const m=$('#mAI');$('#aiMode').value=AI.cfg.mode;$('#aiKey').value=AI.cfg.key;$('#aiModel').value=AI.cfg.model||'gemini-3.8-flash';
-  $('#aiDiag').textContent=`지금 쓰는 방식: ${AI_LABEL[aiEffective()]} · Canvas 안: ${IN_CANVAS?'예':'아니오'} · Claude 연결: ${AI.sample?'됨':'안 됨'} · 이번 접속 호출 ${AI.calls}회${IN_CANVAS?' · Canvas 모델: '+(LS.get('ai.canvasModel','')||'아직 안 정해짐(자동)'):''}`;m.classList.add('on')}
+function openAISettings(){const m=$('#mAI');const mode=AI.cfg.mode||'auto';
+  const sel=$('#aiMode');if(sel)sel.value=mode;
+  MultiAI.render({cards:$('#maiCards'),order:$('#maiOrder'),fallback:$('#maiFallback'),active:$('#aiActiveNow')});
+  paintAIInfo();
+  $('#aiDiag').textContent=`Canvas 안: ${IN_CANVAS?'예':'아니오'} · Claude 내장: ${AI.sample?'됨':'안 됨'} · 이번 접속 호출 ${AI.calls}회${AI.serverModel?' · 서버 모델: '+AI.serverModel:''}${IN_CANVAS?' · Canvas 모델: '+(LS.get('ai.canvasModel','')||'아직 안 정해짐(자동)'):''}`;
+  m.classList.add('on')}
+function paintAIInfo(){const el=$('#aiActiveNow');if(!el)return;const e=aiEffective();const mode=AI.cfg.mode||'auto';
+  let model='';if(e==='server')model=AI.serverModel||AI.cfg.model||'자동';else if(['claude','openai','deepseek','gemini'].includes(e)&&window.MultiAI)model=MultiAI.modelForProvider(e);
+  const saved=MultiAI.listSavedLabels();
+  el.innerHTML=`<b>지금 사용:</b> ${mode==='auto'?'자동 선택 → ':''}${esc(AI_LABEL[e]||e)}${model?' <span class="note">('+esc(model)+')</span>':''} <span class="note">· 저장된 내 키: ${saved.length?esc(saved.join(', ')):'없음'}${MultiAI.hasServer('gemini')?' · Gemini 서버 사용 가능':''}</span>`}
 function initAI(){
+  MultiAI.init({serverPossible:AI_SERVER,toast:(m)=>toast(m),
+    getGeminiKey:()=>AI.cfg.key||'',
+    setGeminiKey:(k)=>{AI.cfg.key=k;LS.set('ai.cfg',AI.cfg)},
+    serverModel:()=>AI.cfg.model||'',
+    activeInfo:()=>{const e=aiEffective();const mode=AI.cfg.mode||'auto';let model='';if(e==='server')model=AI.serverModel||AI.cfg.model||'자동';else if(['claude','openai','deepseek','gemini'].includes(e))model=MultiAI.modelForProvider(e);return {id:e,mode,label:AI_LABEL[e]||e,model}},
+    onChange:()=>{renderAIPill();if($('#mAI')&&$('#mAI').classList.contains('on')){MultiAI.render({cards:$('#maiCards'),order:$('#maiOrder'),fallback:$('#maiFallback'),active:$('#aiActiveNow')});paintAIInfo()}},
+    onProviderSaved:(p,info)=>{if(info&&info.keyChanged&&['server','manual'].includes(AI.cfg.mode||'')){AI.cfg.mode='auto';LS.set('ai.cfg',AI.cfg);const sel=$('#aiMode');if(sel)sel.value='auto'}AI.ok=null;renderAIPill();if($('#mAI')&&$('#mAI').classList.contains('on')){MultiAI.render({cards:$('#maiCards'),order:$('#maiOrder'),fallback:$('#maiFallback'),active:$('#aiActiveNow')});paintAIInfo()}}});
   $('#aiPill').onclick=openAISettings;
-  $('#aiSave').onclick=()=>{AI.cfg={mode:$('#aiMode').value,key:$('#aiKey').value.trim(),model:$('#aiModel').value.trim()||'gemini-3.8-flash'};LS.set('ai.cfg',AI.cfg);$('#mAI').classList.remove('on');renderAIPill();toast('AI 설정을 저장했어요')};
+  $('#aiMode').onchange=()=>{AI.cfg.mode=$('#aiMode').value;LS.set('ai.cfg',AI.cfg);AI.ok=null;renderAIPill();paintAIInfo()};
+  $('#aiSave').onclick=()=>{AI.cfg.mode=$('#aiMode').value;LS.set('ai.cfg',AI.cfg);$('#mAI').classList.remove('on');renderAIPill();toast('AI 설정을 저장했어요')};
   $('#aiClose').onclick=()=>$('#mAI').classList.remove('on');
   $('#aiProbe').onclick=e=>busy(e.currentTarget,'확인 중…',async()=>{
-    AI.cfg={mode:$('#aiMode').value,key:$('#aiKey').value.trim(),model:$('#aiModel').value.trim()||'gemini-3.8-flash'};LS.set('ai.cfg',AI.cfg);
-    const eff=aiEffective();if(eff==='manual'){$('#aiDiag').textContent='지금 방식은 직접 붙여넣기라 연결할 AI가 없어요. Gemini 캔버스 안에서 열거나 Gemini API 키를 넣어 주세요.';return}
+    AI.cfg.mode=$('#aiMode').value;LS.set('ai.cfg',AI.cfg);
+    const eff=aiEffective();if(eff==='manual'){$('#aiDiag').textContent='지금 방식은 직접 붙여넣기라 연결할 AI가 없어요. 아래 제공사 카드에 API 키를 저장하거나 방식을 바꿔 주세요.';return}
     if(eff==='canvas')LS.set('ai.canvasModel','');
-    try{const t=await ask('"확인"이라고만 답해.',{json:false});AI.ok=true;$('#aiDiag').textContent=`연결됐어요 — ${AI_LABEL[eff]}${eff==='canvas'?' · 모델 '+LS.get('ai.canvasModel',''):''} (답: ${String(t).slice(0,20)})`}
-    catch(err){AI.ok=false;$('#aiDiag').textContent='연결 실패: '+(err.message||err)}renderAIPill()});
-  renderAIPill();if(!IN_CANVAS)ensureClaude(10000);
+    try{const t=await ask('"확인"이라고만 답해.',{json:false});AI.ok=true;
+      const lu=MultiAI.lastUsed;const used=lu&&lu.model?(MultiAI.labelOf(lu)+(lu.source==='server'?' (서버)':'')+' · 모델 '+lu.model):(AI_LABEL[aiEffective()]||aiEffective());
+      $('#aiDiag').textContent=`연결됐어요 — ${used} (답: ${String(t).slice(0,20)})`}
+    catch(err){AI.ok=false;$('#aiDiag').textContent='연결 실패: '+(err.message||err)}renderAIPill();paintAIInfo()});
+  renderAIPill();
+  if(!IN_CANVAS)ensureClaude(8000);
 }
+
 /* 버튼 누르는 동안 표시 */
 async function busy(btn,label,fn){const old=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spin"></span> ${label}`;try{return await fn()}catch(e){toast(e.message||String(e));console.error(e)}finally{btn.disabled=false;btn.innerHTML=old}}
 
@@ -3553,8 +4025,8 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
   item.wiki=wikiMatch(q,3).map(t=>({id:t.id,title:t.title,refs:(t.refs||[]).slice(0,3)}));
   if(!useAI){if(!src.length){const fts=fieldTips(q,3);item.a=fts.length?'자료에서 딱 맞는 근거는 못 찾았어요. 그래도 현장에서 쓰는 표기·순서는 아래에 정리했어요.': '올려 둔 자료에서 관련 내용을 찾지 못했어요. 다른 낱말로 물어보거나 ‘참고 자료’ 체크를 확인해 주세요.'}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}H.push(item);saveH();renderThread();renderDocs();return}
   const node=$('#thread .qa:last-child .a');node.innerHTML=`<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> ${pk==='kyogam'?'김교감 선생님이 규정을 확인하고 있어요…':'김교무 선생님이 매뉴얼을 넘겨 보고 있어요…'}</p>`;
-  const wantWeb=$('#webQ').checked&&aiEffective()==='gemini';
-  if($('#webQ').checked&&!wantWeb)toast('웹 판례 찾기는 내 Gemini API 키로 연결했을 때만 돼요. 이번에는 자료에서만 찾았어요.');
+  const wantWeb=$('#webQ').checked&&!!webEntry();
+  if($('#webQ').checked&&!wantWeb)toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있을 때만 돼요. 이번에는 자료에서만 찾았어요.');
   if(wantWeb)node.innerHTML+=`<p class="note">${IC('search')} 웹에서 판례·결정례도 찾는 중이에요(조금 더 걸려요)…</p>`;
   try{let raw;if(wantWeb){const w=await geminiWeb(buildPrompt(q,src,prev,pk)+WEB_RULE);raw=w.text.trim();item.web=w.web;item.wq=w.queries}else raw=(await ask(buildPrompt(q,src,prev,pk),{json:false})).trim();
     /* 답에 붙어 온 기안문·알림장 초안을 떼어 내 카드로 보여 준다 */
@@ -3573,7 +4045,7 @@ function autoGrow(){const t=$('#qIn');t.style.height='auto';t.style.height=Math.
 /* ===== 시작 ===== */
 async function init(){
   initAI();
-  {const w=$('#webQ');w.checked=LS.get('guide.web','')==='1';w.onchange=()=>{LS.set('guide.web',w.checked?'1':'');if(w.checked&&aiEffective()!=='gemini')toast('웹 판례 찾기는 내 Gemini API 키를 넣어야 켜져요. 위쪽 ‘AI 연결’에서 키를 넣어 주세요.')}}
+  {const w=$('#webQ');w.checked=LS.get('guide.web','')==='1';w.onchange=()=>{LS.set('guide.web',w.checked?'1':'');if(w.checked&&!webEntry())toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있어야 켜져요. 위쪽 ‘AI 연결’에서 확인해 주세요.')}}
   await IDB.open();const saved=await IDB.get('kb');
   if(saved&&Array.isArray(saved.chunks)){KB.docs=saved.docs;KB.chunks=saved.chunks}
   const hs=await IDB.get('hist');if(Array.isArray(hs)){const have=new Set(hs.map(x=>x.ts));H=[...hs,...H.filter(x=>!have.has(x.ts))].sort((a,b)=>a.ts-b.ts)}if(H.length)IDB.set('hist',H);
