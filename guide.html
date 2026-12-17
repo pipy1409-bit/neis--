@@ -1248,6 +1248,15 @@ header.top .regsel:hover{border-color:#C9DAD4}
 #aiPill.off{background:#FEF6E7;border-color:#F0DDB6;color:#8A5A0B}
 #btnNew{background:var(--u-teal);border-color:var(--u-teal);color:#fff;font-weight:800;padding:7px 15px;box-shadow:0 2px 10px rgba(15,94,88,.2)}
 #btnNew:hover{background:var(--u-teal-d);border-color:var(--u-teal-d);color:#fff}
+/* ── ← 이전 · 🏠 홈 ─────────────────────────────────────── */
+.navbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.navbtn .lbl{display:none;font-size:13px;font-weight:700;letter-spacing:-.01em}
+@media(min-width:1700px){header.top .btn.navbtn{width:auto;padding:0 12px}.navbtn .lbl{display:inline}}
+#btnHome{background:var(--u-teal-soft);border-color:var(--u-teal-line);color:var(--u-teal)}
+#btnHome:hover{background:#E0EFE9;border-color:#B9D6CE;color:var(--u-teal-d)}
+#btnBack[aria-disabled="true"]{opacity:.42}
+header.top .brand{cursor:pointer}
+header.top .brand:focus-visible{outline:2px solid #8FBDB4;outline-offset:3px;border-radius:10px}
 #btnBig{font-weight:800;letter-spacing:-.02em}
 
 /* ── 창(모달) ──────────────────────────────────────────────── */
@@ -1533,6 +1542,10 @@ main{height:calc(100vh - var(--headh))}
   .tabbar button.on .i{stroke-width:2.1}
   .tabbar button.on::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:3px;border-radius:0 0 4px 4px;background:var(--u-teal)}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  /* 폰에서는 ←·🏠를 아이콘만, AI 알약도 아이콘만 (머리줄이 넘치지 않게) */
+  #btnBack,#btnHome{width:34px;min-height:34px;padding:0}
+  #aiPill{font-size:0;padding:0 10px;gap:0}
+  #aiPill .i{width:17px;height:17px}
 }
 
 /* ── 머리줄·첫 화면 반응형 ─────────────────────────────────── */
@@ -1631,6 +1644,8 @@ main{height:calc(100vh - var(--headh))}
   header.top .regsel{max-width:88px;font-size:12px;padding:5px 6px}
   #btnNew{padding:7px 11px}
   #btnNew .lbl2{display:none}
+  #btnHome{display:none!important}
+  header.top .btn.navbtn#btnBack{width:34px;min-height:34px;padding:0}
   #btnQB,#btnBig{display:none}
   #aiPill{font-size:0;padding:0 11px;gap:0}
   #aiPill .i{width:17px;height:17px;vertical-align:0}
@@ -1861,6 +1876,8 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
   </nav>
   <span class="sp"></span>
   <div class="top-tools">
+    <button class="btn icon navbtn" id="btnBack" aria-label="이전 화면" aria-disabled="true" title="이전 화면으로 돌아가기 (Alt+←)"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span class="lbl">이전</span></button>
+    <button class="btn icon navbtn" id="btnHome" aria-label="홈으로" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="lbl">홈</span></button>
     <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
     <button class="btn icon" id="btnSearch" aria-label="통합 검색" title="통합 검색 — 업무표·분쟁·감사·신규교사·공문·회계·출장·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="sr">검색</span></button>
     <button class="btn icon" id="btnMe" aria-label="내 설정" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="sr">내 설정</span></button>
@@ -1902,7 +1919,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <span class="grow"></span>
     <button class="btn sm" id="rkPrint">인쇄·PDF</button>
-    <button class="btn sm dark" id="rkClose">질문 화면으로</button>
+    <button class="btn sm dark" id="rkClose" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>홈으로</button>
   </div>
   <div class="rk-bar">
     <div class="rk-seg" id="rkSeg" role="tablist" aria-label="내용 선택">
@@ -1929,7 +1946,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
     <button class="btn sm" data-openmjview="y2027" title="2027학년도 대비 — 학사일정 초안·달라지는 점·신학기 전 체크리스트">📅 2027 대비</button>
     <button class="btn sm" id="annAudit" title="감사 대비 체크리스트 열기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>감사 대비</button>
     <button class="btn sm" id="annPrint">인쇄·PDF</button>
-    <button class="btn sm dark" id="annClose">질문 화면으로</button>
+    <button class="btn sm dark" id="annClose" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>홈으로</button>
   </div>
   <div class="an-bar">
     <div class="an-seg" id="annViewSeg" role="tablist" aria-label="보기 방식">
@@ -1964,7 +1981,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
     <span class="grow"></span>
     <button class="btn sm" id="nwAnn"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg>연간 업무표</button>
     <button class="btn sm" id="nwPrint">인쇄·PDF</button>
-    <button class="btn sm dark" id="nwClose">질문 화면으로</button>
+    <button class="btn sm dark" id="nwClose" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>홈으로</button>
   </div>
   <div class="rk-bar">
     <div class="rk-seg" id="nwSeg" role="tablist" aria-label="맡은 일 선택"></div>
@@ -1983,7 +2000,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <span class="grow"></span>
     <button class="btn sm" id="wkPrint">인쇄·PDF</button>
-    <button class="btn sm dark" id="wkClose">질문 화면으로</button>
+    <button class="btn sm dark" id="wkClose" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>홈으로</button>
   </div>
   <div class="rk-bar">
     <div class="rk-seg" id="wkSeg" role="tablist" aria-label="실무 영역 선택"></div>
@@ -2003,7 +2020,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
     <span class="grow"></span>
     <button class="btn sm" data-openmjview="y2027" title="2027학년도 대비 — 학사일정 초안·달라지는 점·신학기 전 체크리스트">📅 2027 대비</button>
     <button class="btn sm" id="endPrint">인쇄·PDF</button>
-    <button class="btn sm dark" id="endClose">질문 화면으로</button>
+    <button class="btn sm dark" id="endClose" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>홈으로</button>
   </div>
   <div class="rk-bar">
     <div class="rk-seg" id="endSeg" role="tablist" aria-label="마감 영역 선택"></div>
@@ -2097,7 +2114,7 @@ mark.mj-hl{background:#FFF0C9;color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <span class="grow"></span>
     <button class="btn sm" id="mjPrint">인쇄·PDF</button>
-    <button class="btn sm dark" id="mjClose">질문 화면으로</button>
+    <button class="btn sm dark" id="mjClose" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg>홈으로</button>
   </div>
   <div class="mj-modes" id="mjModes" role="tablist" aria-label="명지초 화면 고르기">
     <button type="button" role="tab" data-mjmode="catalog" class="on" aria-selected="true">🗂️ 2026 자료 카탈로그</button>
@@ -4396,7 +4413,7 @@ async function init(){
     if(b.dataset.sure){removeDoc(i);toast('자료를 뺐어요')}else{b.dataset.sure='1';b.textContent='빼기?';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=IC('x');b.style.color=''}},2500)}});
   $('#btnRefresh').onclick=e=>busy(e.currentTarget,'받는 중…',()=>KB_API.on?refreshMeta():fetchRemoteKB(true));
   $('#btnExport').onclick=async()=>{if(!KB.chunks.length){if(KB_API.on){try{const r=await fetch(bust('kb.json'),{cache:'no-store'});if(r.ok){download('업무자료_묶음.json',await r.text(),'application/json');toast('서버 자료 116권을 파일로 받았어요');return}}catch(e){}}toast('내보낼 자료가 없어요');return}download('업무자료_묶음.json',JSON.stringify({v:1,docs:KB.docs.map(d=>({name:d.name,pages:d.pages,region:d.region||'',src:d.src||''})),chunks:KB.chunks}),'application/json')};
-  $('#btnNew').onclick=()=>{cur=[];saveH();renderThread();$('#qIn').focus()};
+  $('#btnNew').onclick=()=>{try{newQuestion()}catch(e){cur=[];saveH();renderThread();$('#qIn').focus()}};
   $('#btnAsk').onclick=()=>askQ($('#qIn').value);
   $('#style').value=LS.get('guide.style','kind');$('#style').onchange=()=>LS.set('guide.style',$('#style').value);
   $('#deep').checked=LS.get('guide.deep',true);$('#deep').onchange=()=>LS.set('guide.deep',$('#deep').checked);
@@ -5238,8 +5255,7 @@ function annAskText(t){
   return R.n+' '+t.m+'월 업무인 ‘'+t.t+'’('+t.d+')을(를) 어떻게 처리하나요? 기한('+t.u+') 안에 끝내려면 언제 무엇부터 해야 하는지, 필요한 서식과 유의점까지 알려 주세요.';
 }
 function openAnn(){
-  if(typeof closeRisk==='function')closeRisk();
-  if(typeof closeNew==='function')closeNew();
+  if(typeof window.closeAllViews==='function')window.closeAllViews();
   document.body.classList.add('ann-on');
   const v=$('#annView');if(v)v.setAttribute('aria-hidden','false');
   const b=$('#btnAnnual');if(b)b.setAttribute('aria-pressed','true');
@@ -7134,10 +7150,8 @@ function renderNew(keepScroll){
 }
 function openNew(tab){
   if(tab&&NW_DATA[tab]){NW.tab=tab;LS.set('guide.nwTab',tab)}
-  if(typeof closeAnn==='function')closeAnn();
-  if(typeof closeRisk==='function')closeRisk();
-  const mq=$('#mQB');if(mq)mq.classList.remove('on');
-  const mh=$('#mHist');if(mh)mh.classList.remove('on');
+  if(typeof window.closeAllViews==='function')window.closeAllViews();
+  if(typeof window.closeAllModals==='function')window.closeAllModals();
   document.body.classList.add('new-on');
   const b=$('#btnNewbie');if(b){b.setAttribute('aria-pressed','true')}
   renderNew();
@@ -8149,10 +8163,7 @@ function renderWork(keepScroll){
   if(!keepScroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function openWork(tab){
-  if(typeof closeAnn==='function')closeAnn();
-  if(typeof closeRisk==='function')closeRisk();
-  if(typeof closeNew==='function')closeNew();
-  const mq=$('#mQB');if(mq)mq.classList.remove('on');
+  if(typeof window.closeAllViews==='function')window.closeAllViews();
   if(tab&&WK_DATA[tab]){WK.tab=tab;LS.set('guide.wkTab',tab)}
   document.body.classList.add('work-on');
   const b=$('#btnWork');if(b)b.setAttribute('aria-pressed','true');
@@ -8294,8 +8305,7 @@ function rkJump(k){
   if(el){el.open=true;el.scrollIntoView({block:'start',behavior:'smooth'})}
 }
 function openRisk(tab){
-  if(typeof closeAnn==='function')closeAnn();
-  if(typeof closeNew==='function')closeNew();
+  if(typeof window.closeAllViews==='function')window.closeAllViews();
   if(tab&&RK_TABS.some(t=>t.k===tab)){RK.tab=tab;LS.set('guide.rkTab',RK.tab)}
   document.body.classList.add('risk-on');
   const b=$('#btnRisk');if(b)b.setAttribute('aria-pressed','true');
@@ -8764,14 +8774,8 @@ function initEnhance(){
     const b=e.target.closest('[data-tab]');if(!b)return;
     const t=b.dataset.tab;
     if(t==='search'){openSearch();return}
-    if(t==='home'){
-      if(document.body.classList.contains('ann-on'))closeAnn();
-      if(document.body.classList.contains('risk-on'))closeRisk();
-      if(document.body.classList.contains('new-on'))closeNew();
-      window.scrollTo({top:0,behavior:'smooth'});
-      return;
-    }
-    if(t==='ann'){closeMj();openAnn()}
+    if(t==='home'){goHome({smooth:true});return}
+    if(t==='ann'){openAnn()}
     else if(t==='risk')openRisk();
     else if(t==='new')openNew();
     else if(t==='work')openWork();
@@ -9462,10 +9466,7 @@ function renderEnd(){
   const hint=$('#endHint');if(hint)hint.textContent=(m===12?'지금 12월 — 학기말 마감 달':m<=2?'학년말 마감 기간':'다음 12월에 다시 열어 보세요');
 }
 function openEnd(tab){
-  if(typeof closeAnn==='function')closeAnn();
-  if(typeof closeRisk==='function')closeRisk();
-  if(typeof closeNew==='function')closeNew();
-  if(typeof closeWork==='function')closeWork();
+  if(typeof window.closeAllViews==='function')window.closeAllViews();
   if(tab&&END_DATA[tab]){END.tab=tab;LS.set('guide.endTab',tab)}
   document.body.classList.add('end-on');
   const v=$('#endView');if(v)v.setAttribute('aria-hidden','false');
@@ -9750,7 +9751,7 @@ function renderMj(){
 }
 
 function openMj(cat, mode){
-  ['closeAnn','closeRisk','closeNew','closeWork','closeEnd'].forEach(f=>{try{if(typeof window[f]==='function')window[f]()}catch(e){}});
+  if(typeof window.closeAllViews==='function')window.closeAllViews();
   if(cat==='dept'||cat==='y2027'||cat==='catalog'){mode=cat;cat='all'}
   else if(cat&&MJ_CATS.some(c=>c[0]===cat)){MJ.cat=cat;LS.set('guide.mjCat',cat);if(!mode)mode='catalog'}
   if(mode&&['catalog','dept','y2027'].indexOf(mode)>=0)mjSetMode(mode);
@@ -9932,6 +9933,173 @@ initWork();
 initEnd();
 initMj();
 window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
+
+/* ══════════════════════════════════════════════════════════════════════════
+   화면 이동 — 🏠 홈 · ← 이전  (2026-12-17)
+   · 어느 탭에서든 '+ 새 질문'을 누르면 질문 화면으로 돌아가 입력창에 커서가 놓인다
+   · '← 이전'은 보던 화면(탭 포함)으로 한 단계씩 되돌아간다. 창이려 있으면 창부터 닫는다
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  /* 아이콘 두 개(←·🏠)를 기존 스프라이트에 더한다 */
+  try{
+    const sp=document.querySelector('#i-sprite svg');
+    if(sp&&!document.getElementById('i-arrow-left')){
+      sp.insertAdjacentHTML('beforeend',
+        '<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>'+
+        '<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>');
+    }
+  }catch(e){}
+
+  const NAV={st:[],cur:null,lock:false,max:30};
+
+  function navView(){
+    const c=document.body.classList;
+    return c.contains('mj-on')?'mj':c.contains('end-on')?'end':c.contains('risk-on')?'risk'
+      :c.contains('ann-on')?'ann':c.contains('new-on')?'new':c.contains('work-on')?'work':'home';
+  }
+  function navState(){
+    const v=navView();let t='';
+    try{
+      if(v==='ann')t=String(ANN.month||'')+'|'+String(ANN.view||'');
+      else if(v==='risk')t=String(RK.tab||'');
+      else if(v==='new')t=String(NW.tab||'');
+      else if(v==='work')t=String(WK.tab||'');
+      else if(v==='end')t=String(END.tab||'');
+      else if(v==='mj')t=String(MJ.cat||'all')+'|'+String(MJ.mode||'catalog');
+    }catch(e){}
+    return {v:v,t:t};
+  }
+  const navSame=(a,b)=>!!a&&!!b&&a.v===b.v&&a.t===b.t;
+
+  /* 창(모달) 모두 닫기 — 검색·지난 답변·질문 모음·AI·내 설정 */
+  function closeAllModals(){
+    try{
+      const s=$('#mSearch');if(s&&s.classList.contains('on'))closeSearch();
+      const m=$('#mMe');if(m&&m.classList.contains('on'))closeMe();
+      $$('.modal.on').forEach(x=>{x.classList.remove('on')});
+    }catch(e){}
+  }
+  /* 탭(화면) 모두 닫고 홈(질문 화면)으로 — 한 번에 정리하고 첫 화면만 고친다 */
+  function closeAllViews(){
+    const c=document.body.classList;let any=false;
+    [['ann-on','#annView','#btnAnnual'],['risk-on','#riskView','#btnRisk'],['new-on','#newView','#btnNewbie'],
+     ['work-on','#workView','#btnWork'],['end-on','#endView','#btnEnd'],['mj-on','#mjView','#btnMj']].forEach(x=>{
+      if(c.contains(x[0])){
+        any=true;c.remove(x[0]);
+        const v=$(x[1]);if(v)v.setAttribute('aria-hidden','true');
+        const b=$(x[2]);if(b)b.setAttribute('aria-pressed','false');
+      }
+    });
+    if(any&&typeof refreshMyHome==='function'){try{refreshMyHome()}catch(e){}}
+    return any;
+  }
+  function navHasModal(){return !!document.querySelector('.modal.on')}
+  function navSyncBtn(){
+    const b=$('#btnBack');if(!b)return;
+    const on=NAV.st.length>0||navHasModal();
+    b.setAttribute('aria-disabled',on?'false':'true');
+    b.title=on?'이전 화면으로 돌아가기 (Alt+←)':'되돌아갈 화면이 없어요';
+  }
+  /* 화면·탭이 바뀌었으면 "돌아갈 곳"을 쌓아 둔다.
+     한 번의 클릭이 '닫기 → 열기'로 두 번 움직이므로(중간 상태가 잠깐 생김)
+     110ms 동안 모았다가 마지막 상태로 한 번만 기록한다. */
+  let navTimer=0,navFrom=null;
+  function navTick(){
+    if(!navFrom)navFrom=NAV.cur;
+    clearTimeout(navTimer);
+    navTimer=setTimeout(navFlush,110);
+  }
+  function navFlush(){
+    navTimer=0;
+    const from=navFrom;navFrom=null;
+    const s=navState();
+    if(!NAV.cur){NAV.cur=s;navSyncBtn();return}
+    if(!navSame(s,NAV.cur)){
+      if(!NAV.lock){NAV.st.push(from||NAV.cur);if(NAV.st.length>NAV.max)NAV.st.shift()}
+      NAV.cur=s;
+    }
+    navSyncBtn();
+  }
+  function navCloseTopModal(){
+    const ms=$$('.modal.on');if(!ms.length)return false;
+    const m=ms[ms.length-1];
+    if(m.id==='mSearch'){closeSearch();return true}
+    if(m.id==='mMe'){closeMe();return true}
+    const b=m.querySelector('#qbClose,#histClose,#aiClose,#srClose,#meClose,#manCancel');
+    if(b){b.click();return true}
+    m.classList.remove('on');return true;
+  }
+  function navApply(s){
+    NAV.lock=true;
+    clearTimeout(navTimer);navTimer=0;navFrom=null;
+    try{
+      closeAllModals();closeAllViews();
+      if(s.v==='ann'){
+        const p=String(s.t||'').split('|');
+        if(p[0]){ANN.month=isNaN(+p[0])?p[0]:+p[0]}
+        if(p[1]){ANN.view=p[1]}
+        openAnn();
+      }
+      else if(s.v==='risk'){openRisk(s.t||undefined)}
+      else if(s.v==='new'){openNew(s.t||undefined)}
+      else if(s.v==='work'){openWork(s.t||undefined)}
+      else if(s.v==='end'){openEnd(s.t||undefined)}
+      else if(s.v==='mj'){const p=String(s.t||'all|catalog').split('|');openMj(p[0]||'all',p[1]||'catalog')}
+      else{try{window.scrollTo(0,0)}catch(e){}}
+    }catch(e){console.warn('이전 화면으로 돌아가지 못했어요',e)}
+    setTimeout(()=>{NAV.lock=false;NAV.cur=navState();navSyncBtn()},160);
+  }
+  function navBack(){
+    if(navCloseTopModal()){setTimeout(navTick,0);return}
+    if(navTimer){clearTimeout(navTimer);navFlush()}
+    const cur=navState();
+    while(NAV.st.length&&navSame(NAV.st[NAV.st.length-1],cur))NAV.st.pop();
+    const target=NAV.st.pop();
+    if(!target){
+      if(cur.v!=='home'){navApply({v:'home',t:''})}
+      else{try{toast('되돌아갈 화면이 없어요')}catch(e){}}
+      navSyncBtn();return;
+    }
+    navApply(target);
+  }
+  function goHome(o){
+    const opt=o||{};
+    closeAllModals();closeAllViews();
+    try{window.scrollTo({top:0,behavior:opt.smooth?'smooth':'auto'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}
+    if(opt.focus){
+      setTimeout(()=>{
+        const q=$('#qIn');if(!q)return;
+        try{q.focus({preventScroll:true})}catch(e){try{q.focus()}catch(_){}}
+      },90);
+    }
+    if(navTimer){clearTimeout(navTimer);navFlush()}
+    setTimeout(navTick,0);
+  }
+  function newQuestion(){
+    try{cur=[];saveH();renderThread()}catch(e){}
+    goHome({focus:true});
+  }
+
+  const back=$('#btnBack'),home=$('#btnHome'),brand=document.querySelector('header.top .brand');
+  if(back)back.onclick=navBack;
+  if(home)home.onclick=()=>goHome({smooth:true});
+  if(brand){
+    brand.setAttribute('role','button');brand.setAttribute('tabindex','0');
+    brand.setAttribute('title','홈 — 질문 화면으로 돌아가기');
+    brand.onclick=e=>{if(e.target.closest('a,button,select'))return;goHome({smooth:true})};
+    brand.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome({smooth:true})}};
+  }
+  try{new MutationObserver(navTick).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}
+  document.addEventListener('click',()=>setTimeout(navTick,0),false);
+  document.addEventListener('keydown',e=>{
+    if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();navBack();return}
+    setTimeout(navTick,0);
+  },false);
+
+  NAV.cur=navState();navSyncBtn();
+  window.navBack=navBack;window.goHome=goHome;window.newQuestion=newQuestion;
+  window.closeAllViews=closeAllViews;window.closeAllModals=closeAllModals;window.navTick=navTick;
+})();
 
 </script>
 </body>
