@@ -2458,7 +2458,7 @@ aside{border-right:1px solid var(--line);background:var(--bg2)!important;padding
 .sb-share .note{color:var(--faint)}
 
 /* ── 첫 화면 대시보드 ─────────────────────────────────────────────────── */
-#thread{background:var(--bg);padding:22px clamp(14px,3.6vw,44px) 12px}
+#thread{background:var(--bg);padding:22px clamp(14px,3.6vw,44px) 176px}
 .qa{max-width:920px}
 .welcome{max-width:920px;margin:10px auto 0;text-align:center}
 .welcome h2{font-family:"Pretendard Variable","Pretendard",system-ui,sans-serif;font-weight:750;font-size:28px;letter-spacing:-.035em;color:var(--ink);margin:6px 0 8px}
@@ -2603,7 +2603,10 @@ label.f{color:var(--ink2);font-size:12.5px;font-weight:700}
 .note{color:var(--sub)}
 .num{background:var(--pri);color:var(--on-accent)}
 .warn{background:var(--warn2);border:1px solid var(--warn);color:var(--warn-ink)}
-.tip{border:1px solid var(--warn);background:var(--warn2)}
+.tip{background:var(--card)!important;border:1px solid var(--line)!important;border-left:3px solid var(--warn)!important;border-radius:14px}
+.tip b,.tip .tip-t{color:var(--ink)!important;font-size:15px!important}
+.tip p{color:var(--ink2)!important;font-size:14.5px!important}
+.tip .tg{background:var(--warn2)!important;color:var(--warn-ink)!important;border:1px solid var(--warn)!important}
 .tip b,.tip .tg{color:var(--warn-ink)}
 .tip p{color:var(--ink2)}
 .tip .tg{background:var(--card);border:1px solid var(--warn)}
