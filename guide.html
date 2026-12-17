@@ -5116,7 +5116,10 @@ ${ex}`}
 async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   q=String(q||'').trim();if(!q)return;
   /* 🔒 접속 코드 — AI를 부를 때만 묻는다. ‘AI 없이 근거만’과 자주 묻는 질문 즉답은 코드 없이 그대로 동작 */
-  if(!($('#searchOnly')&&$('#searchOnly').checked) && window.sgNeedAsk && !(await window.sgNeedAsk())) return;
+  if(!($('#searchOnly')&&$('#searchOnly').checked) && window.sgNeedAsk && !(await window.sgNeedAsk())){
+    if(typeof toast==='function')toast('접속 코드를 넣으면 AI 답을 받을 수 있어요. 위쪽 ‘내 설정’에서 넣을 수 있어요.');
+    return;
+  }
   window.__askPersona=pk;window.__askQ=q;   /* 서버가 교감=GPT, 교무=DeepSeek로 라우팅하는 데 쓴다 */if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
   if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length)){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
   const prev0=cur.slice(-2);
