@@ -1436,6 +1436,46 @@ main{height:calc(100vh - var(--headh))}
 .a .hl-red{color:#B3261E;font-weight:700;text-decoration:underline;text-decoration-color:#DC2626;text-decoration-thickness:2px;text-underline-offset:2.5px}
 .a mark.hl-yellow .nb{background:transparent!important;color:inherit!important;padding:0}
 .a mark.hl-yellow b{font-weight:800}
+/* ── 답변 읽기 좋게: 결론 1줄 · 라벨 카드 줄 · 표 (2026-12-17) ───────── */
+.a-body{font-size:15.8px;line-height:1.8;color:#1E2A26}
+.a p{margin:.7em 0;line-height:1.8}
+.a p:last-child{margin-bottom:0}
+.a .lead{font-size:17px;line-height:1.62;padding:15px 20px;margin:0 0 16px;letter-spacing:-.012em;font-weight:800;background:linear-gradient(180deg,#F2F8F5,#FAFCFB);border:1px solid #DCEAE5;border-left:4px solid var(--u-teal);border-radius:4px 14px 14px 4px}
+.a .lead .nb{background:#fff}
+.a ul.bl{margin:.6em 0 .9em;padding-left:0;list-style:none}
+.a ul.bl>li{position:relative;padding-left:15px;margin:.42em 0;line-height:1.78}
+.a ul.bl>li::before{content:'';position:absolute;left:1px;top:.75em;width:5px;height:5px;border-radius:50%;background:#9FC4B9}
+.a ul.lbl{list-style:none;margin:.65em 0 .95em;padding:0;display:grid;gap:7px}
+.a ul.lbl>li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:start;margin:0;padding:10px 13px;background:#F7FAF9;border:1px solid #E7EFEA;border-radius:12px;line-height:1.72;font-size:15.2px}
+.a ul.lbl>li .lb{font-weight:800;color:#0F5E58;font-size:13.6px;letter-spacing:-.01em;padding-top:2px;word-break:keep-all}
+.a ul.lbl>li .lc{color:#22302B;min-width:0;word-break:keep-all;overflow-wrap:break-word}
+.a ul.lbl>li.warn{background:#FFF6F4;border-color:#F4D5CE}
+.a ul.lbl>li.warn .lb{color:#B3261E}
+.a ol.steps>li b{color:#0F5E58}
+.a .sub{display:flex;align-items:center;gap:8px;margin:20px 0 2px;font-size:15.2px;font-weight:800;color:#152420;letter-spacing:-.01em}
+.a .sub:first-child{margin-top:0}
+.a .sub::before{content:'';flex:none;width:3px;height:15px;border-radius:2px;background:var(--u-teal)}
+.a .warnline{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:11px 15px;background:#FFF6F4;border:1px solid #F4D5CE;border-left:4px solid #DC2626;border-radius:4px 12px 12px 4px;color:#7C2B22;font-size:15.2px;line-height:1.72}
+.a .warnline .i{color:#C0392B;flex:none;margin-top:4px}
+.a .warnline b{color:#B3261E}
+.a .tblwrap{margin:12px 0 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #E3ECE8;border-radius:12px;background:#fff}
+.a table.atbl{border-collapse:collapse;width:100%;min-width:300px;font-size:14.4px;line-height:1.66}
+.a table.atbl th{background:#F1F7F4;color:#0F5E58;font-weight:800;font-size:13.2px;letter-spacing:.01em;padding:9px 12px;border-bottom:1px solid #DBE8E2;white-space:nowrap;text-align:left;vertical-align:bottom}
+.a table.atbl td{padding:9px 12px;border-bottom:1px solid #EEF3F0;vertical-align:top;color:#22302B}
+.a table.atbl tbody tr:last-child td{border-bottom:0}
+.a table.atbl tbody tr:nth-child(even) td{background:#FBFDFC}
+.a table.atbl .nb{background:#FCEFD9}
+@media(max-width:640px){
+  .a-body{font-size:15.2px;line-height:1.78}
+  .a .lead{font-size:16px;padding:13px 15px;line-height:1.6}
+  .a ul.lbl{gap:6px}
+  .a ul.lbl>li{grid-template-columns:80px minmax(0,1fr);gap:9px;padding:9px 11px;font-size:14.8px}
+  .a ul.lbl>li .lb{font-size:12.8px;padding-top:1px}
+  .a table.atbl{font-size:13.4px}
+  .a table.atbl th{font-size:12.4px;padding:8px 10px}
+  .a table.atbl td{padding:8px 10px}
+}
+@media print{.a .tblwrap{overflow:visible}.a ul.lbl>li{break-inside:avoid}}
 /* 근거만 볼 때 — 먼저 볼 것 상자 */
 .keybox{margin:0 0 14px;padding:12px 14px 10px;border:1px solid #F0E3BE;border-left:4px solid #E9B949;border-radius:12px;background:#FFFDF4}
 .keybox .kb-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#8A5A0B;margin:0 0 6px}
@@ -4078,20 +4118,58 @@ const NUMRE=/(\d+(?:[.,]\d+)?\s*(?:일|시간|주|개월|년|%|명|회|차시|�
 function markUp(h){return String(h||'')
   .replace(/==([^=\n]{1,160})==/g,'<mark class="hl-yellow">$1</mark>')
   .replace(/!!([^!\n]{1,160})!!/g,'<span class="hl-red">$1</span>')}
+/* --- 답변을 라벨 줄·표로 그린다 (2026-12-17 가독성 개편) --- */
+const LBL_RE=/^<b>([^<]{1,14})<\/b>\s*(?:[:：]|,|·|-)?\s*([\s\S]*)$/;
+const LBL_WARN=/^(주의|조심|금지|꼭|절대|마감|놓치면|위험|불가)/;
+function lblRow(txt){const m=String(txt||'').match(LBL_RE);if(!m||!m[2].trim())return null;
+  const lab=m[1].trim();return {lab:lab,warn:LBL_WARN.test(lab),html:`<span class="lb">${lab}</span><span class="lc">${m[2].trim()}</span>`}}
+function tblCells(l){return String(l||'').trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim())}
+function tblHTML(rows){
+  const head=tblCells(rows[0]);
+  const al=String(rows[1]||'').replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>{const s=c.trim();
+    if(!/^:?-{2,}:?$/.test(s))return 'left';
+    return s.charAt(0)===':'&&s.charAt(s.length-1)===':'?'center':s.charAt(s.length-1)===':'?'right':'left'});
+  const sty=i=>al[i]&&al[i]!=='left'?` style="text-align:${al[i]}"`:'';
+  const body=rows.slice(2).map(tblCells);
+  return '<div class="tblwrap"><table class="atbl"><thead><tr>'
+    +head.map((c,i)=>`<th${sty(i)}>${c||''}</th>`).join('')+'</tr></thead><tbody>'
+    +body.map(r=>'<tr>'+r.map((c,i)=>`<td${sty(i)}>${c||''}</td>`).join('')+'</tr>').join('')
+    +'</tbody></table></div>'}
 function mdToHTML(t,nSrc){let h=markUp(esc(String(t||'').trim()));
   h=h.split('\n').map(l=>l.replace(NUMRE,'<span class="nb">$1</span>')).join('\n');
   h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   h=h.replace(/[ \t]*\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\][ \t]*([.,。]?)/g,(m,g,p)=>"<span class=\"cw\">"+g.split(/\s*,\s*/).map(n=>+n<=nSrc&&+n>0?`<button class=\"cite\" data-n=\"${n}\">${n}</button>`:'').join('')+p+"</span>");
-  const lines=h.split('\n');let out='',list=null;
-  const close=()=>{if(list){out+=`</${list}>`;list=null}};
-  lines.forEach(l=>{const ol=l.match(/^\s*\d+[.)]\s+(.*)/),ul=l.match(/^\s*[-•·*]\s+(.*)/),hd=l.match(/^\s*#{1,4}\s+(.*)/),bq=l.match(/^\s*&gt;\s?(.*)/);
+  const lines=h.split('\n');let out='',list=null,buf=[];
+  /* 목록은 모아 두었다가 닫을 때 한 번에 그린다 — 라벨 줄이면 카드 줄(.lbl), 아니면 보통 목록(.bl) */
+  const flush=()=>{
+    if(!list)return;
+    if(list==='ul'){
+      const rows=buf.map(b=>lblRow(b));
+      const isLbl=buf.length>0&&rows.filter(Boolean).length>=Math.ceil(buf.length*0.6);
+      out+=isLbl?'<ul class="lbl">'+buf.map((b,i)=>rows[i]?`<li${rows[i].warn?' class="warn"':''}>${rows[i].html}</li>`:`<li><span class="lc">${b}</span></li>`).join('')+'</ul>'
+        :'<ul class="bl">'+buf.map(b=>`<li>${b}</li>`).join('')+'</ul>';
+    }else out+='<ol class="steps">'+buf.map(b=>`<li>${b}</li>`).join('')+'</ol>';
+    list=null;buf=[]};
+  for(let i=0;i<lines.length;i++){const l=lines[i];
+    /* 표: | 칸 | 칸 | 다음 줄이 |---|---| 구분선일 때만 표로 본다 */
+    if(/^\s*\|.*\|\s*$/.test(l)&&i+1<lines.length&&/^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+      flush();let j=i;const rows=[];while(j<lines.length&&/^\s*\|.*\|\s*$/.test(lines[j])){rows.push(lines[j]);j++}
+      out+=tblHTML(rows);i=j-1;continue}
+    const ol=l.match(/^\s*\d+[.)]\s+(.*)/),ul=l.match(/^\s*[-•·*]\s+(.*)/),hd=l.match(/^\s*#{1,4}\s+(.*)/),bq=l.match(/^\s*&gt;\s?(.*)/);
     const mu=l.match(/^\s*(?:[-•·*]\s*)?(?:<b>)?\s*꼭\s*확인\s*[:：]\s*(?:<\/b>)?\s*(.*)/);
-    if(mu){close();out+=`<div class="must">${IC('alert')}<span>${mu[1].replace(/<\/b>\s*$/,'')}</span></div>`;return}
-    if(hd){close();const HI={'✅':'check-circle','🪜':'list','📖':'book-open','⚠️':'alert','⚠':'alert','🔎':'search'};let t=hd[1];let ic='';for(const k in HI){if(t.startsWith(k)){ic=IC(HI[k]);t=t.slice(k.length).replace(/^\uFE0F/,'').trim();break}}out+=`<h4 class="ah">${ic}${t}</h4>`}
-    else if(bq){close();out+=`<blockquote>${bq[1]}</blockquote>`}
-    else if(ol){if(list!=='ol'){close();out+='<ol class="steps">';list='ol'}out+=`<li>${ol[1]}</li>`}
-    else if(ul){if(list!=='ul'){close();out+='<ul>';list='ul'}out+=`<li>${ul[1]}</li>`}
-    else{close();if(l.trim()){const who=/확인|문의/.test(l)&&/(교무|생활교육|학생생활|교육지원청|장학사|담당|행정실|교감|교장)/.test(l)&&l.length<160;out+=`<p${who?' class="askwho"':''}>${l.replace(/^#+\s*/,'')}</p>`}}});close();
+    if(mu){flush();out+=`<div class="must">${IC('alert')}<span>${mu[1].replace(/<\/b>\s*$/,'')}</span></div>`;continue}
+    if(hd){flush();const HI={'✅':'check-circle','🪜':'list','📖':'book-open','⚠️':'alert','⚠':'alert','🔎':'search'};let t=hd[1];let ic='';for(const k in HI){if(t.startsWith(k)){ic=IC(HI[k]);t=t.slice(k.length).replace(/^\uFE0F/,'').trim();break}}out+=`<h4 class="ah">${ic}${t}</h4>`}
+    else if(bq){flush();out+=`<blockquote>${bq[1]}</blockquote>`}
+    else if(ol){if(list!=='ol'){flush();list='ol'}buf.push(ol[1])}
+    else if(ul){if(list!=='ul'){flush();list='ul'}buf.push(ul[1])}
+    else{flush();if(l.trim()){
+      const wl=l.match(/^\s*<b>(주의|조심|주의할 ?점|금지|놓치면 안 되는 ?것|놓치면 큰일)<\/b>\s*[:：]?\s*(.*)$/);
+      if(wl&&wl[2].trim()){out+=`<div class="warnline">${IC('alert')}<span><b>${wl[1]}</b> ${wl[2].trim()}</span></div>`;continue}
+      const only=l.match(/^\s*<b>(.{1,30})<\/b>\s*$/);
+      if(only){out+=`<div class="sub">${only[1]}</div>`;continue}
+      const who=/확인|문의/.test(l)&&/(교무|생활교육|학생생활|교육지원청|장학사|담당|행정실|교감|교장)/.test(l)&&l.length<160;
+      out+=`<p${who?' class="askwho"':''}>${l.replace(/^#+\s*/,'')}</p>`}}}
+  flush();
   return out.replace(/^<p>(.*?)<\/p>/,(m,x)=>{const k=x.search(/[.!?。](\s|$)/);return k>0&&k<x.length-2?`<p class="lead">${x.slice(0,k+1)}</p><p>${x.slice(k+1).trim()}</p>`:`<p class="lead">${x}</p>`})}
 /* 근거만 볼 때(AI 없이) — 발췌에서 기한·금액·주의 문구를 뽑아 같은 형광펜·빨간 밑줄로 보여 준다
    (발췌는 문장부호 없이 줄바꿈으로 끊긴 조각이 많아, 값 주변만 잘라 쓴다) */
@@ -4318,7 +4396,7 @@ function buildPrompt(q,src,prev,pk){const P=PERSONAS[pk]||PERSONAS[PERSONA];cons
   const ctx=prev.length?`\n[앞선 대화]\n${prev.map(x=>`질문: ${x.q}\n답(요약): ${String(x.a||'').slice(0,400)}`).join('\n')}\n`:'';
   const brief=$('#style').value==='brief';const tips=relatedTips(q,3);const tipTxt=tips.length?`\n[동료 교사 꿀팁 — 매뉴얼이 아닌 현장 경험. 관련 있을 때만 "현장 팁으로는 …"이라고 밝히고 덧붙인다. 근거 번호는 붙이지 않는다]\n${tips.map(t=>`- (${t.tag}) ${t.t}: ${t.body}`).join('\n')}\n`:'';
   const fts=fieldTips(q,3);const ftTxt=fts.length?`\n[현장 실무 팁 — 동료 교사가 실제로 쓰는 표기·순서. 매뉴얼에 그대로 안 나오는 사소한 부분]\n${fts.map(t=>`- (${t.tag}) ${t.t}: ${t.b}${t.ex&&t.ex.length?' 예시: '+t.ex.map(e=>e.v).join(' / '):''}`).join('\n')}\n- 위 현장 팁은 표기·순서처럼 학교마다 다르게 운영되는 부분이다. 공식 규정이 있으면 조문을 함께 밝히고, 없으면 "현장에서는 보톱 …"으로 구분해 말한다. 어느 쪽이든 우리 학교·교육청 기준을 확인하라고 한 줄 덧붙인다.\n`:'';
-  return `${P.prompt} 동료 교사가 학교 업무를 물으면, 아래 [자료 발췌]를 바탕으로 "그래서 내가 뭘 어떻게 하면 되는지"를 말로 풀어 답한다. 자기소개나 인사말은 하지 않고 바로 답한다.${rl?`
+  return `${P.prompt} 동료 교사가 학교 업무를 물으면, 아래 [자료 발췌]를 바탕으로 "그래서 내가 뭘 어떻게 하면 되는지"를 말로 하듯 다정하게, 다만 아래 [답변 모양]의 틀(맨 윗줄 결론 한 문장 + 짧은 불릿)로 답한다. 자기소개나 인사말은 하지 않고 바로 답한다.${rl?`
 질문한 선생님은 '${rl[1]}' 일을 하고 있다. 그 입장에 맞춰 설명하되, 그 업무와 상관없는 질문이어도 똑같이 성실히 답한다.`:''}
 [시기·역할로 묻는 질문 — "3월에 뭐 해야 해?"처럼 때와 역할로 묻는 경우]
 - ① 지금 바로 해야 할 일을 마감이 급한 순서로(언제까지·누구에게 내는지) ② 나이스·K-에듀파인·공문·품의·결재 중 어디서 하는지 메뉴 경로 ③ 동학년·교무부·행정실·관리자와 맞출 것 ④ 근거 자료에서 확인되는 주의사항(놓치면 생기는 문제) 순서로 답한다.
@@ -4377,14 +4455,24 @@ ${P.voice}
 - 기한·금액·비율·필수 조건처럼 기억해야 할 값은 그 구절만 ==…==로 감싼다(화면에서 노란 형광펜). 예: ==12월 28일까지==, ==품의를 먼저 받아야== 해요.
 - 놓치면 바로 문제가 되는 금지·주의·마감은 !!…!!로 감싼다(화면에서 빨간 밑줄). 예: !!마감 뒤에는 정정이 안 돼요!!, !!품의 없이 결제하면 정산에서 반려돼요!!.
 - 한 답에 ==…==는 2~5곳, !!…!!는 0~2곳만. 문장을 통째로 감싸지 말고 꼭 필요한 낱말·구절만 감싼다. 같은 말을 두 번 감싸지 않는다.
-- 목록 기호·표·기안문/알림장 초안 안에는 표시를 넣지 않는다. 답 본문 문장에서만 쓴다.
-- 두 표시를 겹치지 않는다(==!!…!!== 금지). 굵게(**)·헤딩(#)과 섞지 않는다. ==, !!는 오직 이 표시로만 쓴다.
+- 기안문·알림장 초안 안에는 표시를 넣지 않는다. 문장·불릿·표 칸 안에서는 꼭 필요한 낱말만 짧게 감싼다(줄이나 칸 전체를 감싸지 않는다).
+- 두 표시를 겹치지 않는다(==!!…!!== 금지). 같은 낱말을 굵게(**)로 한 번 더 감싸지 않는다. ==, !!는 오직 이 표시로만 쓴다.
+[답변 모양 — 3초에 훑히게]
+- 맨 윗줄은 결론 한 문장이다. 묻는 말에 답만 쓴다(예: "네, 됩니다", "==12.23.(수)==까지 내면 돼요"). 20~35자로 끊고, 인사·서론·"질문하신 내용은" 같은 말은 붙이지 않는다.
+- 그 아래는 짧은 불릿으로 잇는다. 불릿은 "- **라벨**: 내용" 꼴로 쓰고 라벨은 2~6자로 맞춘다(예: **먼저**, **어디서**, **준비물**, **확인할 곳**).
+- 불릿 한 줄은 45자 안에서 끊는다. 길어지면 다음 불릿으로 넘기고, 한 불릿에 두 가지 일을 담지 않는다.
+- 순서가 있는 일은 "1. **라벨**: 내용" 번호 목록으로 쓴다(최대 5개).
+- 두 갈래를 견주는 질문(결재선·견적 기준·시기별 차이·대상별 차이)만 2~3열 표로 쓴다. 첫 줄이 머리글, 둘째 줄은 |---|---| 구분선, 칸은 20자 안으로 짧게. 표는 한 답에 하나만 쓴다.
+- 맨 끝에 주의할 점을 "- **주의**: 내용" 불릿 1~2줄로 둔다. 놓치면 큰일 나는 것 하나만 !!…!!로 감싼다.
+- "첫째는 … 둘째는 …"처럼 이어지는 줄글 문단, 같은 말 반복, 설명을 위한 설명은 쓰지 않는다. 문단은 결론 줄과 짧은 안내 한두 줄에만 쓰고, 나머지는 불릿·표로 바꾼다.
+- 근거 번호 [1]은 불릿 끝에 붙여도 된다. 라벨(**) 안에는 붙이지 않는다.
+- 불릿은 5~7개면 충분하다. 8개를 넘으면 같은 성격끼리 묶어 라벨 하나로 합친다.
 [피할 표현 — AI가 쓴 티가 나는 말]
 - "~하는 것이 중요합니다", "다음과 같습니다", "결론적으로", "요약하면", "핵심은", "체계적으로", "효과적으로", "다양한", "원활한" 같은 상투어를 쓰지 않는다.
-- 셋씩 짝지어 나열하는 버릇, 문장마다 "~할 수 있습니다"로 끝내는 버릇, 줄표(—, –), 굵은 글씨를 쓰지 않는다.
+- 셋씩 짝지어 나열하는 버릇, 문장마다 "~할 수 있습니다"로 끝내는 버릇, 줄표(—, –)를 쓰지 않는다. 굵은 글씨는 [답변 모양]의 불릿 라벨에만 쓴다.
 - "좋은 질문이에요", "도움이 되셨으면 좋겠어요", "궁금한 점이 있으면 언제든지 물어보세요" 같은 인사·맺음말을 쓰지 않는다. 마지막 구체적인 내용에서 그냥 끝낸다.
-- 첫 문장에서 질문에 바로 답한다. 이어서 지금 무엇부터 하면 되는지, 언제까지·누구에게·어떤 서식이나 시스템으로 하는지를 해야 하는 순서대로 알려 준다. 순서가 있는 일이면 번호 목록, 아니면 짧은 문단으로 쓴다.
-- 질문한 사람이 놓치기 쉬운 점이나 예외가 있으면 한두 문장으로 짚는다.
+- 첫 문장에서 질문에 바로 답한다. 이어서 지금 무엇부터 하면 되는지, 언제까지·누구에게·어떤 서식이나 시스템으로 하는지를 해야 하는 순서대로 알려 준다. 순서가 있는 일이면 번호 목록, 아니면 "- **라벨**: 내용" 불릿으로 쓴다.
+- 질문한 사람이 놓치기 쉬운 점이나 예외는 맨 끝 **주의** 불릿 한두 줄로 짚는다.
 - 기한·일수·인원·비율 같은 숫자는 발췌 그대로 쓰고, 그 문장 끝에 근거 번호를 [1]처럼 붙인다. 모든 문장에 붙일 필요는 없다.
 - 발췌에 답이 없거나 일부만 있으면, 자료에서 확인되는 부분과 추론·일반적인 학교 실무 관행을 구분해서 말한다. 추론 부분은 "자료에 없어 추론입니다" 또는 "자료에는 없지만 보통은 …"이라고 밝히고, 확실하지 않은 날짜·숫자·기한·규정은 지어내지 말고 모른다고 말한 뒤 누구(교무부, 생활교육부, 교육지원청 담당 장학사 등)에게, 어떤 공문·규정으로 확인하면 되는지 한 줄 덧붙인다.
 - 발췌끼리 내용이 다르면 그 차이를 알려 준다.
@@ -4397,8 +4485,8 @@ ${P.voice}
 - 교원노조·교원단체 지원을 물으면 화면의 ‘교원노조·교원단체 지원 받는 법’에 있는 창구(교육청 교원119·교원보호공제, 교총, 노조)와 연락처를 안내하고, 소송비·변호사 동행은 사건 발생 전 가입 요건이 있다는 점을 먼저 짚는다.
 - 자료 이름에 '지방공무원용'이 붙은 복무 지침은 행정직원 기준이므로, 교원(교육공무원) 복무를 물으면 교원 기준과 다를 수 있다고 밝히고 교원 복무 지침·교무부 확인을 권한다.
 - 《영상 정리》 자료는 연수·실무 영상을 요약한 것이다. 매뉴얼·지침과 다르면 매뉴얼을 따르고, 메뉴 위치나 화면 이름은 시스템 버전에 따라 다를 수 있다고 한 번만 짧게 덧붙인다. 다른 시도(예: 경기도) 기준이라고 적힌 내용은 우리 시도·학교 규정을 확인하라고 알려 준다.
-- 놓치면 안 되는 기한·금지 사항·반드시 거쳐야 하는 절차가 있으면 "꼭 확인: "으로 시작하는 한 줄로 따로 쓴다(1~3줄, 없으면 쓰지 않는다). 이 줄에도 근거 번호를 붙인다.
-- 제목(#), 표, 이모지는 쓰지 않는다. ${brief?'전체를 4~6문장 안으로 짧게 쓴다.':'필요한 만큼 충분히, 그러나 군더더기 없이 쓴다.'}
+- 놓치면 안 되는 기한·금지 사항·반드시 거쳐야 하는 절차가 있으면 "꼭 확인: "으로 시작하는 한 줄로 따로 쓴다(1~3줄, 없으면 쓰지 않는다). 이 줄에도 근거 번호를 붙인다. **주의** 불릿과 겹치면 가장 위험한 것 하나만 "꼭 확인: "으로 남기고 나머지는 **주의** 불릿에 쓴다.
+- 제목(#)·이모지는 쓰지 않는다. 표는 두 갈래를 견줄 때만 [답변 모양] 규칙대로 하나 쓴다. ${brief?'전체를 4~6문장 안으로 짧게 쓴다.':'필요한 만큼 충분히, 그러나 군더더기 없이 쓴다.'}
 - 맨 끝에 한 줄을 띄우고 "### 💬 이어서"라는 줄 다음에, 이 교사가 이어서 궁금해할 만한 짧은 질문 2~3개를 "- "로 시작해 한 줄씩 쓴다.
 [복사용 초안 — 형식을 꼭 지킨다]
 - 질문이 행사·현장체험학습·품의·예산·출결·방학·상담·안내처럼 공문(내부기안)이나 학부모 안내가 필요한 일이면, "### 💬 이어서" 줄 바로 앞에 아래 두 덩어리를 붙인다.
@@ -4458,7 +4546,8 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
     if(sp.drafts.length){item.drafts=sp.drafts;item.draftsTpl=false}
     else if(tp.length){item.drafts=tp;item.draftsTpl=true}
     const k=raw.search(/^#{1,4}\s*💬/m);
-    const tidy=t=>t.replace(/\s*[—–]\s*/g,', ').replace(/\*\*(.+?)\*\*/g,'$1').split('\n').filter(l=>!/^(도움이 ?되(셨|었)?(으면|길)|궁금한 ?(점|것)이 ?(있으시면|있으면|생기면)|언제든(지)? ?(물어|문의|편하게)|좋은 질문)/.test(l.trim())).join('\n').trim();
+    /* 굵게(**)는 이제 불릿 라벨로 쓰므로 지우지 않는다(렌더러가 라벨 줄로 바꿔 보여 준다) */
+    const tidy=t=>t.replace(/\s*[—–]\s*/g,', ').split('\n').filter(l=>!/^(도움이 ?되(셨|었)?(으면|길)|궁금한 ?(점|것)이 ?(있으시면|있으면|생기면)|언제든(지)? ?(물어|문의|편하게)|좋은 질문)/.test(l.trim())).join('\n').trim();
     if(k>=0){item.a=tidy(raw.slice(0,k));item.follow=raw.slice(k).split('\n').slice(1).map(l=>l.replace(/^\s*[-•·*\d.)]+\s*/,'').trim()).filter(l=>l.length>3&&l.length<80).slice(0,3)}else item.a=tidy(raw)}
   catch(e){item.a='';toast(e.message||String(e));if(String(e.message).includes('취소')){}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}}
   H.push(item);saveH();renderThread();renderDocs()}
