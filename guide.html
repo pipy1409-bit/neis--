@@ -74,6 +74,45 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;opacity:0;transition:opacity 180ms,transform 180ms;z-index:200;pointer-events:none;max-width:90vw;font-size:14px;box-shadow:var(--sh-lg)}
 #toast.on{opacity:1;transform:translateX(-50%)}
+/* ── ✓ 복사됨 · 눌림 피드백 · ⚡ 즉답 · ⏳ 3단계 로딩 (2026-12-17) ─────────── */
+#toast.ok{background:#0F5E58;box-shadow:0 8px 26px rgba(15,94,88,.34)}
+#toast.ok::before{content:"✓";display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
+  margin-right:7px;border-radius:50%;background:#7DE2D1;color:#0B3F3B;font-size:11.5px;font-weight:900;vertical-align:-2px}
+.btn,.chip,.cpbtn,.pinbtn,.dr-cp,.qb-list>button,.srquick button,.tl,.pp-b,.src>summary,.sgl button,.inst-ai{-webkit-tap-highlight-color:transparent}
+.btn:active:not(:disabled),.chip:active:not(:disabled),.cpbtn:active:not(:disabled),.pinbtn:active:not(:disabled),
+.dr-cp:active,.qb-list>button:active,.srquick button:active,.tl:active,.pp-b:active,.inst-ai:active,
+.src>summary:active,.sgl button:active{transform:scale(0.98)}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.chip:active,.cpbtn:active,.pinbtn:active,.dr-cp:active,.qb-list>button:active,
+  .srquick button:active,.tl:active,.pp-b:active,.inst-ai:active,.src>summary:active{transform:none}
+}
+.btn.copied,.cpbtn.copied,.pinbtn.copied,.dr-cp.copied{background:#E6F4F1!important;border-color:#12B3A0!important;
+  color:#0F5E58!important;box-shadow:0 0 0 3px rgba(18,179,160,.16)}
+.btn.copied .i,.cpbtn.copied .i,.dr-cp.copied .i{color:#0F5E58}
+/* ⚡ 즉답 */
+.inst-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 9px}
+.inst-badge{display:inline-flex;align-items:center;gap:5px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;
+  font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px;line-height:1.3}
+.inst-badge b{font-weight:900;letter-spacing:-.01em}
+.inst-ai{border:1px solid #BFE3DC;background:#F4FBFA;color:#0F5E58;border-radius:999px;padding:5px 12px;min-height:32px;
+  font-size:12.9px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;
+  transition:background .14s,border-color .14s,transform .1s}
+.inst-ai:hover{background:#E6F4F1;border-color:#8FD3C8}
+/*** ⏳ 3단계 로딩 ***/
+.ldsteps{display:block;margin:4px 0 6px;max-width:420px}
+.ldsteps .st-bar{height:3px;border-radius:2px;background:#E8F0EE;overflow:hidden;margin:0 0 9px}
+.ldsteps .st-bar i{display:block;height:100%;width:10%;border-radius:2px;
+  background:linear-gradient(90deg,#2F6B65,#14B8A6);transition:width .38s ease}
+.ldsteps .st-row{display:flex;align-items:center;gap:9px;font-size:13.4px;color:#94A29E;padding:3.5px 0;
+  transition:color .2s ease;letter-spacing:-.01em}
+.ldsteps .st-row.on{color:#0F5E58;font-weight:700}
+.ldsteps .st-row.done{color:#5C9A8F}
+.ldsteps .st-dot{width:16px;height:16px;border-radius:50%;border:2px solid #DCE8E4;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:900;color:#fff;background:#fff}
+.ldsteps .st-row.on .st-dot{border-color:#14B8A6;border-top-color:transparent;animation:stspin .7s linear infinite}
+.ldsteps .st-row.done .st-dot{background:#12B3A0;border-color:#12B3A0}
+@keyframes stspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ldsteps .st-row.on .st-dot{animation:none;border-top-color:#14B8A6}}
 .spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .9s linear infinite}
 .btn:not(.pri) .spin{border-color:var(--pri3);border-top-color:var(--pri)}
 #btnGen .spin,#btnGenStd .spin,#btnGenExp .spin,#btnAsk .spin{border-color:rgba(255,255,255,.45);border-top-color:#fff}
@@ -2484,7 +2523,7 @@ const IC=(n,c='')=>`<svg class="i ${c}" aria-hidden="true" focusable="false"><us
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.toggle('ok',kind==='ok');t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ===== MultiAI: Gemini · Claude · GPT · DeepSeek 멀티 AI 공통 모듈 =====
    - 키 저장(localStorage 'ai.multi.v1'), 자동 감지·우선순위·자동 전환, Worker /api/ai · /api/gemini 호출
@@ -3064,13 +3103,88 @@ function parseJSON(t){t=String(t||'').trim().replace(/^```(?:json)?\s*/i,'').rep
 function manualAsk(prompt){return new Promise((res,rej)=>{
   const m=$('#mManual');$('#manQ').value=prompt;$('#manA').value='';m.classList.add('on');
   const done=v=>{m.classList.remove('on');$('#manOk').onclick=$('#manCancel').onclick=null;v==null?rej(new Error('취소했어요.')):res(v)};
-  $('#manCopy').onclick=()=>copyText(prompt).then(()=>toast('요청문을 복사했어요'));
+  $('#manCopy').onclick=()=>copyWith($('#manCopy'),prompt,'요청문을 복사했어요');
   $('#manOk').onclick=()=>{const v=$('#manA').value.trim();if(!v){toast('AI 답을 붙여넣어 주세요');return}done(v)};
   $('#manCancel').onclick=()=>done(null)})}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 async function copyHTML(html,plain){try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);return true}}catch(e){}
   const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=html;document.body.appendChild(d);const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(_){}s.removeAllRanges();d.remove();return ok}
 const IN_CLAUDE=()=>!!(window.claude&&typeof window.claude.use==='function');
+/* ── ✨ 복사 피드백 (2026-12-17) ─────────────────────────────────────────────
+   복사 버튼은 누르면 1.5초 동안 '✓ 복사됨'(틸)으로 바뀌고 토스트가 함께 뜬다.
+   화면이 다시 그려져 버튼이 사라져도 오류가 나지 않는다. */
+function copyFlash(btn,msg){
+  try{
+    if(btn&&btn.innerHTML!=null){
+      if(!btn._cpOld){btn._cpOld=btn.innerHTML}
+      btn.innerHTML=IC('check')+' 복사됨';
+      btn.classList.add('copied');
+      clearTimeout(btn._cpT);
+      btn._cpT=setTimeout(function(){if(btn._cpOld!=null){btn.innerHTML=btn._cpOld;btn._cpOld=null}btn.classList.remove('copied')},1500);
+    }
+  }catch(e){}
+  toast(msg||'복사했어요','ok');
+}
+async function copyWith(btn,txt,msg){
+  const ok=await copyText(txt);
+  if(ok)copyFlash(btn,msg);
+  else toast('복사하지 못했어요. 길게 눌러 직접 복사해 주세요.');
+  return ok;
+}
+/* ── ⚡ 자주 묻는 질문 0.1초 즉답 ───────────────────────────────────────────
+   /api/instant 는 AI를 부르지 않고 D1(instant_cache)에서 미리 쓴 답을 돌려준다.
+   같은 질문은 이 화면에서도 기억해 두어 두 번째부터는 요청조차 보내지 않는다. */
+const INST_MEM=new Map();
+async function instantLookup(q){
+  if(!AI_SERVER)return null;
+  const key=String(q||'').trim();
+  if(!key)return null;
+  if(INST_MEM.has(key))return INST_MEM.get(key);
+  const ctl=new AbortController();const tid=setTimeout(()=>ctl.abort(),1600);
+  try{
+    const r=await fetch('/api/instant?q='+encodeURIComponent(key),{signal:ctl.signal,headers:{'Accept':'application/json'}});
+    if(!r.ok)return null;
+    const d=await r.json();
+    const out=d&&d.ok&&d.hit?d:null;
+    if(INST_MEM.size>200)INST_MEM.clear();
+    INST_MEM.set(key,out);
+    return out;
+  }catch(e){return null}
+  finally{clearTimeout(tid)}
+}
+/* ── ⏳ 질문 직후 3단계 로딩 ────────────────────────────────────────────────
+   1) 관련 D1 지침 검색 중 → 2) 근거 문서 N건 정리 중 → 3) 답변 작성 중
+   검색이 끝난 시점·스트림이 시작한 시점에 맞춰 넘어간다. 첫 글자가 오면 사라진다. */
+const LOAD_STEPS=['관련 D1 지침 검색 중','근거 문서 정리 중','답변 작성 중'];
+function stepsUI(node){
+  if(!node)return null;
+  const t0=Date.now();
+  node.innerHTML='';
+  const el=document.createElement('div');el.className='ldsteps';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+  el.innerHTML='<div class="st-bar"><i></i></div>'+LOAD_STEPS.map((t,i)=>
+    '<div class="st-row'+(i===0?' on':'')+'" data-s="'+(i+1)+'"><span class="st-dot"></span><span class="st-tx">'+(i+1)+'. '+esc(t)+'</span></div>').join('');
+  node.appendChild(el);
+  const bar=el.querySelector('.st-bar i');
+  let removed=false;
+  const api={
+    el:el,
+    step(n,text){
+      if(removed)return;
+      [...el.querySelectorAll('.st-row')].forEach(function(r){const s=+r.dataset.s;
+        r.classList.toggle('on',s===n);r.classList.toggle('done',s<n);
+        if(s<n){const d=r.querySelector('.st-dot');if(d&&!d.textContent)d.textContent='✓'}});
+      if(text){const tx=el.querySelector('.st-row[data-s="'+n+'"] .st-tx');if(tx)tx.textContent=n+'. '+text}
+      if(bar)bar.style.width=(n===1?38:n===2?72:95)+'%';
+    },
+    stream(){if(removed)return null;let box=node.querySelector('.a-stream');
+      if(!box){box=document.createElement('div');box.className='a-stream';box.setAttribute('aria-live','polite');node.appendChild(box)}
+      return box},
+    done(){if(removed)return;removed=true;
+      const wait=Math.max(0,380-(Date.now()-t0));
+      setTimeout(function(){try{el.remove()}catch(e){}},wait)}
+  };
+  return api;
+}
 async function download(name,content,type){
   if(IN_CLAUDE()){if(!AI.dl){try{AI.dl=await window.claude.use('downloads')}catch(e){}}
     if(AI.dl){try{await AI.dl.save({filename:name,data:content});toast('파일을 저장했어요')}catch(e){toast('저장하지 않았어요')}return}
@@ -4641,9 +4755,9 @@ function draftCardsHTML(x,idx){
    +'<p class="dr-note">○○는 우리 학교 값으로 채우고, 날짜·금액·서식은 결재 전에 한 번 더 확인하세요. 근거 규정은 위 답변과 근거 자료를 보세요.</p></div>';
 }
 function qaHTML(x,idx){x._idx=idx;
-  const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
+  const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span>${s.t?`<button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button>`:''}</div>${s.t?`<div class="body">${hiText(s.t,x.q)}</div>`:''}</div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}AI 종합 답변</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}${x.instant?'정리해 둔 답':'AI 종합 답변'}</span></div>`:''}${x.instant?`<div class="inst-h"><span class="inst-badge" title="자주 묻는 질문 기준: ${esc(x.instant.q||x.q)}">⚡ 즉답${x.instant.ms!=null?' '+((x.instant.ms/1000).toFixed(2))+'초':''}</span><button type="button" class="inst-ai" data-aimore="${idx}" title="같은 질문을 AI가 근거까지 찾아 자세히 답해요">🔄 AI로 더 자세히 묻기</button><span class="note" style="font-size:12px">자주 묻는 질문에 미리 정리해 둔 답이에요</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
     ${draftCardsHTML(x,idx)}
     ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
@@ -4880,14 +4994,36 @@ ${q}
 
 [자료 발췌 — 매뉴얼에 실린 순서]
 ${ex}`}
-async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
+async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   q=String(q||'').trim();if(!q)return;if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
   if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length)){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
-  const prev=cur.slice(-2);let extra=prev.map(x=>x.q).join(' ');
+  const prev0=cur.slice(-2);
   const useAI=!$('#searchOnly').checked;
   const THOR=!!($('#deep')&&$('#deep').checked);   /* 꼼꼼히 찾기 — 근거 10~12조각·AI 2번 호출 */
-  const item={q,a:'',src:[],docNames:{},ts:Date.now(),persona:pk};cur.push(item);$('#qIn').value='';autoGrow();renderThread();
+  const wantWebQ=$('#webQ').checked&&!!webEntry();
+  /* '🔄 AI로 더 자세히'는 같은 문답 칸을 비우고 다시 쓴다(새 칸을 만들지 않는다) */
+  let item;
+  if(typeof opt.reuse==='number'&&cur[opt.reuse]){item=cur.splice(opt.reuse,1)[0];cur.push(item);
+    item.a='';item.instant=null;item.follow=null;item.faq=null;item.wiki=null;item.drafts=null;item.kw=null;item.ft=0;item.tt=0}
+  else{item={q,a:'',src:[],docNames:{},ts:Date.now(),persona:pk};cur.push(item)}
+  const prev=prev0.filter(x=>x!==item);let extra=prev.map(x=>x.q).join(' ');
+  $('#qIn').value='';autoGrow();renderThread();
   const node0=$('#thread .qa:last-child .a');
+  /* ⚡ 자주 묻는 질문이면 AI를 부르지 않고 바로 답한다(0.1초) */
+  if(useAI&&!THOR&&!wantWebQ&&!pin&&!opt.noInstant){
+    if(node0)node0.innerHTML='<p class="note st-note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> ⚡ 자주 묻는 질문인지 먼저 확인하고 있어요…</p>';
+    const ins=await instantLookup(q);
+    if(ins){
+      item.instant=ins;item.a=ins.a||'';
+      item.src=(ins.src||[]).map(s=>({d:s.d,p:s.p,l:s.l,t:s.t||''}));
+      item.docNames=ins.docNames||{};
+      item.q=q;
+      H.push(item);saveH();renderThread();renderDocs();
+      return;
+    }
+  }
+  const steps=(useAI&&!wantWebQ)?stepsUI(node0):null;
+  if(steps)steps.step(1);
   if(useAI&&$('#deep').checked){node0.innerHTML='<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 찾을 낱말을 고르는 중…</p>';
     try{const o=parseJSON(await ask(`학교 업무 자료(학교폭력·체험학습·학적·나이스 설명서·복무·민원·아동학대·안전·학운위·정보공개 등 매뉴얼)에서 아래 질문의 답을 찾으려 한다. 매뉴얼 본문에 실제로 나올 법한 공식 용어·법령 용어·유의어를 6~10개 골라라. JSON만: {"keywords":["…"]}\n질문: ${q}${prev.length?'\n앞선 질문: '+prev.map(x=>x.q).join(' / '):''}`));
       if(Array.isArray(o.keywords)){extra+=' '+o.keywords.join(' ');item.kw=o.keywords.slice(0,6)}}catch(e){}}
@@ -4895,14 +5031,16 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
   const disp=DISPUTE_RE.test(q+' '+prev.map(x=>x.q).join(' '));item.disp=disp||conf;
   const N=THOR?12:6;   /* 빠른 모드 6조각 · 꼼꼼히 12조각 */
   let found=await search(q,N,extra,{caseCap:disp?3:conf?2:1});
+  if(steps)steps.step(2,'근거 문서 '+found.length+'건 정리 중');
   if(disp&&found.filter(s=>isCase(s.d)).length<2){const cs=(await search(q,3,extra,{only:true})).filter(c=>!found.some(f=>f.i===c.i));const need=Math.min(cs.length,3-found.filter(s=>isCase(s.d)).length);if(need>0){const keep=found.filter(s=>!isCase(s.d)).slice(0,N-need-found.filter(s=>isCase(s.d)).length);found=[...keep,...found.filter(s=>isCase(s.d)),...cs.slice(0,need)]}}if(pin!=null&&!found.some(s=>s.i===+pin)){const c=await getChunkById(+pin);if(c)found=[c,...found.slice(0,N-1)]}
   const src=found.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l,i:s.i})).sort((a,b)=>a.d-b.d||a.p-b.p||a.i-b.i).map(({i,...s})=>s);item.src=src;item.docNames=Object.fromEntries(src.map(s=>[s.d,KB.docs[s.d]&&KB.docs[s.d].name]));
   if(!WIKI.ready){try{await Promise.race([fetchWiki(),new Promise(r=>setTimeout(r,1500))])}catch(e){}}
   item.wiki=wikiMatch(q,3).map(t=>({id:t.id,title:t.title,refs:(t.refs||[]).slice(0,3)}));
   try{item.faq=await fetchFaq(q,3)}catch(e){}
   if(!useAI){if(!src.length){const fts=fieldTips(q,3);item.a=fts.length?'자료에서 딱 맞는 근거는 못 찾았어요. 그래도 현장에서 쓰는 표기·순서는 아래에 정리했어요.': '올려 둔 자료에서 관련 내용을 찾지 못했어요. 다른 낱말로 물어보거나 ‘참고 자료’ 체크를 확인해 주세요.'}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}H.push(item);saveH();renderThread();renderDocs();return}
-  const node=$('#thread .qa:last-child .a');node.innerHTML=`<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> ${pk==='kyogam'?'김교감 선생님이 규정을 확인하고 있어요…':'김교무 선생님이 매뉴얼을 넘겨 보고 있어요…'}</p>`;
-  const wantWeb=$('#webQ').checked&&!!webEntry();
+  const node=$('#thread .qa:last-child .a');
+  if(!steps)node.innerHTML=`<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> ${pk==='kyogam'?'김교감 선생님이 규정을 확인하고 있어요…':'김교무 선생님이 매뉴얼을 넘겨 보고 있어요…'}</p>`;
+  const wantWeb=wantWebQ;
   if($('#webQ').checked&&!wantWeb)toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있을 때만 돼요. 이번에는 자료에서만 찾았어요.');
   if(wantWeb)node.innerHTML+=`<p class="note">${IC('search')} 웹에서 판례·결정례도 찾는 중이에요(조금 더 걸려요)…</p>`;
   const promptTxt=buildPrompt(q,src,prev,pk);
@@ -4911,9 +5049,10 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
   try{let raw='';
     if(wantWeb){const w=await geminiWeb(promptTxt+WEB_RULE);raw=w.text.trim();item.web=w.web;item.wq=w.queries}
     else if(streamable()){
-      node.innerHTML='<p class="note st-note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 답을 쓰기 시작했어요…</p><div class="a-stream" aria-live="polite"></div>';
+      if(steps){steps.step(3);steps.stream()}
+      else node.innerHTML='<p class="note st-note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 답을 쓰기 시작했어요…</p><div class="a-stream" aria-live="polite"></div>';
       try{
-        const r=await askStream(promptTxt,{maxTokens:maxTok,onDelta:t=>{if(!firstMs)firstMs=performance.now()-tStart;paintStream(node,t,item.src.length)}});
+        const r=await askStream(promptTxt,{maxTokens:maxTok,onDelta:t=>{if(!firstMs){firstMs=performance.now()-tStart;if(steps)steps.done()}paintStream(node,t,item.src.length)}});
         raw=String(r.text||'').trim();item.model=r.model||'';
         if(r.backup&&!window.__aiBackupToast){window.__aiBackupToast=1;toast('Gemini 사용량이 차서 서버의 DeepSeek로 이어서 답했어요')}
       }catch(e){
@@ -4933,8 +5072,9 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
     const k=raw.search(/^#{1,4}\s*💬/m);
     /* 굵게(**)는 이제 불릿 라벨로 쓰므로 지우지 않는다(렌더러가 라벨 줄로 바꿔 보여 준다) */
     const tidy=t=>t.replace(/\s*[—–]\s*/g,', ').split('\n').filter(l=>!/^(도움이 ?되(셨|었)?(으면|길)|궁금한 ?(점|것)이 ?(있으시면|있으면|생기면)|언제든(지)? ?(물어|문의|편하게)|좋은 질문)/.test(l.trim())).join('\n').trim();
-    if(k>=0){item.a=tidy(raw.slice(0,k));item.follow=raw.slice(k).split('\n').slice(1).map(l=>l.replace(/^\s*[-•·*\d.)]+\s*/,'').trim()).filter(l=>l.length>3&&l.length<80).slice(0,3)}else item.a=tidy(raw)}
-  catch(e){item.a='';toast(e.message||String(e));if(String(e.message).includes('취소')){}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}}
+    if(k>=0){item.a=tidy(raw.slice(0,k));item.follow=raw.slice(k).split('\n').slice(1).map(l=>l.replace(/^\s*[-•·*\d.)]+\s*/,'').trim()).filter(l=>l.length>3&&l.length<80).slice(0,3)}else item.a=tidy(raw);
+    if(steps)steps.done()}
+  catch(e){if(steps)steps.done();item.a='';toast(e.message||String(e));if(String(e.message).includes('취소')){}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}}
   H.push(item);saveH();renderThread();renderDocs()}
 function bindDrop(el){['dragover','dragenter'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();el.classList.add('over')}));['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();el.classList.remove('over')}));el.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]))}
 function autoGrow(){const t=$('#qIn');t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight+2)+'px'}
@@ -4991,7 +5131,7 @@ async function init(){
     if(b.id==='tipCancel'){f.hidden=true;return}
     if(b.id==='tipSave'){const t=$('#tipT').value.trim(),body=$('#tipBody').value.trim(),tag=$('#tipTag').value.trim()||'기타';if(!t||!body){toast('제목과 내용을 적어 주세요');return}
       if(tipEditing){Object.assign(TIPS.find(x=>x.id===tipEditing),{t,body,tag})}else TIPS.push({id:'u'+Date.now(),tag,t,body,ts:Date.now()});saveTips();rerenderQB();toast('꿀팁을 저장했어요');return}
-    if(b.dataset.tipcopy){const t=allTips().find(x=>x.id===b.dataset.tipcopy);toast(await copyText(`[${t.tag}] ${t.t}\n${t.body}`)?'복사했어요':'복사하지 못했어요');return}
+    if(b.dataset.tipcopy){const t=allTips().find(x=>x.id===b.dataset.tipcopy);copyWith(b,`[${t.tag}] ${t.t}\n${t.body}`,'꿀팁을 복사했어요');return}
     if(b.dataset.tipedit){const t=TIPS.find(x=>x.id===b.dataset.tipedit);tipEditing=t.id;f.hidden=false;$('#tipTag').value=t.tag;$('#tipT').value=t.t;$('#tipBody').value=t.body;f.scrollIntoView({block:'nearest'});return}
     if(b.dataset.tipdel){if(!b.dataset.sure){b.dataset.sure='1';b.textContent='지울까요?';return}TIPS=TIPS.filter(x=>x.id!==b.dataset.tipdel);saveTips();rerenderQB();toast('꿀팁을 지웠어요');return}
     if(b.id==='tipExport'){download('업무꿀팁.json',JSON.stringify({kind:'guide-tips',v:1,tips:TIPS}),'application/json');return}
@@ -5014,7 +5154,7 @@ async function init(){
   $('#histQ').oninput=renderHistList;
   $('#histList').onclick=async e=>{const o=e.target.closest('[data-hopen]');if(o){const x=H[+o.dataset.hopen];if(!x)return;cur=[x];saveH();renderThread();$('#mHist').classList.remove('on');return}
     const p=e.target.closest('[data-hpin]');if(p){const x=H[+p.dataset.hpin];if(!x)return;x.pin=x.pin?0:1;saveH();renderHistList();renderDocs();toast(x.pin?'맨 위에 고정했어요 — ‘📌 고정’에서 모아 봐요':'핀을 풀었어요');return}
-    const cp=e.target.closest('[data-hcopy]');if(cp){const x=H[+cp.dataset.hcopy];if(!x)return;toast(await copyText((x.q+'\n\n'+(x.a||'')+'\n\n[근거]\n'+(x.src||[]).map((s,i)=>(i+1)+'. '+docName(s,x.docNames)+' '+pageLabel(s.p,s.l)).join('\n')).trim())?'답을 복사했어요':'복사하지 못했어요');return}
+    const cp=e.target.closest('[data-hcopy]');if(cp){const x=H[+cp.dataset.hcopy];if(!x)return;copyWith(cp,(x.q+'\n\n'+(x.a||'')+'\n\n[근거]\n'+(x.src||[]).map((s,i)=>(i+1)+'. '+docName(s,x.docNames)+' '+pageLabel(s.p,s.l)).join('\n')).trim(),'답을 복사했어요');return}
     const ag=e.target.closest('[data-hagain]');if(ag){const x=H[+ag.dataset.hagain];if(!x)return;$('#mHist').classList.remove('on');askQ(x.q,null,x.persona);return}
     const d=e.target.closest('[data-hdel]');if(d){if(!d.dataset.sure){d.dataset.sure='1';d.textContent='지울까요?';d.style.color='var(--bad)';return}const x=H.splice(+d.dataset.hdel,1)[0];cur=cur.filter(c=>c.ts!==x.ts);saveH();renderDocs();renderThread();renderHistList();toast('기록을 지웠어요')}};
   const hc=$('#histChips');if(hc)hc.onclick=e=>{const b=e.target.closest('[data-hfilt]');if(!b)return;HFILT=b.dataset.hfilt;LS.set('guide.hfilt',HFILT);renderHistList()};
@@ -5041,7 +5181,8 @@ async function init(){
     const s=e.target.closest('[data-q]');if(s){askQ(s.dataset.q,s.dataset.pin);return}
     const c=e.target.closest('.cite');if(c){const qa=c.closest('.qa');const i=qa.dataset.i;const det=qa.querySelector('details');if(det)det.open=true;const t=$(`#s${i}-${c.dataset.n}`);if(t){$$('.src.hl').forEach(x=>x.classList.remove('hl'));t.classList.add('hl','open');t.scrollIntoView({behavior:'smooth',block:'center'})}return}
     const o=e.target.closest('[data-open]');if(o){const t=$('#s'+o.dataset.open);t.classList.toggle('open');o.textContent=t.classList.contains('open')?'접기':'펼치기';return}
-    const cp=e.target.closest('[data-copy]');if(cp){const x=cur[+cp.dataset.copy];const txt=`${x.a||''}\n\n[근거]\n`+(x.src||[]).map((s,i)=>`${i+1}. ${docName(s,x.docNames)} ${pageLabel(s.p,s.l)}`).join('\n');toast(await copyText(txt)?'답을 복사했어요':'복사하지 못했어요');return}
+    const cp=e.target.closest('[data-copy]');if(cp){const x=cur[+cp.dataset.copy];const txt=`${x.a||''}\n\n[근거]\n`+(x.src||[]).map((s,i)=>`${i+1}. ${docName(s,x.docNames)} ${pageLabel(s.p,s.l)}`).join('\n');copyWith(cp,txt,'답을 복사했어요');return}
+    const am=e.target.closest('[data-aimore]');if(am){const i=+am.dataset.aimore;const x=cur[i];if(!x)return;am.disabled=true;askQ(x.q,null,x.persona,{reuse:i,noInstant:true});return}
     const st=e.target.closest('[data-star]');if(st){const x=cur[+st.dataset.star];const i=SAVED.findIndex(s=>s.ts===x.ts);if(i>=0){SAVED.splice(i,1);toast('저장을 뺐어요')}else{SAVED.push(x);toast('답을 저장했어요. 왼쪽 ‘저장한 답’에서 다시 볼 수 있어요')}LS.set('guide.saved',SAVED.slice(-60));renderSaved();renderThread();return}
     const cb=e.target.closest('[data-cases]');if(cb){const x=cur[+cb.dataset.cases];if(!x)return;const have=new Set((x.src||[]).map(s=>s.d+':'+s.p));
       const more=(await search(x.q,12,(x.kw||[]).join(' '),{only:true})).filter(s=>!have.has(s.d+':'+s.p)).slice(0,4);
@@ -8779,7 +8920,7 @@ function initWork(){
     const j=e.target.closest('[data-wkjump]');if(j){wkJump(j.dataset.wkjump);return}
     const q=e.target.closest('[data-rkask]');if(q){const s=q.dataset.rkask;closeWork();if(typeof askQ==='function')askQ(s);return}
     const t=e.target.closest('[data-tplcopy]');
-    if(t){const T=WK_TPL[t.dataset.tplcopy];if(!T)return;copyText(T.body).then(ok=>toast(ok?'기안문 템플릿을 복사했어요':'복사하지 못했어요'));return}
+    if(t){const T=WK_TPL[t.dataset.tplcopy];if(!T)return;copyWith(t,T.body,'기안문 템플릿을 복사했어요');return}
     const rs=e.target.closest('[data-wkreset]');
     if(rs){if(!rs.dataset.sure){rs.dataset.sure='1';rs.textContent='정말 지울까요?';setTimeout(()=>{if(rs.isConnected){delete rs.dataset.sure;rs.textContent='체크 초기화'}},2600);return}
       const g=rs.closest('[data-wkckg]');const key=g?g.dataset.wkckg:'';
@@ -8912,7 +9053,7 @@ function initRisk(){
     const j=e.target.closest('[data-rkjump]');if(j){rkJump(j.dataset.rkjump);return}
     const tp=e.target.closest('[data-tplcopy]');
     if(tp){const T=(typeof CLASS_TPL!=='undefined'&&CLASS_TPL[tp.dataset.tplcopy])||(typeof WK_TPL!=='undefined'&&WK_TPL[tp.dataset.tplcopy]);
-      if(T)copyText(T.body).then(ok=>toast(ok?'템플릿을 복사했어요':'복사하지 못했어요'));return}
+      if(T)copyWith(tp,T.body,'템플릿을 복사했어요');return}
     const wr=e.target.closest('[data-wkreset]');
     if(wr){if(!wr.dataset.sure){wr.dataset.sure='1';wr.textContent='정말 지울까요?';setTimeout(()=>{if(wr.isConnected){delete wr.dataset.sure;wr.textContent='체크 초기화'}},2600);return}
       const g=wr.closest('[data-wkckg]');const key=g?g.dataset.wkckg:'';
@@ -9227,7 +9368,7 @@ function rkCopyText(k){
 }
 function nwCopyText(k){const s=nwSectionByK(k);return s?s.n+'\n'+s.sum+'\n\n'+rkPlainBody(s.body):''}
 function tipCopyText(id){const t=TIPS_DEFAULT.find(x=>x.id===id)||TIPS.find(x=>x.id===id);return t?('['+(t.tag||'기타')+'] '+t.t+'\n'+t.body):''}
-async function doCopy(k){
+async function doCopy(k,btn){
   if(!k)return;const i=k.indexOf(':'),type=k.slice(0,i),key=k.slice(i+1);
   let txt='';
   if(type==='a')txt=annCopyText(key);
@@ -9236,7 +9377,7 @@ async function doCopy(k){
   else if(type==='w')txt=wkCopyText(key);
   else if(type==='p')txt=tipCopyText(key);
   if(!txt){toast('복사할 내용을 찾지 못했어요');return}
-  toast(await copyText(txt)?'복사했어요':'복사하지 못했어요');
+  copyWith(btn,txt,'복사했어요');
 }
 
 /* ── 즐겨찾기 항목 정보 ── */
@@ -9462,9 +9603,9 @@ function initEnhance(){
     const a4=t.closest('[data-myann]');if(a4){openAnn();ANN.mine=meSet();LS.set('guide.annMine',ANN.mine);const mn=$('#annMine');if(mn)mn.checked=ANN.mine;renderAnn();return}
     const a5=t.closest('[data-pinopen]');if(a5){openKey(a5.dataset.pinopen);return}
     const a6=t.closest('[data-pin]');if(a6){e.preventDefault();e.stopPropagation();togglePin(a6.dataset.pin);return}
-    const a7=t.closest('[data-cp]');if(a7){e.preventDefault();e.stopPropagation();doCopy(a7.dataset.cp);return}
-    const ad=t.closest('[data-draftcopy]');if(ad){e.preventDefault();e.stopPropagation();const dp=ad.dataset.draftcopy.split(':');const di=cur[+dp[0]];const dr=di&&di.drafts&&di.drafts.filter(z=>z.k===dp[1])[0];if(!dr){toast('복사할 초안을 찾지 못했어요');return}copyText(dr.t).then(ok=>toast(ok?'초안을 복사했어요':'복사하지 못했어요'));return}
-    const a8=t.closest('[data-cpex]');if(a8){e.preventDefault();e.stopPropagation();copyText(a8.dataset.cpex).then(ok=>toast(ok?'복사했어요':'복사하지 못했어요'));return}
+    const a7=t.closest('[data-cp]');if(a7){e.preventDefault();e.stopPropagation();doCopy(a7.dataset.cp,a7);return}
+    const ad=t.closest('[data-draftcopy]');if(ad){e.preventDefault();e.stopPropagation();const dp=ad.dataset.draftcopy.split(':');const di=cur[+dp[0]];const dr=di&&di.drafts&&di.drafts.filter(z=>z.k===dp[1])[0];if(!dr){toast('복사할 초안을 찾지 못했어요');return}copyWith(ad,dr.t,(dr.k==='sms'?'알림장':'기안문')+' 초안을 복사했어요');return}
+    const a8=t.closest('[data-cpex]');if(a8){e.preventDefault();e.stopPropagation();copyWith(a8,a8.dataset.cpex,'복사했어요');return}
   });
   const th=$('#thread');
   if(th)th.addEventListener('change',e=>{
