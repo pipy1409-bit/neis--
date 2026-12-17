@@ -13764,12 +13764,13 @@ window.vsOpen = vsOpen;
     var lead = a.querySelector('.lead');
     var items = [];
     if (lead) items.push({ el: lead, t: txt(lead) });
-    var steps = $$('ol.steps > li', a);
-    steps.forEach(function (li) {
+    var lis = $$('ol.steps > li', a);
+    if (lis.length < 2) lis = lis.concat($$('ul > li, ol > li', a));
+    lis.forEach(function (li) {
       if (items.length >= 3) return;
       var h = li.querySelector('b, strong');
-      var t = h ? txt(h) : sentence(txt(li), 70);
-      if (t && !items.some(function (x) { return x.t === t; })) items.push({ t: t });
+      var t = h ? sentence(txt(h), 80) : sentence(txt(li), 70);
+      if (t && t.length > 3 && !items.some(function (x) { return x.t === t; })) items.push({ t: t });
     });
     if (!items.length) {
       var must = a.querySelector('.must');
