@@ -2217,6 +2217,54 @@ pre .lawlink{border-bottom-style:dashed}
   .composer .copt{display:none}
   .composer .copt.on{display:flex;flex-wrap:wrap;gap:8px}
 }
+/* ── 2026-12-17 밤: 🎙️ 말로 물어보기 · 🤝 동학년 공유 ───────────────── */
+.btn.mic{flex:none;height:46px;min-width:46px;padding:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+  color:#0F5E58;border:1px solid #CFE2DC;background:#F4FAF7;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.btn.mic .i{width:20px;height:20px}
+.btn.mic:hover{background:#E9F5F0;border-color:#A9D6BF}
+.btn.mic:active{transform:scale(.97)}
+.btn.mic.on{background:#B45309;border-color:#B45309;color:#fff;box-shadow:0 4px 14px rgba(180,83,9,.28)}
+.btn.mic.on::after{content:"";position:absolute;inset:-4px;border-radius:16px;border:2px solid rgba(180,83,9,.38);
+  animation:micPulse 1.5s ease-out infinite;pointer-events:none}
+@keyframes micPulse{0%{transform:scale(.95);opacity:.85}70%{transform:scale(1.14);opacity:0}100%{opacity:0}}
+.btn.mic.on .i{animation:micBob .9s ease-in-out infinite}
+@keyframes micBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.sh-tabs{display:flex;gap:6px;margin:10px 0}
+.sh-tabs button{flex:none;min-height:38px;padding:6px 16px;border-radius:999px;border:1px solid #DCE6E2;background:#fff;
+  font-size:13.5px;font-weight:750;color:#5F6A64;cursor:pointer}
+.sh-tabs button.on{background:#0F766E;border-color:#0F766E;color:#fff}
+.sh-opt{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1px solid #E1EAE6;border-radius:12px;
+  background:#fff;margin:7px 0;cursor:pointer;min-height:44px}
+.sh-opt:hover{border-color:#C9DAD4;background:#FAFCFB}
+.sh-opt input{margin:2px 0 0;width:18px;height:18px;accent-color:#0F766E;flex:none}
+.sh-opt>span{min-width:0;flex:1}
+.sh-opt b{font-size:14px;font-weight:750;letter-spacing:-.01em}
+.sh-opt small{display:block;color:#8A918C;font-size:12.2px;line-height:1.5;margin-top:2px}
+.sh-opt.on{border-color:#BCE0D6;background:#F4FBF8}
+.sh-list{max-height:196px;overflow:auto;border:1px solid #E1EAE6;border-radius:12px;margin-top:6px;background:#fff}
+.sh-list label{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-bottom:1px solid #F1F5F3;font-size:13.2px;cursor:pointer;min-height:40px}
+.sh-list label:last-child{border-bottom:0}
+.sh-list input{margin:2px 0 0;width:17px;height:17px;accent-color:#0F766E;flex:none}
+.sh-list small{display:block;color:#8A918C;font-size:11.5px;margin-top:1px}
+.sh-code{width:100%;min-height:68px;max-height:132px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.6px;line-height:1.5;word-break:break-all;white-space:pre-wrap;margin-top:8px;background:#FBFDFC}
+.sh-stat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.sh-stat span{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;background:#F2F7F5;
+  border:1px solid #E1EAE6;font-size:12.2px;color:#4C5A55;white-space:nowrap}
+.sh-stat b{font-weight:800;color:#0F5E58}
+.sh-meta{font-size:12.2px;color:#8A918C;margin:6px 0 0}
+.sh-okline{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:11px;background:#F0FAF4;border:1px solid #CBE9D6;
+  color:#166534;font-size:13px;font-weight:650;margin:8px 0 0}
+#mShare .box{max-width:740px}
+@media(max-width:560px){
+  .btn.mic{height:48px;min-width:48px}
+  #mShare .box{padding:16px 14px}
+  .sh-tabs button{flex:1;min-height:42px}
+  .sh-code{font-size:11.2px;min-height:84px}
+  .sh-opt{padding:10px 11px}
+}
+/* 폰 머리줄은 자리가 좁아 공유는 『내 기록·참고 자료』와 『내 설정』에서 연다 */
+@media(max-width:860px){#btnShare{display:none!important}}
 /* 폰: 입력단을 엄지 닿는 곳에 고정하고 하단 탭과 겹치지 않게 */
 @media(max-width:860px){
   .composer{position:sticky;bottom:0;z-index:45;background:var(--u-paper);
@@ -2288,6 +2336,7 @@ pre .lawlink{border-bottom-style:dashed}
     <button class="btn icon navbtn" id="btnHome" aria-label="홈으로" title="홈 — 질문 화면으로 돌아가기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-home"/></svg><span class="lbl">홈</span></button>
     <select class="regsel" id="region" aria-label="내 시도 선택" title="내 시도(교육청) 자료를 먼저 적용해요"></select>
     <button class="btn icon" id="btnSearch" aria-label="통합 검색" title="통합 검색 — 업무표·분쟁·감사·신규교사·공문·회계·출장·자료 (/ 또는 Ctrl+K)" aria-keyshortcuts="/ Control+K"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span class="sr">검색</span></button>
+    <button class="btn icon navbtn" id="btnShare" aria-label="동학년 공유" title="동학년 공유 — 내 체크리스트·답변을 같은 학년 선생님과 주고받기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><span class="lbl">공유</span></button>
     <button class="btn icon" id="btnMe" aria-label="내 설정" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="sr">내 설정</span></button>
     <button class="btn icon" id="btnQB" aria-label="질문 모음" title="질문 모음 — 자주 묻는 질문·업무 꿀팁"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="sr">질문 모음</span></button>
     <button class="btn icon" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+</button>
@@ -2299,6 +2348,7 @@ pre .lawlink{border-bottom-style:dashed}
 <main>
 <aside id="side"><button class="btn block sb-toggle" id="sbToggle" aria-expanded="false" aria-controls="side">내 기록·참고 자료</button>
   <section class="sb"><div class="sb-h"><span>지난 답변 정리함</span><button class="btn sm ghost" id="btnHist">전체 보기</button></div><div class="hist" id="hist"></div></section>
+  <section class="sb sb-share"><div class="sb-h"><span>동학년</span></div><button type="button" class="btn sm block" id="sbShare">🤝 체크리스트·답변 공유</button><p class="note" style="margin:6px 0 0">같은 학년 선생님과 공유 코드로 주고받아요.</p></section>
   <section class="sb"><div class="sb-h"><span>저장한 답</span></div><div class="hist" id="saved"></div></section>
   <details class="sb sb-docs" id="docBox"><summary class="sb-h"><span>참고 자료</span><span class="sb-cnt" id="docCnt"></span></summary>
     <div id="docList"></div>
@@ -2313,6 +2363,9 @@ pre .lawlink{border-bottom-style:dashed}
       <button type="button" class="btn" id="btnClear" hidden title="지금 대화를 ‘지난 답변 정리함’으로 옮기고 채팅창을 비워요" aria-label="대화 정리"><span aria-hidden="true">🧹</span><span class="lbl2">대화 정리</span></button>
       <button type="button" class="btn cam" id="btnVision" title="공문·안내문 사진에서 할 일과 마감일을 뽑아요" aria-label="공문 사진에서 할 일 뽑기">
         <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h2.8l1.4-2.1h6.6l1.4 2.1h2.8a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.1"/></svg><span class="cam-l">공문</span>
+      </button>
+      <button type="button" class="btn mic" id="btnMic" aria-label="말로 물어보기" aria-pressed="false" title="말로 물어보기 — 브라우저 음성 인식(무료)">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.6" width="6" height="10.8" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8v3.4M8.6 21.2h6.8"/></svg>
       </button>
       <textarea id="qIn" rows="1" placeholder="업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea>
       <button class="btn pri" id="btnAsk">지금 물어보기</button>
@@ -2520,7 +2573,44 @@ pre .lawlink{border-bottom-style:dashed}
     <p class="note" style="margin:0 0 8px" id="meCodeNote">AI 답·공문 사진은 접속 코드가 있어야 열려요. 한 번 넣으면 이 브라우저에 저장돼 다시 묻지 않아요.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><input type="password" id="meCodeIn" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="접속 코드" style="max-width:170px"><button type="button" class="btn sm" id="meCodeSave">저장</button><button type="button" class="btn sm ghost" id="meCodeClear">지우기</button></div>
   </div>
-  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn" id="meCancel">취소</button><button class="btn pri" id="meSave">저장</button></div>
+  <div class="mesec" id="meShare">
+    <label class="f" style="margin-top:0">🤝 동학년 공유</label>
+    <p class="note" style="margin:0 0 8px">내 체크리스트·답변을 <b>공유 코드</b>로 만들어 같은 학년 선생님께 보내고, 받은 코드는 <b>한 번에 불러올 수 있어요</b>. 접속 코드·AI 키는 함께 가지 않아요.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="meShareOpen">공유 열기</button></div>
+  </div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn" id="meCancel">취소</button><button class="btn pri" id="meSave">저장</button></div>
+</div></div>
+<div class="modal" id="mShare"><div class="box" role="dialog" aria-modal="true" aria-label="동학년 공유">
+  <div class="row between" style="gap:8px;align-items:center"><h2 style="margin:0">🤝 동학년 공유</h2><button class="btn sm ghost" id="shClose" aria-label="닫기">닫기</button></div>
+  <p class="note" style="margin:7px 0 0">내 체크리스트와 답변을 <b>공유 코드</b>로 만들어 같은 학년 선생님께 보내면, 받은 분은 <b>버튼 한 번으로 내 길잡이에 불러올 수 있어요</b>. 접속 코드·AI 키는 절대 함께 가지 않아요.</p>
+  <div class="sh-tabs" role="tablist" aria-label="공유 방식">
+    <button type="button" id="shTabOut" class="on" role="tab" aria-selected="true">내보내기</button>
+    <button type="button" id="shTabIn" role="tab" aria-selected="false">불러오기</button>
+  </div>
+  <div id="shPaneOut">
+    <label class="sh-opt" id="shAnnRow"><input type="checkbox" id="shAnn" checked><span><b>📋 내 할 일 체크 상태</b><small id="shAnnN">…</small></span></label>
+    <label class="sh-opt" id="shOcrRow"><input type="checkbox" id="shOcr" checked><span><b>📌 공문에서 담은 할 일</b><small id="shOcrN">…</small></span></label>
+    <label class="sh-opt" id="shMeRowOut"><input type="checkbox" id="shMe"><span><b>🏫 내 학년·보직 설정</b><small id="shMeN">…</small></span></label>
+    <label class="sh-opt" id="shSavedRow"><input type="checkbox" id="shSaved"><span><b>⭐ 저장한 답변</b><small id="shSavedN">…</small></span></label>
+    <details id="shHistBox" style="margin:7px 0">
+      <summary style="cursor:pointer;font-size:13.5px;font-weight:700;color:#3C4A45;padding:4px 0">🕘 지난 답변 중 골라서 보내기 — <span id="shHistN" style="font-weight:600;color:#8A918C">필요할 때만 고르세요</span></summary>
+      <div class="sh-list" id="shHistList"></div>
+    </details>
+    <div class="sh-stat" id="shStat"></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><button class="btn pri" id="shMake">공유 코드 만들기</button><span class="note" id="shSize"></span></div>
+    <textarea class="sh-code" id="shOut" readonly placeholder="여기에 공유 코드가 나와요 — 복사해서 메신저로 보내면 돼요." aria-label="공유 코드"></textarea>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="shCopy">📋 코드 복사</button><button class="btn sm" id="shFile">⬇ 파일로 저장</button><button class="btn sm" id="shLink">🔗 링크 복사</button></div>
+    <p class="note" style="margin:9px 0 0">답변에는 학생 이름 같은 개인정보가 들어 있을 수 있어요. 보내기 전에 한 번 확인해 주세요.</p>
+  </div>
+  <div id="shPaneIn" hidden>
+    <label class="f" for="shIn" style="margin-top:4px">받은 공유 코드</label>
+    <textarea class="sh-code" id="shIn" placeholder="선생님에게 받은 공유 코드를 그대로 붙여넣으세요. (#share= 링크를 붙여도 돼요)" aria-label="받은 공유 코드"></textarea>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="shPick">📂 파일에서 고르기</button><button class="btn sm pri" id="shCheck">미리 보기</button><input type="file" id="shFileIn" accept=".json,.txt,text/plain,application/json" hidden></div>
+    <div id="shInPrev"></div>
+    <label class="sh-opt" id="shMeRow" hidden><input type="checkbox" id="shMeApply"><span><b>🏫 내 학년·보직도 이걸로 바꾸기</b><small id="shMeTxt">…</small></span></label>
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn pri" id="shApply" disabled>내 길잡이에 불러오기</button></div>
+    <p class="note" style="margin:9px 0 0">불러와도 <b>내가 이미 체크한 것은 그대로</b>예요. 완료 표시는 합치고, 같은 답변은 한 번만 들어가요.</p>
+  </div>
 </div></div>
 <div class="modal" id="mCode"><div class="box" style="max-width:430px" role="dialog" aria-modal="true" aria-label="접속 코드">
   <div class="row between"><h2 style="margin:0">🔒 접속 코드</h2><button class="btn sm ghost" id="cdClose" aria-label="닫기">닫기</button></div>
@@ -12255,6 +12345,479 @@ window.vsOpen = vsOpen;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); loadGuard(); registerSW(); launch(); offlineNote(); });
   else { wire(); loadGuard(); registerSW(); launch(); offlineNote(); }
 })();
+</script>
+<script>
+
+/* ══════════════════════════════════════════════════════════════════════
+   🎙️🤝 2026-12-17 밤 — 말로 물어보기 · 동학년 공유
+   ① 마이크: 브라우저 내장 SpeechRecognition (ko-KR · interimResults)
+   ② 공유: 내 체크리스트·답변만 골라 압축 코드/파일/#share= 링크로 주고받기
+   ══════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  function el(s) { return document.querySelector(s); }
+  function els(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function cap(v, n) { v = v == null ? '' : String(v); return v.length > n ? v.slice(0, n) : v; }
+
+  /* ── ① 🎙️ 말로 물어보기 ───────────────────────────────────────── */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var MIC = { rec: null, on: false, base: '', final: '', timer: 0 };
+
+  function micBtn() { return el('#btnMic'); }
+  function micState(on) {
+    MIC.on = !!on;
+    var b = micBtn();
+    if (b) {
+      b.classList.toggle('on', !!on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.title = on ? '듣는 중 — 다시 누르면 멈춰요' : '말로 물어보기 — 브라우저 음성 인식(무료)';
+    }
+  }
+  function micApply(finalTxt, interimTxt) {
+    var q = el('#qIn'); if (!q) return;
+    var s = (MIC.base ? MIC.base : '') + finalTxt + (interimTxt ? (finalTxt ? ' ' : '') + interimTxt : '');
+    q.value = s.replace(/\s+$/, '');
+    try { q.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { }
+    q.scrollTop = q.scrollHeight;
+  }
+  function micSilence() {
+    clearTimeout(MIC.timer);
+    MIC.timer = setTimeout(function () {
+      if (MIC.on && MIC.rec) { try { MIC.rec.stop(); } catch (e) { } }
+    }, 2600);
+  }
+  function micStop() {
+    clearTimeout(MIC.timer);
+    if (MIC.rec) { try { MIC.rec.stop(); } catch (e) { } }
+    micState(false);
+  }
+  function micStart() {
+    if (!SR) {
+      toast('이 브라우저는 말로 묻기를 지원하지 않아요. Chrome·Edge·삼성 인터넷에서 써 보세요.');
+      return;
+    }
+    var q = el('#qIn');
+    MIC.base = (q && q.value.trim()) ? q.value.trim() + ' ' : '';
+    MIC.final = '';
+    var rec;
+    try { rec = new SR(); } catch (e) {
+      toast('말로 묻기를 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+      return;
+    }
+    MIC.rec = rec;
+    rec.lang = 'ko-KR';
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.maxAlternatives = 1;
+    rec.onstart = function () {
+      micState(true);
+      toast('듣고 있어요 — 말씀하시고, 끝나면 마이크를 다시 눌러 주세요.', 'ok');
+      micSilence();
+    };
+    rec.onresult = function (ev) {
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i], txt = (r[0] && r[0].transcript) || '';
+        if (r.isFinal) MIC.final += txt; else interim += txt;
+      }
+      micApply(MIC.final, interim);
+      micSilence();
+    };
+    rec.onerror = function (ev) {
+      var err = (ev && ev.error) || '';
+      var msg = (err === 'not-allowed' || err === 'service-not-allowed')
+        ? '마이크 권한이 꺼져 있어요. 주소창의 자물쇠(권한)에서 마이크를 허용한 뒤 다시 눌러 주세요.'
+        : err === 'audio-capture'
+          ? '마이크를 찾지 못했어요. 이어폰·마이크가 연결됐는지 확인해 주세요.'
+          : err === 'no-speech'
+            ? '잘 안 들렸어요. 마이크 가까이에서 다시 말씀해 주세요.'
+            : err === 'network'
+              ? '음성 인식 서버에 연결하지 못했어요. 인터넷을 확인한 뒤 다시 눌러 주세요.'
+              : err === 'aborted'
+                ? ''
+                : '말로 묻기가 잠깐 멈췄어요. 다시 눌러 주세요.';
+      if (msg) toast(msg);
+      micState(false);
+    };
+    rec.onend = function () {
+      /* 말이 끝나 저절로 멈춘 경우 — 입력한 글은 그대로 두고 상태만 되돌린다 */
+      micState(false);
+      if (MIC.final.trim()) toast('다 들었어요 — 질문을 확인하고 ‘지금 물어보기’를 눌러 주세요.', 'ok');
+    };
+    try { rec.start(); } catch (e) {
+      toast('말로 묻기를 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+      micState(false);
+    }
+  }
+  var mb = micBtn();
+  if (mb) {
+    if (!SR) {
+      mb.title = '이 브라우저는 말로 묻기를 지원하지 않아요 (Chrome·Edge·삼성 인터넷 권장)';
+      mb.addEventListener('click', function () {
+        toast('이 브라우저는 말로 묻기를 지원하지 않아요. Chrome·Edge·삼성 인터넷에서 써 보세요.');
+      });
+    } else {
+      mb.addEventListener('click', function () { if (MIC.on) micStop(); else micStart(); });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#btnAsk') : null;
+    if (b && MIC.on) micStop();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && MIC.on) micStop();
+  });
+
+  /* ── ② 🤝 동학년 공유 ──────────────────────────────────────────── */
+  var SH = { hist: {}, in: null, payload: null, code: '' };
+  var SECRET_RE = /(AIza[0-9A-Za-z_\-]{30,}|cfut_[0-9A-Za-z]{20,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,})/;
+
+  function shDate(ts) {
+    var d = new Date(+ts || Date.now());
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function shStamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+  }
+  function shMeText(me) {
+    if (!me) return '';
+    var out = [];
+    if (me.g) {
+      var r = null;
+      for (var i = 0; i < ANN_ROLES.length; i++) { if (ANN_ROLES[i].k === me.g) { r = ANN_ROLES[i]; break; } }
+      if (r) out.push(r.n);
+    }
+    var js = [];
+    (me.jobs || []).forEach(function (k) {
+      var j = null;
+      for (var i = 0; i < ME_JOBS.length; i++) { if (ME_JOBS[i].k === k) { j = ME_JOBS[i]; break; } }
+      if (j) js.push(j.n);
+    });
+    if (js.length) out.push(js.join('·'));
+    return out.join(' · ');
+  }
+  function shDocNames(o) {
+    var out = {}, n = 0;
+    if (!o || typeof o !== 'object') return out;
+    for (var k in o) {
+      if (Object.prototype.hasOwnProperty.call(o, k) && n < 40) { out[cap(k, 8)] = cap(o[k], 120); n++; }
+    }
+    return out;
+  }
+  function shAns(x) {
+    if (!x || typeof x !== 'object') return null;
+    var q = cap(x.q, 300).trim();
+    if (!q) return null;
+    var src = (Array.isArray(x.src) ? x.src : []).slice(0, 10).map(function (s) {
+      return { d: +s.d || 0, p: +s.p || 0, l: cap(s.l, 80), t: cap(s.t, 500) };
+    });
+    var per = cap(x.persona, 20);
+    if (typeof PERSONAS === 'undefined' || !PERSONAS[per]) per = '';
+    return { ts: +x.ts || Date.now(), q: q, a: cap(x.a, 6000), persona: per, src: src, docNames: shDocNames(x.docNames) };
+  }
+  function shCount(o) {
+    var n = function (a) { return Array.isArray(a) ? a.length : 0; };
+    var p = [];
+    if (n(o.annDone)) p.push('완료 ' + n(o.annDone));
+    if (n(o.ocr)) p.push('공문 할 일 ' + n(o.ocr));
+    if (n(o.saved)) p.push('저장한 답 ' + n(o.saved));
+    if (n(o.hist)) p.push('지난 답 ' + n(o.hist));
+    if (o.me) p.push('내 설정');
+    return p.join(' · ') || '고른 항목 없음';
+  }
+  function shBuild() {
+    var o = { kind: 'guide-share', v: 1, at: Date.now() };
+    if (el('#shAnn').checked) {
+      var list = [];
+      Object.keys(ANN.done).forEach(function (id) {
+        for (var i = 0; i < ANN_TASKS_A.length; i++) {
+          if (ANN_TASKS_A[i].id === id) { list.push({ id: id, t: cap(ANN_TASKS_A[i].t, 200), m: ANN_TASKS_A[i].m, r: ANN_TASKS_A[i].r }); break; }
+        }
+      });
+      o.annDone = list;
+    }
+    if (el('#shMe').checked && ME && (ME.g || (ME.jobs || []).length)) o.me = { g: cap(ME.g, 8), jobs: (ME.jobs || []).slice(0, 8).map(function (k) { return cap(k, 12); }) };
+    if (el('#shOcr').checked) {
+      var D = ocrDoneMap();
+      o.ocr = ocrList().map(function (x, i) { return { t: cap(x.t, 160), due: cap(x.due || '', 40), done: D[i] ? 1 : 0 }; });
+    }
+    if (el('#shSaved').checked) o.saved = SAVED.map(shAns).filter(Boolean).slice(-60);
+    var hs = Object.keys(SH.hist).map(Number);
+    if (hs.length) {
+      o.hist = H.filter(function (x) { return hs.indexOf(x.ts) >= 0; }).map(shAns).filter(Boolean).slice(0, 60);
+    }
+    return o;
+  }
+  /* 압축: deflate-raw(CompressionStream) → base64url · 안 되는 브라우저는 G0(평문) */
+  function shB64(u8) {
+    var s = '', CH = 0x8000;
+    for (var i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function shUnb64(str) {
+    var s = atob(str), u = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  function shUrlB64(b) { return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function shB64Url(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return s; }
+  async function shPack(text) {
+    var bytes = new TextEncoder().encode(text);
+    if (typeof CompressionStream === 'function') {
+      try {
+        var st = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+        var buf = await new Response(st).arrayBuffer();
+        return 'G1' + shUrlB64(shB64(new Uint8Array(buf)));
+      } catch (e) { }
+    }
+    return 'G0' + shUrlB64(shB64(bytes));
+  }
+  async function shUnpack(code) {
+    if (code.charAt(0) === 'G' && code.charAt(1) === '1') {
+      if (typeof DecompressionStream !== 'function') throw new Error('이 브라우저에서는 이 공유 코드를 풀 수 없어요. 최신 Chrome·Edge에서 열어 주세요.');
+      var st = new Blob([shUnb64(shB64Url(code.slice(2)))]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      var buf = await new Response(st).arrayBuffer();
+      return new TextDecoder().decode(new Uint8Array(buf));
+    }
+    if (code.charAt(0) === 'G' && code.charAt(1) === '0') {
+      return new TextDecoder().decode(shUnb64(shB64Url(code.slice(2))));
+    }
+    throw new Error('공유 코드 형식이 아니에요. 코드 전체를 복사했는지 확인해 주세요.');
+  }
+  function shClean(o) {
+    if (!o || o.kind !== 'guide-share') throw new Error('길잡이 공유 코드가 아니에요.');
+    var out = { kind: 'guide-share', v: 1, at: +o.at || 0 };
+    out.annDone = (Array.isArray(o.annDone) ? o.annDone.slice(0, 400) : []).map(function (x) {
+      if (!x || !x.id) return null;
+      return { id: cap(x.id, 80), t: cap(x.t, 200), m: +x.m || 0, r: cap(x.r, 12) };
+    }).filter(Boolean);
+    out.ocr = (Array.isArray(o.ocr) ? o.ocr.slice(0, 80) : []).map(function (x) {
+      if (!x || !x.t) return null;
+      return { t: cap(x.t, 160), due: cap(x.due || '', 40), done: x.done ? 1 : 0 };
+    }).filter(Boolean);
+    out.saved = (Array.isArray(o.saved) ? o.saved.slice(0, 60) : []).map(shAns).filter(Boolean);
+    out.hist = (Array.isArray(o.hist) ? o.hist.slice(0, 60) : []).map(shAns).filter(Boolean);
+    if (o.me && typeof o.me === 'object') {
+      out.me = {
+        g: cap(o.me.g, 8),
+        jobs: (Array.isArray(o.me.jobs) ? o.me.jobs.slice(0, 8) : []).map(function (k) { return cap(k, 12); }).filter(Boolean)
+      };
+    }
+    return out;
+  }
+  async function shRead(text) {
+    var s = String(text || '').trim();
+    if (!s) throw new Error('공유 코드를 붙여넣어 주세요.');
+    if (s.length > 1500000) throw new Error('공유 코드가 너무 커요. 파일로 받아 주세요.');
+    var m = /#(?:share|sh)=([^&\s]+)/.exec(s);
+    if (m) { try { s = decodeURIComponent(m[1]); } catch (e) { s = m[1]; } }
+    var obj;
+    if (s.charAt(0) === '{') obj = JSON.parse(s);
+    else if (s.charAt(0) === 'G') obj = JSON.parse(await shUnpack(s));
+    else throw new Error('공유 코드 형식이 아니에요. 코드 전체를 복사했는지 확인해 주세요.');
+    if (obj && obj.kind === 'guide-hist') obj = { kind: 'guide-share', v: 1, hist: obj.hist, saved: obj.saved };
+    return shClean(obj);
+  }
+
+  function shTab(k) {
+    var out = k !== 'in';
+    el('#shTabOut').classList.toggle('on', out);
+    el('#shTabIn').classList.toggle('on', !out);
+    el('#shTabOut').setAttribute('aria-selected', out ? 'true' : 'false');
+    el('#shTabIn').setAttribute('aria-selected', out ? 'false' : 'true');
+    el('#shPaneOut').hidden = !out;
+    el('#shPaneIn').hidden = out;
+    if (!out) shRenderHist();
+  }
+  function shRenderHist() {
+    var box = el('#shHistList'); if (!box) return;
+    var list = H.slice(-40).reverse();
+    if (!list.length) { box.innerHTML = '<p class="note" style="margin:12px">아직 지난 답변이 없어요.</p>'; return; }
+    box.innerHTML = list.map(function (x) {
+      var k = String(x.ts);
+      return '<label><input type="checkbox" data-shh="' + esc(k) + '"' + (SH.hist[k] ? ' checked' : '') + '>'
+        + '<span>' + esc(cap(x.q, 92)) + '<small>' + esc(shDate(x.ts)) + '</small></span></label>';
+    }).join('');
+  }
+  function shRefresh() {
+    var doneN = Object.keys(ANN.done).length;
+    el('#shAnnN').textContent = doneN + '개 완료' + (shMeText(ME) ? ' · ' + shMeText(ME) : ' · 내 학년·보직 설정 없음');
+    el('#shOcrN').textContent = ocrList().length + '개 담음';
+    el('#shMeN').textContent = shMeText(ME) || '아직 설정하지 않았어요';
+    el('#shSavedN').textContent = SAVED.length + '개';
+    var hn = Object.keys(SH.hist).length;
+    el('#shHistN').textContent = hn ? hn + '개 고름' : '필요할 때만 고르세요';
+    el('#shAnnRow').classList.toggle('on', el('#shAnn').checked);
+    el('#shOcrRow').classList.toggle('on', el('#shOcr').checked);
+    el('#shSavedRow').classList.toggle('on', el('#shSaved').checked);
+    el('#shMeRowOut').classList.toggle('on', el('#shMe').checked);
+  }
+  function shOpen(kind) {
+    el('#mShare').classList.add('on');
+    shTab(kind === 'in' ? 'in' : 'out');
+    shRenderHist();
+    shRefresh();
+  }
+  function shClose() { el('#mShare').classList.remove('on'); }
+
+  el('#btnShare').addEventListener('click', function () { shOpen('out'); });
+  el('#sbShare').addEventListener('click', function () { shOpen('out'); });
+  el('#meShareOpen').addEventListener('click', function () { el('#mMe').classList.remove('on'); shOpen('out'); });
+  el('#shClose').addEventListener('click', shClose);
+  el('#mShare').addEventListener('click', function (e) { if (e.target.id === 'mShare') shClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el('#mShare').classList.contains('on')) shClose(); });
+  el('#shTabOut').addEventListener('click', function () { shTab('out'); });
+  el('#shTabIn').addEventListener('click', function () { shTab('in'); });
+  ['shAnn', 'shOcr', 'shMe', 'shSaved'].forEach(function (id) { el('#' + id).addEventListener('change', shRefresh); });
+  el('#shHistList').addEventListener('change', function (e) {
+    var cb = e.target.closest('[data-shh]'); if (!cb) return;
+    var k = cb.getAttribute('data-shh');
+    if (cb.checked) SH.hist[k] = 1; else delete SH.hist[k];
+    shRefresh();
+  });
+
+  el('#shMake').addEventListener('click', async function () {
+    var o = shBuild();
+    var empty = !(o.annDone && o.annDone.length) && !(o.ocr && o.ocr.length) && !(o.saved && o.saved.length) && !(o.hist && o.hist.length) && !o.me;
+    if (empty) { toast('보낼 항목을 하나 이상 골라 주세요.'); return; }
+    var json = JSON.stringify(o);
+    if (SECRET_RE.test(json)) { toast('접속 코드·AI 키 같은 비밀값이 섞여 있어 공유를 멈췄어요.'); return; }
+    var code = await shPack(json);
+    SH.payload = o; SH.code = code;
+    el('#shOut').value = code;
+    el('#shSize').textContent = code.length.toLocaleString() + '자 · ' + shCount(o);
+    el('#shStat').innerHTML = '<span>📋 완료 <b>' + (o.annDone ? o.annDone.length : 0) + '</b></span>'
+      + '<span>📌 공문 <b>' + (o.ocr ? o.ocr.length : 0) + '</b></span>'
+      + '<span>⭐ 답변 <b>' + ((o.saved ? o.saved.length : 0) + (o.hist ? o.hist.length : 0)) + '</b></span>';
+    toast('공유 코드를 만들었어요 — 복사해서 보내 주세요.', 'ok');
+  });
+  el('#shCopy').addEventListener('click', function () {
+    if (!el('#shOut').value) { toast('먼저 공유 코드를 만들어 주세요.'); return; }
+    copyWith(this, el('#shOut').value, '공유 코드를 복사했어요');
+  });
+  el('#shFile').addEventListener('click', function () {
+    if (!SH.payload) { toast('먼저 공유 코드를 만들어 주세요.'); return; }
+    download('길잡이_동학년공유_' + shStamp() + '.json', JSON.stringify(SH.payload), 'application/json');
+    toast('공유 파일을 저장했어요 — 그대로 보내면 돼요.', 'ok');
+  });
+  el('#shLink').addEventListener('click', function () {
+    if (!SH.code) { toast('먼저 공유 코드를 만들어 주세요.'); return; }
+    var url = location.origin + location.pathname + '#share=' + encodeURIComponent(SH.code);
+    if (url.length > 7500) { toast('답변까지 넣으면 링크가 너무 길어요 — 공유 코드나 파일로 보내 주세요.'); return; }
+    copyWith(this, url, '공유 링크를 복사했어요');
+  });
+
+  el('#shPick').addEventListener('click', function () { el('#shFileIn').click(); });
+  el('#shFileIn').addEventListener('change', async function (e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try { el('#shIn').value = await f.text(); shPreview(); }
+    catch (err) { toast('파일을 읽지 못했어요.'); }
+  });
+  el('#shCheck').addEventListener('click', function () { shPreview(); });
+
+  async function shPreview() {
+    try {
+      var o = await shRead(el('#shIn').value);
+      SH.in = o;
+      var n = function (a) { return Array.isArray(a) ? a.length : 0; };
+      el('#shInPrev').innerHTML = '<div class="sh-stat">'
+        + '<span>📋 완료 <b>' + n(o.annDone) + '</b></span>'
+        + '<span>📌 공문 <b>' + n(o.ocr) + '</b></span>'
+        + '<span>⭐ 저장한 답 <b>' + n(o.saved) + '</b></span>'
+        + '<span>🕘 지난 답 <b>' + n(o.hist) + '</b></span></div>'
+        + (o.at ? '<p class="sh-meta">' + esc(shDate(o.at)) + '에 만든 공유예요.</p>' : '');
+      el('#shApply').disabled = false;
+      if (o.me && shMeText(o.me)) {
+        el('#shMeRow').hidden = false;
+        el('#shMeTxt').textContent = '보낸 분: ' + shMeText(o.me) + ' · 지금 내 설정: ' + (shMeText(ME) || '없음');
+      } else {
+        el('#shMeRow').hidden = true;
+        el('#shMeApply').checked = false;
+      }
+    } catch (err) {
+      SH.in = null;
+      el('#shApply').disabled = true;
+      el('#shInPrev').innerHTML = '<p class="note" style="color:#B91C1C;margin-top:10px">' + esc((err && err.message) || '공유 코드를 읽지 못했어요.') + '</p>';
+    }
+  }
+
+  el('#shApply').addEventListener('click', function () {
+    var o = SH.in; if (!o) { toast('먼저 미리 보기를 눌러 주세요.'); return; }
+    var nAnn = 0, nOcr = 0, nSaved = 0, nHist = 0, nSkip = 0;
+    /* 완료 표시 — 내 것은 그대로 두고 없는 것만 채운다 */
+    (o.annDone || []).forEach(function (x) {
+      var hit = null;
+      for (var i = 0; i < ANN_TASKS_A.length; i++) { if (ANN_TASKS_A[i].id === x.id) { hit = ANN_TASKS_A[i]; break; } }
+      if (!hit && x.t) { for (var j = 0; j < ANN_TASKS_A.length; j++) { if (ANN_TASKS_A[j].t === x.t) { hit = ANN_TASKS_A[j]; break; } } }
+      if (!hit) { nSkip++; return; }
+      if (!ANN.done[hit.id]) { ANN.done[hit.id] = 1; nAnn++; }
+    });
+    if (nAnn) { LS.set('guide.annDone', ANN.done); try { renderAnn(); renderAnnProg(); } catch (e) { } }
+    /* 공문에서 담은 할 일 — 내용으로 합치고 완료 표시도 옮긴다 */
+    if (o.ocr && o.ocr.length) {
+      var L = ocrList(), D = ocrDoneMap(), changed = false;
+      o.ocr.forEach(function (x) {
+        var k = x.t + '|' + (x.due || ''), idx = -1;
+        for (var i = 0; i < L.length; i++) { if (L[i].t + '|' + (L[i].due || '') === k) { idx = i; break; } }
+        if (idx < 0) { L.push({ t: cap(x.t, 160), due: cap(x.due || '', 40) }); idx = L.length - 1; changed = true; }
+        if (x.done && !D[idx]) { D[idx] = 1; changed = true; nOcr++; }
+      });
+      if (changed) {
+        /* 40개를 넘기면 앞에서 버리면서 완료 표시 번호도 함께 옮긴다 */
+        if (L.length > 40) {
+          var drop = L.length - 40, D2 = {};
+          Object.keys(D).forEach(function (k) { var i = +k; if (i >= drop) D2[i - drop] = 1; });
+          L = L.slice(drop); D = D2;
+        }
+        LS.set('guide.ocrTasks', L);
+        LS.set('guide.ocrDone', D);
+      }
+    }
+    /* 저장한 답 · 지난 답 — 같은 ts 는 한 번만 */
+    if (o.saved && o.saved.length) {
+      o.saved.forEach(function (x) { if (!SAVED.some(function (s) { return s.ts === x.ts; })) { SAVED.push(x); nSaved++; } });
+      if (nSaved) LS.set('guide.saved', SAVED.slice(-60));
+    }
+    if (o.hist && o.hist.length) {
+      o.hist.forEach(function (x) { if (!H.some(function (h) { return h.ts === x.ts; })) { H.push(x); nHist++; } });
+      if (nHist) { H.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }); saveH(); }
+    }
+    /* 내 학년·보직 — 받는 분이 직접 고를 때만 */
+    if (o.me && el('#shMeApply').checked) {
+      ME = { g: o.me.g || '', jobs: (o.me.jobs || []).slice() };
+      saveMe();
+    }
+    try { renderSaved(); } catch (e) { }
+    try { renderThread(); } catch (e) { }
+    try { renderHistList(); } catch (e) { }
+    var parts = [];
+    if (nAnn) parts.push('완료 표시 ' + nAnn + '개');
+    if (nOcr) parts.push('공문 할 일 ' + nOcr + '개');
+    if (nSaved) parts.push('저장한 답 ' + nSaved + '개');
+    if (nHist) parts.push('지난 답 ' + nHist + '개');
+    if (o.me && el('#shMeApply').checked) parts.push('내 학년·보직');
+    el('#shInPrev').innerHTML = '<div class="sh-okline">✓ ' + esc(parts.length ? parts.join(' · ') + '를 내 길잡이에 담았어요.' : '이미 다 들어 있어 새로 담은 것은 없어요.') + '</div>'
+      + (nSkip ? '<p class="sh-meta">이 버전에 없는 업무 ' + nSkip + '개는 건너뛰었어요.</p>' : '');
+    el('#shApply').disabled = true;
+    SH.in = null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    toast(parts.length ? '동학년 공유를 불러왔어요.' : '이미 다 들어 있어요.', 'ok');
+  });
+
+  /* #share= 링크로 들어오면 바로 불러오기 화면을 연다 */
+  async function shFromHash() {
+    var m = /#(?:share|sh)=([^&\s]+)/.exec(location.hash || '');
+    if (!m) return;
+    shOpen('in');
+    try { el('#shIn').value = decodeURIComponent(m[1]); } catch (e) { el('#shIn').value = m[1]; }
+    await shPreview();
+  }
+  shFromHash();
+  window.addEventListener('hashchange', shFromHash);
+})();
+
 </script>
 </body>
 </html>
