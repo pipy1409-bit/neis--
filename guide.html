@@ -14851,7 +14851,10 @@ const VS_PROMPT_DOC = [
 async function vsRunDoc() {
   if (VS.busy) return;
   if (!VS.docText) { toast('먼저 공문 파일을 올려 주세요.'); return; }
-  if (window.sgNeedAsk && !(await window.sgNeedAsk())) { vsWait('접속 코드를 넣으면 올린 문서에서 할 일·기안문을 뽑아 드려요.'); return; }
+  if (window.sgNeedAsk) {
+    if (!(function () { try { return !!localStorage.getItem('guide.access.v1'); } catch (e) { return false; } })()) vsWait('접속 코드를 넣으면 올린 문서에서 할 일·기안문을 뽑아 드려요.');
+    if (!(await window.sgNeedAsk())) return;
+  }
   const M = window.MultiAI;
   if (!(M && M.availableEntries && M.availableEntries().length)) { vsAiNeeded(); return; }
   VS.busy = true; vsWait('문서에서 글자를 읽었어요. 할 일·마감일·기안문으로 정리하는 중…');
