@@ -12361,7 +12361,7 @@ window.vsOpen = vsOpen;
 
   /* ── ① 🎙️ 말로 물어보기 ───────────────────────────────────────── */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var MIC = { rec: null, on: false, base: '', final: '', timer: 0 };
+  var MIC = { rec: null, on: false, base: '', final: '', timer: 0, watch: 0, manual: false, erred: false };
 
   function micBtn() { return el('#btnMic'); }
   function micState(on) {
@@ -12388,6 +12388,8 @@ window.vsOpen = vsOpen;
   }
   function micStop() {
     clearTimeout(MIC.timer);
+    clearTimeout(MIC.watch);
+    MIC.manual = true;
     if (MIC.rec) { try { MIC.rec.stop(); } catch (e) { } }
     micState(false);
   }
@@ -12399,6 +12401,8 @@ window.vsOpen = vsOpen;
     var q = el('#qIn');
     MIC.base = (q && q.value.trim()) ? q.value.trim() + ' ' : '';
     MIC.final = '';
+    MIC.manual = false;
+    MIC.erred = false;
     var rec;
     try { rec = new SR(); } catch (e) {
       toast('말로 묻기를 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
@@ -12410,6 +12414,7 @@ window.vsOpen = vsOpen;
     rec.continuous = true;
     rec.maxAlternatives = 1;
     rec.onstart = function () {
+      clearTimeout(MIC.watch);
       micState(true);
       toast('듣고 있어요 — 말씀하시고, 끝나면 마이크를 다시 눌러 주세요.', 'ok');
       micSilence();
@@ -12425,6 +12430,8 @@ window.vsOpen = vsOpen;
     };
     rec.onerror = function (ev) {
       var err = (ev && ev.error) || '';
+      MIC.erred = true;
+      clearTimeout(MIC.watch);
       var msg = (err === 'not-allowed' || err === 'service-not-allowed')
         ? '마이크 권한이 꺼져 있어요. 주소창의 자물쇠(권한)에서 마이크를 허용한 뒤 다시 눌러 주세요.'
         : err === 'audio-capture'
@@ -12442,12 +12449,25 @@ window.vsOpen = vsOpen;
     rec.onend = function () {
       /* 말이 끝나 저절로 멈춘 경우 — 입력한 글은 그대로 두고 상태만 되돌린다 */
       micState(false);
+      clearTimeout(MIC.watch);
+      if (MIC.erred) { MIC.erred = false; return; }
       if (MIC.final.trim()) toast('다 들었어요 — 질문을 확인하고 ‘지금 물어보기’를 눌러 주세요.', 'ok');
+      else if (!MIC.manual) toast('아직 아무 말도 못 들었어요. 마이크 가까이에서 다시 눌러 주세요.');
     };
     try { rec.start(); } catch (e) {
       toast('말로 묻기를 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
       micState(false);
+      return;
     }
+    /* 브라우저가 아무 반응 없이 멈춰 있으면(권한 창을 놓친 경우 등) 한 번만 알려 준다 */
+    clearTimeout(MIC.watch);
+    MIC.watch = setTimeout(function () {
+      if (MIC.on || MIC.erred) return;
+      toast('마이크 응답이 없어요. 주소창의 마이크 권한을 ‘허용’으로 바꾸고 다시 눌러 주세요.');
+      MIC.erred = true;
+      try { if (rec.abort) rec.abort(); else rec.stop(); } catch (e) { }
+      micState(false);
+    }, 3000);
   }
   var mb = micBtn();
   if (mb) {
