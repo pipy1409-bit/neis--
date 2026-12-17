@@ -4089,38 +4089,52 @@ function mdToHTML(t,nSrc){let h=markUp(esc(String(t||'').trim()));
     else if(ul){if(list!=='ul'){close();out+='<ul>';list='ul'}out+=`<li>${ul[1]}</li>`}
     else{close();if(l.trim()){const who=/확인|문의/.test(l)&&/(교무|생활교육|학생생활|교육지원청|장학사|담당|행정실|교감|교장)/.test(l)&&l.length<160;out+=`<p${who?' class="askwho"':''}>${l.replace(/^#+\s*/,'')}</p>`}}});close();
   return out.replace(/^<p>(.*?)<\/p>/,(m,x)=>{const k=x.search(/[.!?。](\s|$)/);return k>0&&k<x.length-2?`<p class="lead">${x.slice(0,k+1)}</p><p>${x.slice(k+1).trim()}</p>`:`<p class="lead">${x}</p>`})}
-/* 근거만 볼 때(AI 없이) — 발췌에서 기한·금액·주의 문구를 뽑아 같은 형광펜·빨간 밑줄로 보여 준다 */
-const KEYVAL=/(\d{4}\s*[.\-]\s*\d{1,2}\s*[.\-]\s*\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*[.\/]\s*\d{1,2}(?!\d)|\d+\s*(?:일|시간|주|개월|년)\s*(?:이내|안|전|후|까지)|\d[\d,]*(?:\.\d+)?\s*(?:만\s?원|원|%|명|회|차시))/;
-const KEYWARN=/(주의|금지|불가|안 됩니다|안 돼요|하면 안|반드시)/;
-const KEYWARN2=/(마감|기한|이내)/;
+/* 근거만 볼 때(AI 없이) — 발췌에서 기한·금액·주의 문구를 뽑아 같은 형광펜·빨간 밑줄로 보여 준다
+   (발췌는 문장부호 없이 줄바꿈으로 끊긴 조각이 많아, 값 주변만 잘라 쓴다) */
+const KEYVAL=/(\d{4}\s*[.\-]\s*\d{1,2}\s*[.\-]\s*\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일(?:\([월화수목금토일]\))?|\d{1,2}\s*[.\/]\s*\d{1,2}(?!\d)|\d+\s*(?:일|시간|주|개월|년)\s*(?:이내|안|전|후|까지)|\d[\d,]*(?:\.\d+)?\s*(?:만\s?원|원|%|명|회|차시))/g;
+const KEYWARN=/(주의|금지|불가|안 됩니다|안 돼요|하면 안|반드시|삭제해야|거쳐야)/;
+const KEYWARN2=/(마감|기한|이내|정정)/;
+function keyScore(v){
+  if(/\d{1,2}\s*월\s*\d{1,2}\s*일/.test(v))return 3;
+  if(/\d+\s*(?:일|시간|주|개월|년)\s*(?:이내|안|전|후|까지)/.test(v))return 3;
+  if(/\d{4}\s*[.\-]\s*\d{1,2}/.test(v)||/\d{1,2}\s*[.\/]\s*\d{1,2}/.test(v))return 2;
+  if(/원|%|명|회|차시/.test(v))return 1;
+  return 0;
+}
+const KEYSEP=['·','•','→','※','|'];
+function keyClip(s,i,len,before,after){
+  let a=Math.max(0,i-(before||34)),b=Math.min(s.length,i+len+(after||34));
+  if(a>0){let cut=-1;KEYSEP.forEach(c=>{cut=Math.max(cut,s.lastIndexOf(c,a))});cut=Math.max(cut,s.lastIndexOf(', ',a),s.lastIndexOf('. ',a),s.lastIndexOf('; ',a));if(cut>=0&&cut+1>a)a=cut+1}
+  if(b<s.length){let cands=[];KEYSEP.forEach(c=>{const k=s.indexOf(c,b);if(k>b)cands.push(k)});const k2=[s.indexOf(', ',b),s.indexOf('. ',b),s.indexOf('; ',b)].filter(v=>v>b);cands=cands.concat(k2);if(cands.length)b=Math.min(Math.min.apply(null,cands)+1,b+30)}
+  return (a>0?'…':'')+s.slice(a,b).replace(/\s+/g,' ').trim()+(b<s.length?'…':'');
+}
 function keyLines(src){
-  const sents=[];
-  (src||[]).slice(0,3).forEach(s=>{
-    String((s&&s.t)||'').replace(/\s+/g,' ').split(/(?<=[.?!。])\s+/).forEach(x=>{
-      const v=x.trim();if(v.length>=12&&v.length<=160)sents.push(v);
-    });
+  const texts=(src||[]).slice(0,4).map(s=>String((s&&s.t)||'').replace(/\s+/g,' ').trim()).filter(Boolean);
+  const out=[],seen={};
+  /* 1) 기한·금액 — 발췌마다 가장 값진 것 하나 */
+  for(const s of texts){
+    if(out.filter(o=>o.k==='y').length>=3)break;
+    const re=new RegExp(KEYVAL.source,'g');let m,best=null;
+    while((m=re.exec(s))){const sc=keyScore(m[0]);if(!best||sc>best.sc)best={v:m[0],i:m.index,sc:sc}}
+    if(!best||best.sc<2)continue;
+    const frag=keyClip(s,best.i,best.v.length);
+    if(frag.indexOf(best.v)<0)continue;
+    const line=frag.replace(best.v,'=='+best.v+'==');
+    if(seen[line]||out.some(o=>o.src===s))continue;
+    seen[line]=1;out.push({t:line,k:'y',src:s});
+  }
+  /* 2) 주의 — 가장 센 경고 낱말 주변 한 곳 */
+  let red=null,redRank=9;
+  texts.forEach(s=>{
+    let m=KEYWARN.exec(s),rank=m?1:0;
+    if(!m){m=KEYWARN2.exec(s);rank=2}
+    if(!m||rank>=redRank)return;
+    redRank=rank;red={s:s,i:m.index,v:m[0]};
   });
-  const out=[];
-  const clip=(s,i,len)=>{const a=Math.max(0,i-38),b=Math.min(s.length,i+len+38);return (a>0?'…':'')+s.slice(a,b).trim()+(b<s.length?'…':'')};
-  sents.forEach(s=>{
-    if(out.filter(o=>o.k==='y').length>=3)return;
-    const m=s.match(KEYVAL);if(!m)return;
-    const val=m[0];const i=s.indexOf(val);if(i<0)return;
-    const line=clip(s,i,val.length).replace(val,'=='+val+'==');
-    if(out.some(o=>o.t===line))return;
-    out.push({t:line,k:'y',src:s});
-  });
-  /* 주의 문장 — 이미 형광펜으로 쓴 문장이어도 그 절만 빨간 밑줄로 한 번 더 짚어 준다 */
-  let ws=sents.find(s=>KEYWARN.test(s)&&!out.some(o=>o.src===s))||sents.find(s=>KEYWARN.test(s))
-       ||sents.find(s=>KEYWARN2.test(s)&&!out.some(o=>o.src===s))||sents.find(s=>KEYWARN2.test(s));
-  if(ws){
-    const hit=ws.match(KEYWARN)||ws.match(KEYWARN2);
-    const i=Math.max(0,hit?ws.indexOf(hit[0]):0);
-    let start=Math.max(0,ws.lastIndexOf(',',i)+1),frag=ws.slice(start).replace(/^[,\s·]+/,'').trim();
-    if(!frag||frag.length<8){frag=ws.slice(i).trim()}
-    if(frag.length>95){frag=ws.slice(i,i+88).trim()+'…'}
-    frag=frag.replace(/^[,\s·]+/,'');
-    if(frag.length>=8)out.push({t:'!!'+frag+'!!',k:'r',src:ws});
+  if(red){
+    let frag=keyClip(red.s,red.i,red.v.length,42,52).replace(/^[,\s·•]+/,'');
+    if(frag.length>84)frag=frag.slice(0,84).replace(/[,\s·•]+$/,'')+'…';
+    if(frag.length>=10)out.push({t:'!!'+frag+'!!',k:'r',src:red.s});
   }
   return out.slice(0,4);
 }
