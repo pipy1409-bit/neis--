@@ -1982,6 +1982,148 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   .a ul.lbl>li{font-size:14.9px}
   .a table.atbl{font-size:13.6px}
 }
+
+/* ==========================================================================
+   🎯 2026-12-17 UI 편의성 4종 — 70:25:5 색 비율 · 4/8 여백 · 타입 위계
+   · 중립 바탕 70% / 보조 틴트 25% / 강조색 5% — 한 화면에 주 버튼은 하나만
+   · 제목 24~26px(행간 140%·자간 -2.5%) · 본문 14.5~15.5px(행간 150~160%)
+   · 주요 버튼 높이 44~48px · 터치 영역 36px 이상 · 이모지 대신 선형 SVG
+   ========================================================================== */
+.welcome{max-width:900px}
+/* ① 오늘·이번 주 핵심 1가지 */
+.focus{position:relative;margin:0 0 12px;padding:24px 24px 20px;border:1px solid var(--u-hair);border-radius:20px;
+  background:#fff;box-shadow:0 10px 28px rgba(21,36,32,.07)}
+.focus::before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:4px;border-radius:0 4px 4px 0;background:var(--u-teal)}
+.focus.calm::before{background:#C9D8D2}
+.focus.isdone::before{background:#7FBFA4}
+.focus-kicker{margin:0 0 8px;font-size:12px;font-weight:750;letter-spacing:-.01em;color:#8A918C}
+.focus-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+.welcome .focus-title{margin:0;font-family:inherit;font-size:26px;line-height:1.4;letter-spacing:-.025em;font-weight:800;color:#152420;text-wrap:balance}
+.focus-dday{flex:none;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;
+  background:#F1F4F2;color:#4C5A55;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.focus-dday.hot{background:var(--u-ember,#E8672E);color:#fff}
+.focus-sub{margin:0 0 16px;font-size:14.8px;line-height:1.6;letter-spacing:-.012em;color:#5F6A64;max-width:52em}
+.focus-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn.lg{min-height:46px;padding:0 20px;font-size:15px;border-radius:12px}
+.focus .btn.ok{min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;color:#3D6B5E;border-color:#CFE2DC;background:#F4FAF7}
+.focus .btn.ok:hover{background:#EAF5F0;border-color:#A9D6BF}
+.focus .btn.ok.on{background:#E4F3EB;border-color:#A9D6BF;color:#1D6B47}
+.focus-next{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--u-hair)}
+.fn-l{font-size:12px;font-weight:750;color:#8A918C;margin-right:2px}
+.fn-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border:1px solid var(--u-hair);
+  border-radius:999px;background:#fff;font-size:12.8px;font-weight:650;color:#4C5A55;cursor:pointer;letter-spacing:-.01em}
+.fn-chip:hover{border-color:#BFD8D1;background:#F6FAF8}
+.fn-chip b{font-weight:800;color:var(--u-teal);font-variant-numeric:tabular-nums}
+.focus-foot{margin:12px 0 0;font-size:11.6px;color:#97A09B;letter-spacing:-.008em}
+/* ② 학기말·생기부 진행률 */
+.progcard{margin:0 0 16px;padding:16px 20px;border:1px solid var(--u-hair);border-radius:16px;background:#fff}
+.pg-head{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.pg-t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.pg-t b{font-size:15px;font-weight:780;letter-spacing:-.02em;color:#1D2A26}
+.pg-t span{font-size:13px;font-weight:700;color:#6B7671;font-variant-numeric:tabular-nums}
+.pg-bar{display:block;height:10px;border-radius:999px;background:#EDF1EF;overflow:hidden}
+.pg-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2E7D6E,#3E9C83);transition:width .45s cubic-bezier(.22,.61,.36,1)}
+.pg-areas{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pg-a{font-size:12.2px;color:#6B7671;font-variant-numeric:tabular-nums}
+.pg-a b{color:#1D2A26;font-weight:750;margin-right:4px}
+.pg-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.pg-list li{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13.6px;color:#3F4A45}
+.pg-list input{width:18px;height:18px;flex:none;accent-color:var(--u-teal)}
+.pg-list label{cursor:pointer;letter-spacing:-.012em}
+.pg-done{margin:10px 0 0;font-size:13.4px;font-weight:700;color:#1D6B47}
+.pg-more{margin-top:10px;border-top:1px solid var(--u-hair);padding-top:6px}
+.pg-more>summary{display:flex;align-items:center;min-height:36px;font-size:12.8px;font-weight:750;color:#3D6B5E;cursor:pointer;list-style:none}
+.pg-more>summary::-webkit-details-marker{display:none}
+.pg-more>summary::after{content:'▾';margin-left:6px;color:#97A09B}
+.pg-more[open]>summary::after{content:'▴'}
+.pg-inline{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--u-hair);border-radius:12px;background:#fff}
+.pg-t2{font-size:12.8px;font-weight:700;color:#4C5A55;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-inline .pg-bar{flex:1}
+/* ③ 공문 사진에서 뽑은 할 일 */
+.ocrbox{margin:0 0 12px;padding:14px 16px;border:1px dashed #C9D8D2;border-radius:14px;background:#FAFCFB}
+.ob-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ob-head b{font-size:13.6px;font-weight:780;letter-spacing:-.02em;color:#1D2A26}
+.ob-head span{font-size:12px;font-weight:700;color:#6B7671;font-variant-numeric:tabular-nums}
+.ob-head .btn{margin-left:auto}
+.ocrbox ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ocrbox li{display:flex;align-items:center;gap:8px;min-height:36px;font-size:13.8px;color:#3F4A45}
+.ocrbox li.done label{text-decoration:line-through;color:#97A09B}
+.ocrbox input{width:18px;height:18px;flex:none;accent-color:var(--u-teal)}
+.ock-due{margin-left:8px;font-size:12px;font-weight:750;color:var(--u-teal);font-variant-numeric:tabular-nums}
+/* 첫 화면 접힌 '더 보기' */
+.home-more{margin:16px 0 8px;border:1px solid var(--u-hair);border-radius:16px;background:#fff}
+.home-more>summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 18px;cursor:pointer;list-style:none}
+.home-more>summary::-webkit-details-marker{display:none}
+.home-more>summary::after{content:'▾';margin-left:auto;color:#97A09B}
+.home-more[open]>summary::after{content:'▴'}
+.hm-ic{display:inline-flex;color:var(--u-teal)}
+.hm-t{font-size:14px;font-weight:760;letter-spacing:-.02em;color:#1D2A26}
+.hm-s{font-size:12.2px;color:#8A918C;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-body{padding:4px 18px 18px}
+/* ④ 질문 입력단 — 📷 + 엄지 동선 */
+.ctop{display:flex;gap:8px;align-items:flex-end}
+.ctop textarea{flex:1;min-width:0}
+.btn.cam{flex:none;height:46px;min-width:46px;padding:0 12px;border-radius:12px;gap:6px;font-size:13px;font-weight:700;color:#3D6B5E;border:1px solid #CFE2DC;background:#F4FAF7}
+.btn.cam:hover{background:#EAF5F0;border-color:#A9D6BF;color:#1D6B47}
+.btn.cam .i{width:18px;height:18px}
+.copt-toggle{display:none;width:100%;margin-top:4px;min-height:34px;border:0;background:none;font-size:12.2px;font-weight:700;color:#7C8781;cursor:pointer}
+.copt-toggle:hover{color:var(--u-teal)}
+/* 📷 공문 사진 모달 */
+.vs-tabs{display:flex;gap:6px;margin:10px 0}
+.vs-tabs button{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--u-hair);background:#fff;font-size:13px;font-weight:700;color:#5F6A64;cursor:pointer}
+.vs-tabs button.on{background:var(--u-teal);border-color:var(--u-teal);color:#fff}
+.vs-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:132px;padding:18px;border:2px dashed #C9D8D2;border-radius:14px;background:#FAFCFB;cursor:pointer;text-align:center}
+.vs-drop:hover,.vs-drop.over{border-color:var(--u-teal);background:#F1F8F5}
+.vs-drop b{font-size:14.5px;font-weight:760;color:#1D2A26}
+.vs-drop span{font-size:12.6px;color:#7C8781}
+#vsPrev img{display:block;max-width:100%;max-height:220px;margin:10px auto 0;border-radius:12px;border:1px solid var(--u-hair)}
+.vs-res{margin-top:12px;border:1px solid var(--u-hair);border-radius:14px;background:#fff;padding:16px}
+.vs-res h3{margin:0 0 6px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#152420}
+.vs-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.vs-chip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px;border-radius:999px;background:#F1F4F2;font-size:12.4px;font-weight:700;color:#3F4A45}
+.vs-chip b{color:var(--u-teal)}
+.vs-res ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.62;color:#2A3531}
+.vs-res .vs-h{font-size:12.4px;font-weight:780;color:#6B7671;letter-spacing:-.01em;margin:12px 0 0}
+.vs-res .btn{margin-top:12px}
+.vs-err{margin-top:12px;padding:14px 16px;border:1px solid #F3D6C8;border-radius:14px;background:#FFF8F4;font-size:14px;line-height:1.6;color:#7A3B18}
+.vs-err b{display:block;margin-bottom:4px;color:#8A3A10}
+.vs-wait{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#4C5A55}
+.vs-wait .spin{border-color:#CFE2DC;border-top-color:var(--u-teal)}
+@media(max-width:768px){
+  .focus{padding:18px 16px 16px;border-radius:18px}
+  .welcome .focus-title{font-family:inherit;font-size:22px;line-height:1.38}
+  .focus-sub{font-size:14.2px}
+  .focus-act{display:grid;grid-template-columns:1fr;gap:8px}
+  .btn.lg,.focus .btn.ok{min-height:48px;width:100%;justify-content:center}
+  .progcard{padding:14px}
+  .pg-t b{font-size:14.2px}
+  .home-more>summary{padding:10px 14px}
+  .hm-s{display:none}
+  .hm-body{padding:2px 12px 14px}
+  .btn.cam{min-width:48px;height:48px;padding:0 10px}
+  .btn.cam .cam-l{display:none}
+  #btnAsk{min-height:48px}
+  .copt-toggle{display:block}
+  .composer .copt{display:none}
+  .composer .copt.on{display:flex;flex-wrap:wrap;gap:8px}
+}
+/* 폰: 입력단을 엄지 닿는 곳에 고정하고 하단 탭과 겹치지 않게 */
+@media(max-width:860px){
+  .composer{position:sticky;bottom:0;z-index:45;background:var(--u-paper);
+    box-shadow:0 -10px 24px rgba(21,36,32,.06)}
+}
+@media(max-width:768px){
+  .composer{bottom:var(--tabbar-h,62px);padding:8px 10px 10px}
+  #thread{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .focus-act{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .focus .btn.lg{width:100%;justify-content:center}
+  .focus .btn.ok{min-height:40px;width:auto;align-self:flex-start;padding:0 14px;font-size:13.6px;border-color:transparent;background:#F4F7F5}
+  .focus .btn.ok:hover{background:#EAF2EE}
+}
+@media(max-width:430px){
+  .tabbar{grid-template-columns:repeat(6,1fr)}
+  .tabbar [data-tab="risk"]{display:none}
+}
 </style>
 </head>
 <body>
@@ -2022,11 +2164,15 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
 <section class="center">
   <div id="thread"></div>
   <div class="composer"><div class="inner">
-    <div class="row" style="flex-wrap:nowrap;align-items:flex-end">
+    <div class="ctop">
+      <button type="button" class="btn cam" id="btnVision" title="공문·안내문 사진에서 할 일과 마감일을 뽑아요" aria-label="공문 사진에서 할 일 뽑기">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h2.8l1.4-2.1h6.6l1.4 2.1h2.8a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.1"/></svg><span class="cam-l">공문</span>
+      </button>
       <textarea id="qIn" rows="1" placeholder="업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea>
-      <button class="btn pri" id="btnAsk" style="height:46px">질문</button>
+      <button class="btn pri" id="btnAsk">지금 물어보기</button>
     </div>
-    <div class="row between" style="margin-top:6px">
+    <button type="button" class="copt-toggle" id="coptToggle" aria-expanded="false" aria-controls="copt">답변 방식 · 근거 설정</button>
+    <div class="row between copt" id="copt" style="margin-top:6px">
       <span class="scope" id="scope"></span>
       <span class="row" style="gap:12px"><select id="persona" aria-label="답변해 줄 선생님" style="width:auto;padding:3px 6px;font-size:12px"><option value="kyomu">김교무 선생님</option><option value="kyogam">김교감 선생님</option></select><select id="style" style="width:auto;padding:3px 6px;font-size:12px"><option value="kind">자세히 풀어서</option><option value="brief">짧게 요점만</option></select><label class="row note" style="gap:5px;cursor:pointer" title="끄면 빠른 모드 — 근거 5~6조각으로 바로 답해요. 켜면 AI가 매뉴얼 용어로 한 번 더 찾고 근거를 10~12조각까지 넣어 더 꼼꼼하지만 조금 느려요"><input type="checkbox" id="deep"> 꼼꼼히 찾기</label><label class="row note" style="gap:5px;cursor:pointer"><input type="checkbox" id="searchOnly"> AI 없이 근거만</label><label class="row note" style="gap:5px;cursor:pointer" title="내 Gemini API 키로 연결했을 때 구글 검색으로 판례·소청 결정·최신 개정까지 찾아 함께 답해요"><input type="checkbox" id="webQ"> 웹 판례도 찾기</label></span>
     </div>
@@ -2149,6 +2295,7 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
     <span class="grow"></span>
     <span class="rk-hint" id="endHint"></span>
   </div>
+  <div id="endProgBar"></div>
   <div id="endBody" aria-live="polite"></div>
   <p class="rk-foot">※ 근거: 2026학년도 충청북도 초등학교 학업성적관리 시행 지침, 2026 초등 학교생활기록부 관리 역량강화 연수자료(충북, 2026.9)·2026 기재요령, 충청북도 초등학교 학교자율시간 설계·운영 지침 및 도움자료(2026.10.), 2026 초등학교 학적업무 매뉴얼, 2027학년도 충북 중학교 학교군 개정 고시(제2026-13호), 2026학년도 충북 공립학교 학교회계 예산편성 및 집행지침, 공유재산 및 물품 관리법, 충북 초등교육공무원 인사관리기준(2026.7.6)·승진가산점 평정 규정, 교원휴가에 관한 예규, 충북 표창 조례·표창업무처리 지침, 2026 충북 학교운영위원회 운영 계획. <b>날짜·서식·금액은 학교 학사일정과 교육지원청 공문이 우선</b>이며, 이 화면은 참고용입니다.</p>
 </section>
@@ -2170,16 +2317,16 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
 
 <div class="modal" id="mAI"><div class="box" style="max-width:660px">
   <div class="row between" style="gap:8px;align-items:center"><h2 style="margin:0">AI 연결 · 멀티 AI</h2><button class="btn sm ghost" id="aiClose" aria-label="닫기">닫기</button></div>
-  <p class="note" style="margin:6px 0">Gemini · Claude · GPT · DeepSeek 중 <b>키를 저장해 둔 제공사를 자동으로 찾아</b> 바로 씁니다. 아무 키도 없으면 서버에 등록된 Gemini로 동작해요. 키는 이 브라우저에만 저장돼요.</p>
+  <p class="note" style="margin:6px 0">Gemini · Claude · GPT · DeepSeek 중 <b>키를 저장해 둔 제공사를 자동으로 찾아</b> 바로 씁니다. 아무 키도 없으면 <b>서버 AI(DeepSeek 1순위 → Gemini 2순위)</b>로 동작해요. 사진 인식(📷)과 구글 웹 근거는 Gemini가 필요해요. 키는 이 브라우저에만 저장돼요.</p>
   <div class="alert info" id="aiActiveNow" style="margin:6px 0;font-size:13px"></div>
   <label class="f" for="aiMode">AI 방식</label>
   <select id="aiMode">
-    <option value="auto">자동 (저장된 키 자동 선택 · 우선순위대로, 없으면 Gemini 서버)</option>
+    <option value="auto">자동 (저장된 키 자동 선택 · 없으면 서버 AI: DeepSeek → Gemini)</option>
     <option value="claude">Claude (Anthropic API)</option>
     <option value="openai">GPT (OpenAI API)</option>
     <option value="deepseek">DeepSeek API</option>
     <option value="gemini">Gemini (내 API 키)</option>
-    <option value="server">Gemini 서버 연결 (키 입력 없이)</option>
+    <option value="server">서버 연결 (키 입력 없이 · DeepSeek 1순위 → Gemini)</option>
     <option value="canvas">Gemini 캔버스 (gemini.google.com 공유 앱에서 키 없이)</option>
     <option value="claudeai">Claude 내장 (claude.ai에서 열었을 때)</option>
     <option value="manual">직접 붙여넣기 (요청문을 다른 AI에 붙여넣고 답을 가져오기)</option>
@@ -2218,13 +2365,36 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   <div class="mebig"><label class="row"><input type="checkbox" id="meBig"> 가+ 큰 글씨 모드</label><span class="note">표·버튼·본문 글자를 키워요. 화면 폭에 맞춰 줄바꿈돼요.</span></div>
   <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn" id="meCancel">취소</button><button class="btn pri" id="meSave">저장</button></div>
 </div></div>
+<div class="modal" id="mVision"><div class="box" style="max-width:780px" role="dialog" aria-modal="true" aria-label="공문 사진에서 할 일 뽑기">
+  <div class="row between"><h2 style="margin:0">공문 사진에서 할 일 뽑기</h2><button class="btn sm ghost" id="vsClose" aria-label="닫기">닫기</button></div>
+  <p class="note" style="margin:6px 0 0">공문·안내문을 찍어 올리면 <b>할 일 · 마감일 · 담당자 · 핵심 3줄</b>로 정리해요. 사진은 줄여서 보내고 이 브라우저에 저장하지 않아요.</p>
+  <div class="vs-tabs" role="tablist" aria-label="넣는 방법"><button type="button" data-vt="img" class="on" role="tab" aria-selected="true">사진 올리기</button><button type="button" data-vt="text" role="tab" aria-selected="false">텍스트 붙여넣기</button></div>
+  <div id="vsImg">
+    <label class="vs-drop" id="vsDrop" tabindex="0" role="button">
+      <svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h2.8l1.4-2.1h6.6l1.4 2.1h2.8a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.1"/></svg>
+      <b>사진을 여기로 끌어다 놓거나 눌러서 고르기</b>
+      <span>Ctrl+V로 붙여넣어도 돼요 · 긴 쪽 1280px로 줄여서 보내요</span>
+      <input type="file" id="vsFile" accept="image/*" hidden>
+    </label>
+    <div id="vsPrev"></div>
+    <div class="row" style="margin-top:10px;gap:8px;align-items:center">
+      <button type="button" class="btn pri" id="vsGo">할 일 뽑기</button>
+      <span class="note" id="vsMeta"></span>
+    </div>
+  </div>
+  <div id="vsText" hidden>
+    <textarea id="vsTa" rows="8" placeholder="공문·안내문 본문을 그대로 붙여넣으세요 (제목·기한·담당·붙임까지)" style="width:100%"></textarea>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn pri" id="vsGoText">텍스트로 뽑기</button></div>
+  </div>
+  <div id="vsOut" aria-live="polite"></div>
+</div></div>
 <nav class="tabbar" id="tabbar" aria-label="화면 이동">
   <button type="button" data-tab="home"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg><span>홈</span></button>
   <button type="button" data-tab="ann"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span>업무표</span></button>
   <button type="button" data-tab="risk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-scale"/></svg><span>분쟁·감사</span></button>
-  <button type="button" data-tab="new"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><span>신규교사</span></button>
-  <button type="button" data-tab="work"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span>실무</span></button>
+  <button type="button" data-tab="end"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-clock-fit"/></svg><span>학기말</span></button>
   <button type="button" data-tab="mj"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg><span>명지초</span></button>
+  <button type="button" data-tab="hist"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-inbox"/></svg><span>정리함</span></button>
   <button type="button" data-tab="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span>검색</span></button>
 </nav>
 
@@ -2319,7 +2489,7 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
     gemini: { name: 'Gemini', tag: 'Google', defaultModel: 'gemini-2.5-flash', ph: 'AIza…', hint: 'aistudio.google.com/apikey', models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-3.5-flash', 'gemini-3.8-flash'] }
   };
   var ORDER0 = ['claude', 'openai', 'deepseek', 'gemini'];
-  var LABELS = { server: 'Gemini 서버', canvas: 'Gemini 캔버스', gemini: 'Gemini', claude: 'Claude', openai: 'GPT', deepseek: 'DeepSeek', claudeai: 'Claude 내장', manual: '직접 붙여넣기' };
+  var LABELS = { server: '서버 AI(자동)', canvas: 'Gemini 캔버스', gemini: 'Gemini', claude: 'Claude', openai: 'GPT', deepseek: 'DeepSeek', claudeai: 'Claude 내장', manual: '직접 붙여넣기' };
   function fresh() { return { keys: { claude: '', openai: '', deepseek: '', gemini: '' }, models: { claude: '', openai: '', deepseek: '', gemini: '' }, order: ORDER0.slice(), fallback: true }; }
   function normalize(raw) {
     var c = fresh(); raw = raw && typeof raw === 'object' ? raw : {};
@@ -2373,10 +2543,11 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
       if (keyOf(p)) out.push({ provider: p, source: 'user' });
       else if (serverAvailable(p)) srv.push({ provider: p, source: 'server' });
     });
-    /* 서버 연결은 Gemini 서버가 1순위, 그 밖의 서버 키(DeepSeek 등)는 그 뒤 2순위 자동 전환용.
-       (DEEPSEEK_API_KEY 서버 시크릿이 생기면 순서가 뒤집혀 DeepSeek가 먼저 불리던 문제 수정) */
+    /* 2026-12-17 민석님 요청 — 글 답은 서버 DeepSeek 1순위 → Gemini 2순위.
+       사진(공문)·구글 웹 근거는 Gemini 전용이라 그때만 Gemini를 쓴다(vision/webEntry). */
+    srv.forEach(function (e) { if (e.provider === 'deepseek') out.push(e); });
     srv.forEach(function (e) { if (e.provider === 'gemini') out.push(e); });
-    srv.forEach(function (e) { if (e.provider !== 'gemini') out.push(e); });
+    srv.forEach(function (e) { if (e.provider !== 'deepseek' && e.provider !== 'gemini') out.push(e); });
     /* 내 Gemini 키가 있어도 Gemini 서버 연결은 마지막 안전망으로 남긴다 */
     if (keyOf('gemini') && hasServerGemini() && !out.some(function (e) { return e.provider === 'gemini' && e.source === 'server'; })) {
       out.push({ provider: 'gemini', source: 'server' });
@@ -2391,7 +2562,7 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
     var primary = null;
     if (mode === 'server') {
       if (!serverPossible) return { entries: [], fallback: false };
-      primary = { provider: 'gemini', source: 'server' };
+      primary = serverAvailable('deepseek') ? { provider: 'deepseek', source: 'server' } : { provider: 'gemini', source: 'server' };
     } else if (mode === 'gemini') {
       if (keyOf('gemini')) primary = { provider: 'gemini', source: 'user' };
       else if (hasServerGemini()) primary = { provider: 'gemini', source: 'server' };
@@ -2751,7 +2922,7 @@ function aiEffective(){const m=AI.cfg.mode||'auto';const M=window.MultiAI;
   if(M&&M.hasServer('gemini'))return 'server';
   if(!M&&AI_SERVER)return 'server';
   return AI.sample?'claudeai':((!IN_CLAUDE_HOST&&location.protocol==='https:')?'canvas':'manual')}
-const AI_LABEL={server:'Gemini 서버',canvas:'Gemini 캔버스',gemini:'Gemini',claude:'Claude',openai:'GPT',deepseek:'DeepSeek',claudeai:'Claude 내장',manual:'직접 붙여넣기'};
+const AI_LABEL={server:'서버 AI(DeepSeek)',canvas:'Gemini 캔버스',gemini:'Gemini',claude:'Claude',openai:'GPT',deepseek:'DeepSeek',claudeai:'Claude 내장',manual:'직접 붙여넣기'};
 function renderAIPill(){const p=$('#aiPill');if(!p)return;const e=aiEffective();const mode=AI.cfg.mode||'auto';const M=window.MultiAI;
   const auto=mode==='auto'&&M&&M.effectiveId('auto')?'자동·':'';
   const lu=M&&M.lastUsed&&M.idOf(M.lastUsed)===e&&M.lastUsed.model?M.lastUsed.model:'';
@@ -4461,7 +4632,7 @@ function draftCardsHTML(x,idx){
 function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}AI 종합 답변</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note">올려 둔 자료에서 질문과 딱 맞는 문장을 찾지 못했어요. 낱말을 바꿔 다시 물어보거나, AI 연결을 켜면 일반 원리로 추론해 답해 드려요.</p>'+fallbackCardsHTML(x.q))}
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}AI 종합 답변</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
     ${draftCardsHTML(x,idx)}
     ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
@@ -4479,7 +4650,7 @@ function renderThread(){const th=$('#thread');
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div><div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${KB.docs.length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -4489,7 +4660,7 @@ function renderThread(){const th=$('#thread');
           </ol>
           <div class="ag-warn">${IC('alert')}<span>키는 이 브라우저에만 저장돼요. 다른 사람에게 알려 주지 말고, 여럿이 쓰는 PC라면 다 쓴 뒤 AI 연결에서 키를 지워 주세요. 무료 사용량으로 쓰면 질문과 답 내용이 Google 서비스 개선에 쓰일 수 있으니 학생 이름 같은 개인정보는 넣지 마세요.</span></div>
           <button class="btn sm pri" data-openai="1">${IC('plug')}AI 연결 열기</button>
-        </div></details><div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div></div>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
+        </div></details><div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div></div>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div></div></details></div>`;return}
   th.innerHTML=threadBarHTML()+threadItemsHTML();th.scrollTop=1e9}
 /* ── 긴 채팅창 정리 (2026-12-17) ───────────────────────────────────────────────
    문답이 3개를 넘으면 이전 문답은 한 줄로 접고, '지난 답변으로 보내고 비우기'로 창을 비운다.
@@ -8789,6 +8960,135 @@ function monthList(){const m=new Date().getMonth()+1,keys=myKeys();
   return ANN_TASKS_A.filter(t=>t.m===m&&keys.indexOf(t.r)>=0)
     .sort((a,b)=>annPri(a)-annPri(b)||a.t.localeCompare(b.t,'ko'))}
 
+
+/* ==========================================================================
+   🎯 2026-12-17 — 첫 화면 3초 정리
+   ① 오늘·이번 주 핵심 1가지   ② 학기말·생기부 진행률   ③ 공문 사진에서 뽑은 할 일
+   날짜는 구글 시트 「2026. 명지초 행사」(학사 탭)에서 확인한 2학기 말 일정만 쓴다.
+   ========================================================================== */
+const FOCUS_DAYS = [
+  { d: '2026-12-14', t: '6학년 수업 단축 시작(5교시)', why: '단축 기간에는 시정표가 달라져요. 급식·하교 시간을 학급에 다시 안내하세요.', go: 'end:dec' },
+  { d: '2026-12-16', t: '나이스 교차 점검 · 평가회 1차', why: '반끼리 생기부를 맞춰 보는 날이에요. 미리 정리해 두면 뒤 수정이 줄어요.', go: 'end:record' },
+  { d: '2026-12-18', t: '학년별 종합일람표 제출', why: '나이스에서 학년 전체 종합열람표를 뽑아 학년부장에게 내는 기한이에요.', go: 'end:record' },
+  { d: '2026-12-21', t: '총괄평가 시험지 미리 출력', why: '12/22 총괄평가(국·영·수) 전날 — 문항 수와 답안을 먼저 확인하세요.', go: 'end:score' },
+  { d: '2026-12-22', t: '총괄평가 1~3교시(국·영·수)', why: '평가 뒤 채점·성적 입력이 이어져요. 결시생 보충까지 함께 챙기세요.', go: 'end:score' },
+  { d: '2026-12-23', t: '2학기 교육과정 평가회 2차', why: '학년 평가회 — 협의록과 건의 사항을 미리 정리해 가면 좋아요.', go: 'end:dec' },
+  { d: '2026-12-24', t: '학년별 수행평가도구 제출', why: '수행평가 채점 근거(도구·기준안)를 학년에서 모으는 날이에요.', go: 'end:score' },
+  { d: '2026-12-28', t: '나이스(생기부) 최종 완료', why: '마감 뒤 정정은 원칙적으로 막혀요. 창체·행발까지 이날 끝내야 해요.', go: 'end:record' },
+  { d: '2026-12-30', t: '학년별 통지표 제출 · 12월 다모임', why: '생활통지표 출력·배부 준비와 12월 다모임이 겹치는 날이에요.', go: 'end:record' },
+  { d: '2027-01-05', t: '졸업식·종업식', why: '6학년 학년말 마무리 — 졸업사정·영상·앨범까지 이날로 모여요.', go: 'end:grad' },
+];
+function dayNum(s) { const p = String(s || '').split('-').map(Number); return Date.UTC(p[0] || 1970, (p[1] || 1) - 1, p[2] || 1) / 86400000; }
+function todayNum() { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 86400000; }
+function focusDoneMap() { const m = LS.get('guide.focusDone', {}); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
+function ddLabel(d) {
+  const left = dayNum(d) - todayNum();
+  if (left === 0) return '오늘'; if (left === 1) return '내일';
+  if (left > 1) return 'D-' + left; return 'D+' + Math.abs(left);
+}
+function focusList() {
+  const done = focusDoneMap(), t = todayNum();
+  return FOCUS_DAYS.map(x => ({ ...x, n: dayNum(x.d) })).filter(x => x.n >= t)
+    .sort((a, b) => a.n - b.n).map(x => ({ ...x, done: !!done[x.d] }));
+}
+function focusGoLabel(go) {
+  const k = String(go || '').split(':')[0];
+  if (k === 'end') return '학기말 체크리스트에서 보기';
+  if (k === 'ask') return '길잡이에게 묻기';
+  return '바로 보기';
+}
+function focusCardHTML() {
+  let html = '';
+  try {
+    const nd = new Date(), wk = '일월화수목금토'[nd.getDay()];
+    const dateLine = (nd.getMonth() + 1) + '월 ' + nd.getDate() + '일 ' + wk + '요일';
+    const list = focusList();
+    if (!list.length) {
+      return '<section class="focus calm" aria-label="오늘·이번 주 핵심 1가지">'
+        + '<p class="focus-kicker">' + dateLine + '</p>'
+        + '<h2 class="focus-title">12월 마감이 모두 지났어요</h2>'
+        + '<p class="focus-sub">다음 큰 일은 <b>2027. 1. 5.(화) 졸업식·종업식</b>이에요. 학년말 정리는 ‘학기말’에서 이어 보세요.</p>'
+        + '<div class="focus-act"><button type="button" class="btn pri lg" data-focusgo="end:dec">학기말 체크리스트 열기</button></div></section>';
+    }
+    const top = list[0], next = list.slice(1, 3), near = top.n - todayNum();
+    const soon = near === 0 ? '오늘' : near === 1 ? '내일' : near <= 7 ? '이번 주' : '다음';
+    html = '<section class="focus' + (top.done ? ' isdone' : '') + '" id="focusCard" aria-label="오늘·이번 주 핵심 1가지">'
+      + '<p class="focus-kicker">' + dateLine + ' · 오늘·이번 주 핵심 1가지</p>'
+      + '<div class="focus-main"><h2 class="focus-title">' + esc(top.t) + '</h2>'
+      + '<span class="focus-dday' + (near <= 1 ? ' hot' : '') + '">' + ddLabel(top.d) + '</span></div>'
+      + '<p class="focus-sub">' + esc(top.why) + '</p>'
+      + '<div class="focus-act">'
+      + '<button type="button" class="btn pri lg" data-focusgo="' + esc(top.go) + '">' + focusGoLabel(top.go) + '</button>'
+      + '<button type="button" class="btn ok' + (top.done ? ' on' : '') + '" data-focusdone="' + esc(top.d) + '" aria-pressed="' + (top.done ? 'true' : 'false') + '">'
+      + (top.done ? IC('check') + ' 했어요' : '했어요') + '</button></div>'
+      + (next.length ? '<div class="focus-next"><span class="fn-l">다음</span>' + next.map(x => '<button type="button" class="fn-chip" data-focusgo="' + esc(x.go) + '">' + esc(x.t) + ' <b>' + ddLabel(x.d) + '</b></button>').join('') + '</div>' : '')
+      + '<p class="focus-foot">' + soon + ' 일정은 명지초 2026학년도 2학기 말 일정 기준이에요. 날짜가 바뀌면 학년 공지를 확인하세요.</p>'
+      + '</section>';
+  } catch (e) { html = ''; }
+  return html;
+}
+/* ② 학기말·생기부 진행률 — 학기말 탭 체크(guide.endDone)와 같은 저장소를 쓴다 */
+function endChecklist() {
+  const out = [];
+  try {
+    Object.keys(END_DATA).forEach(tk => {
+      (END_DATA[tk].secs || []).forEach(s => {
+        (s.body || []).forEach(b => {
+          if (b && b.ck && Array.isArray(b.ck.items)) {
+            b.ck.items.forEach((it, i) => out.push({ id: b.ck.k + '-' + i, t: it.t, tab: tk, sec: s.k, grp: b.ck.n }));
+          }
+        });
+      });
+    });
+  } catch (e) { }
+  return out;
+}
+function endStats() {
+  const all = endChecklist(), by = {};
+  let done = 0;
+  all.forEach(x => {
+    const on = !!(END.done && END.done[x.id]);
+    by[x.tab] = by[x.tab] || { n: 0, d: 0 }; by[x.tab].n++; if (on) { by[x.tab].d++; done++; }
+  });
+  return { all, done, pc: all.length ? Math.round(done / all.length * 100) : 0, by };
+}
+function endProgressHTML() {
+  let s; try { s = endStats(); } catch (e) { return ''; }
+  if (!s.all.length) return '';
+  const AREA = [['record', '생기부'], ['score', '성적·평가'], ['grad', '졸업·배정']];
+  const areas = AREA.map(([k, l]) => s.by[k] ? '<span class="pg-a"><b>' + l + '</b>' + s.by[k].d + '/' + s.by[k].n + '</span>' : '').join('');
+  const left = s.all.filter(x => !(END.done && END.done[x.id]) && (x.tab === 'record' || x.tab === 'dec')).slice(0, 4);
+  const list = left.length
+    ? '<details class="pg-more"><summary>다음에 체크할 것 ' + left.length + '개</summary><ul class="pg-list">' + left.map(x => '<li><input type="checkbox" id="hpg-' + esc(x.id) + '" data-homeck="' + esc(x.id) + '" aria-label="' + esc(x.t) + ' 완료"><label for="hpg-' + esc(x.id) + '">' + esc(x.t) + '</label></li>').join('') + '</ul></details>'
+    : '<p class="pg-done">학기말 마감을 모두 체크했어요. 학년말 정리만 남았어요.</p>';
+  return '<section class="progcard" id="endProg" aria-label="학기말·생기부 마감 진행률">'
+    + '<div class="pg-head"><div class="pg-t"><b>학기말·생기부 마감</b><span>완료 ' + s.done + ' / 전체 ' + s.all.length + ' · ' + s.pc + '%</span></div>'
+    + '<button type="button" class="btn sm ghost" data-focusgo="end:record">체크리스트 열기</button></div>'
+    + '<div class="pg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.pc + '" aria-label="학기말·생기부 진행률"><span class="pg-fill" style="width:' + s.pc + '%"></span></div>'
+    + (areas ? '<div class="pg-areas">' + areas + '</div>' : '') + list + '</section>';
+}
+function endProgBarHTML() {
+  let s; try { s = endStats(); } catch (e) { return ''; }
+  if (!s.all.length) return '';
+  return '<div class="pg-inline"><span class="pg-t2">학기말·생기부 <b>' + s.done + ' / ' + s.all.length + '</b> · ' + s.pc + '%</span>'
+    + '<span class="pg-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.pc + '"><span class="pg-fill" style="width:' + s.pc + '%"></span></span></div>';
+}
+function syncEndProgress() {
+  const f = $('#myFocus'); if (f) f.innerHTML = focusCardHTML() + endProgressHTML();
+  const b = $('#endProgBar'); if (b) b.innerHTML = endProgBarHTML();
+}
+/* ③ 공문 사진에서 뽑은 할 일 — 이 브라우저에만 저장 */
+function ocrList() { const a = LS.get('guide.ocrTasks', []); return Array.isArray(a) ? a.filter(x => x && x.t) : []; }
+function ocrDoneMap() { const m = LS.get('guide.ocrDone', {}); return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; }
+function ocrListHTML() {
+  const L = ocrList(); if (!L.length) return '';
+  const D = ocrDoneMap(), dn = L.filter((x, i) => D[i]).length;
+  return '<section class="ocrbox" aria-label="공문 사진에서 뽑은 할 일"><div class="ob-head"><b>공문에서 뽑은 할 일</b><span>' + dn + '/' + L.length + ' 완료</span>'
+    + '<button type="button" class="btn sm ghost" data-ocrclear="1">비우기</button></div><ul>'
+    + L.map((x, i) => '<li class="' + (D[i] ? 'done' : '') + '"><input type="checkbox" id="ock-' + i + '" data-ocrck="' + i + '"' + (D[i] ? ' checked' : '') + ' aria-label="' + esc(x.t) + ' 완료">'
+      + '<label for="ock-' + i + '">' + esc(x.t) + (x.due ? '<span class="ock-due">' + esc(x.due) + '</span>' : '') + '</label></li>').join('')
+    + '</ul></section>';
+}
 /* ── 첫 화면 조각 ── */
 function myBarHTML(){
   const on=meSet();let sub='정하면 이번 달 할 일을 모아 드려요';
@@ -8819,10 +9119,13 @@ function myMonthBannerHTML(){
    +'<p class="mb-note">공통 + 내 학년 + 내 보직 업무를 '+m+'월 기준으로 모았어요. 체크는 연간 업무표와 함께 저장돼요.</p></section>';
 }
 function searchHomeHTML(){
-  const qs=(typeof SUGG!=='undefined'?SUGG:[]).slice(0,9);
   return '<button type="button" class="srchome" data-srchome="1">'+IC('search')
-   +'<span>통합 검색 — 업무표·분쟁·학급 문제·감사·공문·회계·출장·복무를 한 번에</span><kbd>/</kbd><kbd>Ctrl K</kbd></button>'
-   +(qs.length?'<div class="suggrow"><span class="note">'+IC('pencil')+' 사소한 실무 질문</span>'+qs.map(([tg,q])=>'<button type="button" class="chip" data-q="'+esc(q)+'" title="'+esc(q)+'">'+esc(tg)+'</button>').join('')+'</div>':'');
+   +'<span>통합 검색 — 업무표·분쟁·학급 문제·감사·공문·회계·출장·복무를 한 번에</span><kbd>/</kbd><kbd>Ctrl K</kbd></button>';
+}
+/* 빠른 질문 칩 — 첫 화면을 비우려고 ‘더 보기’ 안으로 내렸다(2026-12-17) */
+function suggrowHTML(){
+  const qs=(typeof SUGG!=='undefined'?SUGG:[]).slice(0,9);
+  return qs.length?'<div class="suggrow"><span class="note">'+IC('pencil')+' 사소한 실무 질문</span>'+qs.map(([tg,q])=>'<button type="button" class="chip" data-q="'+esc(q)+'" title="'+esc(q)+'">'+esc(tg)+'</button>').join('')+'</div>':'';
 }
 /* ── 즐겨찾기(★) ── */
 let PINS=(()=>{const a=LS.get('guide.pins',[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]})();
@@ -8850,8 +9153,11 @@ function pinsHTML(){
    +'</div></section>';
 }
 function refreshMyHome(){
+  const f=$('#myFocus');if(f)f.innerHTML=focusCardHTML()+endProgressHTML();
+  const b=$('#myHome');if(b)b.innerHTML=ocrListHTML()+searchHomeHTML()+pinsHTML();
   const a=$('#myHomeTop');if(a)a.innerHTML=myBarHTML();
-  const b=$('#myHome');if(b)b.innerHTML=searchHomeHTML()+'<div class="dashrow">'+endBannerHTML()+myMonthBannerHTML()+'</div>'+pinsHTML();
+  const m=$('#myMonthWrap');if(m)m.innerHTML=endBannerHTML()+myMonthBannerHTML();
+  const eb=$('#endProgBar');if(eb)eb.innerHTML=endProgBarHTML();
 }
 
 /* ── 복사용 글 ── */
@@ -9161,6 +9467,8 @@ function initEnhance(){
     if(t==='search'){openSearch();return}
     if(t==='home'){goHome({smooth:true});return}
     if(t==='ann'){openAnn()}
+    else if(t==='end'){openEnd('dec');return}
+    else if(t==='hist'){const hb=$('#btnHist');if(hb)hb.click();return}
     else if(t==='risk')openRisk();
     else if(t==='new')openNew();
     else if(t==='work')openWork();
@@ -9846,6 +10154,7 @@ function renderEnd(){
   seg.innerHTML=END_TABS.map(([k,l])=>'<button role="tab" data-endtab="'+k+'" aria-selected="'+(END.tab===k)+'" class="'+(END.tab===k?'on':'')+'">'+segLabel(l)+'</button>').join('');
   const d=END_DATA[END.tab];const body=$('#endBody');if(!body||!d)return;
   const m=new Date().getMonth()+1;
+  const pb=$('#endProgBar');if(pb)pb.innerHTML=endProgBarHTML();
   body.innerHTML='<div class="rk-lead">'+d.lead.map(([a,b,c])=>'<div class="rk-card"><b>'+esc(a)+'</b><span><strong>'+esc(b)+'</strong>'+(c?'<br>'+esc(c):'')+'</span></div>').join('')+'</div>'
    +d.secs.map((s,i)=>endSecHTML(s,i)).join('');
   const hint=$('#endHint');if(hint)hint.textContent=(m===12?'지금 12월 — 학기말 마감 달':m<=2?'학년말 마감 기간':'다음 12월에 다시 열어 보세요');
@@ -9893,6 +10202,7 @@ function initEnd(){
     if(ck.checked)END.done[id]=1;else delete END.done[id];
     LS.set('guide.endDone',END.done);
     const li=ck.closest('li');if(li)li.classList.toggle('done',ck.checked);
+    try{syncEndProgress()}catch(e){}
     const box=ck.closest('[data-endckg]');
     if(box){const all=box.querySelectorAll('[data-endck]');const dn=box.querySelectorAll('[data-endck]:checked');
       const pr=box.querySelector('.wk-ckl-p');if(pr)pr.innerHTML='<b>'+dn.length+'</b>/'+all.length}
@@ -10487,6 +10797,276 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
   window.closeAllViews=closeAllViews;window.closeAllModals=closeAllModals;window.navTick=navTick;
 })();
 
+
+/* ==========================================================================
+   📷 공문·안내문 사진 → 할 일·마감일·담당자·핵심 3줄 (2026-12-17)
+   · 사진은 브라우저에서 긴 쪽 1280px로 줄여 보낸다(용량 절감). 서버에 남기지 않는다.
+   · 사진 인식은 Gemini 전용 — 크레딧이 없으면 /api/vision 이 code:'quota'/'key' 로 알려 준다.
+     그때는 ‘텍스트 붙여넣기’로 안내한다(글 답은 DeepSeek 1순위라 그대로 동작).
+   ========================================================================== */
+const VS_PROMPT = [
+  '너는 초등교사의 공문·안내문 정리 도우미다. 문서에 적힌 내용만 읽고 아래 JSON 하나만 출력해라.',
+  '{"title":"문서 제목","due":"마감일(예: 2026-12-18(금))","owner":"담당·제출처(예: 6학년부장, 교육과정부)","summary":["핵심 1","핵심 2","핵심 3"],"tasks":[{"t":"교사가 해야 할 일","due":"그 일의 기한"}]}',
+  '규칙: ① 사진에서 읽히는 것만 쓴다. 추측해 새 내용을 만들지 않는다. ② 날짜·숫자·금액은 보이는 그대로. ③ summary는 3줄 이하로 짧게. ④ tasks는 실제로 해야 할 일 1~6개. ⑤ 한국어 명사형("~제출", "~확인")으로 짧게. ⑥ 모르면 빈 문자열로 둔다.'
+].join('\n');
+const VS = { data: '', mime: 'image/jpeg', busy: false, res: null, tab: 'img' };
+function vsEl(id) { return document.getElementById(id); }
+function vsOpen(tab) {
+  const m = vsEl('mVision'); if (!m) return;
+  vsTab(tab || 'img'); m.classList.add('on');
+  const f = vsEl('vsFile'); if (f) f.value = '';
+  setTimeout(function () { const d = vsEl('vsDrop'); if (d) { try { d.focus({ preventScroll: true }) } catch (e) { } } }, 60);
+}
+function vsClose() { const m = vsEl('mVision'); if (m) m.classList.remove('on'); }
+function vsTab(t) {
+  VS.tab = t;
+  const a = vsEl('vsImg'), b = vsEl('vsText');
+  if (a) a.hidden = t !== 'img';
+  if (b) b.hidden = t !== 'text';
+  document.querySelectorAll('#mVision .vs-tabs button').forEach(function (x) {
+    const on = x.dataset.vt === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (t === 'text') setTimeout(function () { const ta = vsEl('vsTa'); if (ta) { try { ta.focus({ preventScroll: true }) } catch (e) { } } }, 40);
+}
+function vsResize(file) {
+  return new Promise(function (res, rej) {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      const MAX = 1280; let w = img.naturalWidth || 1, h = img.naturalHeight || 1;
+      if (w > MAX || h > MAX) { const s = MAX / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+      const data = cv.toDataURL('image/jpeg', 0.82).split(',')[1] || '';
+      URL.revokeObjectURL(url);
+      if (!data) { rej(new Error('사진을 변환하지 못했어요. JPG·PNG로 다시 올려 주세요.')); return; }
+      res({ data: data, mime: 'image/jpeg', w: w, h: h, bytes: Math.round(data.length * 0.75) });
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('사진을 읽지 못했어요. JPG·PNG로 다시 올려 주세요.')); };
+    img.src = url;
+  });
+}
+async function vsSetFile(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { toast('사진 파일(JPG·PNG)만 올릴 수 있어요.'); return; }
+  const meta = vsEl('vsMeta'); if (meta) meta.textContent = '사진을 준비하는 중…';
+  try {
+    const r = await vsResize(file);
+    VS.data = r.data; VS.mime = r.mime;
+    const prev = vsEl('vsPrev');
+    if (prev) prev.innerHTML = '<img alt="올린 공문 사진 미리보기" src="data:' + r.mime + ';base64,' + r.data + '">';
+    if (meta) meta.textContent = '사진 준비 완료 · ' + r.w + '×' + r.h + ' · 약 ' + Math.round(r.bytes / 1024) + 'KB';
+  } catch (e) { if (meta) meta.textContent = ''; toast(e && e.message ? e.message : '사진을 읽지 못했어요. JPG·PNG로 다시 올려 주세요.'); }
+}
+function vsWait(msg) { const o = vsEl('vsOut'); if (o) o.innerHTML = '<div class="vs-wait"><span class="spin"></span>' + esc(msg) + '</div>'; }
+function vsError(err) {
+  const o = vsEl('vsOut'); if (!o) return;
+  const code = (err && err.code) || '';
+  let head = '사진을 읽지 못했어요', body = '';
+  if (code === 'quota') { head = '사진 인식(Gemini) 사용료가 소진됐어요'; body = '글 답은 DeepSeek로 계속 돼요. 공문 <b>본문을 복사해 ‘텍스트 붙여넣기’</b>로 뽑으면 같은 결과를 받아요.'; }
+  else if (code === 'key') { head = '사진 인식에 필요한 Gemini 연결이 없어요'; body = '공문 본문을 복사해 <b>텍스트 붙여넣기</b>로 뽑아 주세요. 글 답은 그대로 동작해요.'; }
+  else if (code === 'network') { head = '인터넷 연결을 확인해 주세요'; body = '연결한 뒤 ‘다시 시도’를 눌러 주세요.'; }
+  else if (code === 'too_long' || code === 'format') { head = '사진을 읽는 데 문제가 있었어요'; body = '글자가 잘 보이는 부분만 다시 찍거나, <b>텍스트 붙여넣기</b>로 뽑아 보세요.'; }
+  else { body = (err && err.message ? esc(err.message) : '') + '<br>사진이 흐리면 글자 부분만 다시 찍거나, <b>텍스트 붙여넣기</b>로 뽑아 보세요.'; }
+  o.innerHTML = '<div class="vs-err"><b>' + head + '</b>' + body
+    + '<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn" data-vsmode="text">텍스트 붙여넣기로 뽑기</button>'
+    + '<button type="button" class="btn ghost" data-vsretry="1">다시 시도</button></div></div>';
+}
+function vsParse(raw) {
+  let s = String(raw || '').replace(/```[a-z]*/gi, '').trim();
+  const i = s.indexOf('{'), j = s.lastIndexOf('}');
+  if (i >= 0 && j > i) s = s.slice(i, j + 1);
+  try {
+    const o = JSON.parse(s);
+    const arr = Array.isArray(o.summary) ? o.summary : [];
+    const tk = Array.isArray(o.tasks) ? o.tasks : [];
+    return {
+      title: String(o.title || '').trim(), due: String(o.due || '').trim(), owner: String(o.owner || '').trim(),
+      summary: arr.map(function (x) { return String(x || '').trim() }).filter(Boolean).slice(0, 3),
+      tasks: tk.map(function (x) { return { t: String((x && x.t) || x || '').trim(), due: String((x && x.due) || '').trim() } }).filter(function (x) { return x.t }).slice(0, 8),
+      raw: ''
+    };
+  } catch (e) {
+    return { title: '', due: '', owner: '', summary: [], tasks: [], raw: String(raw || '').trim() };
+  }
+}
+function vsRender(r, via) {
+  const o = vsEl('vsOut'); if (!o) return;
+  const chips = [];
+  if (r.due) chips.push('<span class="vs-chip"><b>마감</b>' + esc(r.due) + '</span>');
+  if (r.owner) chips.push('<span class="vs-chip"><b>담당·제출</b>' + esc(r.owner) + '</span>');
+  chips.push('<span class="vs-chip">' + (via === 'gemini' ? '사진 인식 · Gemini' : '텍스트 · ' + (AI_LABEL[aiEffective()] || 'AI')) + '</span>');
+  let h = '<div class="vs-res">';
+  if (r.title) h += '<h3>' + esc(r.title) + '</h3>';
+  h += '<div class="vs-meta">' + chips.join('') + '</div>';
+  if (r.summary.length) h += '<p class="vs-h">핵심 3줄</p><ul>' + r.summary.map(function (x) { return '<li>' + esc(x) + '</li>' }).join('') + '</ul>';
+  if (r.tasks.length) h += '<p class="vs-h">할 일</p><ul>' + r.tasks.map(function (x) { return '<li>' + esc(x.t) + (x.due ? ' — <b>' + esc(x.due) + '</b>' : '') + '</li>' }).join('') + '</ul>';
+  if (r.raw) h += '<p class="vs-h">읽은 내용</p><pre style="white-space:pre-wrap;font-size:13px;line-height:1.62;margin:6px 0 0">' + esc(r.raw.slice(0, 1200)) + '</pre>';
+  h += r.tasks.length
+    ? '<button type="button" class="btn pri" data-vsadd="1">내 체크리스트에 추가</button>'
+    : '<button type="button" class="btn" data-vsmode="text">텍스트로 다시 뽑기</button>';
+  h += '</div>';
+  o.innerHTML = h;
+}
+async function vsCall(url, body) {
+  let r;
+  try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch (e) { const err = new Error('인터넷 연결을 확인해 주세요.'); err.code = 'network'; throw err; }
+  let d = {}; try { d = await r.json(); } catch (e) { }
+  if (r.ok && d && d.ok) return d;
+  const err = new Error((d && d.error) || ('서버 오류 (' + r.status + ')'));
+  err.code = (d && d.code) || 'upstream';
+  throw err;
+}
+async function vsRunImg() {
+  if (VS.busy) return;
+  if (!VS.data) { toast('먼저 공문 사진을 올려 주세요.'); return; }
+  VS.busy = true; vsWait('사진에서 글을 읽고 할 일을 정리하는 중이에요… (10~20초)');
+  try {
+    const d = await vsCall('/api/vision', { prompt: VS_PROMPT, image: { mimeType: VS.mime, data: VS.data }, json: true, temperature: 0.2, maxOutputTokens: 1600 });
+    VS.res = vsParse(d.text); vsRender(VS.res, 'gemini');
+  } catch (err) { vsError(err); }
+  finally { VS.busy = false; }
+}
+function vsAiNeeded() {
+  const o = vsEl('vsOut'); if (!o) return;
+  o.innerHTML = '<div class="vs-err"><b>AI 연결이 아직 없어요</b>공문을 정리하려면 위쪽 <b>AI</b> 버튼에서 연결을 확인해 주세요. 서버 연결이면 키를 넣지 않아도 바로 돼요.'
+    + '<div class="row" style="margin-top:10px;gap:8px"><button type="button" class="btn" data-vsai="1">AI 연결 열기</button></div></div>';
+}
+async function vsRunText() {
+  if (VS.busy) return;
+  const M = window.MultiAI;
+  if (!(M && M.availableEntries && M.availableEntries().length)) { vsAiNeeded(); return; }
+  const ta = vsEl('vsTa'), txt = ((ta && ta.value) || '').trim();
+  if (txt.length < 30) { toast('공문 본문을 조금 더 붙여넣어 주세요(30자 이상).'); if (ta) ta.focus(); return; }
+  VS.busy = true; vsWait('붙여넣은 글로 할 일을 정리하는 중이에요…');
+  try {
+    const out = await ask(VS_PROMPT + '\n\n[문서 본문]\n' + txt.slice(0, 20000), { json: true, maxTokens: 1600 });
+    VS.res = vsParse(out); vsRender(VS.res, 'text');
+  } catch (err) {
+    const o = vsEl('vsOut');
+    if (o) o.innerHTML = '<div class="vs-err"><b>지금은 글도 정리하지 못했어요</b>' + esc((err && err.message) || '') + ' 위쪽 AI 버튼에서 연결을 확인한 뒤 다시 눌러 주세요.</div>';
+  }
+  finally { VS.busy = false; }
+}
+function vsAddToChecklist() {
+  const r = VS.res; if (!r || !r.tasks || !r.tasks.length) { toast('추가할 할 일이 없어요.'); return; }
+  const L = ocrList();
+  r.tasks.forEach(function (x) { L.push({ t: x.t, due: x.due || r.due || '' }); });
+  LS.set('guide.ocrTasks', L.slice(-40));
+  const f = $('#myHome'); if (f) f.innerHTML = ocrListHTML() + searchHomeHTML() + pinsHTML();
+  vsClose();
+  toast(r.tasks.length + '개를 ‘공문에서 뽑은 할 일’에 넣었어요');
+  try { goHome({ smooth: true }) } catch (e) { }
+}
+/* ── 첫 화면·모달 핸들러 묶음 ─────────────────────────────────────── */
+function initUx4() {
+  /* 하단 탭 실제 높이를 재서 입력단이 겹치지 않게 띄운다(안전영역 포함) */
+  const tbEl = document.getElementById('tabbar');
+  const setTabH = function () {
+    let h = 0;
+    try { h = tbEl && getComputedStyle(tbEl).display !== 'none' ? Math.round(tbEl.getBoundingClientRect().height) : 0; } catch (e) { h = 0; }
+    document.documentElement.style.setProperty('--tabbar-h', h + 'px');
+  };
+  setTabH();
+  window.addEventListener('resize', setTabH);
+  window.addEventListener('orientationchange', function () { setTimeout(setTabH, 200) });
+  const cam = vsEl('btnVision'); if (cam) cam.onclick = function () { vsOpen('img') };
+  const cl = vsEl('vsClose'); if (cl) cl.onclick = vsClose;
+  const box = vsEl('mVision');
+  if (box) box.addEventListener('click', function (e) { if (e.target === box) vsClose() });
+  document.querySelectorAll('#mVision .vs-tabs button').forEach(function (b) { b.onclick = function () { vsTab(b.dataset.vt) } });
+  const fi = vsEl('vsFile');
+  if (fi) fi.onchange = function () { vsSetFile(fi.files && fi.files[0]) };
+  const drop = vsEl('vsDrop');
+  if (drop) {
+    drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('over') });
+    drop.addEventListener('dragleave', function () { drop.classList.remove('over') });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault(); drop.classList.remove('over');
+      const fl = e.dataTransfer && e.dataTransfer.files; if (fl && fl[0]) vsSetFile(fl[0]);
+    });
+    drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (fi) fi.click(); } });
+  }
+  const gi = vsEl('vsGo'); if (gi) gi.onclick = vsRunImg;
+  const gt = vsEl('vsGoText'); if (gt) gt.onclick = vsRunText;
+  document.addEventListener('paste', function (e) {
+    if (!box || !box.classList.contains('on') || VS.tab !== 'img') return;
+    const items = (e.clipboardData && e.clipboardData.items) || [];
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) {
+        const f = items[i].getAsFile(); if (f) { e.preventDefault(); vsSetFile(f); return; }
+      }
+    }
+  });
+  const cot = vsEl('coptToggle');
+  if (cot) cot.onclick = function () {
+    const r = vsEl('copt'); if (!r) return;
+    const on = r.classList.toggle('on');
+    cot.setAttribute('aria-expanded', on ? 'true' : 'false');
+    cot.textContent = on ? '답변 방식 접기' : '답변 방식 · 근거 설정';
+  };
+  document.addEventListener('click', function (e) {
+    const el = e.target && e.target.closest ? e.target : null; if (!el) return;
+    const go = el.closest('[data-focusgo]');
+    if (go) {
+      const v = go.dataset.focusgo || '', k = v.split(':')[0], arg = v.slice(k.length + 1);
+      if (k === 'end') { openEnd(arg || 'dec'); return; }
+      if (k === 'ask') { const q = arg || ''; if (q && typeof askQ === 'function') { askQ(q); return; } }
+      return;
+    }
+    const fd = el.closest('[data-focusdone]');
+    if (fd) {
+      const key = fd.dataset.focusdone, m = focusDoneMap();
+      if (m[key]) delete m[key]; else m[key] = 1;
+      LS.set('guide.focusDone', m);
+      syncEndProgress();
+      toast(m[key] ? '완료로 표시했어요 — 다음 일정을 보여드릴게요' : '완료 표시를 풀었어요');
+      return;
+    }
+    if (el.closest('[data-vsadd]')) { vsAddToChecklist(); return; }
+    if (el.closest('[data-vsai]')) { vsClose(); try { openAISettings() } catch (err) { } return; }
+    const vm = el.closest('[data-vsmode]');
+    if (vm) { vsTab(vm.dataset.vsmode || 'text'); return; }
+    if (el.closest('[data-vsretry]')) { if (VS.tab === 'text') vsRunText(); else vsRunImg(); return; }
+    if (el.closest('[data-ocrclear]')) {
+      const b = el.closest('[data-ocrclear]');
+      if (!b.dataset.sure) {
+        b.dataset.sure = '1'; b.textContent = '정말 비울까요?';
+        setTimeout(function () { if (b.isConnected) { delete b.dataset.sure; b.textContent = '비우기' } }, 2600);
+        return;
+      }
+      LS.set('guide.ocrTasks', []); LS.set('guide.ocrDone', {});
+      const f = $('#myHome'); if (f) f.innerHTML = ocrListHTML() + searchHomeHTML() + pinsHTML();
+      toast('공문에서 뽑은 할 일을 비웠어요');
+      return;
+    }
+  });
+  document.addEventListener('change', function (e) {
+    const tg = e.target; if (!tg || !tg.closest) return;
+    const hc = tg.closest('[data-homeck]');
+    if (hc) {
+      const id = hc.dataset.homeck;
+      if (hc.checked) END.done[id] = 1; else delete END.done[id];
+      LS.set('guide.endDone', END.done);
+      try { renderEnd() } catch (err) { }
+      syncEndProgress();
+      return;
+    }
+    const oc = tg.closest('[data-ocrck]');
+    if (oc) {
+      const i = Number(oc.dataset.ocrck), D = ocrDoneMap();
+      if (oc.checked) D[i] = 1; else delete D[i];
+      LS.set('guide.ocrDone', D);
+      const li = oc.closest('li'); if (li) li.classList.toggle('done', oc.checked);
+      return;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box && box.classList.contains('on')) { vsClose(); }
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUx4); else initUx4();
+window.vsOpen = vsOpen;
 </script>
 </body>
 </html>
