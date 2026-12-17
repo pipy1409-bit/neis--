@@ -2961,15 +2961,16 @@ function importPack(o,remote){if(!o||!Array.isArray(o.docs)||!Array.isArray(o.ch
   if(remote&&o.built)LS.set('guide.kbBuilt',o.built);return n}
 /* 저장소(GitHub·jsDelivr)에서 기본 자료 받아오기 — 로더가 주소를 넘겨주면 그 주소, 아니면 아래 기본 주소 */
 const KB_SOURCES=(window.__KB_SOURCES&&window.__KB_SOURCES.length)?window.__KB_SOURCES:['https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/guide-kb.json','https://raw.githubusercontent.com/pipy1409-bit/neis--/main/guide-kb.json'];
-/* 116권 = 기존 97권(guide-kb.json) + 충북 19권(guide-kb-extra.json). 한 파일이 20MB(jsDelivr 한도)를 넘어 나눠 두었다. */
+/* 168권 = 기존 97권(guide-kb.json) + 충북 19권(guide-kb-extra.json) + 명지초 52권(guide-kb-myeongji.json). 한 파일이 20MB(jsDelivr 한도)를 넘어 나눠 두었다. */
 const KB_EXTRA_SOURCES=KB_SOURCES.map(u=>u.replace(/guide-kb\.json/,'guide-kb-extra.json'));
 const bust=u=>u+(u.includes('raw.githubusercontent')?'?t='+Date.now():'');
 async function fetchJSON(u){try{const r=await fetch(bust(u),{cache:'no-store'});if(!r.ok)return{ok:false,err:r.status};return{ok:true,data:await r.json()}}catch(e){return{ok:false,err:e.message||'연결 실패'}}}
 async function fetchPackSet(u){const m=await fetchJSON(u);if(!m.ok)return m;
   const x=await fetchJSON(u.replace(/guide-kb\.json/,'guide-kb-extra.json'));
-  return {ok:true,main:m.data,extra:x.ok?x.data:null,extraErr:x.ok?'':x.err}}
+  const mj=await fetchJSON(u.replace(/guide-kb\.json/,'guide-kb-myeongji.json'));
+  return {ok:true,main:m.data,extra:x.ok?x.data:null,extraErr:x.ok?'':x.err,myeongji:mj.ok?mj.data:null}}
 async function applyPackSet(s){if(!s.extra&&KB.docs.length>97)return 0;   /* 한쪽만 들어와 문서 순서가 어긋나는 것을 막는다 */
-  let n=importPack(s.main,true);if(s.extra)n+=importPack(s.extra,true);return n}
+  let n=importPack(s.main,true);if(s.extra)n+=importPack(s.extra,true);if(s.myeongji)n+=importPack(s.myeongji,true);return n}
 async function fetchRemoteKB(manual){let lastErr='';
   for(const u of KB_SOURCES){const s=await fetchPackSet(u);if(!s.ok){lastErr=s.err;continue}
     const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}
@@ -4350,7 +4351,7 @@ async function init(){
   else{const today=new Date().toDateString();if(LS.get('guide.kbChecked','')!==today){LS.set('guide.kbChecked',today);
     (async()=>{for(const u of KB_SOURCES){try{try{const vr=await fetch(u.replace('guide-kb.json','guide-kb.ver.json')+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(vr.ok){const v=await vr.json();if(v&&v.built&&v.built===LS.get('guide.kbBuilt',''))return}}catch(e){}
       const s=await fetchPackSet(u);if(!s.ok)continue;
-      if(s.main.built&&s.main.built!==LS.get('guide.kbBuilt','')){const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();if(!cur.length)renderThread();toast('새 업무 자료가 들어왔어요')}}return}catch(e){}}})()}}
+      if((s.main.built&&s.main.built!==LS.get('guide.kbBuilt',''))||(s.myeongji&&s.myeongji.built&&s.myeongji.built!==LS.get('guide.kbBuilt',''))){const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();if(!cur.length)renderThread();toast('새 업무 자료가 들어왔어요')}}return}catch(e){}}})()}}
   }
   $('#btnAdd').onclick=()=>$('#fileIn').click();
   $('#fileIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
