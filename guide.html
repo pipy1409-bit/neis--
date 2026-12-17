@@ -4915,8 +4915,11 @@ function draftCardsHTML(x,idx){
   const L=(x&&x.drafts)||[];if(!L.length)return '';
   const tpl=!!x.draftsTpl;
   const kind=(L.filter(d=>d.n).map(d=>d.n)[0]||'');
+  /* 답이 비어 있는데 초안만 떠 있으면(연결 실패 등) 왜 그런지 한 줄로 밝힌다 */
+  const noA=!(x&&x.a);
+  const sub=tpl?((noA?'AI 답을 받지 못해 ':'')+(kind?kind+' 표준 문안 틀':'표준 문안 틀')+' — ○○만 우리 학교 값으로 채워 쓰세요'):'AI가 만든 초안 — 학교 양식에 맞게 고쳐 쓰세요';
   return '<div class="drafts" aria-label="복사용 초안">'
-   +'<div class="dr-head">'+IC('file-text')+'<b>복사해서 바로 쓰는 초안</b><small>'+(tpl?((kind?kind+' 표준 문안 틀':'표준 문안 틀')+' — ○○만 우리 학교 값으로 채워 쓰세요'):'AI가 만든 초안 — 학교 양식에 맞게 고쳐 쓰세요')+'</small></div>'
+   +'<div class="dr-head">'+IC('file-text')+'<b>복사해서 바로 쓰는 초안</b><small>'+sub+'</small></div>'
    +L.map(d=>{const nm=draftLabel(d);return '<div class="dr"><div class="dr-top"><span class="dr-tag'+(d.k==='sms'?' sms':'')+'">'+(d.k==='sms'?'알림장':'기안문')+'</span><span class="dr-nm" title="'+esc(nm)+'">'+esc(nm)+'</span>'
      +'<button type="button" class="dr-cp" data-draftcopy="'+idx+':'+d.k+'" aria-label="'+esc(nm)+' 복사">'+IC('copy')+'복사</button></div>'
      +'<pre class="dr-body">'+esc(d.t)+'</pre></div>'}).join('')
