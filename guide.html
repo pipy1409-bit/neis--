@@ -2845,6 +2845,46 @@ html[data-theme="dark"] .who-badge{background:var(--pri2)!important;color:var(--
 html[data-theme="dark"] .brand>svg circle:not(:first-of-type){stroke:#fff!important}
 
 </style>
+<style id="gm-css">/* 🧩 2026-12-18 — 기안문 도우미·공문 파일·전체 백업 */
+.gm{margin:12px 0 6px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 13px}
+.gm-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14.2px;letter-spacing:-.02em}
+.gm-h small{font-size:11.9px;color:var(--faint);font-weight:600}
+.gm-line{display:flex;align-items:stretch;gap:3px;flex-wrap:wrap;margin:10px 0 7px}
+.gm-l{border:1px solid var(--line2);background:var(--bg);border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;gap:1px;min-width:118px;flex:1 1 118px}
+.gm-l .n{font-size:10.5px;font-weight:800;color:var(--pri);letter-spacing:.04em}
+.gm-l b{font-size:13px;color:var(--ink)}
+.gm-l small{font-size:11.2px;color:var(--sub);line-height:1.35}
+.gm-line .ar{align-self:center;color:var(--faint);font-size:11px;padding:0 1px}
+.gm-notes{margin:4px 0 10px;padding-left:17px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+.gm-notes li{margin:2px 0}
+.gm-in{display:flex;gap:6px;flex-wrap:nowrap;align-items:center}
+.gm-in input{flex:1 1 240px;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:14px}
+.gm-in select{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:13.5px}
+.gm-out:empty{display:none}
+.gm-res{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.gm-h2{font-size:12.6px;font-weight:800;color:var(--ink2);margin:8px 0 5px}
+.gm-h2 small{font-weight:600;color:var(--faint);font-size:11.4px}
+.gm-chips{display:flex;gap:5px;flex-wrap:wrap}
+.gm-chips .chip{font-size:12.6px}
+.gm-prev{margin-top:8px}
+.gm-prev summary{cursor:pointer;font-size:12.6px;color:var(--sub);padding:3px 0}
+.gm-prev pre{margin:6px 0 0;white-space:pre-wrap;font-size:12.4px;line-height:1.62;background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:10px;max-height:260px;overflow:auto}
+.gm-foot{margin:9px 0 0;font-size:11.6px;color:var(--faint);line-height:1.55}
+.gm-mini{margin:8px 0 2px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.gm-mini-h{font-size:12.4px;color:var(--ink2)}.gm-mini-h .note{margin-left:6px;font-size:11.4px}
+.gm-mini-a{font-size:12.3px;color:var(--sub);margin:4px 0 6px;line-height:1.5}
+.gm-mini .gm-cp{color:var(--pri-h);background:var(--pri2);border:1px solid var(--pri3)}
+.vs-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px}
+.vs-file small{color:var(--faint);font-size:11.6px}
+.bk-box{border:1px dashed var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);margin-top:4px}
+.bk-box .row{gap:6px;flex-wrap:wrap;margin-top:6px}
+.bk-mode{display:inline-flex;gap:4px;margin-top:6px}
+.bk-mode button{font-size:12px;padding:5px 9px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer;color:var(--sub)}
+.bk-mode button.on{background:var(--pri2);border-color:var(--pri3);color:var(--pri-h);font-weight:700}
+@supports not (background: color-mix(in srgb, red, blue)) { .gm-l{min-width:110px} }
+@media (max-width:640px){ .gm{padding:10px}.gm-l{min-width:0;flex:1 1 46%}.gm-in{flex-wrap:wrap}.gm-in input{flex:1 1 100%}.gm-in select,.gm-in .btn{flex:1 1 46%} }
+@media print{ .gm .gm-in,.gm .gm-chips,.gm .bk-box{display:none} }
+</style>
 </head>
 <body>
 <header class="top">
@@ -2889,7 +2929,7 @@ html[data-theme="dark"] .brand>svg circle:not(:first-of-type){stroke:#fff!import
   <div class="composer"><div class="inner">
     <div class="ctop">
       <button type="button" class="btn" id="btnClear" hidden title="지금 대화를 ‘지난 답변 정리함’으로 옮기고 채팅창을 비워요" aria-label="대화 정리"><span aria-hidden="true">🧹</span><span class="lbl2">대화 정리</span></button>
-      <button type="button" class="btn cam" id="btnVision" title="공문·안내문 사진에서 할 일과 마감일을 뽑아요" aria-label="공문 사진에서 할 일 뽑기">
+      <button type="button" class="btn cam" id="btnVision" title="공문 사진·PDF·HWP 파일에서 할 일·마감일·기안문 초안을 뽑아요" aria-label="공문 사진·PDF·HWP에서 할 일 뽑기">
         <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h2.8l1.4-2.1h6.6l1.4 2.1h2.8a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.1"/></svg><span class="cam-l">공문</span>
       </button>
       <button type="button" class="btn mic" id="btnMic" aria-label="말로 물어보기" aria-pressed="false" title="말로 물어보기 — 브라우저 음성 인식(무료)">
@@ -3106,6 +3146,19 @@ html[data-theme="dark"] .brand>svg circle:not(:first-of-type){stroke:#fff!import
     <p class="note" style="margin:0 0 8px">내 체크리스트·답변을 <b>공유 코드</b>로 만들어 같은 학년 선생님께 보내고, 받은 코드는 <b>한 번에 불러올 수 있어요</b>. 접속 코드·AI 키는 함께 가지 않아요.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm" id="meShareOpen">공유 열기</button></div>
   </div>
+  <div class="mesec" id="meBackup">
+    <label class="f" style="margin-top:0">🔄 내 데이터 전체 백업 (.json)</label>
+    <p class="note" style="margin:0 0 8px">학년·보직, 체크리스트 완료, 공문에서 담은 할 일, 지난 답변 정리함, 저장한 답변, 테마·글자 크기를 <b>한 파일</b>로 내려받아 다른 PC·브라우저에서 그대로 되살려요. 접속 코드와 AI 키는 넣지 않아요.</p>
+    <div class="bk-box">
+      <div class="note" id="bkSum">지금 내 기록을 세는 중…</div>
+      <label class="row" id="bkCodeRow" style="gap:6px;margin-top:6px;align-items:flex-start"><input type="checkbox" id="bkCode" style="margin-top:3px"><span class="note" style="margin:0">접속 코드도 함께 넣기 <b>(같은 학교 선생님께 나눌 때만)</b></span></label>
+      <div class="bk-mode" role="group" aria-label="불러오기 방식">
+        <button type="button" data-bkmode="merge" class="on">합치기 (기본)</button><button type="button" data-bkmode="replace">덮어쓰기</button>
+      </div>
+      <div class="row"><button type="button" class="btn sm pri" data-bkout="1">⬇ 백업 파일 내보내기</button><button type="button" class="btn sm" data-bkin="1">⬆ 백업 불러오기</button></div>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
     <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn" id="meCancel">취소</button><button class="btn pri" id="meSave">저장</button></div>
 </div></div>
 <div class="modal" id="mShare"><div class="box" role="dialog" aria-modal="true" aria-label="동학년 공유">
@@ -3148,16 +3201,16 @@ html[data-theme="dark"] .brand>svg circle:not(:first-of-type){stroke:#fff!import
   <p class="note" id="cdMsg" style="margin:6px 0 0"></p>
   <div class="row" style="justify-content:flex-end;margin-top:12px;gap:8px"><button class="btn" id="cdCancel">나중에</button><button class="btn pri" id="cdOk">확인</button></div>
 </div></div>
-<div class="modal" id="mVision"><div class="box" style="max-width:780px" role="dialog" aria-modal="true" aria-label="공문 사진에서 할 일 뽑기">
-  <div class="row between"><h2 style="margin:0">공문 사진에서 할 일 뽑기</h2><button class="btn sm ghost" id="vsClose" aria-label="닫기">닫기</button></div>
-  <p class="note" style="margin:6px 0 0">공문·안내문을 찍어 올리면 <b>할 일 · 마감일 · 담당자 · 핵심 3줄</b>로 정리해요. 사진은 줄여서 보내고 이 브라우저에 저장하지 않아요.</p>
+<div class="modal" id="mVision"><div class="box" style="max-width:780px" role="dialog" aria-modal="true" aria-label="공문 사진·PDF·HWP에서 할 일 뽑기">
+  <div class="row between"><h2 style="margin:0">공문·안내문에서 할 일 뽑기</h2><button class="btn sm ghost" id="vsClose" aria-label="닫기">닫기</button></div>
+  <p class="note" style="margin:6px 0 0">공문·안내문을 <b>사진으로 찍거나 PDF·HWP·HWPX 파일</b>로 올리면 <b>할 일 · 마감일 · 담당자 · 핵심 3줄</b>과 <b>기안문 초안</b>까지 한 번에 정리해요. 사진은 줄여서 보내고, 올린 파일은 이 브라우저에 저장하지 않아요.</p>
   <div class="vs-tabs" role="tablist" aria-label="넣는 방법"><button type="button" data-vt="img" class="on" role="tab" aria-selected="true">사진 올리기</button><button type="button" data-vt="text" role="tab" aria-selected="false">텍스트 붙여넣기</button></div>
   <div id="vsImg">
     <label class="vs-drop" id="vsDrop" tabindex="0" role="button">
       <svg class="i" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h2.8l1.4-2.1h6.6l1.4 2.1h2.8a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.1"/></svg>
-      <b>사진을 여기로 끌어다 놓거나 눌러서 고르기</b>
-      <span>Ctrl+V로 붙여넣어도 돼요 · 긴 쪽 1280px로 줄여서 보내요</span>
-      <input type="file" id="vsFile" accept="image/*" hidden>
+      <b>사진·PDF·HWP를 여기로 끌어다 놓거나 눌러서 고르기</b>
+      <span>사진은 긴 쪽 1280px로 줄여 보내요 · PDF·HWP/HWPX는 글자를 뽑아 할 일·마감일·기안문 초안까지 만들어요</span>
+      <input type="file" id="vsFile" accept="image/*,application/pdf,.hwp,.hwpx" hidden>
     </label>
     <div id="vsPrev"></div>
     <label class="vs-enh" for="vsEnh"><input type="checkbox" id="vsEnh" checked>
@@ -5695,7 +5748,7 @@ function draftCardsHTML(x,idx){
    +'<div class="dr-head">'+IC('file-text')+'<b>복사해서 바로 쓰는 초안</b><small>'+sub+'</small></div>'
    +L.map(d=>{const nm=draftLabel(d);return '<div class="dr"><div class="dr-top"><span class="dr-tag'+(d.k==='sms'?' sms':'')+'">'+(d.k==='sms'?'알림장':'기안문')+'</span><span class="dr-nm" title="'+esc(nm)+'">'+esc(nm)+'</span>'
      +'<button type="button" class="dr-cp" data-draftcopy="'+idx+':'+d.k+'" aria-label="'+esc(nm)+' 복사">'+IC('copy')+'복사</button></div>'
-     +'<pre class="dr-body">'+lawifyText(esc(d.t))+'</pre></div>'}).join('')
+     +'<pre class="dr-body">'+lawifyText(esc(d.t))+'</pre>'+(d.k==='gid'?gmCardHTML(d,idx,L.indexOf(d)):'')+'</div>'}).join('')
    +'<p class="dr-note">○○는 우리 학교 값으로 채우고, 날짜·금액·서식은 결재 전에 한 번 더 확인하세요. 근거 규정은 위 답변과 근거 자료를 보세요.</p></div>';
 }
 function qaHTML(x,idx){x._idx=idx;
@@ -9870,10 +9923,11 @@ function wkCkProgress(k){
 }
 function wkSecHTML(s,i){
   const isOpen=(s.k in WK.openSec)?WK.openSec[s.k]:i<2;
+  const _gmPanel=(s.k==='gm-tpl')?gmPanelHTML('gmPanel'):'';
   return '<details class="rk-sec" id="wk-'+s.k+'"'+(isOpen?' open':'')+'><summary>'
    +'<span class="no">'+(i+1)+'</span><span class="tt">'+esc(s.n)+'<span class="secb">'+pinHTML('w:'+s.k,s.n,' xs')+cpHTML('w:'+s.k,s.n,' xs icon')+'</span></span>'
    +'<span class="ss">'+esc(s.sum)+'</span><span class="cv" aria-hidden="true">▾</span></summary>'
-   +'<div class="rk-body">'+s.body.map(rkBlock).join('')+'</div></details>';
+   +'<div class="rk-body">'+s.body.map(rkBlock).join('')+_gmPanel+'</div></details>';
 }
 function renderWork(keepScroll){
   const seg=$('#wkSeg');
@@ -12129,7 +12183,16 @@ function vsResize(file, enhance) {
 }
 async function vsSetFile(file) {
   if (!file) return;
-  if (!/^image\//.test(file.type || '')) { toast('사진 파일(JPG·PNG)만 올릴 수 있어요.'); return; }
+  const ext0 = vsExt(file.name || '');
+  if (!/^image\//.test(file.type || '') || /^(pdf|hwp|hwpx|docx)$/.test(ext0)) {
+    if (ext0 === 'pdf' || ext0 === 'hwp' || ext0 === 'hwpx' || ext0 === 'docx' || file.type === 'application/pdf') {
+      VS.kind = ''; VS.docText = ''; VS.res = null;
+      const o = vsEl('vsOut'); if (o) o.innerHTML = '';
+      await vsSetDoc(file); return;
+    }
+    toast('사진(JPG·PNG)·PDF·HWP·HWPX 파일을 올릴 수 있어요.'); return;
+  }
+  VS.kind = 'img'; VS.docText = ''; VS.fileName = file.name || '';
   VS.file = file;
   const meta = vsEl('vsMeta'); if (meta) meta.textContent = '사진을 준비하는 중…';
   try {
@@ -12164,10 +12227,14 @@ function vsParse(raw) {
     const o = JSON.parse(s);
     const arr = Array.isArray(o.summary) ? o.summary : [];
     const tk = Array.isArray(o.tasks) ? o.tasks : [];
+    const at = Array.isArray(o.attach) ? o.attach : [];
     return {
       title: String(o.title || '').trim(), due: String(o.due || '').trim(), owner: String(o.owner || '').trim(),
+      sender: String(o.sender || '').trim(),
       summary: arr.map(function (x) { return String(x || '').trim() }).filter(Boolean).slice(0, 3),
       tasks: tk.map(function (x) { return { t: String((x && x.t) || x || '').trim(), due: String((x && x.due) || '').trim() } }).filter(function (x) { return x.t }).slice(0, 8),
+      attach: at.map(function (x) { return String(x || '').trim() }).filter(Boolean).slice(0, 8),
+      gongmun: String(o.gongmun || '').replace(/```[a-z]*/gi, '').trim().slice(0, 2000),
       raw: ''
     };
   } catch (e) {
@@ -12188,7 +12255,10 @@ function vsRender(r, via) {
   const chips = [];
   if (r.due) chips.push('<span class="vs-chip"><b>마감</b>' + esc(r.due) + '</span>');
   if (r.owner) chips.push('<span class="vs-chip"><b>담당·제출</b>' + esc(r.owner) + '</span>');
-  const viaName = via === 'workers-ai' ? '사진 인식 · Workers AI' : via === 'gemini' ? '사진 인식 · Gemini' : '텍스트 · ' + (AI_LABEL[aiEffective()] || 'AI');
+  const viaName = via === 'workers-ai' ? '사진 인식 · Workers AI'
+    : via === 'gemini' ? '사진 인식 · Gemini'
+    : via === 'file' ? 'PDF·HWP에서 뽑음 · ' + (AI_LABEL[aiEffective()] || 'AI')
+    : '텍스트 · ' + (AI_LABEL[aiEffective()] || 'AI');
   chips.push('<span class="vs-chip">' + viaName + '</span>');
   let h = '<div class="vs-res">';
   if (r.title) h += '<h3>' + esc(r.title) + '</h3>';
@@ -12200,6 +12270,13 @@ function vsRender(r, via) {
       + calBtn(x.t, x.due || r.due, '캘린더')
       + '<button type="button" class="btn sm vs-addone" data-vsaddone="' + ti + '" title="이 할 일만 체크리스트에 담기">＋ 담기</button></li>';
   }).join('') + '</ul>';
+  if (r.attach && r.attach.length) h += '<p class="vs-h">문서에 적힌 붙임 <small>· 우리 학교 양식으로 다시 쓸 때 참고</small></p><ul>' + r.attach.map(function (x) { return '<li>' + esc(x) + '</li>' }).join('') + '</ul>';
+  if (r.gongmun) {
+    const gmTxt = gmCompose(r.gongmun, { topic: r.title, attach: (r.attach && r.attach.length) ? r.attach : null });
+    h += '<p class="vs-h">관련 기안문 초안 <small>· 결재선·붙임까지 넣었어요</small></p>'
+      + '<pre style="white-space:pre-wrap;font-size:12.8px;line-height:1.62;margin:6px 0 8px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:10px;max-height:280px;overflow:auto">' + esc(gmTxt) + '</pre>'
+      + '<div class="row" style="gap:8px;flex-wrap:wrap;margin:0 0 8px"><button type="button" class="btn sm pri" data-vsdocgm="1">📋 기안문 초안 통째로 복사</button><span class="note">내용은 원문에서만 뽑았어요 — 금액·기한·근거는 결재 전에 확인</span></div>';
+  }
   if (r.raw) h += '<p class="vs-h">읽은 내용</p><pre style="white-space:pre-wrap;font-size:13px;line-height:1.62;margin:6px 0 0">' + esc(r.raw.slice(0, 1200)) + '</pre>';
   h += '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">';
   h += r.tasks.length
@@ -12325,7 +12402,7 @@ function initUx4() {
     });
     drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (fi) fi.click(); } });
   }
-  const gi = vsEl('vsGo'); if (gi) gi.onclick = vsRunImg;
+  const gi = vsEl('vsGo'); if (gi) gi.onclick = function () { if (VS.kind === 'doc') vsRunDoc(); else vsRunImg(); };
   const gt = vsEl('vsGoText'); if (gt) gt.onclick = vsRunText;
   document.addEventListener('paste', function (e) {
     if (!box || !box.classList.contains('on') || VS.tab !== 'img') return;
@@ -13571,6 +13648,8 @@ window.vsOpen = vsOpen;
     mk('🖨️', '인쇄·PDF로 저장', '지금 화면을 A4로', doPrint, 'Ctrl P');
     mk('🌙', '야간(다크) 모드', '눈이 편한 어두운 화면', function () { applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
     mk('🔠', '글자 크기', '작게 · 보통 · 크게', cycleFs);
+    mk('💾', '내 데이터 전체 백업', '체크리스트·답변·설정 한 파일로', function () { try { bkExport(false); } catch (e) { say('백업을 만들지 못했어요'); } });
+    mk('📥', '백업 불러오기', '다른 PC·브라우저에서 되살리기', function () { var f = $('#bkFile'); if (f) f.click(); else { click('#btnMe'); } });
     if ($('#btnInstall')) {
       var ins = $('#btnInstall'); ins.classList.remove('btn', 'icon'); ins.classList.add('mi');
       ins.innerHTML = '<span>📱</span><span>홈 화면에 추가<small>앱처럼 열기 (PWA)</small></span>';
@@ -14238,13 +14317,21 @@ window.vsOpen = vsOpen;
     h += '</div>';
 
     /* 기안문 묶음 */
+    window.__GRAD_DOCS = GRAD.docs;
     h += '<div class="gv-card"><h3>📄 바로 쓰는 기안문·서식 묶음</h3><p class="gv-cap">○○만 우리 학교 값으로 채워 결재에 올리면 돼요. 눌러서 펼치고 복사하세요.</p>';
+    h += gmPanelHTML('gmGrad');
     h += '<div class="gv-warn">' + '⚠️' + '<span>아래 문안은 <b>표준 틀</b>이에요. 위원회 구성·시상 기준·금액·기한은 학교 규정과 공문으로 확인한 뒤 결재하세요. 확정되지 않은 날짜·금액은 비워 두었습니다.</span></div>';
     GRAD.docs.forEach(function (d, i) {
       h += '<details class="gv-doc"><summary><span class="gd-t">' + esc(d.n) + '<small>' + esc(d.when) + '</small></span>'
         + '<span class="gd-tag' + (d.tag === '알림장' ? ' sms' : '') + '">' + esc(d.tag) + '</span>'
-        + '<button class="btn sm gd-cp" type="button" data-gvcopy="' + i + '">복사</button></summary>'
-        + '<pre>' + esc(d.t) + '</pre></details>';
+        + (d.tag === '기안문'
+          ? '<button class="btn sm gd-cp" type="button" data-gvcopy="' + i + '">본문만</button>'
+            + '<button class="btn sm gd-cp" type="button" data-gvcopyl="' + i + '">결재선·붙임 포함</button>'
+          : '<button class="btn sm gd-cp" type="button" data-gvcopy="' + i + '">복사</button>')
+        + '</summary>'
+        + '<pre>' + esc(d.t) + '</pre>'
+        + (d.tag === '기안문' ? '<p class="gv-cap" style="margin:6px 0 0">붙임 제안 — <b>' + esc(gmAttachBlock(gmAttachList(d.t))) + '</b></p>' : '')
+        + '</details>';
     });
     h += '</div>';
 
@@ -14400,6 +14487,567 @@ window.vsOpen = vsOpen;
     grad: openGrad, mine: function (v) { TOSS_MINE = !!v; lsSet('toss.mineOnly', TOSS_MINE); applyMineFilters(); }
   };
 })();
+
+</script>
+<script>
+/* ==========================================================================
+   🧩 2026-12-18 — 세 가지 실무 도구
+   ① 📝 기안문 결재선·붙임 목록·공문 제목 자동 채우기 (명지초 기준)
+   ② 📄 공문 PDF·HWP/HWPX 파일에서 할 일·마감일·기안문 초안 뽑기
+   ③ 🔄 내 데이터 전체 백업(.json) 내보내기 / 불러오기
+   ========================================================================== */
+
+/* ─────────────────────────── ① 기안문 도우미 ─────────────────────────── */
+const GM_LAW = '명지초등학교장 위임전결규정(2025. 3. 17. 개정) 제6조·제7조';
+/* 결재선 — 학교 위임전결규정의 기본 순서(담당자 → 부장 → 교감 → 교장) */
+const GM_LINE = [
+  ['1', '기안', '담당 교사 — 6학년 ○반 담임 ○○○'],
+  ['2', '부장', '6학년부장 ○○○ (교무·연구 업무는 해당 부장)'],
+  ['3', '교감', '교감 ○○○'],
+  ['4', '교장', '교장 ○○○']
+];
+const GM_NOTES = [
+  '기본 결재선은 담당자 → 부장 → 교감 → 교장이에요(위임전결규정 제7조).',
+  '금액·계약이 걸린 문서는 지출품의로 올리고 행정실장을 협조로 넣어요. 전결 한도는 학교 위임전결규정 표로 확인하세요.',
+  '교직원만 참석한 회의록은 서명 스캔 대신 병렬협조로 갈음할 수 있어요.',
+  '결석계는 담임–교무(전결), 교외체험학습은 담임–교감 결재예요(2026 주간 안내 기준).'
+];
+/* 상황별 붙임 목록 — 문서 성격을 알아보고 그대로 붙일 수 있게 */
+const GM_KINDS = [
+  { k: 'grad', n: '졸업·학적', re: /졸업|수료|학적|졸업대장|배정|진급/,
+    att: ['졸업대장 사본 1부', '졸업사정표(학적 대조표) 1부'],
+    tit: ['2026학년도 {T}', '{T} 결과 제출'] },
+  { k: 'award', n: '시상·표창', re: /시상|표창|상장|장학금|공로상|개근상/,
+    att: ['대상자 명단 1부', '심의 결과(회의록) 사본 1부'],
+    tit: ['2026학년도 {T} 대상자 선정 결과', '2026학년도 {T} 시상 계획(안)'] },
+  { k: 'pay', n: '품의·지출', re: /품의|지출|구입|계약|지급|정산|예산/,
+    att: ['견적서 1부', '산출내역서 1부', '물품 수령증 1부'],
+    tit: ['{T} 지급 품의', '{T} 구입 품의'] },
+  { k: 'meet', n: '회의·위원회', re: /위원회|협의회|회의|사정회|심의/,
+    att: ['회의록 1부', '참석자 명단 1부', '심의자료 1부'],
+    tit: ['2026학년도 {T} 개최 계획', '{T} 개최 결과 보고'] },
+  { k: 'trip', n: '체험학습·행사', re: /체험학습|현장학습|수련|행사|축제|체육대회|견학/,
+    att: ['체험학습 계획서 1부', '안전관리 계획 1부', '학부모 동의서 1부'],
+    tit: ['2026학년도 {T} 실시 계획', '{T} 관련 협조 요청'] },
+  { k: 'score', n: '평가·성적', re: /평가|성적|총괄|수행평가|통지표|생기부|생활기록부/,
+    att: ['평가계획 1부', '평가도구(기준안) 1부'],
+    tit: ['2026학년도 {T} 평가 계획', '{T} 평가도구 제출'] },
+  { k: 'hire', n: '채용·강사', re: /채용|강사|위촉|공고|선발/,
+    att: ['채용 공고문 1부', '심사표(평가표) 1부'],
+    tit: ['2026학년도 {T} 채용 공고', '{T} 채용 결과 보고'] },
+  { k: 'home', n: '안내·가정통신', re: /안내|가정통신|알림|공지|문자/,
+    att: ['가정통신문 1부', '동의서(회수분) 1부'],
+    tit: ['{T} 안내', '2026학년도 {T} 안내'] },
+  { k: 'list', n: '명단·현황', re: /명단|현황|제출|조사|수합|취합/,
+    att: ['대상자 명단 1부'],
+    tit: ['{T} 명단 제출', '{T} 현황 제출'] },
+  { k: 'report', n: '결과 보고', re: /결과|보고|추진|완료|실적/,
+    att: ['결과보고서 1부', '증빙 자료 1부'],
+    tit: ['2026학년도 {T} 결과 보고', '{T} 추진 결과 제출'] },
+  { k: 'plan', n: '계획', re: /계획|운영|추진|실시|수립|방침/,
+    att: ['추진 계획서 1부', '세부 일정표 1부'],
+    tit: ['2026학년도 {T} 운영 계획', '2026학년도 {T} 추진 계획(안)', '{T} 관련 협조 요청'] },
+  { k: 'base', n: '그 밖(일반)', re: /[\s\S]/,
+    att: ['관련 공문 사본 1부'],
+    tit: ['{T} 제출', '{T} 관련 협조 요청'] }
+];
+function gmKindOf(text) {
+  const t = String(text || '');
+  for (const k of GM_KINDS) { if (k.re.test(t)) return k; }
+  return GM_KINDS[GM_KINDS.length - 1];
+}
+function gmKindByKey(k) { return GM_KINDS.filter(function (x) { return x.k === k; })[0] || GM_KINDS[GM_KINDS.length - 1]; }
+/* 초안 본문에서 제목·주제만 뽑는다 */
+function gmTopicOf(text) {
+  const lines = String(text || '').split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  let t = lines[0] || '';
+  t = t.replace(/^\[(내부기안|지출품의|공문|품의|내부결재|가정통신문)\]\s*/, '')
+       .replace(/^제목\s*[—–:-]\s*/, '')
+       .replace(/^20\d\d학년도\s*/, '')
+       .replace(/\s*[—–-]\s*○○.*$/, '')
+       .trim();
+  if (t.length < 3 && lines[1]) t = lines[1].trim();
+  return t.replace(/[.。]$/, '').slice(0, 60);
+}
+function gmTitles(topic, kind) {
+  const raw = String(topic || '').replace(/\s+/g, ' ').trim() || '○○';
+  const hasYear = /^20\d\d학년도?/.test(raw);
+  const T = raw.replace(/^20\d\d학년도?\s*/, '') || raw;
+  const k = (typeof kind === 'string') ? gmKindByKey(kind) : (kind || gmKindOf(T));
+  return ((k && k.tit) || []).map(function (x) {
+    let t = x.replace('{T}', T);
+    if (hasYear) t = t.replace(/^2026학년도\s*/, '');   /* 제목에 이미 학년도가 있으면 두 번 쓰지 않는다 */
+    return t;
+  });
+}
+function gmAttachList(text, kind) {
+  const k = kind || gmKindOf(text);
+  return (k.att || []).slice();
+}
+function gmAttachBlock(list) {
+  const L = (list || []).filter(Boolean);
+  if (!L.length) return '';
+  if (L.length === 1) return '붙임  ' + L[0] + '  끝.';
+  return '붙임  1. ' + L[0] + '\n     2. ' + L[1] + (L[2] ? '\n     3. ' + L[2] : '') + '  끝.';
+}
+function gmLineText() {
+  return '■ 결재선  ' + GM_LINE.map(function (r) { return r[1] + ' ○○○'; }).join(' → ')
+    + '\n   근거: ' + GM_LAW + ' (담당자 → 부장 → 교감 → 교장)'
+    + '\n   전결·협조: 금액·계약 문서는 행정실장 협조 추가, 전결 한도는 규정 표 확인 — 결석계 담임–교무(전결), 교외체험학습 담임–교감';
+}
+/* 초안 + 결재선 + 붙임 + 제목 → 붙여넣기용 한 덩어리 */
+function gmCompose(text, opt) {
+  opt = opt || {};
+  let body = String(text || '').trim();
+  const kind = opt.kind ? gmKindByKey(opt.kind) : gmKindOf(body);
+  const topic = opt.topic || gmTopicOf(body);
+  const titles = gmTitles(topic, kind);
+  const title = opt.title || titles[0];
+  const hasAttach = /(^|\n)\s*붙임\s*[:：]?/.test(body);
+  const hasEnd = /끝\.\s*$/.test(body);
+  if (!hasAttach) {
+    if (hasEnd) body = body.replace(/\s*끝\.\s*$/, '');
+    body = body.replace(/\s+$/, '') + '\n\n' + gmAttachBlock(opt.attach || kind.att);
+  } else if (!hasEnd) {
+    body = body.replace(/\s+$/, '') + '  끝.';
+  }
+  const head = gmLineText()
+    + '\n■ 공문 제목(나이스·K-에듀파인)  ' + title
+    + (titles[1] ? '\n   다른 표현: ' + titles[1] : '');
+  return head + '\n──────────────────────────────\n' + body;
+}
+function gmPanelHTML(id) {
+  const opts = GM_KINDS.map(function (k) { return '<option value="' + k.k + '">' + esc(k.n) + '</option>'; }).join('');
+  return '<div class="gm" id="' + (id || 'gmPanel') + '" data-gmroot="1">'
+    + '<div class="gm-h">📝 <b>기안문 결재선·붙임·공문 제목 자동 채우기</b><small>명지초 기준 · 담당 → 부장 → 교감 → 교장</small></div>'
+    + '<div class="gm-line">' + GM_LINE.map(function (r) {
+      return '<div class="gm-l"><span class="n">' + r[0] + '</span><b>' + esc(r[1]) + '</b><small>' + esc(r[2]) + '</small></div>';
+    }).join('<span class="ar" aria-hidden="true">→</span>') + '</div>'
+    + '<ul class="gm-notes">' + GM_NOTES.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+    + '<div class="gm-in"><input data-gmin="topic" type="text" placeholder="무엇에 대한 공문인가요? (예: 12월 총괄평가 결과, 졸업앨범 제작)" aria-label="공문 주제">'
+    + '<select data-gmin="kind" aria-label="문서 성격">' + opts + '</select>'
+    + '<button type="button" class="btn sm pri" data-gmgo="1">제목·붙임 채우기</button></div>'
+    + '<div data-gmout="1" class="gm-out" aria-live="polite"></div>'
+    + '<p class="gm-foot">결재선·전결은 <b>' + esc(GM_LAW) + '</b>과 2026 주간 안내 기준이에요. 금액·기한·서식은 결재 전에 한 번 더 확인하세요.</p>'
+    + '</div>';
+}
+function gmFill(root) {
+  const R = root || document.querySelector('[data-gmroot]');
+  if (!R) return;
+  const box = R.querySelector('[data-gmout]');
+  if (!box) return;
+  const ti = R.querySelector('[data-gmin="topic"]'), se = R.querySelector('[data-gmin="kind"]');
+  const topic = ((ti && ti.value) || '').trim();
+  const kind = gmKindByKey((se && se.value) || gmKindOf(topic).k);
+  if (topic.length < 2) { if (ti) ti.focus(); toast('무엇에 대한 공문인지 두 글자 이상 적어 주세요'); return; }
+  const titles = gmTitles(topic, kind);
+  const att = gmAttachList(topic, kind);
+  const full = gmCompose('[내부기안] ' + titles[0] + '\n\n1. 관련: 2026학년도 본교 학교교육과정 운영계획\n2. 목적: ' + topic + ' 추진\n3. 개요\n  - 일시: 2026. ○. ○.(○) ○○:○○\n  - 장소: 본교 ○○실\n  - 대상: ○○\n4. 세부 내용\n  - 가. ○○\n  - 나. ○○\n5. 행정 사항\n  - 결과는 ○○까지 ○○부로 제출', { kind: kind.k, topic: topic, attach: att, title: titles[0] });
+  box.innerHTML = '<div class="gm-res">'
+    + '<p class="gm-h2">공문 제목 후보 <small>눌러서 복사</small></p>'
+    + '<div class="gm-chips">' + titles.map(function (t) { return '<button type="button" class="chip" data-gmcopy="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>'
+    + '<p class="gm-h2">붙임 목록 <small>' + esc(kind.n) + ' 기준 · 눌러서 복사</small></p>'
+    + '<div class="gm-chips">' + att.map(function (t) { return '<button type="button" class="chip" data-gmcopy="' + esc(t) + '">' + esc(t) + '</button>'; }).join('')
+    + '<button type="button" class="chip" data-gmcopy="' + esc(gmAttachBlock(att)) + '">붙임 묶음 그대로</button></div>'
+    + '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">'
+    + '<button type="button" class="btn sm pri" data-gmcopy="' + esc(full) + '">📋 결재선·붙임 포함 초안 복사</button>'
+    + '<button type="button" class="btn sm" data-gmcopy="' + esc(gmLineText()) + '">결재선만 복사</button></div>'
+    + '<details class="gm-prev"><summary>붙여넣을 모양 미리 보기</summary><pre>' + esc(full) + '</pre></details></div>';
+  window.__GM_FULL = full;
+}
+/* 기안문 카드 아래에 붙는 결재선·붙임 안내 */
+function gmCardHTML(d, idx, li) {
+  const kind = gmKindOf(d && d.t);
+  const att = (d && d.attach) || kind.att;
+  return '<div class="gm-mini">'
+    + '<div class="gm-mini-h">📝 결재선 <b>담당 → 부장 → 교감 → 교장</b><span class="note">' + esc(GM_LAW) + '</span></div>'
+    + '<div class="gm-mini-a"><b>붙임 제안</b> ' + esc(gmAttachBlock(att)) + '</div>'
+    + '<div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="dr-cp gm-cp" data-draftcopyfull="' + idx + ':' + (li == null ? 0 : li) + '">' + IC('copy') + '결재선·붙임 포함 복사</button>'
+    + '<span class="note">붙임이 다르면 위 실무 → 기안문 템플릿에서 성격을 골라 채우세요</span></div></div>';
+}
+
+/* ───────────────── ② 공문 파일(PDF·HWP·HWPX) 읽기 ───────────────── */
+const VS_DOC_MAX = 20000;   /* AI에 보낼 본문 길이 상한 */
+function vsExt(name) { return String(name || '').split('.').pop().toLowerCase(); }
+async function vsInflate(u8, fmt) {
+  if (typeof DecompressionStream === 'undefined') throw new Error('이 브라우저는 압축 풀기를 지원하지 않아요. 크롬·엣지 최신판이면 돼요.');
+  const r = new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream(fmt)));
+  return new Uint8Array(await r.arrayBuffer());
+}
+/* 한글(.hwp) 5.0 — OLE 복합문서에서 BodyText/SectionN 스트림을 찾아 압축을 풀고
+   문단 텍스트 레코드(HWPTAG_PARA_TEXT=67)만 뽑는다. 스캔·그림 문서는 글자가 없어 안내로 넘긴다. */
+function hwpCFB(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  const sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+  for (let i = 0; i < 8; i++) if (u8[i] !== sig[i]) throw new Error('한글(.hwp) 파일 형식이 아니에요.');
+  const ss = 1 << dv.getUint16(30, true), mss = 1 << dv.getUint16(32, true);
+  const nFat = dv.getUint32(44, true), dirStart = dv.getUint32(48, true);
+  const cutoff = dv.getUint32(56, true), miniStart = dv.getUint32(60, true), nMini = dv.getUint32(64, true);
+  const difStart = dv.getUint32(68, true);
+  const S = function (n) { return 512 + n * ss; };
+  const difat = [];
+  for (let i = 0; i < 109; i++) { const v = dv.getUint32(76 + i * 4, true); if (v < 0xFFFFFFF0) difat.push(v); }
+  let d = difStart, guard = 0;
+  while (d < 0xFFFFFFF0 && guard++ < 5000) {
+    const base = S(d), per = ss / 4 - 1;
+    for (let i = 0; i < per; i++) { const v = dv.getUint32(base + i * 4, true); if (v < 0xFFFFFFF0) difat.push(v); }
+    d = dv.getUint32(base + per * 4, true);
+  }
+  const fat = [];
+  for (const sec of difat.slice(0, nFat)) for (let i = 0; i < ss / 4; i++) fat.push(dv.getUint32(S(sec) + i * 4, true));
+  const chain = function (start, table, limit) { const out = []; let c = start, g = 0; while (c < 0xFFFFFFF0 && g++ < limit) { out.push(c); c = table[c]; } return out; };
+  const readChain = function (start, size) { const parts = chain(start, fat, fat.length); const out = new Uint8Array(parts.length * ss); parts.forEach(function (p, i) { out.set(u8.subarray(S(p), S(p) + ss), i * ss); }); return size ? out.subarray(0, size) : out; };
+  const dirBuf = readChain(dirStart, 0);
+  const ddir = new DataView(dirBuf.buffer, dirBuf.byteOffset, dirBuf.byteLength);
+  const dec = new TextDecoder('utf-16le');
+  const entries = [];
+  for (let off = 0; off + 128 <= dirBuf.byteLength; off += 128) {
+    const nameLen = ddir.getUint16(off + 64, true), type = dirBuf[off + 66];
+    if (!type) continue;
+    const nm = nameLen > 2 ? dec.decode(dirBuf.subarray(off, off + nameLen - 2)) : '';
+    entries.push({ name: nm, type: type, start: ddir.getUint32(off + 116, true), size: Number(ddir.getBigUint64(off + 120, true)) });
+  }
+  const root = entries[0];
+  const miniStream = root && root.size ? readChain(root.start, root.size) : new Uint8Array(0);
+  const miniFat = [];
+  if (nMini) {
+    const mf = readChain(miniStart, 0), mdv = new DataView(mf.buffer, mf.byteOffset, mf.byteLength);
+    for (let i = 0; i < mf.byteLength / 4; i++) miniFat.push(mdv.getUint32(i * 4, true));
+  }
+  const stream = function (e) {
+    if (e.size < cutoff) {
+      const parts = chain(e.start, miniFat, miniFat.length), out = new Uint8Array(e.size);
+      let o = 0;
+      for (const p of parts) { const s = p * mss, n = Math.min(mss, e.size - o); out.set(miniStream.subarray(s, s + n), o); o += n; if (o >= e.size) break; }
+      return out;
+    }
+    return readChain(e.start, e.size);
+  };
+  return { entries: entries, stream: stream };
+}
+function hwpParaText(sec) {
+  const dv = new DataView(sec.buffer, sec.byteOffset, sec.byteLength);
+  const out = [];
+  let p = 0;
+  while (p + 4 <= sec.byteLength) {
+    const h = dv.getUint32(p, true); p += 4;
+    const tag = h & 0x3FF, size = (h >>> 20) & 0xFFF;
+    let len = size;
+    if (size === 0xFFF) { if (p + 4 > sec.byteLength) break; len = dv.getUint32(p, true); p += 4; }
+    const end = Math.min(p + len, sec.byteLength);
+    if (tag === 67) {
+      const u16 = new Uint16Array(sec.buffer.slice(sec.byteOffset + p, sec.byteOffset + end));
+      let s = '';
+      for (let i = 0; i < u16.length; i++) {
+        const c = u16[i];
+        if (c >= 32) { s += String.fromCharCode(c); continue; }
+        if (c === 13 || c === 10) { s += '\n'; continue; }
+        if (c === 9) { s += '\t'; continue; }
+        if (c === 0) continue;
+        i += 7;   /* 표·그림 같은 인라인 개체는 8글자를 차지한다 */
+      }
+      out.push(s);
+    }
+    p = end;
+  }
+  return out.join('\n');
+}
+async function hwpText(buf) {
+  const cfb = hwpCFB(buf);
+  const fh = cfb.entries.filter(function (e) { return e.name === 'FileHeader'; })[0];
+  let compressed = true;
+  if (fh) { const f = cfb.stream(fh); compressed = !!(f[36] & 1); }
+  if (fh) { const f = cfb.stream(fh); if (f[37] & 2) throw new Error('암호가 걸린 한글 문서예요. 한글에서 암호를 풀고 다시 올려 주세요.'); }
+  const secs = cfb.entries.filter(function (e) { return e.type === 2 && /^Section\d+$/.test(e.name); })
+    .sort(function (a, b) { return parseInt(a.name.match(/\d+/)[0], 10) - parseInt(b.name.match(/\d+/)[0], 10); });
+  if (!secs.length) throw new Error('본문(BodyText)이 없는 문서예요.');
+  const parts = [];
+  for (const s of secs) {
+    let d = cfb.stream(s);
+    if (compressed) {
+      /* 브라우저의 압축 풀기는 스트림 끝에 붙은 군더더기 바이트에서 오류를 낸다(한글은 4·8바이트로 채운다).
+         그래서 끝을 조금씩 잘라 가며 성공하는 길이를 찾는다. */
+      const fmt = (d[0] === 0x78) ? 'deflate' : 'deflate-raw';
+      const TRIM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 24, 32, 48, 64, 128, 256, 512];
+      let inf = null;
+      for (const c of TRIM) {
+        if (c >= d.length) break;
+        try { inf = await vsInflate(c ? d.slice(0, d.length - c) : d, fmt); break; } catch (e) { }
+      }
+      if (!inf && fmt === 'deflate-raw') {
+        for await (const f2 of ['deflate']) {
+          for (const c of TRIM) { if (c >= d.length) break; try { inf = await vsInflate(c ? d.slice(0, d.length - c) : d, f2); break; } catch (e) { } }
+        }
+      }
+      if (!inf) throw new Error('한글 문서의 압축을 풀지 못했어요. 한글에서 PDF나 HWPX로 저장해 올려 주세요.');
+      d = inf;
+    }
+    parts.push(hwpParaText(d));
+  }
+  return parts.join('\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+async function vsReadPdf(file, onProg) {
+  const lib = await loadPdfJs();
+  const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const MAXP = 20, n = Math.min(doc.numPages, MAXP), pages = [];
+  for (let i = 1; i <= n; i++) {
+    const pg = await doc.getPage(i), tc = await pg.getTextContent();
+    let s = '', lastY = null;
+    tc.items.forEach(function (it) {
+      const y = it.transform ? it.transform[5] : null;
+      if (lastY != null && y != null && Math.abs(y - lastY) > 2) s += '\n';
+      s += it.str; if (it.hasEOL) s += '\n'; lastY = y;
+    });
+    pages.push(s);
+    if (onProg) onProg(i / n);
+  }
+  return { text: pages.join('\n\n'), pages: n, total: doc.numPages };
+}
+async function vsReadHwpx(file) {
+  const z = await unzip(await file.arrayBuffer());
+  const secs = z.names.filter(function (n) { return /^Contents\/section\d+\.xml$/i.test(n); })
+    .sort(function (a, b) { return parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10); });
+  if (!secs.length) throw new Error('HWPX 본문(section.xml)을 찾지 못했어요.');
+  const parts = [];
+  for (const s of secs) parts.push(xmlToText((await z.text(s)) || ''));
+  return { text: parts.join('\n') };
+}
+async function vsSetDoc(file) {
+  const ext = vsExt(file.name), meta = vsEl('vsMeta'), prev = vsEl('vsPrev');
+  if (meta) meta.textContent = (ext === 'pdf' ? 'PDF' : ext.toUpperCase()) + '에서 글자를 읽는 중…';
+  if (prev) prev.innerHTML = '<div class="vs-file">📄 <b>' + esc(file.name) + '</b><small>' + Math.round(file.size / 1024) + 'KB</small></div>';
+  try {
+    let r;
+    if (ext === 'pdf') r = await vsReadPdf(file, function (p) { if (meta) meta.textContent = 'PDF에서 글자를 읽는 중… ' + Math.round(p * 100) + '%'; });
+    else if (ext === 'hwpx' || ext === 'docx') r = await vsReadHwpx(file);
+    else r = { text: await hwpText(await file.arrayBuffer()) };
+    let text = String(r.text || '').replace(/[ \t\u00a0]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    if (text.replace(/\s/g, '').length < 30) {
+      throw new Error(ext === 'pdf' ? '스캔한 그림 PDF라 글자가 없어요. 인쇄물을 사진으로 찍어 올려 주세요.' : '글자를 찾지 못했어요. 한글에서 PDF로 저장해 올려 주세요.');
+    }
+    VS.kind = 'doc'; VS.docText = text.slice(0, VS_DOC_MAX); VS.fileName = file.name; VS.fileBytes = file.size;
+    VS.data = ''; VS.mime = '';
+    if (prev) prev.innerHTML = '<div class="vs-file">📄 <b>' + esc(file.name) + '</b><small>' + Math.round(file.size / 1024) + 'KB · 글자 ' + text.length.toLocaleString() + '자</small></div>';
+    if (meta) meta.textContent = (ext === 'pdf' ? 'PDF ' + (r.total ? r.total + '쪽 중 ' + r.pages + '쪽' : r.pages + '쪽') : ext.toUpperCase())
+      + ' · 글자 ' + text.length.toLocaleString() + '자' + (text.length > VS_DOC_MAX ? ' · 앞 ' + VS_DOC_MAX.toLocaleString() + '자만 AI에 보내요' : '');
+  } catch (e) {
+    VS.kind = ''; VS.docText = '';
+    const msg = (e && e.message) || '파일을 읽지 못했어요.';
+    if (meta) meta.textContent = '';
+    if (prev) prev.innerHTML = '<div class="vs-err" style="margin-top:8px"><b>' + esc(msg) + '</b>'
+      + '사진(JPG·PNG)으로 찍어 올리거나, 본문을 복사해 <b>텍스트 붙여넣기</b>로 뽑아 주세요.</div>';
+    toast(msg);
+  }
+}
+
+/* 공문 파일에서 할 일·마감일·기안문 초안까지 */
+const VS_PROMPT_DOC = [
+  '너는 초등교사의 공문 처리 도우미다. 아래 문서 본문에 적힌 내용만 읽고 JSON 하나만 출력해라.',
+  '{"title":"문서 제목","sender":"보낸 곳(있으면)","due":"마감일(예: 2026-12-18(금))","owner":"담당·제출처","summary":["핵심 1","핵심 2","핵심 3"],"tasks":[{"t":"교사가 해야 할 일","due":"그 일의 기한"}],"attach":["문서의 붙임 목록"],"gongmun":"[내부기안] 제목\\n\\n1. 관련: …\\n2. 개요: …\\n3. 행정 사항: …"}',
+  '규칙: ① 본문에 없는 내용은 만들지 않는다. ② 날짜·숫자·금액은 보이는 그대로. ③ summary는 3줄 이하로 짧게. ④ tasks는 실제로 해야 할 일 1~6개, 한국어 명사형. ⑤ attach는 문서의 붙임 목록(없으면 빈 배열). ⑥ gongmun은 우리 학교로 다시 올릴 내부기안 초안 — 6줄 안쪽, 붙임 줄은 쓰지 않는다(앱이 채운다). ⑦ 모르면 빈 문자열.'
+].join('\n');
+async function vsRunDoc() {
+  if (VS.busy) return;
+  if (!VS.docText) { toast('먼저 공문 파일을 올려 주세요.'); return; }
+  const M = window.MultiAI;
+  if (!(M && M.availableEntries && M.availableEntries().length)) { vsAiNeeded(); return; }
+  VS.busy = true; vsWait('문서에서 글자를 읽었어요. 할 일·마감일·기안문으로 정리하는 중…');
+  try {
+    const out = await ask(VS_PROMPT_DOC + '\n\n[문서 본문]\n' + VS.docText, { json: true, maxTokens: 2000 });
+    VS.res = vsParse(out); vsRender(VS.res, 'file');
+  } catch (err) {
+    const o = vsEl('vsOut');
+    if (o) o.innerHTML = '<div class="vs-err"><b>지금은 정리하지 못했어요</b>' + esc((err && err.message) || '') + ' 위쪽 AI 버튼에서 연결을 확인한 뒤 다시 눌러 주세요.'
+      + '<div class="row" style="margin-top:10px"><button type="button" class="btn" data-vsmode="text">텍스트 붙여넣기로 뽑기</button></div></div>';
+  } finally { VS.busy = false; }
+}
+
+/* ───────────────── ③ 내 데이터 전체 백업 ───────────────── */
+const BK_SKIP = ['ai.cfg', 'guide.access.v1', 'guide.installHint', 'guide.kbChecked', 'guide.kbBuilt'];
+const BK_GRAD_KEYS = ['toss.gradDone', 'toss.theme', 'toss.fs', 'toss.mineOnly'];
+function bkCollect(withCode) {
+  const out = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (BK_SKIP.indexOf(k) >= 0 && !(withCode && k === 'guide.access.v1')) continue;
+      if (!/^(guide\.|toss\.)/.test(k)) continue;
+      out[k] = localStorage.getItem(k);
+    }
+  } catch (e) { }
+  BK_GRAD_KEYS.forEach(function (k) { try { const v = localStorage.getItem(k); if (v != null && out[k] == null) out[k] = v; } catch (e) { } });
+  return out;
+}
+async function bkExport(withCode) {
+  let hist = [];
+  try { const h = await IDB.get('hist'); if (Array.isArray(h)) hist = h; } catch (e) { }
+  if (!hist.length) { try { hist = LS.get('guide.hist', []) || []; } catch (e) { } }
+  const local = bkCollect(withCode);
+  const pack = {
+    app: 'school-guide', kind: 'backup', v: 1,
+    at: new Date().toISOString(),
+    school: '명지초등학교',
+    note: '학교업무 길잡이 내 데이터 백업 — 접속 코드와 AI 키는 넣지 않았어요.',
+    counts: {
+      answers: hist.length,
+      saved: (LS.get('guide.saved', []) || []).length,
+      ocrTasks: (LS.get('guide.ocrTasks', []) || []).length,
+      annDone: Object.keys(LS.get('guide.annDone', {}) || {}).length,
+      tips: (LS.get('guide.tips', []) || []).length,
+      keys: Object.keys(local).length
+    },
+    withCode: !!withCode,
+    local: local,
+    hist: hist
+  };
+  const name = '길잡이-백업-' + (function () {
+    const d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  })() + '.json';
+  const blob = new Blob([JSON.stringify(pack, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast('백업 파일을 내려받았어요 — ' + name + ' (답변 ' + pack.counts.answers + '개 · 설정 ' + pack.counts.keys + '항목)');
+  return pack;
+}
+async function bkImport(file, mode) {
+  const txt = await file.text();
+  let o;
+  try { o = JSON.parse(txt); } catch (e) { throw new Error('백업 파일(.json)이 아니에요.'); }
+  if (!o || o.app !== 'school-guide' || !o.local || typeof o.local !== 'object') throw new Error('길잡이 백업 파일이 아니에요.');
+  const merge = mode !== 'replace';
+  let n = 0;
+  Object.keys(o.local).forEach(function (k) {
+    if (BK_SKIP.indexOf(k) >= 0 && k !== 'guide.access.v1') return;
+    const v = o.local[k];
+    if (merge) {
+      const cur = localStorage.getItem(k);
+      if (cur == null) { localStorage.setItem(k, v); n++; return; }
+      try {
+        const a = JSON.parse(cur), b = JSON.parse(v);
+        if (Array.isArray(a) && Array.isArray(b)) {
+          const seen = {}; a.forEach(function (x) { seen[JSON.stringify(x)] = 1; });
+          b.forEach(function (x) { if (!seen[JSON.stringify(x)]) a.push(x); });
+          localStorage.setItem(k, JSON.stringify(a)); n++; return;
+        }
+        if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) {
+          Object.keys(b).forEach(function (x) { if (a[x] == null) a[x] = b[x]; });
+          localStorage.setItem(k, JSON.stringify(a)); n++; return;
+        }
+      } catch (e) { }
+      /* 값이 다르면 불러온 쪽을 쓴다(같은 PC에서 되돌릴 때) */
+      if (cur !== v) { localStorage.setItem(k, v); n++; }
+      return;
+    }
+    localStorage.setItem(k, v); n++;
+  });
+  let h = 0;
+  if (Array.isArray(o.hist) && o.hist.length) {
+    let cur = [];
+    try { const c = await IDB.get('hist'); if (Array.isArray(c)) cur = c; } catch (e) { }
+    if (!merge) cur = [];
+    const have = new Set(cur.map(function (x) { return x && x.ts; }));
+    o.hist.forEach(function (x) { if (x && x.ts && !have.has(x.ts)) { cur.push(x); have.add(x.ts); h++; } });
+    cur.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+    await IDB.set('hist', cur); LS.set('guide.hist', cur.slice(-40));
+  }
+  return { keys: n, answers: h };
+}
+
+/* ───────────────── 화면·이벤트 연결 ───────────────── */
+(function initGMFeatures() {
+  function ready(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  ready(function () {
+    /* ① 기안문 도우미 — 복사·채우기 */
+    document.addEventListener('click', function (e) {
+      const t = e.target; if (!t || !t.closest) return;
+      const ggo = t.closest('[data-gmgo]');
+      if (ggo) { gmFill(ggo.closest('[data-gmroot]')); return; }
+      const gc = t.closest('[data-gmcopy]');
+      if (gc) { e.preventDefault(); copyWith(gc, gc.dataset.gmcopy, '복사했어요 — 결재선·붙임까지 함께 붙습니다'); return; }
+      const df = t.closest('[data-draftcopyfull]');
+      if (df) {
+        e.preventDefault(); e.stopPropagation();
+        const pr = df.dataset.draftcopyfull.split(':');
+        const x = (typeof cur !== 'undefined' && cur) ? cur[+pr[0]] : null;
+        const d = x && x.drafts && (x.drafts[+pr[1]] || x.drafts[0]);
+        if (!d) { toast('복사할 초안을 찾지 못했어요'); return; }
+        copyWith(df, gmCompose(d.t, { attach: d.attach }), '결재선·붙임까지 넣어 복사했어요');
+        return;
+      }
+      const gv = t.closest('[data-gvcopyl]');
+      if (gv) {
+        e.preventDefault(); e.stopPropagation();
+        const d = window.__GRAD_DOCS && window.__GRAD_DOCS[+gv.dataset.gvcopyl];
+        if (!d) return;
+        copyWith(gv, gmCompose(d.t, { topic: d.n }), '결재선·붙임까지 넣어 복사했어요');
+        return;
+      }
+      const gdoc = t.closest('[data-gmdoc]');
+      if (gdoc) { e.preventDefault(); const d = window.__GRAD_DOCS && window.__GRAD_DOCS[+gdoc.dataset.gmdoc]; if (d) copyWith(gdoc, gmAttachBlock(gmAttachList(d.t)), '붙임 묶음을 복사했어요'); return; }
+      /* ② 공문 파일 */
+      const vr = t.closest('[data-vsgo]');
+      if (vr) { if (VS.kind === 'doc') vsRunDoc(); else vsRunImg(); return; }
+      if (t.closest('[data-vsdocgm]')) {
+        const r = VS.res; if (!r) return;
+        const g = r.gongmun || ('[내부기안] ' + (r.title || '○○') + '\n\n1. 관련: ' + (r.title || '○○') + ' 관련 공문\n2. 개요: ' + ((r.summary || []).join(' ') || '○○') + '\n3. 행정 사항: ' + ((r.tasks || []).map(function (x) { return x.t; }).join(', ') || '○○') + '까지 처리');
+        copyWith(t.closest('[data-vsdocgm]'), gmCompose(g, { topic: r.title, attach: r.attach && r.attach.length ? r.attach : null }), '기안문 초안을 결재선·붙임까지 넣어 복사했어요');
+        return;
+      }
+      /* ③ 백업 */
+      const bo = t.closest('[data-bkout]');
+      if (bo) {
+        const c = document.getElementById('bkCode');
+        try { bkExport(!!(c && c.checked)); } catch (err) { toast('백업을 만들지 못했어요: ' + ((err && err.message) || err)); }
+        return;
+      }
+      const bi = t.closest('[data-bkin]');
+      if (bi) { const f = document.getElementById('bkFile'); if (f) f.click(); return; }
+      const bm = t.closest('[data-bkmode]');
+      if (bm) {
+        const m = bm.dataset.bkmode;
+        try { localStorage.setItem('guide.bkMode', m); } catch (e) { }
+        document.querySelectorAll('[data-bkmode]').forEach(function (x) { x.classList.toggle('on', x.dataset.bkmode === m); });
+        return;
+      }
+    });
+    const bf = document.getElementById('bkFile');
+    if (bf) bf.addEventListener('change', async function () {
+      const f = bf.files && bf.files[0]; if (!f) return;
+      const mode = (function () { try { return localStorage.getItem('guide.bkMode') === 'replace' ? 'replace' : 'merge'; } catch (e) { return 'merge'; } })();
+      if (mode === 'replace' && !confirm('지금 있는 내 기록을 백업 파일 내용으로 바꿉니다. 계속할까요?')) { bf.value = ''; return; }
+      try {
+        const r = await bkImport(f, mode);
+        toast('백업을 불러왔어요 — 설정 ' + r.keys + '항목 · 지난 답변 ' + r.answers + '개. 화면을 새로 고칩니다');
+        setTimeout(function () { location.reload(); }, 1200);
+      } catch (e) { toast((e && e.message) || '백업을 불러오지 못했어요'); }
+      bf.value = '';
+    });
+    /* 설정 창의 백업 요약 */
+    try {
+      const s = document.getElementById('bkSum');
+      if (s) {
+        const h = (typeof H !== 'undefined' && H) ? H.length : 0;
+        s.textContent = '지금 내 기록: 지난 답변 ' + h + '개 · 저장한 답변 ' + ((typeof SAVED !== 'undefined' && SAVED) ? SAVED.length : 0) + '개 · 공문 할 일 '
+          + (LS.get('guide.ocrTasks', []) || []).length + '개 · 체크한 일 ' + (Object.keys(LS.get('guide.annDone', {}) || {}).length) + '개';
+      }
+    } catch (e) { }
+    /* 접속 코드 함께 보내기 옵션은 접속 코드가 있을 때만 보여 준다 */
+    try {
+      const row = document.getElementById('bkCodeRow');
+      if (row && !localStorage.getItem('guide.access.v1')) row.hidden = true;
+    } catch (e) { }
+  });
+})();
+window.GMCompose = gmCompose;
+window.GMPanelHTML = gmPanelHTML;
+window.gmKindOf = gmKindOf;
+window.gmTitles = gmTitles;
+window.gmAttachList = gmAttachList;
+window.gmAttachBlock = gmAttachBlock;
 
 </script>
 </body>
