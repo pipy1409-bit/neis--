@@ -2718,11 +2718,11 @@ html[data-theme="dark"] .tp-modal{background:rgba(0,0,0,.66)}
 .tts-btn.on{background:var(--pri2)!important;border-color:var(--pri)!important;color:var(--pri-ink)!important}
 
 /* ⑦ 졸업·종업 패키지 */
-body.grad-on{overflow:hidden}
-#gradView{position:fixed;inset:0;z-index:60;overflow:auto;display:none}
+/* 다른 화면(업무표·학기말)처럼 머리줄은 그대로 두고 본문만 바꾼다 */
+body.grad-on main{display:none}
+#gradView{display:none;overflow:visible}
 body.grad-on #gradView{display:block}
-body.grad-on body>main,body.grad-on main{filter:none}
-.gv-wrap{max-width:1080px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 90px}
+.gv-wrap{max-width:1080px;margin:0 auto;padding:16px clamp(12px,3vw,28px) 96px}
 .gv-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 16px;position:sticky;top:0;
   z-index:5;background:var(--bg);padding:10px 0}
 .gv-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
@@ -2800,7 +2800,7 @@ body.grad-on body>main,body.grad-on main{filter:none}
   button,.btn,.mine-chips,.acc-toggle-all{display:none!important}
   input[type=checkbox]{display:inline-block!important;width:12pt;height:12pt}
   .gv-prog .bar i{background:#333!important}
-  body.grad-on #gradView{position:static!important;display:block!important;overflow:visible!important}
+  body.grad-on #gradView{position:static!important;display:block!important}
   body.grad-on main,body.grad-on header.top{display:none!important}
 }
 /* print-now 모드: 인쇄 직전에만 화면도 종이처럼 (미리보기 역할) */
@@ -14299,7 +14299,7 @@ window.vsOpen = vsOpen;
     D.body.classList.add('grad-on');
     try { v.scrollTop = 0; } catch (e) { }
     var b = $('#btnAnnual'); if (b) b.setAttribute('aria-pressed', 'false');
-    window.scrollTo(0, 0);
+    try { window.scrollTo(0, 0); document.scrollingElement.scrollTop = 0; } catch (e) { }
     say('🎓 졸업·종업 패키지를 열었어요');
   }
   function closeGrad() {
@@ -14387,7 +14387,7 @@ window.vsOpen = vsOpen;
     /* 뷰 전환 때도 */
     D.addEventListener('click', function (e) {
       var t = e.target.closest('[data-tab],[data-openann],[data-annual],[data-openend],[data-openmj]');
-      if (t) setTimeout(tick, 260);
+      if (t) { D.body.classList.remove('grad-on'); setTimeout(tick, 260); }
     }, true);
   }
 
