@@ -5002,8 +5002,8 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   const THOR=!!($('#deep')&&$('#deep').checked);   /* 꼼꼼히 찾기 — 근거 10~12조각·AI 2번 호출 */
   const wantWebQ=$('#webQ').checked&&!!webEntry();
   /* '🔄 AI로 더 자세히'는 같은 문답 칸을 비우고 다시 쓴다(새 칸을 만들지 않는다) */
-  let item;
-  if(typeof opt.reuse==='number'&&cur[opt.reuse]){item=cur.splice(opt.reuse,1)[0];cur.push(item);
+  let item;const isReuse=typeof opt.reuse==='number'&&!!cur[opt.reuse];
+  if(isReuse){item=cur.splice(opt.reuse,1)[0];cur.push(item);
     item.a='';item.instant=null;item.follow=null;item.faq=null;item.wiki=null;item.drafts=null;item.kw=null;item.ft=0;item.tt=0}
   else{item={q,a:'',src:[],docNames:{},ts:Date.now(),persona:pk};cur.push(item)}
   const prev=prev0.filter(x=>x!==item);let extra=prev.map(x=>x.q).join(' ');
@@ -5075,7 +5075,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
     if(k>=0){item.a=tidy(raw.slice(0,k));item.follow=raw.slice(k).split('\n').slice(1).map(l=>l.replace(/^\s*[-•·*\d.)]+\s*/,'').trim()).filter(l=>l.length>3&&l.length<80).slice(0,3)}else item.a=tidy(raw);
     if(steps)steps.done()}
   catch(e){if(steps)steps.done();item.a='';toast(e.message||String(e));if(String(e.message).includes('취소')){}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}}
-  H.push(item);saveH();renderThread();renderDocs()}
+  if(!isReuse)H.push(item);saveH();renderThread();renderDocs()}
 function bindDrop(el){['dragover','dragenter'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();el.classList.add('over')}));['dragleave','drop'].forEach(t=>el.addEventListener(t,e=>{e.preventDefault();el.classList.remove('over')}));el.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]))}
 function autoGrow(){const t=$('#qIn');t.style.height='auto';t.style.height=Math.min(180,t.scrollHeight+2)+'px'}
 
