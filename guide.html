@@ -1278,6 +1278,8 @@ header.top .sp{flex:1 1 auto;min-width:8px}
 .hnav .btn:hover{background:rgba(255,255,255,.7);color:var(--u-ink);border-color:transparent}
 .hnav .btn[aria-pressed="true"]{background:#fff;color:var(--u-teal);box-shadow:0 1px 2px rgba(21,36,32,.13),0 0 0 1px rgba(15,94,88,.08)}
 .top-tools{display:flex;align-items:center;gap:7px;flex:none;flex-wrap:nowrap;min-width:max-content}
+/* 2026-12-17 — 390px에서 오른쪽으로 3px 넘치던 머리줄 도구: 좁은 화면에서는 안에서 가로 스크롤 */
+@media(max-width:520px){.top-tools{flex:0 1 auto!important;min-width:0!important;max-width:calc(100vw - 175px)!important;overflow-x:auto;scrollbar-width:none}.top-tools::-webkit-scrollbar{display:none}}
 .top-tools>*{flex:none;width:max-content}
 header.top .btn{
   min-height:38px;padding:7px 13px;border-radius:11px;font-size:13.4px;font-weight:600;
