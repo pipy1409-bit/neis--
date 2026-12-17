@@ -2757,7 +2757,7 @@ const IDB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open('workGuide',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
   get(k){return new Promise(res=>{if(!this.db)return res(null);try{const r=this.db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>res(null)}catch(e){res(null)}})},
   set(k,v){return new Promise(res=>{if(!this.db)return res(false);try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}};
-const saveKB=()=>IDB.set('kb',{v:2,docs:KB.docs.filter(d=>!d.remote),chunks:KB_API.on?KB.chunks:[]});
+const saveKB=()=>IDB.set('kb',{v:2,api:KB_API.on?1:0,docs:KB_API.on?KB.docs.filter(d=>!d.remote):KB.docs,chunks:KB.chunks});
 const saveOff=()=>{const o={};KB.docs.forEach(d=>{if(d.remote&&d.on===false)o[d.name]=false});LS.set('guide.docOff',o)};
 
 /* ===== 검색 (BM25, 한글은 두 글자씩) ===== */
@@ -2909,7 +2909,7 @@ function ensureLocalKB(){if(FALLBACK_P)return FALLBACK_P;
     let ok=false;
     try{const r=await fetch(bust('kb.json'),{cache:'no-store'});if(r.ok){importPack(await r.json(),true);ok=true}}catch(e){}
     if(!ok)ok=await fetchRemoteKB(false);
-    if(ok){buildIndex();renderDocs();if(!cur.length)renderThread()}
+    if(ok){buildIndex();renderDocs();if(!cur.length)renderThread();await saveKB()}
     box.done();return ok})();
   return FALLBACK_P}
 /* 서버 우선 검색 — 내가 올린 자료 결과를 앞에 두고 서버 결과를 붙인다. 실패하면 폴백. */
@@ -4333,17 +4333,19 @@ async function init(){
   {const w=$('#webQ');w.checked=LS.get('guide.web','')==='1';w.onchange=()=>{LS.set('guide.web',w.checked?'1':'');if(w.checked&&!webEntry())toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있어야 켜져요. 위쪽 ‘AI 연결’에서 확인해 주세요.')}}
   await IDB.open();const saved=await IDB.get('kb');
   const oldKB=(saved&&saved.v!==2&&Array.isArray(saved.chunks)&&Array.isArray(saved.docs))?saved:null;
+  const savedKB=(saved&&saved.v===2&&Array.isArray(saved.chunks))?saved:null;
   const hs=await IDB.get('hist');if(Array.isArray(hs)){const have=new Set(hs.map(x=>x.ts));H=[...hs,...H.filter(x=>!have.has(x.ts))].sort((a,b)=>a.ts-b.ts)}if(H.length)IDB.set('hist',H);
   const metaOK=await loadMeta();
   if(metaOK){
-    if(saved&&saved.v===2){if(Array.isArray(saved.chunks))KB.chunks=saved.chunks;(saved.docs||[]).forEach(d=>KB.docs.push(Object.assign({},d,{local:true})))}
-    else if(saved)await IDB.set('kb',{v:2,docs:[],chunks:[]});   /* 예전 23MB 저장본은 버린다 */
+    if(savedKB&&savedKB.api===1){KB.chunks=savedKB.chunks;(savedKB.docs||[]).forEach(d=>KB.docs.push(Object.assign({},d,{local:true})))}
+    else if(saved)await IDB.set('kb',{v:2,api:1,docs:[],chunks:[]});   /* 서버 검색을 쓰면 예전 23MB 저장본은 버린다 */
     buildIndex();renderDocs();renderThread();fetchWiki();syncMjCatalog(KB_API.mj);
   }else{
   if(oldKB){KB.docs=oldKB.docs;KB.chunks=oldKB.chunks}
+  else if(savedKB&&savedKB.api===0){KB.docs=savedKB.docs||[];KB.chunks=savedKB.chunks}
   buildIndex();renderDocs();renderThread();fetchWiki();
   if(!KB.chunks.length){$('#thread').innerHTML='<div class="onboard"><div class="obicon">'+IC('inbox','lg')+'</div><h2 style="margin:6px 0">업무 자료를 받는 중이에요…</h2><p class="note">서버 검색이 안 될 때만 한 번 받아요(약 23MB).</p></div>';
-    let ok=false;try{const r=await fetch('kb.json');if(r.ok){importPack(await r.json(),true);buildIndex();ok=true}}catch(e){}
+    let ok=false;try{const r=await fetch('kb.json');if(r.ok){importPack(await r.json(),true);buildIndex();await saveKB();ok=true}}catch(e){}
     if(!ok)ok=await fetchRemoteKB(false);renderDocs();renderThread()}
   else{const today=new Date().toDateString();if(LS.get('guide.kbChecked','')!==today){LS.set('guide.kbChecked',today);
     (async()=>{for(const u of KB_SOURCES){try{try{const vr=await fetch(u.replace('guide-kb.json','guide-kb.ver.json')+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(vr.ok){const v=await vr.json();if(v&&v.built&&v.built===LS.get('guide.kbBuilt',''))return}}catch(e){}
