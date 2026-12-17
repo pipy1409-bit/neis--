@@ -2257,11 +2257,15 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
   function listSavedLabels() { return cfg.order.filter(function (p) { return !!keyOf(p); }).map(function (p) { return PROVIDERS[p].name; }); }
 
   function availableEntries() {
-    var out = [];
+    var out = [], srv = [];
     cfg.order.forEach(function (p) {
       if (keyOf(p)) out.push({ provider: p, source: 'user' });
-      else if (serverAvailable(p)) out.push({ provider: p, source: 'server' });
+      else if (serverAvailable(p)) srv.push({ provider: p, source: 'server' });
     });
+    /* 서버 연결은 Gemini 서버가 1순위, 그 밖의 서버 키(DeepSeek 등)는 그 뒤 2순위 자동 전환용.
+       (DEEPSEEK_API_KEY 서버 시크릿이 생기면 순서가 뒤집혀 DeepSeek가 먼저 불리던 문제 수정) */
+    srv.forEach(function (e) { if (e.provider === 'gemini') out.push(e); });
+    srv.forEach(function (e) { if (e.provider !== 'gemini') out.push(e); });
     /* 내 Gemini 키가 있어도 Gemini 서버 연결은 마지막 안전망으로 남긴다 */
     if (keyOf('gemini') && hasServerGemini() && !out.some(function (e) { return e.provider === 'gemini' && e.source === 'server'; })) {
       out.push({ provider: 'gemini', source: 'server' });
@@ -2521,7 +2525,7 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
         return '<div class="mai-order-row"><b>' + (i + 1) + '순위</b> <span>' + PROVIDERS[p].name + '</span><span style="flex:1"></span>'
           + '<button type="button" class="btn sm" data-mai-up="' + p + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + PROVIDERS[p].name + ' 위로">▲</button>'
           + '<button type="button" class="btn sm" data-mai-down="' + p + '"' + (i === cfg.order.length - 1 ? ' disabled' : '') + ' aria-label="' + PROVIDERS[p].name + ' 아래로">▼</button></div>';
-      }).join('') + '<p class="note" style="margin:4px 0 0">자동 모드에서 키가 저장된 제공사를 위 순서대로 먼저 쓰고, 모두 없으면 Gemini 서버 연결을 씁니다.</p>';
+      }).join('') + '<p class="note" style="margin:4px 0 0">자동 모드에서는 키를 저장한 제공사를 위 순서대로 먼저 쓰고, 모두 없으면 <b>Gemini 서버</b> → (서버 키가 있으면) <b>DeepSeek 서버</b> 순서로 씁니다. Gemini가 한도에 걸리면 서버가 바로 DeepSeek로 이어서 답해요.</p>';
     }
     if (els.fallback) els.fallback.checked = !!cfg.fallback;
     if (els.active) {
@@ -2731,7 +2735,7 @@ function openAISettings(){const m=$('#mAI');const mode=AI.cfg.mode||'auto';
 function paintAIInfo(){const el=$('#aiActiveNow');if(!el)return;const e=aiEffective();const mode=AI.cfg.mode||'auto';
   let model='';if(e==='server')model=AI.serverModel||AI.cfg.model||'자동';else if(['claude','openai','deepseek','gemini'].includes(e)&&window.MultiAI)model=MultiAI.modelForProvider(e);
   const saved=MultiAI.listSavedLabels();
-  el.innerHTML=`<b>지금 사용:</b> ${mode==='auto'?'자동 선택 → ':''}${esc(AI_LABEL[e]||e)}${model?' <span class="note">('+esc(model)+')</span>':''} <span class="note">· 저장된 내 키: ${saved.length?esc(saved.join(', ')):'없음'}${MultiAI.hasServer('gemini')?' · Gemini 서버 사용 가능':''}</span>`}
+  el.innerHTML=`<b>지금 사용:</b> ${mode==='auto'?'자동 선택 → ':''}${esc(AI_LABEL[e]||e)}${model?' <span class="note">('+esc(model)+')</span>':''} <span class="note">· 저장된 내 키: ${saved.length?esc(saved.join(', ')):'없음'}${MultiAI.hasServer('gemini')?' · Gemini 서버 사용 가능':''}${MultiAI.hasServer('deepseek')?' · Gemini 한도 시 DeepSeek로 자동 전환':''}</span>`}
 function initAI(){
   MultiAI.init({serverPossible:AI_SERVER,toast:(m)=>toast(m),
     getGeminiKey:()=>AI.cfg.key||'',
