@@ -1,0 +1,35 @@
+{
+  "name": "학교업무 길잡이",
+  "short_name": "업무길잡이",
+  "description": "충북 업무 매뉴얼 116권·19,554조각으로 초등 교사의 공문·생기부·학사일정·학폭 업무를 바로 답해 주는 앱",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0F766E",
+  "background_color": "#F3F6F5",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "공문 사진에서 할 일 뽑기",
+      "short_name": "공문",
+      "description": "공문·안내문 사진을 찍어 할 일·마감일을 정리해요",
+      "url": "./?go=vision"
+    },
+    {
+      "name": "학기말·학년말",
+      "short_name": "학기말",
+      "description": "12월 학기말·학년말 마감을 확인해요",
+      "url": "./?go=end"
+    }
+  ]
+}

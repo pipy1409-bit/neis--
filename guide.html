@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
+<!-- 📱 홈 화면에 추가(PWA) — 2026-12-17. 주소창 없이 앱처럼 열리고, 인터넷이 약해도 껍데기가 뜬다. -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0F766E">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="업무길잡이">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="업무길잡이">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Ccircle%20cx='20'%20cy='20'%20r='18.5'%20fill='%230F5E58'/%3E%3Cpath%20d='M20%206%20L22.2%2020%20L20%2022%20L17.8%2020%20Z'%20fill='%23E8672E'/%3E%3Ccircle%20cx='20'%20cy='20'%20r='1.8'%20fill='%230F5E58'%20stroke='%23F6F4EE'%20stroke-width='.8'/%3E%3C/svg%3E">
@@ -2196,6 +2206,11 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   .composer .copt .persona-chips .av{width:18px!important;height:18px!important;font-size:10px!important;line-height:18px!important}
 }
 .tbar .clr{font-weight:800}
+/* 📱 설치 · 🔒 접속 코드 · 📅 캘린더 (2026-12-17) */
+.mesec{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}
+.vs-cal{padding:3px 9px;min-height:28px;font-size:12px;border-radius:999px;margin-left:4px;vertical-align:1px}
+#btnInstall[hidden]{display:none!important}
+.vs-h .vs-cal{float:right}
 </style>
 </head>
 <body>
@@ -2219,6 +2234,7 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
     <button class="btn icon" id="btnMe" aria-label="내 설정" title="내 학년·보직 설정과 큰 글씨 모드"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg><span class="sr">내 설정</span></button>
     <button class="btn icon" id="btnQB" aria-label="질문 모음" title="질문 모음 — 자주 묻는 질문·업무 꿀팁"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span class="sr">질문 모음</span></button>
     <button class="btn icon" id="btnBig" aria-pressed="false" aria-label="답변 글자 크게" title="답변 글자를 크게">가+</button>
+    <button class="btn icon" id="btnInstall" hidden aria-label="홈 화면에 추가" title="홈 화면에 추가 — 앱처럼 열기"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span class="sr">설치</span></button>
     <button class="aipill off" id="aiPill">AI</button>
     <button class="btn" id="btnNew" title="새 질문"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span class="lbl2">새 질문</span></button>
   </div>
@@ -2437,7 +2453,25 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   <label class="f">내 보직 (여러 개 선택할 수 있어요)</label>
   <div class="mejobs" id="meJobs" role="group" aria-label="내 보직"></div>
   <div class="mebig"><label class="row"><input type="checkbox" id="meBig"> 가+ 큰 글씨 모드</label><span class="note">표·버튼·본문 글자를 키워요. 화면 폭에 맞춰 줄바꿈돼요.</span></div>
+  <div class="mesec" id="mePwa">
+    <label class="f" style="margin-top:0">📱 홈 화면에 추가 (앱처럼 쓰기)</label>
+    <p class="note" style="margin:0 0 8px" id="mePwaNote">한 번 설치하면 주소창 없이 앱처럼 열리고, 인터넷이 약해도 화면과 자주 묻는 즉답이 열려요.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn sm pri" id="meInstall">홈 화면에 추가</button></div>
+  </div>
+  <div class="mesec" id="meCode">
+    <label class="f" style="margin-top:0">🔒 접속 코드</label>
+    <p class="note" style="margin:0 0 8px" id="meCodeNote">AI 답·공문 사진은 접속 코드가 있어야 열려요. 한 번 넣으면 이 브라우저에 저장돼 다시 묻지 않아요.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><input type="password" id="meCodeIn" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="접속 코드" style="max-width:170px"><button type="button" class="btn sm" id="meCodeSave">저장</button><button type="button" class="btn sm ghost" id="meCodeClear">지우기</button></div>
+  </div>
   <div class="row" style="justify-content:flex-end;margin-top:16px;gap:8px"><button class="btn" id="meCancel">취소</button><button class="btn pri" id="meSave">저장</button></div>
+</div></div>
+<div class="modal" id="mCode"><div class="box" style="max-width:430px" role="dialog" aria-modal="true" aria-label="접속 코드">
+  <div class="row between"><h2 style="margin:0">🔒 접속 코드</h2><button class="btn sm ghost" id="cdClose" aria-label="닫기">닫기</button></div>
+  <p class="note" style="margin:6px 0 0">AI 답과 공문 사진은 학교에서 정한 <b>접속 코드</b>가 있어야 열려요. 한 번 넣으면 이 브라우저에 저장되어 다시 묻지 않아요. (자주 묻는 질문 즉답·자료 검색은 코드 없이도 돼요.)</p>
+  <label class="f" for="cdIn">접속 코드</label>
+  <input id="cdIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="예: 1234">
+  <p class="note" id="cdMsg" style="margin:6px 0 0"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:12px;gap:8px"><button class="btn" id="cdCancel">나중에</button><button class="btn pri" id="cdOk">확인</button></div>
 </div></div>
 <div class="modal" id="mVision"><div class="box" style="max-width:780px" role="dialog" aria-modal="true" aria-label="공문 사진에서 할 일 뽑기">
   <div class="row between"><h2 style="margin:0">공문 사진에서 할 일 뽑기</h2><button class="btn sm ghost" id="vsClose" aria-label="닫기">닫기</button></div>
@@ -2669,7 +2703,7 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
     if (opts.maxTokens) body.maxOutputTokens = opts.maxTokens;
     var r;
-    try { r = await fetch('/api/gemini', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    try { r = await (window.sgFetch||fetch)('/api/gemini', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
     catch (e) { throw mkErr('network', 'Gemini 서버에 연결하지 못했어요(네트워크).', { provider: 'gemini' }); }
     var d = {}; try { d = await r.json(); } catch (e) {}
     if (r.ok && d && d.ok) {
@@ -2680,6 +2714,8 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     var code = (d && d.code) || 'upstream';
     var msg = code === 'key' ? '서버에 Gemini 키가 아직 없어요. AI 설정에서 내 Gemini 키나 다른 제공사 키를 넣어 주세요.'
       : code === 'quota' ? 'Gemini 사용 한도에 걸렸어요. 잠시 뒤 다시 눌러 주세요.'
+      : code === 'daily' ? ((d && d.error) || '오늘 AI 답변 한도를 다 썼어요. AI 설정에서 내 API 키를 넣으면 계속 쓸 수 있어요.')
+      : code === 'access' ? '접속 코드가 필요해요. 코드를 넣으면 바로 답해 드려요.'
       : code === 'too_long' ? '자료가 너무 길어 서버가 받지 못했어요. 자료를 조금 줄여 주세요.'
       : code === 'model' ? "Gemini 모델 '" + (body.model || '기본') + "'을 쓸 수 없어요. AI 설정에서 모델을 바꿔 주세요."
       : (d && d.error) || ('Gemini 서버 오류 (' + r.status + ')');
@@ -2739,7 +2775,7 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     if (opts.maxTokens) body.maxTokens = opts.maxTokens;
     var r;
     var ac = new AbortController(); var tid = setTimeout(function () { ac.abort(); }, 115000);
-    try { r = await fetch('/api/ai', { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ac.signal }); }
+    try { r = await (window.sgFetch||fetch)('/api/ai', { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ac.signal }); }
     catch (e) {
       clearTimeout(tid);
       if (e && e.name === 'AbortError') throw mkErr('timeout', def.name + ' 응답이 오래 걸려 멈췄어요. 다시 눌러 주세요.', { provider: provider });
@@ -3063,7 +3099,7 @@ async function askStream(prompt,{maxTokens,onDelta,persona,q}={}){
   const m=(AI.cfg.model||'').trim();if(m)body.model=m;
   const ac=new AbortController();const tid=setTimeout(function(){ac.abort()},180000);
   let r;
-  try{r=await fetch('/api/ask-stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal})}
+  try{r=await (window.sgFetch||fetch)('/api/ask-stream',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal})}
   catch(e){clearTimeout(tid);const err=new Error('AI 서버에 연결하지 못했어요(네트워크).');err.code='network';throw err}
   if(r.status===404||r.status===405){clearTimeout(tid);const err=new Error('이 주소에는 스트리밍 답변이 없어요.');err.code='nostream';throw err}
   const ct=r.headers.get('Content-Type')||'';
@@ -3103,6 +3139,7 @@ function paintStream(node,text,nSrc){
   try{box.innerHTML=mdToHTML(text,nSrc||0)+'<span class="caret" aria-hidden="true"></span>'}catch(e){box.textContent=text}
 }
 async function ask(prompt,{json=true,maxTokens}={}){
+  if(window.sgNeedAsk && !(await window.sgNeedAsk())) throw window.sgAccessError();
   const M=window.MultiAI;const mode=AI.cfg.mode||'auto';
   if(((mode==='auto'&&!M.availableEntries().length&&!IN_CANVAS)||mode==='claudeai'||(mode==='claude'&&!M.key('claude')&&!M.serverAvailable('claude')))&&typeof ensureClaude==='function')await ensureClaude(mode==='auto'?1500:3000);
   AI.calls++;
@@ -5078,6 +5115,8 @@ ${q}
 ${ex}`}
 async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   q=String(q||'').trim();if(!q)return;
+  /* 🔒 접속 코드 — AI를 부를 때만 묻는다. ‘AI 없이 근거만’과 자주 묻는 질문 즉답은 코드 없이 그대로 동작 */
+  if(!($('#searchOnly')&&$('#searchOnly').checked) && window.sgNeedAsk && !(await window.sgNeedAsk())) return;
   window.__askPersona=pk;window.__askQ=q;   /* 서버가 교감=GPT, 교무=DeepSeek로 라우팅하는 데 쓴다 */if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
   if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length)){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
   const prev0=cur.slice(-2);
@@ -11113,6 +11152,8 @@ function vsError(err) {
   const code = (err && err.code) || '';
   let head = '사진을 읽지 못했어요', body = '';
   if (code === 'quota') { head = '사진 인식(Gemini) 사용료가 소진됐어요'; body = '글 답은 DeepSeek로 계속 돼요. 공문 <b>본문을 복사해 ‘텍스트 붙여넣기’</b>로 뽑으면 같은 결과를 받아요.'; }
+  else if (code === 'daily') { head = '오늘 사진 인식 한도를 다 썼어요'; body = (err && err.message ? esc(err.message) + '<br>' : '') + 'AI 설정에서 <b>내 API 키</b>를 넣으면 한도 없이 쓸 수 있어요. 내일 다시 해도 돼요.'; }
+  else if (code === 'access') { head = '접속 코드가 필요해요'; body = '위쪽 <b>내 설정</b>에서 접속 코드를 확인해 넣으면 사진을 읽어 드려요.'; }
   else if (code === 'key') { head = '사진 인식에 필요한 Gemini 연결이 없어요'; body = '공문 본문을 복사해 <b>텍스트 붙여넣기</b>로 뽑아 주세요. 글 답은 그대로 동작해요.'; }
   else if (code === 'network') { head = '인터넷 연결을 확인해 주세요'; body = '연결한 뒤 ‘다시 시도’를 눌러 주세요.'; }
   else if (code === 'too_long' || code === 'format') { head = '사진을 읽는 데 문제가 있었어요'; body = '글자가 잘 보이는 부분만 다시 찍거나, <b>텍스트 붙여넣기</b>로 뽑아 보세요.'; }
@@ -11141,6 +11182,15 @@ function vsParse(raw) {
 }
 function vsRender(r, via) {
   const o = vsEl('vsOut'); if (!o) return;
+  /* 📅 캘린더에 추가 (2026-12-17) — 추출한 마감일·할 일마다 버튼을 붙인다. 누르면 구글 캘린더 일정 만들기 화면이 새 탭으로 열린다. */
+  const CAL = [];
+  const calDesc = function (due) {
+    return [r.title ? '공문: ' + r.title : '', r.owner ? '담당·제출: ' + r.owner : '', due ? '원문 기한: ' + due : '', '학교업무 길잡이 — 공문 사진에서 뽑은 일정'].filter(Boolean).join('\n');
+  };
+  const calBtn = function (title, due, label) {
+    CAL.push({ t: title || r.title || '공문 확인', due: due || '', d: calDesc(due) });
+    return '<button type="button" class="btn sm vs-cal" data-cal="' + (CAL.length - 1) + '" title="이 일정을 구글 캘린더에 추가">📅 ' + esc(label || '캘린더') + '</button>';
+  };
   const chips = [];
   if (r.due) chips.push('<span class="vs-chip"><b>마감</b>' + esc(r.due) + '</span>');
   if (r.owner) chips.push('<span class="vs-chip"><b>담당·제출</b>' + esc(r.owner) + '</span>');
@@ -11149,18 +11199,24 @@ function vsRender(r, via) {
   let h = '<div class="vs-res">';
   if (r.title) h += '<h3>' + esc(r.title) + '</h3>';
   h += '<div class="vs-meta">' + chips.join('') + '</div>';
+  if (r.due) h += '<div class="row" style="gap:8px;flex-wrap:wrap;margin:2px 0 8px">' + calBtn(r.title || '공문 마감', r.due, '마감일을 캘린더에') + '</div>';
   if (r.summary.length) h += '<p class="vs-h">핵심 3줄</p><ul>' + r.summary.map(function (x) { return '<li>' + esc(x) + '</li>' }).join('') + '</ul>';
-  if (r.tasks.length) h += '<p class="vs-h">할 일</p><ul>' + r.tasks.map(function (x) { return '<li>' + esc(x.t) + (x.due ? ' — <b>' + esc(x.due) + '</b>' : '') + '</li>' }).join('') + '</ul>';
+  if (r.tasks.length) h += '<p class="vs-h">할 일</p><ul>' + r.tasks.map(function (x) {
+    return '<li>' + esc(x.t) + (x.due ? ' — <b>' + esc(x.due) + '</b>' : '') + calBtn(x.t, x.due || r.due, '캘린더') + '</li>';
+  }).join('') + '</ul>';
   if (r.raw) h += '<p class="vs-h">읽은 내용</p><pre style="white-space:pre-wrap;font-size:13px;line-height:1.62;margin:6px 0 0">' + esc(r.raw.slice(0, 1200)) + '</pre>';
+  h += '<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">';
   h += r.tasks.length
     ? '<button type="button" class="btn pri" data-vsadd="1">내 체크리스트에 추가</button>'
     : '<button type="button" class="btn" data-vsmode="text">텍스트로 다시 뽑기</button>';
-  h += '</div>';
+  if (CAL.length) h += '<button type="button" class="btn" data-ics="0" title="아이폰·아웃룩 캘린더에 넣을 .ics 파일로 내려받기">⬇ .ics 파일</button>';
+  h += '</div></div>';
+  window.__SGVS_CAL = CAL;
   o.innerHTML = h;
 }
 async function vsCall(url, body) {
   let r;
-  try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  try { r = await (window.sgFetch||fetch)(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
   catch (e) { const err = new Error('인터넷 연결을 확인해 주세요.'); err.code = 'network'; throw err; }
   let d = {}; try { d = await r.json(); } catch (e) { }
   if (r.ok && d && d.ok) return d;
@@ -11171,6 +11227,7 @@ async function vsCall(url, body) {
 async function vsRunImg() {
   if (VS.busy) return;
   if (!VS.data) { toast('먼저 공문 사진을 올려 주세요.'); return; }
+  if (window.sgNeedAsk && !(await window.sgNeedAsk())) { vsWait('접속 코드를 넣으면 사진에서 글을 읽어 드려요.'); return; }
   VS.busy = true; vsWait('사진에서 글을 읽고 할 일을 정리하는 중이에요… (10~20초)');
   try {
     const d = await vsCall('/api/vision', { prompt: VS_PROMPT, image: { mimeType: VS.mime, data: VS.data }, json: true, temperature: 0.2, maxOutputTokens: 1600 });
@@ -11334,6 +11391,379 @@ function initUx4() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initUx4); else initUx4();
 window.vsOpen = vsOpen;
+</script>
+<script>
+/* ==========================================================================
+   📱 홈 화면에 추가(PWA) · 🔒 접속 코드 · 📅 공문 마감일 → 구글 캘린더 (2026-12-17)
+   · 접속 코드는 이 브라우저(localStorage)에만 저장하고, 서버가 확인한다.
+     자주 묻는 질문 즉답(/api/instant)·자료 검색·화면 열람은 코드 없이 그대로 쓴다.
+   · 개인 API 키를 넣은 사람은 접속 코드 없이 자기 키로 부른다.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var CODE_KEY = 'guide.access.v1';
+  var SG = { guard: null, limit: 0, deferred: null, standalone: false };
+  function toastMsg(m, k) { try { if (typeof window.toast === 'function') return window.toast(m, k); } catch (e) {} }
+
+  /* ── 🔒 접속 코드 ─────────────────────────────────────────────────── */
+  function getCode() { try { return (localStorage.getItem(CODE_KEY) || '').trim(); } catch (e) { return ''; } }
+  function setCode(v) { try { localStorage.setItem(CODE_KEY, String(v || '').trim()); } catch (e) {} }
+  function hasOwnKey() {
+    try {
+      var M = window.MultiAI;
+      if (M && typeof M.key === 'function' && (M.key('gemini') || M.key('claude') || M.key('openai') || M.key('deepseek'))) return true;
+    } catch (e) {}
+    try { return !!String((window.AI && AI.cfg && AI.cfg.key) || '').trim(); } catch (e) {}
+    return false;
+  }
+  function accessError() {
+    var e = new Error('접속 코드를 넣으면 AI 답을 받을 수 있어요. (위쪽 ‘내 설정’ 또는 AI 설정에서 넣을 수 있어요.)');
+    e.code = 'access';
+    return e;
+  }
+
+  var pending = null;
+  function askCode(reason) {
+    if (pending) return pending;
+    var m = document.getElementById('mCode'), inp = document.getElementById('cdIn'), msg = document.getElementById('cdMsg');
+    if (!m || !inp) return Promise.resolve(false);
+    inp.value = '';
+    if (msg) msg.innerHTML = reason || '';
+    m.classList.add('on');
+    setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 80);
+    pending = new Promise(function (resolve) {
+      var okBtn = document.getElementById('cdOk'), noBtn = document.getElementById('cdCancel'), xBtn = document.getElementById('cdClose');
+      function done(v) {
+        m.classList.remove('on');
+        if (okBtn) okBtn.onclick = null;
+        if (noBtn) noBtn.onclick = null;
+        if (xBtn) xBtn.onclick = null;
+        inp.onkeydown = null;
+        pending = null;
+        resolve(v);
+      }
+      function submit() {
+        var v = String(inp.value || '').trim();
+        if (!v) { if (msg) msg.textContent = '접속 코드를 넣어 주세요.'; return; }
+        if (okBtn) { okBtn.disabled = true; okBtn.textContent = '확인 중…'; }
+        verifyCode(v).then(function (ok) {
+          if (okBtn) { okBtn.disabled = false; okBtn.textContent = '확인'; }
+          if (ok === true) { setCode(v); renderCodeState(); done(true); return; }
+          if (ok === null) { setCode(v); renderCodeState(); done(true); return; } /* 서버 확인이 안 되면 일단둔다 */
+          if (msg) msg.textContent = '코드가 맞지 않아요. 다시 확인해 주세요.';
+          try { inp.select(); } catch (e) {}
+        });
+      }
+      if (okBtn) okBtn.onclick = submit;
+      if (noBtn) noBtn.onclick = function () { done(false); };
+      if (xBtn) xBtn.onclick = function () { done(false); };
+      inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } };
+    });
+    return pending;
+  }
+
+  /* 서버에 코드가 맞는지 물어본다 — true(맞다) · false(틀리다) · null(확인 못 함) */
+  function verifyCode(v) {
+    return fetch('/api/access-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Access-Code': String(v || '').trim() },
+      body: '{}'
+    }).then(function (r) {
+      if (r.status === 200) return true;
+      if (r.status === 401) return false;
+      return null;
+    }).catch(function () { return null; });
+  }
+
+  /* AI를 부를 때 코드가 있어야 하는지 — 없으면 한 번 물어본다 */
+  function needAsk() {
+    if (hasOwnKey()) return Promise.resolve(true);
+    if (SG.guard !== true) return Promise.resolve(true);   /* 서버가 않았는지 모르면 그대로 보내고 401에서 묻는다 */
+    if (getCode()) return Promise.resolve(true);
+    return askCode('AI 답·공문 사진을 쓰려면 접속 코드가 필요해요. 한 번만 넣으면 이 브라우저에 저장돼요.');
+  }
+
+  /* /api/* 요청에 접속 코드를 달고, 401(코드 필요)이면 한 번 더 묻고 다시 보낸다 */
+  function withCode(init) {
+    var o = Object.assign({}, init || {});
+    o.headers = Object.assign({}, (init && init.headers) || {});
+    var c = getCode();
+    if (c) o.headers['X-Access-Code'] = c;
+    return o;
+  }
+  function sgFetch(url, init) {
+    return fetch(url, withCode(init)).then(function (r) {
+      if (r.status !== 401) return r;
+      return r.clone().json().then(function (d) { return d; }, function () { return null; }).then(function (d) {
+        if (!d || d.code !== 'access' || hasOwnKey()) return r;
+        return askCode('접속 코드가 맞지 않아요. 다시 넣어 주세요.').then(function (ok) {
+          return ok ? fetch(url, withCode(init)) : r;
+        });
+      });
+    });
+  }
+
+  function loadGuard() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch('/api/health', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      if (typeof d.accessGuard === 'boolean') SG.guard = d.accessGuard;
+      if (d.dailyLimit) SG.limit = d.dailyLimit;
+      renderCodeState();
+    }).catch(function () {});
+  }
+
+  function renderCodeState() {
+    var note = document.getElementById('meCodeNote');
+    if (!note) return;
+    var c = getCode();
+    if (SG.guard === false) { note.innerHTML = '지금은 접속 코드 없이도 AI 답을 쓸 수 있게 열려 있어요.'; return; }
+    if (hasOwnKey()) { note.innerHTML = '지금은 <b>내 API 키</b>로 불러서 접속 코드 없이도 AI 답이 돼요.'; return; }
+    note.innerHTML = c
+      ? '지금 접속 코드가 저장되어 있어요. (다른 기기에서는 그 기기에서 한 번 더 넣어야 해요.)'
+      : '아직 접속 코드가 없어요. AI 답·공문 사진을 쓰려면 한 번 넣어 주세요. 자주 묻는 질문 즉답·자료 검색은 코드 없이도 돼요.';
+  }
+
+  /* ── 📱 홈 화면에 추가(PWA) ───────────────────────────────────────── */
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function installNote() {
+    var n = document.getElementById('mePwaNote'), b = document.getElementById('btnInstall'), mi = document.getElementById('meInstall');
+    if (isStandalone()) {
+      if (n) n.innerHTML = '이미 <b>앱처럼 설치되어</b> 열려 있어요. 주소창 없이 쓰고 있어요.';
+      if (b) b.hidden = true;
+      if (mi) mi.hidden = true;
+      return;
+    }
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var canPrompt = !!SG.deferred;
+    if (b) b.hidden = !(canPrompt || ios);
+    if (mi) mi.hidden = !(canPrompt || ios);
+    if (!n) return;
+    if (canPrompt) n.innerHTML = '한 번 설치하면 주소창 없이 앱처럼 열리고, 인터넷이 약해도 화면과 자주 묻는 즉답이 열려요.';
+    else if (ios) n.innerHTML = '아이폰·아이패드는 <b>사파리 공유 버튼 → ‘홈 화면에 추가’</b>를 누르면 앱처럼 열려요.';
+    else n.innerHTML = '크롬·엣지 주소창 오른쪽의 <b>설치 아이콘</b>이나 브라우저 메뉴의 <b>‘앱 설치’</b>를 누르면 앱처럼 열려요. (이 브라우저는 자동 설치 버튼을 지원하지 않아요.)';
+  }
+  function doInstall() {
+    if (SG.deferred) {
+      var p = SG.deferred; SG.deferred = null;
+      p.prompt();
+      p.userChoice.then(function (c) {
+        if (c && c.outcome === 'accepted') toastMsg('홈 화면에 추가했어요. 앱처럼 열려요.', 'ok');
+        installNote();
+      }).catch(function () { installNote(); });
+      return;
+    }
+    installNote();
+    toastMsg('브라우저 메뉴의 ‘홈 화면에 추가’로 설치할 수 있어요.');
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    SG.deferred = e;
+    installNote();
+    /* 처음 한 번만 귀띔 — 7일에 한 번 이내 */
+    try {
+      var seen = Number(localStorage.getItem('guide.installHint') || 0);
+      if (!isStandalone() && Date.now() - seen > 7 * 86400000) {
+        localStorage.setItem('guide.installHint', String(Date.now()));
+        setTimeout(function () { toastMsg('📱 홈 화면에 추가할 수 있어요 — 오른쪽 위 설치 버튼을 누르면 앱처럼 열려요.'); }, 3000);
+      }
+    } catch (err) {}
+  });
+  window.addEventListener('appinstalled', function () { SG.deferred = null; installNote(); toastMsg('설치했어요. 홈 화면에서 바로 열 수 있어요.', 'ok'); });
+
+  /* 서비스 워커 — 새 배포가 오면 옛 캐시를 지우고, 화면은 딱 한 번만 새로 고침한다 */
+  function registerSW() {
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+    try {
+      var had = !!navigator.serviceWorker.controller, reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!had || reloaded) return;   /* 첫 설치 때는 새로 고침하지 않는다 */
+        reloaded = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        try { reg.update(); } catch (e) {}
+        reg.addEventListener('updatefound', function () {
+          var w = reg.installing;
+          if (!w) return;
+          w.addEventListener('statechange', function () {
+            if (w.state === 'installed' && navigator.serviceWorker.controller) { try { w.postMessage({ type: 'SKIP_WAITING' }); } catch (e) {} }
+          });
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ── 📅 공문 마감일 → 구글 캘린더 ───────────────────────────────── */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  /* ‘2026. 12. 18.(금) 16:00’ · ‘12월 18일’ · ‘12/18’ 같은 표기를 날짜로 읽는다 */
+  function parseDue(s) {
+    var t = String(s || '').replace(/\u00a0/g, ' ').trim();
+    if (!t) return null;
+    var y = null, mo = null, d = null, hh = null, mi = 0, hasYear = false, r;
+    r = /(\d{4})\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})\s*일?/.exec(t);
+    if (r) { y = +r[1]; mo = +r[2]; d = +r[3]; hasYear = true; }
+    if (!hasYear) {
+      r = /(\d{1,2})\s*월\s*(\d{1,2})\s*일?/.exec(t);
+      if (r) { mo = +r[1]; d = +r[2]; }
+      else {
+        r = /(^|[^\d])(\d{1,2})\s*[\/.]\s*(\d{1,2})(?![\d])/.exec(t);
+        if (r) { mo = +r[2]; d = +r[3]; }
+      }
+    }
+    if (mo == null || d == null || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var tr = /(\d{1,2})\s*:\s*(\d{2})/.exec(t);
+    if (tr) { hh = +tr[1]; mi = +tr[2]; }
+    else {
+      tr = /(오전|오후|아침|저녁)?\s*(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/.exec(t);
+      if (tr) {
+        hh = +tr[2]; mi = tr[3] ? +tr[3] : 0;
+        if ((tr[1] === '오후' || tr[1] === '저녁') && hh < 12) hh += 12;
+        if (tr[1] === '오전' && hh === 12) hh = 0;
+      }
+    }
+    if (hh != null && (hh > 23 || mi > 59)) { hh = null; mi = 0; }
+    var now = new Date();
+    if (!hasYear) {
+      y = now.getFullYear();
+      var guess = new Date(y, mo - 1, d);
+      if (guess.getTime() < new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() - 35 * 86400000) y += 1;
+    }
+    var dt = new Date(y, mo - 1, d, hh == null ? 9 : hh, hh == null ? 0 : mi, 0, 0);
+    if (dt.getMonth() !== mo - 1) return null;   /* 2월 31일 같은 값 */
+    return { dt: dt, timed: hh != null };
+  }
+  function ymd(x) { return '' + x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate()); }
+  function ymdhms(x) { return ymd(x) + 'T' + pad(x.getHours()) + pad(x.getMinutes()) + '00'; }
+  function calUrl(ev) {
+    var p = parseDue(ev.due), now = new Date(), start, end, allDay;
+    if (p && p.timed) { start = p.dt; end = new Date(start.getTime() + 60 * 60000); }
+    else {
+      var base = p ? p.dt : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0, 0, 0);
+      start = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, 0, 0);
+      end = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1, 0, 0, 0);
+      allDay = true;
+    }
+    var dates = allDay ? (ymd(start) + '/' + ymd(end)) : (ymdhms(start) + '/' + ymdhms(end));
+    var q = ['action=TEMPLATE', 'text=' + encodeURIComponent(ev.t || '공문 할 일'), 'dates=' + dates, 'ctz=Asia/Seoul', 'details=' + encodeURIComponent(ev.d || '')];
+    return 'https://calendar.google.com/calendar/render?' + q.join('&');
+  }
+  function icsText(ev) {
+    var p = parseDue(ev.due), now = new Date(), s, e, allDay = false;
+    if (p && p.timed) { s = p.dt; e = new Date(s.getTime() + 3600000); }
+    else {
+      var base = p ? p.dt : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      s = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 0, 0, 0);
+      e = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1, 0, 0, 0);
+      allDay = true;
+    }
+    function utc(x) { return '' + x.getUTCFullYear() + pad(x.getUTCMonth() + 1) + pad(x.getUTCDate()) + 'T' + pad(x.getUTCHours()) + pad(x.getUTCMinutes()) + '00Z'; }
+    function esc2(v) { return String(v || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+    var dtl = allDay
+      ? 'DTSTART;VALUE=DATE:' + ymd(s) + '\r\nDTEND;VALUE=DATE:' + ymd(e)
+      : 'DTSTART:' + utc(s) + '\r\nDTEND:' + utc(e);
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//school-guide//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+      'UID:sg-' + Date.now() + '-0@school-guide', 'DTSTAMP:' + utc(new Date()), dtl,
+      'SUMMARY:' + esc2(ev.t || '공문 할 일'), 'DESCRIPTION:' + esc2(ev.d || ''), 'LOCATION:', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  }
+  function download(name, text) {
+    try {
+      var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    } catch (e) { toastMsg('파일을 만들지 못했어요. 화면의 날짜를 직접 넣어 주세요.'); }
+  }
+  document.addEventListener('click', function (e) {
+    var tg = e.target;
+    if (!tg || !tg.closest) return;
+    var b = tg.closest('[data-cal]');
+    if (b) {
+      var list = window.__SGVS_CAL || [];
+      var idx = Number(b.getAttribute('data-cal'));
+      var ev = list[idx];
+      e.preventDefault();
+      if (!ev) { toastMsg('일정을 다시 한 번 뽑아 주세요.'); return; }
+      var url = calUrl(ev);
+      /* 새 탭으로 연다 — window.open 은 noopener 일 때 null 을 돌려주므로 링크 클릭을 쓴다 */
+      var opened = false;
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { try { a.remove(); } catch (err) {} }, 1200);
+        opened = true;
+      } catch (err) { opened = false; }
+      if (!opened) { location.href = url; return; }
+      toastMsg('구글 캘린더 일정 화면을 열었어요. 날짜·시간을 확인하고 저장을 누르세요.', 'ok');
+      return;
+    }
+    var i2 = tg.closest('[data-ics]');
+    if (i2) {
+      var l2 = window.__SGVS_CAL || [];
+      var it = l2[Number(i2.getAttribute('data-ics'))];
+      e.preventDefault();
+      if (!it) { toastMsg('일정을 다시 한 번 뽑아 주세요.'); return; }
+      download('공문일정.ics', icsText(it));
+      toastMsg('.ics 파일을 내려받았어요. 캘린더 앱에서 열면 추가돼요.', 'ok');
+    }
+  });
+
+  /* ── 설정 화면·초기화 ─────────────────────────────────────────────── */
+  function wire() {
+    var bi = document.getElementById('btnInstall');
+    if (bi) bi.onclick = doInstall;
+    var mi = document.getElementById('meInstall');
+    if (mi) mi.onclick = doInstall;
+    var inp = document.getElementById('meCodeIn'), sv = document.getElementById('meCodeSave'), cl = document.getElementById('meCodeClear');
+    if (sv) sv.onclick = function () {
+      var v = String((inp && inp.value) || '').trim();
+      if (!v) { toastMsg('접속 코드를 넣어 주세요.'); if (inp) inp.focus(); return; }
+      sv.disabled = true;
+      verifyCode(v).then(function (ok) {
+        sv.disabled = false;
+        if (ok === false) { toastMsg('코드가 맞지 않아요. 다시 확인해 주세요.'); return; }
+        setCode(v); if (inp) inp.value = ''; renderCodeState();
+        toastMsg(ok === true ? '접속 코드를 저장했어요.' : '저장했어요. 서버 확인은 다음 AI 답변 때 이뤄져요.', 'ok');
+      });
+    };
+    if (cl) cl.onclick = function () { setCode(''); if (inp) inp.value = ''; renderCodeState(); toastMsg('접속 코드를 지웠어요.'); };
+    renderCodeState();
+    installNote();
+  }
+
+  /* 앱 바로가기(?go=vision·?go=end)로 열렸을 때 그 화면을 띄운다(설치한 앱 아이콘 길게 누르기) */
+  function launch() {
+    try {
+      var go = new URLSearchParams(location.search).get('go');
+      if (!go) return;
+      setTimeout(function () {
+        try {
+          if (go === 'vision' && typeof window.vsOpen === 'function') window.vsOpen('img');
+          else if (go === 'end' && typeof window.openEnd === 'function') window.openEnd();
+        } catch (e) {}
+      }, 1800);
+    } catch (e) {}
+  }
+
+  window.sgFetch = sgFetch;
+  window.sgNeedAsk = needAsk;
+  window.sgAskCode = askCode;
+  window.sgAccessError = accessError;
+  window.sgGetCode = getCode;
+  window.sgCalUrl = calUrl;
+  window.sgParseDue = parseDue;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); loadGuard(); registerSW(); launch(); });
+  else { wire(); loadGuard(); registerSW(); launch(); }
+})();
 </script>
 </body>
 </html>
