@@ -4746,6 +4746,13 @@ const LAW_ALIAS = {
   '교권보호법': '교원의 지위 향상 및 교육활동 보호를 위한 특별법', '아동학대처벌법': '아동학대범죄의 처벌 등에 관한 특례법',
   '학업성적 관리규정': '학업성적관리규정'
 };
+/* 국가법령정보센터 ‘법령명’ 검색이 0건인 이름(학교 규정·교육부 훈령)은 근거 법령·행정규칙으로 찾아 준다.
+   학업성적관리규정의 근거는 초·중등교육법 시행규칙 제24조(학업성적관리위원회 설치·운영)다. */
+const LAW_TARGET = {
+  '학업성적관리규정': { q: '초·중등교육법 시행규칙 제24조', note: '학교 학업성적관리규정의 근거 조문' },
+  '학업성적 관리규정': { q: '초·중등교육법 시행규칙 제24조', note: '학교 학업성적관리규정의 근거 조문' },
+  '학교생활기록부 작성 및 관리지침': { q: '학교생활기록 작성 및 관리지침', via: 'adm' }
+};
 const LAW_RE = (function () {
   const esc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
   const names = LAW_LIST.slice().sort(function (a, b) { return b.length - a.length; }).map(esc);
@@ -4753,13 +4760,19 @@ const LAW_RE = (function () {
   return new RegExp('(' + names.join('|') + ')(' + ART + ')', 'g');
 })();
 const LAW_TEST = new RegExp(LAW_RE.source);
-function lawHref(name, art) {
-  const q = (LAW_ALIAS[name] || name) + (art || '');
-  return 'https://www.law.go.kr/lsSc.do?query=' + encodeURIComponent(q.replace(/\s+/g, ' ').trim());
+function lawTarget(name, art) {
+  const t = LAW_TARGET[name];
+  if (t) {
+    const base = t.via === 'adm' ? 'https://www.law.go.kr/admRulSc.do?query=' : 'https://www.law.go.kr/lsSc.do?query=';
+    return { url: base + encodeURIComponent(t.q), label: t.q + (t.note ? ' — ' + t.note : '') };
+  }
+  const q = ((LAW_ALIAS[name] || name) + (art || '')).replace(/\s+/g, ' ').trim();
+  return { url: 'https://www.law.go.kr/lsSc.do?query=' + encodeURIComponent(q), label: q };
 }
+function lawHref(name, art) { return lawTarget(name, art).url; }
 function lawAnchor(name, art, text) {
   return '<a class="lawlink" href="' + lawHref(name, art) + '" target="_blank" rel="noopener noreferrer" title="국가법령정보센터에서 ‘'
-    + esc(String((LAW_ALIAS[name] || name) + (art || '')).trim()) + '’ 찾기">' + esc(text) + '</a>';
+    + esc(lawTarget(name, art).label) + '’ 찾기">' + esc(text) + '</a>';
 }
 /* 이미 이스케이프된 평문(초안 본문)에 바로 링크를 넣는다 */
 function lawifyText(text) {
@@ -4792,7 +4805,7 @@ function lawifyHTML(html) {
         const a = document.createElement('a');
         a.className = 'lawlink'; a.href = lawHref(m[1], m[2]);
         a.target = '_blank'; a.rel = 'noopener noreferrer';
-        a.title = '국가법령정보센터에서 ‘' + String((LAW_ALIAS[m[1]] || m[1]) + (m[2] || '')).trim() + '’ 찾기';
+        a.title = '국가법령정보센터에서 ‘' + lawTarget(m[1], m[2]).label + '’ 찾기';
         a.textContent = m[0];
         frag.appendChild(a);
         last = m.index + m[0].length;
