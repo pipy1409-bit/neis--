@@ -12530,7 +12530,7 @@ window.vsOpen = vsOpen;
     var q = cap(x.q, 300).trim();
     if (!q) return null;
     var src = (Array.isArray(x.src) ? x.src : []).slice(0, 10).map(function (s) {
-      return { d: +s.d || 0, p: +s.p || 0, l: cap(s.l, 80), t: cap(s.t, 500) };
+      return { d: +s.d || 0, p: +s.p || 0, l: cap(String(s.l == null ? '' : s.l).replace(/[<>&"']/g, ''), 80), t: cap(s.t, 500) };
     });
     var per = cap(x.persona, 20);
     if (typeof PERSONAS === 'undefined' || !PERSONAS[per]) per = '';
