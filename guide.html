@@ -11743,6 +11743,23 @@ window.vsOpen = vsOpen;
     installNote();
   }
 
+  /* 오프라인 — 껍데기는 열리지만 자료(약 23MB)는 받지 못했다고 알려 준다 */
+  function offlineNote() {
+    var off = navigator.onLine === false;
+    var el = document.getElementById('sgOffline');
+    if (!off) { if (el) el.remove(); return; }
+    if (el) return;
+    var t = document.getElementById('thread');
+    if (!t || !t.parentNode) return;
+    var d = document.createElement('div');
+    d.id = 'sgOffline';
+    d.style.cssText = 'margin:10px 0;padding:11px 14px;border:1px solid #FCD34D;border-radius:12px;background:#FEF3C7;color:#78350F;font-weight:600;font-size:13.5px;line-height:1.6';
+    d.innerHTML = '📶 지금 오프라인이라 참고 자료(약 23MB)를 받지 못했어요. 인터넷이 연결되면 그대로 열리고, 자주 묻는 질문 즉답은 오프라인에서도 볼 수 있어요.';
+    t.parentNode.insertBefore(d, t);
+  }
+  window.addEventListener('offline', function () { try { offlineNote(); } catch (e) {} });
+  window.addEventListener('online', function () { try { offlineNote(); toastMsg('다시 연결됐어요.', 'ok'); } catch (e) {} });
+
   /* 앱 바로가기(?go=vision·?go=end)로 열렸을 때 그 화면을 띄운다(설치한 앱 아이콘 길게 누르기) */
   function launch() {
     try {
@@ -11765,8 +11782,8 @@ window.vsOpen = vsOpen;
   window.sgCalUrl = calUrl;
   window.sgParseDue = parseDue;
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); loadGuard(); registerSW(); launch(); });
-  else { wire(); loadGuard(); registerSW(); launch(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); loadGuard(); registerSW(); launch(); offlineNote(); });
+  else { wire(); loadGuard(); registerSW(); launch(); offlineNote(); }
 })();
 </script>
 </body>
