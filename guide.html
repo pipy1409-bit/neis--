@@ -4889,7 +4889,10 @@ function draftKindsOf(q,n){const s=String(q||'');const out=[];
 function draftKindOf(q){return draftKindsOf(q,1)[0]||null}
 /* 질문 하나에 문서가 두 건 필요할 때(예: 회의 결과 보고 + 위원회 개최 공문)는 두 종류까지 보여 준다.
    걸리는 종류가 없으면 아무 틀도 띄우지 않는다 — 질문과 상관없는 행사 계획안을 보여 주지 않기 위해서다. */
-function draftTemplates(q){const ks=draftKindsOf(q,2);const out=[];
+/* 질문이 문서를 내라는 것인지 — 개념·절차만 묻는 질문에 초안 카드를 붙이지 않으려고 본다 */
+const DRAFT_ASK_RE=/올려|올리|내야|내려|제출|기안|작성|써\s?줘|만들|공문|결과문|보고서|계획서|안내문|알림장|문자|품의|결재|서식|양식|틀|초안|발송|시행|공지|붙임|남기|적어|써야|써서/;
+function draftWanted(q){return DRAFT_ASK_RE.test(String(q||''))}
+function draftTemplates(q){if(!draftWanted(q))return[];const ks=draftKindsOf(q,2);const out=[];
   ks.forEach(k=>{const T=DRAFT_TPL[k.k];if(!T)return;
     if(T.gid&&out.filter(d=>d.k==='gid').length<2)out.push({k:'gid',t:T.gid,n:k.n});
     if(T.sms&&out.filter(d=>d.k==='sms').length<1)out.push({k:'sms',t:T.sms,n:k.n})});
