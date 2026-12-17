@@ -2015,6 +2015,10 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
 .fn-chip:hover{border-color:#BFD8D1;background:#F6FAF8}
 .fn-chip b{font-weight:800;color:var(--u-teal);font-variant-numeric:tabular-nums}
 .focus-foot{margin:12px 0 0;font-size:11.6px;color:#97A09B;letter-spacing:-.008em}
+.focus-done-line{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12.8px;color:#4C6A5E}
+.focus-done-line .i{width:15px;height:15px;color:#2E7D6E}
+.focus-done-line span{text-decoration:line-through;text-decoration-color:#B9CFC6}
+.focus-done-line button{margin-left:2px;min-height:28px;padding:0 8px;border:0;background:none;font-size:12.4px;font-weight:750;color:var(--u-teal);text-decoration:underline;cursor:pointer}
 /* ② 학기말·생기부 진행률 */
 .progcard{margin:0 0 16px;padding:16px 20px;border:1px solid var(--u-hair);border-radius:16px;background:#fff}
 .pg-head{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
@@ -2124,6 +2128,8 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   .focus-next{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-top:10px}
   .focus-next::-webkit-scrollbar{display:none}
   .focus-next .fn-l,.focus-next .fn-chip{flex:none}
+  /* 알림이 입력단을 가리지 않게 그 위로 */
+  #toast{bottom:calc(var(--tabbar-h,62px) + 118px)}
 }
 @media(max-width:430px){
   .tabbar{grid-template-columns:repeat(6,1fr)}
@@ -9015,7 +9021,17 @@ function focusCardHTML() {
         + '<p class="focus-sub">다음 큰 일은 <b>2027. 1. 5.(화) 졸업식·종업식</b>이에요. 학년말 정리는 ‘학기말’에서 이어 보세요.</p>'
         + '<div class="focus-act"><button type="button" class="btn pri lg" data-focusgo="end:dec">학기말 체크리스트 열기</button></div></section>';
     }
-    const top = list[0], next = list.slice(1, 3), near = top.n - todayNum();
+    /* 끝낸 일은 건너뛰고 '아직 안 한 것 중 가장 급한 하나'를 보여 준다 */
+    const pending = list.filter(x => !x.done);
+    const top = pending.length ? pending[0] : list[list.length - 1];
+    const idx = list.indexOf(top);
+    let next = list.slice(idx + 1).filter(x => !x.done);
+    if (!next.length) next = list.slice(idx + 1);
+    next = next.slice(0, 2);
+    const near = top.n - todayNum();
+    /* 끝낸 일이 있으면 카드 아래에 한 줄로 남겨 바로 되돌릴 수 있게 */
+    const doneNow = list.filter(x => x.done);
+    const doneLine = doneNow.length ? doneNow[doneNow.length - 1] : null;
     const soon = near === 0 ? '오늘' : near === 1 ? '내일' : near <= 7 ? '이번 주' : '다음';
     html = '<section class="focus' + (top.done ? ' isdone' : '') + '" id="focusCard" aria-label="오늘·이번 주 핵심 1가지">'
       + '<p class="focus-kicker">' + dateLine + ' · 오늘·이번 주 핵심 1가지</p>'
@@ -9026,6 +9042,7 @@ function focusCardHTML() {
       + '<button type="button" class="btn pri lg" data-focusgo="' + esc(top.go) + '">' + focusGoLabel(top.go) + '</button>'
       + '<button type="button" class="btn ok' + (top.done ? ' on' : '') + '" data-focusdone="' + esc(top.d) + '" aria-pressed="' + (top.done ? 'true' : 'false') + '">'
       + (top.done ? IC('check') + ' 했어요' : '했어요') + '</button></div>'
+      + (doneLine ? '<p class="focus-done-line">' + IC('check') + '<span>' + esc(doneLine.t) + ' 완료</span><button type="button" data-focusundo="' + esc(doneLine.d) + '">되돌리기</button></p>' : '')
       + (next.length ? '<div class="focus-next"><span class="fn-l">다음</span>' + next.map(x => '<button type="button" class="fn-chip" data-focusgo="' + esc(x.go) + '">' + esc(x.t) + ' <b>' + ddLabel(x.d) + '</b></button>').join('') + '</div>' : '')
       + '<p class="focus-foot">' + soon + ' 일정은 명지초 2026학년도 2학기 말 일정 기준이에요. 날짜가 바뀌면 학년 공지를 확인하세요.</p>'
       + '</section>';
@@ -11026,6 +11043,14 @@ function initUx4() {
       LS.set('guide.focusDone', m);
       syncEndProgress();
       toast(m[key] ? '완료로 표시했어요 — 다음 일정을 보여드릴게요' : '완료 표시를 풀었어요');
+      return;
+    }
+    const fu = el.closest('[data-focusundo]');
+    if (fu) {
+      const k = fu.dataset.focusundo, m = focusDoneMap();
+      delete m[k]; LS.set('guide.focusDone', m);
+      syncEndProgress();
+      toast('완료 표시를 되돌렸어요');
       return;
     }
     if (el.closest('[data-vsadd]')) { vsAddToChecklist(); return; }
