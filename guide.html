@@ -12193,6 +12193,7 @@ async function vsSetFile(file) {
     toast('사진(JPG·PNG)·PDF·HWP·HWPX 파일을 올릴 수 있어요.'); return;
   }
   VS.kind = 'img'; VS.docText = ''; VS.fileName = file.name || '';
+  const gob = vsEl('vsGo'); if (gob) gob.textContent = '할 일 뽑기';
   VS.file = file;
   const meta = vsEl('vsMeta'); if (meta) meta.textContent = '사진을 준비하는 중…';
   try {
@@ -14828,6 +14829,7 @@ async function vsSetDoc(file) {
     VS.kind = 'doc'; VS.docText = text.slice(0, VS_DOC_MAX); VS.fileName = file.name; VS.fileBytes = file.size;
     VS.data = ''; VS.mime = '';
     if (prev) prev.innerHTML = '<div class="vs-file">📄 <b>' + esc(file.name) + '</b><small>' + Math.round(file.size / 1024) + 'KB · 글자 ' + text.length.toLocaleString() + '자</small></div>';
+    const gob = vsEl('vsGo'); if (gob) gob.textContent = '할 일·기안문 뽑기';
     if (meta) meta.textContent = (ext === 'pdf' ? 'PDF ' + (r.total ? r.total + '쪽 중 ' + r.pages + '쪽' : r.pages + '쪽') : ext.toUpperCase())
       + ' · 글자 ' + text.length.toLocaleString() + '자' + (text.length > VS_DOC_MAX ? ' · 앞 ' + VS_DOC_MAX.toLocaleString() + '자만 AI에 보내요' : '');
   } catch (e) {
@@ -14849,6 +14851,7 @@ const VS_PROMPT_DOC = [
 async function vsRunDoc() {
   if (VS.busy) return;
   if (!VS.docText) { toast('먼저 공문 파일을 올려 주세요.'); return; }
+  if (window.sgNeedAsk && !(await window.sgNeedAsk())) { vsWait('접속 코드를 넣으면 올린 문서에서 할 일·기안문을 뽑아 드려요.'); return; }
   const M = window.MultiAI;
   if (!(M && M.availableEntries && M.availableEntries().length)) { vsAiNeeded(); return; }
   VS.busy = true; vsWait('문서에서 글자를 읽었어요. 할 일·마감일·기안문으로 정리하는 중…');
