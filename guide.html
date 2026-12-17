@@ -2757,8 +2757,10 @@ const IDB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open('workGuide',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
   get(k){return new Promise(res=>{if(!this.db)return res(null);try{const r=this.db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>res(null)}catch(e){res(null)}})},
   set(k,v){return new Promise(res=>{if(!this.db)return res(false);try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}};
-const saveKB=()=>IDB.set('kb',{v:2,api:KB_API.on?1:0,docs:KB_API.on?KB.docs.filter(d=>!d.remote):KB.docs,chunks:KB.chunks});
-const saveOff=()=>{const o={};KB.docs.forEach(d=>{if(d.remote&&d.on===false)o[d.name]=false});LS.set('guide.docOff',o)};
+const saveKB=()=>{if(!KB_API.on)return IDB.set('kb',{v:2,api:0,docs:KB.docs,chunks:KB.chunks});
+  const keep=KB.docs.map((d,i)=>({d,i})).filter(x=>!x.d.remote&&!x.d.mjPack);const remap=new Map(keep.map((x,n)=>[x.i,n]));
+  return IDB.set('kb',{v:3,api:1,docs:keep.map(x=>x.d),chunks:KB.chunks.filter(c=>remap.has(c[0])).map(c=>[remap.get(c[0]),...c.slice(1)])})};
+const saveOff=()=>{const o=LS.get('guide.docOff',{})||{};KB.docs.forEach(d=>{if((d.remote||d.mjPack)&&d.on===false)o[d.name]=false;else if(d.mjPack)delete o[d.name]});LS.set('guide.docOff',o)};
 
 /* ===== 검색 (BM25, 한글은 두 글자씩) ===== */
 let IDX=null;
@@ -2890,8 +2892,10 @@ async function loadMeta(){
   const off=LS.get('guide.docOff',{})||{};
   KB.docs=m.docs.map(d=>({name:d.name,pages:d.pages||0,region:d.region||'',src:d.src||'',ch:d.ch||0,remote:true,on:off[d.name]===false?false:true}));
   return true}
-async function refreshMeta(){const ok=await loadMeta();if(!ok){toast('서버 검색이 아직 응답하지 않아요');return false}
-  const keep=KB.docs.filter(d=>d.local);KB.docs=KB.docs.filter(d=>!d.local).concat(keep);
+async function refreshMeta(){const oldRemote=KB.docs.filter(d=>d.remote).length;const keep=KB.docs.filter(d=>d.local);
+  const ok=await loadMeta();if(!ok){toast('서버 검색이 아직 응답하지 않아요');return false}
+  const delta=KB.docs.length-oldRemote;if(delta)KB.chunks.forEach(c=>{if(c[0]>=oldRemote)c[0]+=delta});
+  KB.docs=KB.docs.concat(keep);
   renderDocs();if(!cur.length)renderThread();toast(`서버 자료 ${KB.docs.filter(d=>d.remote).length}권을 새로 확인했어요`);return true}
 async function getChunkById(pin){
   if(pin>=API_BASE_ID){const c=KB.chunks[pin-API_BASE_ID];return c?{i:pin,d:c[0],p:c[1],t:c[2],l:c[3]||0,s:0}:null}
@@ -2914,6 +2918,7 @@ function ensureLocalKB(){if(FALLBACK_P)return FALLBACK_P;
   return FALLBACK_P}
 /* 서버 우선 검색 — 내가 올린 자료 결과를 앞에 두고 서버 결과를 붙인다. 실패하면 폴백. */
 async function search(q,k=8,extra='',opt={}){
+  if(KB_API.on&&MJ_P){try{await MJ_P;await IDX_P}catch(e){}}
   const local=localSearch(q,k,extra,opt);
   if(KB_API.on){
     const off=[];KB.docs.forEach((d,i)=>{if(d.remote&&d.on===false)off.push(i)});
@@ -2955,10 +2960,10 @@ async function addFiles(files){
         KB.docs.push({name,pages:pages.length,on:true});added++}
     }catch(e){toast(f.name+': '+(e.message||e))}}
   box.done();if(added){buildIndex();await saveKB();renderDocs();renderThread();toast(`자료 ${added}개를 넣었어요`)}}
-function importPack(o,remote){if(!o||!Array.isArray(o.docs)||!Array.isArray(o.chunks))throw new Error('지식 파일 형식이 아니에요.');let n=0;
+function importPack(o,remote,tag){if(!o||!Array.isArray(o.docs)||!Array.isArray(o.chunks))throw new Error('지식 파일 형식이 아니에요.');let n=0;const off=tag?LS.get('guide.docOff',{})||{}:{};
   o.docs.forEach((d,di)=>{const old=KB.docs.findIndex(x=>x.name===d.name);const wasOn=old>=0?KB.docs[old].on!==false:d.on!==false;if(old>=0)removeDoc(old,true);const ni=KB.docs.length;
-    KB.docs.push({name:d.name,pages:d.pages||0,on:wasOn,remote:!!remote,region:d.region||'',src:d.src||''});o.chunks.filter(c=>c[0]===di).forEach(c=>KB.chunks.push(c.length>3?[ni,c[1],c[2],c[3]]:[ni,c[1],c[2]]));n++});
-  if(remote&&o.built)LS.set('guide.kbBuilt',o.built);return n}
+    KB.docs.push({name:d.name,pages:d.pages||0,on:tag&&off[d.name]===false?false:wasOn,remote:!!remote,local:!!tag,mjPack:!!tag,region:d.region||'',src:d.src||''});o.chunks.filter(c=>c[0]===di).forEach(c=>KB.chunks.push(c.length>3?[ni,c[1],c[2],c[3]]:[ni,c[1],c[2]]));n++});
+  if(remote&&o.built&&!tag)LS.set('guide.kbBuilt',o.built);return n}
 /* 저장소(GitHub·jsDelivr)에서 기본 자료 받아오기 — 로더가 주소를 넘겨주면 그 주소, 아니면 아래 기본 주소 */
 const KB_SOURCES=(window.__KB_SOURCES&&window.__KB_SOURCES.length)?window.__KB_SOURCES:['https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/guide-kb.json','https://raw.githubusercontent.com/pipy1409-bit/neis--/main/guide-kb.json'];
 /* 168권 = 기존 97권(guide-kb.json) + 충북 19권(guide-kb-extra.json) + 명지초 52권(guide-kb-myeongji.json). 한 파일이 20MB(jsDelivr 한도)를 넘어 나눠 두었다. */
@@ -2975,6 +2980,15 @@ async function fetchRemoteKB(manual){let lastErr='';
   for(const u of KB_SOURCES){const s=await fetchPackSet(u);if(!s.ok){lastErr=s.err;continue}
     const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}
   if(manual)toast('저장소에서 자료를 받지 못했어요('+lastErr+'). 지식 파일을 직접 넣어 주세요.');return false}
+/* 서버 검색(D1)에 없는 명지초 보강팩(약 80KB)만 로컬로 받아 서버 결과와 합친다.
+   D1·Worker는 건드리지 않는다. 저장본에는 넣지 않고 접속할 때마다 새로 받는다. */
+let MJ_P=null;
+function ensureMyeongji(){if(MJ_P)return MJ_P;
+  MJ_P=(async()=>{const urls=['guide-kb-myeongji.json',...KB_SOURCES.map(u=>u.replace(/guide-kb\.json/,'guide-kb-myeongji.json'))];
+    for(const u of urls){const r=await fetchJSON(u);if(r.ok&&r.data&&Array.isArray(r.data.docs)){
+      const n=importPack(r.data,false,true);if(n){buildIndex();renderDocs()}return true}}
+    return false})();
+  return MJ_P}
 /* ===== WIKI 주제 요약 인덱스 (분야별 99주제) =====
    질문 낱말과 맞는 상위 2~3개 주제의 summary·refs 를 프롬프트에 함께 넣어,
    질문 표현과 원문 표현이 달라도 규정·숫자·출처를 놓치지 않게 한다. */
@@ -4334,13 +4348,13 @@ async function init(){
   {const w=$('#webQ');w.checked=LS.get('guide.web','')==='1';w.onchange=()=>{LS.set('guide.web',w.checked?'1':'');if(w.checked&&!webEntry())toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있어야 켜져요. 위쪽 ‘AI 연결’에서 확인해 주세요.')}}
   await IDB.open();const saved=await IDB.get('kb');
   const oldKB=(saved&&saved.v!==2&&Array.isArray(saved.chunks)&&Array.isArray(saved.docs))?saved:null;
-  const savedKB=(saved&&saved.v===2&&Array.isArray(saved.chunks))?saved:null;
+  const savedKB=(saved&&(saved.v===2||saved.v===3)&&Array.isArray(saved.chunks))?saved:null;
   const hs=await IDB.get('hist');if(Array.isArray(hs)){const have=new Set(hs.map(x=>x.ts));H=[...hs,...H.filter(x=>!have.has(x.ts))].sort((a,b)=>a.ts-b.ts)}if(H.length)IDB.set('hist',H);
   const metaOK=await loadMeta();
   if(metaOK){
-    if(savedKB&&savedKB.api===1){KB.chunks=savedKB.chunks;(savedKB.docs||[]).forEach(d=>KB.docs.push(Object.assign({},d,{local:true})))}
+    if(savedKB&&savedKB.api===1){const base=KB.docs.length;KB.chunks=savedKB.v===3?savedKB.chunks.map(c=>[c[0]+base,...c.slice(1)]):savedKB.chunks;(savedKB.docs||[]).forEach(d=>KB.docs.push(Object.assign({},d,{local:true})))}
     else if(saved)await IDB.set('kb',{v:2,api:1,docs:[],chunks:[]});   /* 서버 검색을 쓰면 예전 23MB 저장본은 버린다 */
-    buildIndex();renderDocs();renderThread();fetchWiki();syncMjCatalog(KB_API.mj);
+    buildIndex();renderDocs();renderThread();fetchWiki();syncMjCatalog(KB_API.mj);ensureMyeongji();
   }else{
   if(oldKB){KB.docs=oldKB.docs;KB.chunks=oldKB.chunks}
   else if(savedKB&&savedKB.api===0){KB.docs=savedKB.docs||[];KB.chunks=savedKB.chunks}
