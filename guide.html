@@ -1431,6 +1431,18 @@ main{height:calc(100vh - var(--headh))}
 }
 .a .must .i{color:var(--u-ember);flex:none;margin-top:4px}
 .a .nb{background:#FCEFD9;color:#6B3A07;border-radius:3px;padding:0 2px;font-weight:700;font-variant-numeric:tabular-nums}
+/* 답변 강조 — 노란 형광펜 · 빨간 밑줄 (AI가 ==…==, !!…!!로 표시) */
+.a mark.hl-yellow,mark.hl-yellow{background:linear-gradient(180deg,rgba(255,235,59,0) 6%,#FFE96B 6%,#FFE96B 94%,rgba(255,235,59,0) 94%);color:inherit;border-radius:3px;padding:0 2px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.a .hl-red{color:#B3261E;font-weight:700;text-decoration:underline;text-decoration-color:#DC2626;text-decoration-thickness:2px;text-underline-offset:2.5px}
+.a mark.hl-yellow .nb{background:transparent!important;color:inherit!important;padding:0}
+.a mark.hl-yellow b{font-weight:800}
+/* 근거만 볼 때 — 먼저 볼 것 상자 */
+.keybox{margin:0 0 14px;padding:12px 14px 10px;border:1px solid #F0E3BE;border-left:4px solid #E9B949;border-radius:12px;background:#FFFDF4}
+.keybox .kb-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#8A5A0B;margin:0 0 6px}
+.keybox .kb-h .i{width:14px;height:14px}
+.keybox ul.kb-list{margin:0;padding:0 0 0 2px;list-style:none;display:grid;gap:5px}
+.keybox ul.kb-list li{position:relative;padding-left:14px;font-size:14px;line-height:1.7;color:#3F3B2E}
+.keybox ul.kb-list li::before{content:'·';position:absolute;left:3px;top:0;font-weight:900;color:#C89B2A}
 .a .askwho{margin-top:14px;padding:10px 14px;border:1px dashed #DAD3C2;border-radius:12px;color:#3F4A47;font-size:14px;background:#FBFAF5}
 .cite{
   min-width:18px;height:18px;padding:0 4px;border-radius:6px;background:#E9F3EF;color:var(--u-teal);
@@ -2298,7 +2310,10 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
     try { r = await fetch('/api/gemini', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
     catch (e) { throw mkErr('network', 'Gemini 서버에 연결하지 못했어요(네트워크).', { provider: 'gemini' }); }
     var d = {}; try { d = await r.json(); } catch (e) {}
-    if (r.ok && d && d.ok) return { text: d.text, model: d.model || '', provider: 'gemini', source: 'server', web: d.web || [], queries: d.queries || [] };
+    if (r.ok && d && d.ok) {
+      if (d.backup) { try { if (!window.__aiBackupToast) { window.__aiBackupToast = 1; toast('Gemini 사용량이 차서 서버의 DeepSeek로 이어서 답했어요'); } } catch (e) {} }
+      return { text: d.text, model: d.model || '', provider: 'gemini', source: 'server', web: d.web || [], queries: d.queries || [], backup: !!d.backup };
+    }
     var code = (d && d.code) || 'upstream';
     var msg = code === 'key' ? '서버에 Gemini 키가 아직 없어요. AI 설정에서 내 Gemini 키나 다른 제공사 키를 넣어 주세요.'
       : code === 'quota' ? 'Gemini 사용 한도에 걸렸어요. 잠시 뒤 다시 눌러 주세요.'
@@ -4055,7 +4070,11 @@ const SUGG=[
  ['예방교육','학교폭력 예방교육은 1년에 몇 시간 해야 하나요?'],
  ['징계조정','징계조정위원회 조정 신청 기한과 절차는?']];
 const NUMRE=/(\d+(?:[.,]\d+)?\s*(?:일|시간|주|개월|년|%|명|회|차시|시수|분|학점|만\s?원|원|쪽)(?:\s*(?:이내|이상|이하|미만|초과|전|후|까지))?)/g;
-function mdToHTML(t,nSrc){let h=esc(String(t||'').trim());
+/* ==…== 노란 형광펜, !!…!! 빨간 밑줄 — 이미 이스케이프된 문자열에만 적용한다(HTML 주입 없음) */
+function markUp(h){return String(h||'')
+  .replace(/==([^=\n]{1,160})==/g,'<mark class="hl-yellow">$1</mark>')
+  .replace(/!!([^!\n]{1,160})!!/g,'<span class="hl-red">$1</span>')}
+function mdToHTML(t,nSrc){let h=markUp(esc(String(t||'').trim()));
   h=h.split('\n').map(l=>l.replace(NUMRE,'<span class="nb">$1</span>')).join('\n');
   h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   h=h.replace(/[ \t]*\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\][ \t]*([.,。]?)/g,(m,g,p)=>"<span class=\"cw\">"+g.split(/\s*,\s*/).map(n=>+n<=nSrc&&+n>0?`<button class=\"cite\" data-n=\"${n}\">${n}</button>`:'').join('')+p+"</span>");
@@ -4070,6 +4089,47 @@ function mdToHTML(t,nSrc){let h=esc(String(t||'').trim());
     else if(ul){if(list!=='ul'){close();out+='<ul>';list='ul'}out+=`<li>${ul[1]}</li>`}
     else{close();if(l.trim()){const who=/확인|문의/.test(l)&&/(교무|생활교육|학생생활|교육지원청|장학사|담당|행정실|교감|교장)/.test(l)&&l.length<160;out+=`<p${who?' class="askwho"':''}>${l.replace(/^#+\s*/,'')}</p>`}}});close();
   return out.replace(/^<p>(.*?)<\/p>/,(m,x)=>{const k=x.search(/[.!?。](\s|$)/);return k>0&&k<x.length-2?`<p class="lead">${x.slice(0,k+1)}</p><p>${x.slice(k+1).trim()}</p>`:`<p class="lead">${x}</p>`})}
+/* 근거만 볼 때(AI 없이) — 발췌에서 기한·금액·주의 문구를 뽑아 같은 형광펜·빨간 밑줄로 보여 준다 */
+const KEYVAL=/(\d{4}\s*[.\-]\s*\d{1,2}\s*[.\-]\s*\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*[.\/]\s*\d{1,2}(?!\d)|\d+\s*(?:일|시간|주|개월|년)\s*(?:이내|안|전|후|까지)|\d[\d,]*(?:\.\d+)?\s*(?:만\s?원|원|%|명|회|차시))/;
+const KEYWARN=/(주의|금지|불가|안 됩니다|안 돼요|하면 안|반드시)/;
+const KEYWARN2=/(마감|기한|이내)/;
+function keyLines(src){
+  const sents=[];
+  (src||[]).slice(0,3).forEach(s=>{
+    String((s&&s.t)||'').replace(/\s+/g,' ').split(/(?<=[.?!。])\s+/).forEach(x=>{
+      const v=x.trim();if(v.length>=12&&v.length<=160)sents.push(v);
+    });
+  });
+  const out=[];
+  const clip=(s,i,len)=>{const a=Math.max(0,i-38),b=Math.min(s.length,i+len+38);return (a>0?'…':'')+s.slice(a,b).trim()+(b<s.length?'…':'')};
+  sents.forEach(s=>{
+    if(out.filter(o=>o.k==='y').length>=3)return;
+    const m=s.match(KEYVAL);if(!m)return;
+    const val=m[0];const i=s.indexOf(val);if(i<0)return;
+    const line=clip(s,i,val.length).replace(val,'=='+val+'==');
+    if(out.some(o=>o.t===line))return;
+    out.push({t:line,k:'y',src:s});
+  });
+  /* 주의 문장 — 이미 형광펜으로 쓴 문장이어도 그 절만 빨간 밑줄로 한 번 더 짚어 준다 */
+  let ws=sents.find(s=>KEYWARN.test(s)&&!out.some(o=>o.src===s))||sents.find(s=>KEYWARN.test(s))
+       ||sents.find(s=>KEYWARN2.test(s)&&!out.some(o=>o.src===s))||sents.find(s=>KEYWARN2.test(s));
+  if(ws){
+    const hit=ws.match(KEYWARN)||ws.match(KEYWARN2);
+    const i=Math.max(0,hit?ws.indexOf(hit[0]):0);
+    let start=Math.max(0,ws.lastIndexOf(',',i)+1),frag=ws.slice(start).replace(/^[,\s·]+/,'').trim();
+    if(!frag||frag.length<8){frag=ws.slice(i).trim()}
+    if(frag.length>95){frag=ws.slice(i,i+88).trim()+'…'}
+    frag=frag.replace(/^[,\s·]+/,'');
+    if(frag.length>=8)out.push({t:'!!'+frag+'!!',k:'r',src:ws});
+  }
+  return out.slice(0,4);
+}
+function keyBoxHTML(x){
+  if(x._keys==null){try{x._keys=keyLines(x.src||[])}catch(e){x._keys=[]}}
+  if(!x._keys.length)return '';
+  return '<div class="keybox"><div class="kb-h">'+IC('alert')+'근거에서 먼저 볼 것</div><ul class="kb-list">'
+    +x._keys.map(o=>'<li>'+markUp(esc(o.t))+'</li>').join('')+'</ul></div>';
+}
 function hiText(t,q){const words=[...new Set(String(q).replace(/[?？.,!]/g,' ').split(/\s+/).map(w=>w.replace(/(은|는|이|가|을|를|에|의|도|로|와|과|에서|으로|까지|하나요|인가요|있나요|되나요|해야)$/,'')).filter(w=>w.length>=2))].slice(0,8);
   let h=esc(t);words.forEach(w=>{h=h.split(esc(w)).join(`<mark>${esc(w)}</mark>`)});return h}
 const docName=(s,names)=>(names&&names[s.d])||(KB.docs[s.d]&&KB.docs[s.d].name)||'자료';
@@ -4177,7 +4237,7 @@ function draftCardsHTML(x,idx){
 function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span><button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button></div><div class="body">${hiText(s.t,x.q)}</div></div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}AI 종합 답변</span></div>`:''}<div class="a-body">${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note">올려 둔 자료에서 질문과 딱 맞는 문장을 찾지 못했어요. 낱말을 바꿔 다시 물어보거나, AI 연결을 켜면 일반 원리로 추론해 답해 드려요.</p>'+fallbackCardsHTML(x.q))}
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}AI 종합 답변</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note">올려 둔 자료에서 질문과 딱 맞는 문장을 찾지 못했어요. 낱말을 바꿔 다시 물어보거나, AI 연결을 켜면 일반 원리로 추론해 답해 드려요.</p>'+fallbackCardsHTML(x.q))}
     ${draftCardsHTML(x,idx)}
     ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
@@ -4294,6 +4354,13 @@ ${isConflict(q,prev)?`[이 질문은 선생님이 관리자·결재권자와 부
 `:''}[답하는 법]
 - 아래 말투대로, 사람이 말로 설명하듯 자연스럽게 쓴다. 원문을 그대로 옮기거나 인용하지 말고 내 말로 풀어 쓴다. 법령·서식 이름은 그대로 쓰되 쉬운 말을 덧붙인다.
 ${P.voice}
+[중요한 곳에 표시 — 형광펜과 빨간 밑줄]
+- 바쁜 선생님이 답을 다 읽지 않아도 놓치지 않게, 꼭 봐야 할 곳에만 표시를 넣는다. 표시는 아래 두 가지뿐이다.
+- 기한·금액·비율·필수 조건처럼 기억해야 할 값은 그 구절만 ==…==로 감싼다(화면에서 노란 형광펜). 예: ==12월 28일까지==, ==품의를 먼저 받아야== 해요.
+- 놓치면 바로 문제가 되는 금지·주의·마감은 !!…!!로 감싼다(화면에서 빨간 밑줄). 예: !!마감 뒤에는 정정이 안 돼요!!, !!품의 없이 결제하면 정산에서 반려돼요!!.
+- 한 답에 ==…==는 2~5곳, !!…!!는 0~2곳만. 문장을 통째로 감싸지 말고 꼭 필요한 낱말·구절만 감싼다. 같은 말을 두 번 감싸지 않는다.
+- 목록 기호·표·기안문/알림장 초안 안에는 표시를 넣지 않는다. 답 본문 문장에서만 쓴다.
+- 두 표시를 겹치지 않는다(==!!…!!== 금지). 굵게(**)·헤딩(#)과 섞지 않는다. ==, !!는 오직 이 표시로만 쓴다.
 [피할 표현 — AI가 쓴 티가 나는 말]
 - "~하는 것이 중요합니다", "다음과 같습니다", "결론적으로", "요약하면", "핵심은", "체계적으로", "효과적으로", "다양한", "원활한" 같은 상투어를 쓰지 않는다.
 - 셋씩 짝지어 나열하는 버릇, 문장마다 "~할 수 있습니다"로 끝내는 버릇, 줄표(—, –), 굵은 글씨를 쓰지 않는다.
