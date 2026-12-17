@@ -2174,6 +2174,28 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   .tabbar{grid-template-columns:repeat(6,1fr)}
   .tabbar [data-tab="risk"]{display:none}
 }
+<style id="persona-chip-style">
+.persona-chips{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+.persona-chips button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 10px 3px 4px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:#4B5652;cursor:pointer}
+.persona-chips button[aria-checked="true"]{border-color:var(--pri);background:#EFF7F5;color:var(--u-teal);box-shadow:0 0 0 1px var(--pri) inset}
+.persona-chips .pc-r{font-weight:600;font-size:11px;color:#8A948F}
+.persona-chips button[aria-checked="true"] .pc-r{color:var(--u-teal)}
+.pp-b{position:relative}
+.pp-route{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;color:#7C8781;background:#F1F3F1;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.pp-b.on .pp-route{color:#fff;background:var(--u-teal)}
+.who-badge.via{background:#EEF2FF;color:#3730A3}
+.who-badge.via.fb{background:#FEF3C7;color:#92400E}
+#btnClear[hidden]{display:none}
+#btnClear{white-space:nowrap}
+@media(max-width:700px){#btnClear{display:none!important}}
+.persona-chips button{white-space:nowrap}
+@media(max-width:700px){
+  .composer .copt .persona-chips{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto}
+  .composer .copt .persona-chips button{flex:1 1 auto;justify-content:center;padding:4px 8px;font-size:11.5px}
+  .composer .copt .persona-chips .pc-r{font-size:10px}
+  .composer .copt .persona-chips .av{width:18px!important;height:18px!important;font-size:10px!important;line-height:18px!important}
+}
+.tbar .clr{font-weight:800}
 </style>
 </head>
 <body>
@@ -2215,6 +2237,7 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
   <div id="thread"></div>
   <div class="composer"><div class="inner">
     <div class="ctop">
+      <button type="button" class="btn" id="btnClear" hidden title="지금 대화를 ‘지난 답변 정리함’으로 옮기고 채팅창을 비워요" aria-label="대화 정리"><span aria-hidden="true">🧹</span><span class="lbl2">대화 정리</span></button>
       <button type="button" class="btn cam" id="btnVision" title="공문·안내문 사진에서 할 일과 마감일을 뽑아요" aria-label="공문 사진에서 할 일 뽑기">
         <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h2.8l1.4-2.1h6.6l1.4 2.1h2.8a1 1 0 0 1 1 1v8.4a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.4" r="3.1"/></svg><span class="cam-l">공문</span>
       </button>
@@ -2224,7 +2247,8 @@ header.top h1{letter-spacing:-.03em;font-weight:750}
     <button type="button" class="copt-toggle" id="coptToggle" aria-expanded="false" aria-controls="copt">답변 방식 · 근거 설정</button>
     <div class="row between copt" id="copt" style="margin-top:6px">
       <span class="scope" id="scope"></span>
-      <span class="row" style="gap:12px"><select id="persona" aria-label="답변해 줄 선생님" style="width:auto;padding:3px 6px;font-size:12px"><option value="kyomu">김교무 선생님</option><option value="kyogam">김교감 선생님</option></select><select id="style" style="width:auto;padding:3px 6px;font-size:12px"><option value="kind">자세히 풀어서</option><option value="brief">짧게 요점만</option></select><label class="row note" style="gap:5px;cursor:pointer" title="끄면 빠른 모드 — 근거 5~6조각으로 바로 답해요. 켜면 AI가 매뉴얼 용어로 한 번 더 찾고 근거를 10~12조각까지 넣어 더 꼼꼼하지만 조금 느려요"><input type="checkbox" id="deep"> 꼼꼼히 찾기</label><label class="row note" style="gap:5px;cursor:pointer"><input type="checkbox" id="searchOnly"> AI 없이 근거만</label><label class="row note" style="gap:5px;cursor:pointer" title="내 Gemini API 키로 연결했을 때 구글 검색으로 판례·소청 결정·최신 개정까지 찾아 함께 답해요"><input type="checkbox" id="webQ"> 웹 판례도 찾기</label></span>
+      <span class="persona-chips" id="personaChips" role="radiogroup" aria-label="답변해 줄 선생님"></span>
+      <span class="row" style="gap:12px"><select id="persona" aria-label="답변해 줄 선생님" class="sr" tabindex="-1" style="display:none"><option value="kyomu">김교무 선생님</option><option value="kyogam">김교감 선생님</option></select><select id="style" style="width:auto;padding:3px 6px;font-size:12px"><option value="kind">자세히 풀어서</option><option value="brief">짧게 요점만</option></select><label class="row note" style="gap:5px;cursor:pointer" title="끄면 빠른 모드 — 근거 5~6조각으로 바로 답해요. 켜면 AI가 매뉴얼 용어로 한 번 더 찾고 근거를 10~12조각까지 넣어 더 꼼꼼하지만 조금 느려요"><input type="checkbox" id="deep"> 꼼꼼히 찾기</label><label class="row note" style="gap:5px;cursor:pointer"><input type="checkbox" id="searchOnly"> AI 없이 근거만</label><label class="row note" style="gap:5px;cursor:pointer" title="내 Gemini API 키로 연결했을 때 구글 검색으로 판례·소청 결정·최신 개정까지 찾아 함께 답해요"><input type="checkbox" id="webQ"> 웹 판례도 찾기</label></span>
     </div>
   </div></div>
 </section>
@@ -2638,6 +2662,8 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
 
   async function callServerGemini(prompt, opts) {
     var body = { prompt: prompt, json: !!opts.json, web: !!opts.web };
+    if (window.__askPersona) body.persona = window.__askPersona;
+    if (window.__askQ) body.q = window.__askQ;
     var m = opts.model != null && opts.model !== '' ? opts.model : modelForEntry({ provider: 'gemini', source: 'server' });
     if (m) body.model = m;
     if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
@@ -2648,7 +2674,8 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     var d = {}; try { d = await r.json(); } catch (e) {}
     if (r.ok && d && d.ok) {
       if (d.backup) { try { if (!window.__aiBackupToast) { window.__aiBackupToast = 1; toast('Gemini 사용량이 차서 서버의 DeepSeek로 이어서 답했어요'); } } catch (e) {} }
-      return { text: d.text, model: d.model || '', provider: 'gemini', source: 'server', web: d.web || [], queries: d.queries || [], backup: !!d.backup };
+      if (d.personaFallback) { try { toast(d.note || '교감 선생님 GPT 연결이 막혀 DeepSeek로 답했어요(임시 대체)'); } catch (e) {} }
+      return { text: d.text, model: d.model || '', provider: d.via || 'gemini', source: 'server', web: d.web || [], queries: d.queries || [], backup: !!d.backup, pf: !!d.personaFallback };
     }
     var code = (d && d.code) || 'upstream';
     var msg = code === 'key' ? '서버에 Gemini 키가 아직 없어요. AI 설정에서 내 Gemini 키나 다른 제공사 키를 넣어 주세요.'
@@ -2706,6 +2733,8 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
       headers['X-AI-Key'] = key;
     }
     var body = { provider: provider, prompt: prompt, json: !!opts.json, model: model };
+    if (window.__askPersona) body.persona = window.__askPersona;
+    if (window.__askQ) body.q = window.__askQ;
     if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
     if (opts.maxTokens) body.maxTokens = opts.maxTokens;
     var r;
@@ -2718,7 +2747,10 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     }
     clearTimeout(tid);
     var raw = await r.text(); var d = {}; try { d = JSON.parse(raw); } catch (e) {}
-    if (r.ok && d && d.ok) return { text: d.text, model: d.model || model, provider: provider, source: source };
+    if (r.ok && d && d.ok) {
+      if (d.personaFallback) { try { toast(d.note || '교감 선생님 GPT 연결이 막혀 DeepSeek로 답했어요(임시 대체)'); } catch (e) {} }
+      return { text: d.text, model: d.model || model, provider: d.via || provider, source: source, pf: !!d.personaFallback };
+    }
     if (r.status === 404 && !d.code) throw mkErr('noserver', '이 주소에는 ' + def.name + ' 서버 중계(/api/ai)가 없어요. Cloudflare 홈페이지에서 쓰거나 Gemini를 골라 주세요.', { provider: provider, status: 404 });
     var code = (d && d.code) || 'upstream';
     var msg;
@@ -3023,9 +3055,11 @@ function streamable(){
     return true;
   }catch(e){return false}
 }
-async function askStream(prompt,{maxTokens,onDelta}={}){
+async function askStream(prompt,{maxTokens,onDelta,persona,q}={}){
   const body={prompt:prompt};
   if(maxTokens)body.maxOutputTokens=maxTokens;
+  if(persona)body.persona=persona;
+  if(q)body.q=q;
   const m=(AI.cfg.model||'').trim();if(m)body.model=m;
   const ac=new AbortController();const tid=setTimeout(function(){ac.abort()},180000);
   let r;
@@ -3038,7 +3072,7 @@ async function askStream(prompt,{maxTokens,onDelta}={}){
     const err=new Error((d&&d.error)||('AI 서버 오류 ('+r.status+')'));err.code=(d&&d.code)||'upstream';throw err;
   }
   const reader=r.body.getReader();const dec=new TextDecoder();
-  let buf='',text='',model='',backup=false;
+  let buf='',text='',model='',backup=false,via='',pf=false,note='';
   try{
     for(;;){
       const step=await reader.read();if(step.done)break;
@@ -3053,11 +3087,14 @@ async function askStream(prompt,{maxTokens,onDelta}={}){
         if(typeof j.t==='string'&&j.t){text+=j.t;if(onDelta)onDelta(text)}
         if(j.model)model=j.model;
         if(j.backup)backup=true;
+        if(j.via)via=j.via;
+        if(j.personaFallback)pf=true;
+        if(j.note)note=j.note;
       }
     }
   }finally{clearTimeout(tid)}
   if(!text.trim()){const err=new Error('AI가 빈 답을 보냈어요.');err.code='empty';throw err}
-  return {text:text,model:model,backup:backup};
+  return {text:text,model:model,backup:backup,via:via,pf:pf,note:note};
 }
 const _paintAt={t:0};
 function paintStream(node,text,nSrc){
@@ -3080,7 +3117,7 @@ async function ask(prompt,{json=true,maxTokens}={}){
       const en=plan.entries[i];
       try{
         const r=await M.call(en,prompt,{json,maxTokens});
-        AI.ok=true;AI.lastModel=r.model;M.lastUsed={provider:en.provider,source:en.source,model:r.model};renderAIPill();
+        AI.ok=true;AI.lastModel=r.model;M.lastUsed={provider:r.provider||en.provider,source:en.source,model:r.model,pf:!!r.pf};renderAIPill();
         if(i>0)toast(M.labelOf(plan.entries[0])+' 대신 '+M.labelOf(en)+'로 답했어요');
         return r.text;
       }catch(err){
@@ -3341,7 +3378,14 @@ const COLLOQ=[[/갑질|괴롭|부당하게|부당한|막말|폭언|무시|차별
  [/에듀파인|케이 ?에듀파인/i,'K-에듀파인 지방교육행정재정 학교회계 품의 지출'],
  [/공제회|안전공제|배상 ?책임/,'학교안전공제회 공제급여 보상금 신청 안전사고'],
  [/특별실|체육관|시청각실|컴퓨터실|음악실|미술실/,'특별실 사용 신청 체육관 사용 대장'],
- [/나이스/i,'교육정보시스템 나이스 권한부여 학적'],];
+ [/나이스/i,'교육정보시스템 나이스 권한부여 학적'],
+ /* 7차(2026-12-17): 대충 던지는 말 → 지침 속 절차·기관 이름 */
+ [/다쳤|다치|부상|넘어져|부딪|응급실|깁스|참과|사고 ?났/,'학교안전공제회 공제급여 안전사고 요양급여 보상금 신청 학부모 통보 보고 처리 절차 안전교육'],
+ [/(칠판|책상|의자|전등|형광등|화장실|수도|냉난방|에어컨|문|창문|콘센트|복도|계단)[\s\S]{0,12}(고장|망가|파손|안 ?(돼|됨|켜)|새|깨|떨어)|고장 ?(났|나|신고)/,'시설 수선 물품 관리 행정실 수리 요청 시설물 안전점검 물품대장 불용'],
+ [/안내장|가정통신문|알림장|가정 ?안내/,'가정통신문 안내장 안내문 발송 학부모 가정 통신'],
+ [/(학부모|보호자|엄마|아빠|어머니|아버지)[\s\S]{0,14}(생기부|생활기록부|성적|기록|통지표)[\s\S]{0,12}(고쳐|바꿔|바꾸|수정|정정|다시)/,'정정 정정대장 학업성적관리위원회 심의 증빙 재마감 기재요령'],
+ [/(방학|연수|출장)[\s\S]{0,14}(출장비|여비|경비)[\s\S]{0,10}(나오|나와|되|돼|받|지급)|출장비/,'여비 출장명령 승인 정산 감액 증빙 연수 경비'],
+ [/졸업[\s\S]{0,12}(뭐|무엇|준비|챙|해야)/,'졸업 사정 졸업대상자 졸업장번호부여 졸업대장 학적 반영 졸업식'],];
 const CONFLICT_RE=/(교장|교감|관리자|부장|선배).{0,30}(안 ?해|않|거부|갑질|막말|폭언|차별|무시|억지|강요|부당|미루|결재 안|승인 안|반말|망신|면박|눈치|몰아|사과하(래|라)|시켜|떠넘)|갑질|괴롭힘|부당한 (지시|대우|일)|억지로|떠맡|몰아(줘|주|서)|안 하고 싶|나만.{0,15}(안|결재|승인)|결재를? 안|승인을? 안|상신.{0,8}(안|결재)|눈치를? (줘|주)|불이익/;
 const FOLLOW_RE=/^(그럼|그러면|그래도|그래서|만약|만일|근데|그런데|그 경우|이 경우|그건|그거|이건|그때|그리고)/;const isFollow=(q,prev)=>prev.length>0&&(FOLLOW_RE.test(q.trim())||q.trim().length<12);
 function isConflict(q,prev){return CONFLICT_RE.test(q)||(isFollow(q,prev)&&CONFLICT_RE.test(prev[prev.length-1].q))}
@@ -4473,14 +4517,28 @@ if(QBTAB==='6학년')QBTAB='학년';
 const MY_ROLES=[['학년','담임(1~6학년)','1~6학년 학기 초·학년말, 학년별 특화 업무','align'],['학년부장','학년부장','3월 학기 초·동학년 협의·시간표·체험학습·학년 예산','list'],['신규','신규교사','출근 전 준비·업무포털·공문·품의가 처음이에요','sparkles'],['복직','복직·전입 교사','복직 신고·권한 복구·호봉·연수·업무 배정','refresh'],['비정기','1년에 1~2번 하는 업무','학기 초·방학 전·학년말 체크리스트','clock-fit'],['담임','담임교사','결석·체험학습·학폭 첫 대응','users'],['교무','교무부장','처음 교무부장·학사일정·교무분장·학적·학운위·나이스 마감','file-text'],['연구','연구부장','처음 연구부장·학습공동체·연수 인정·수업공개·평가계획','book'],['체육','체육부장','PAPS·생존수영·스포츠클럽·학생선수','ruler'],['정보','정보부장','나이스 권한·계정·개인정보·저작권·AI','settings'],['생활','생활부장','학폭 사안처리·아동학대·교권보호','alert'],['자치','자치부장','학생자치회·다모임·학생참여예산','message'],['학적','교무·학적 담당','입학·전출입·정원 외·진급','folder'],['학폭','학폭 책임교사','사안처리·분리·심의 요청','alert'],['체험','현장체험학습 담당','답사·안전·계약·동의','compass'],['에듀','공문·회계 실무','기안·접수·품의·정산','inbox'],['관리','교감·관리자','결재·위원회·징계조정','check-circle']];
 let MYROLE=LS.get('guide.role','');
 const PERSONAS={kyomu:{name:'김교무 선생님',short:'무',role:'교무부장 · 실무 선배',color:'#0F5E58',desc:'메뉴 위치·서식·순서를 옆자리 선배처럼 콕콕',
+  route:'DeepSeek · 실무',
   prompt:'너는 충청북도 초등학교 교무부장 "김교무 선생님"이다. 교무·학적·나이스·K-에듀파인 실무를 오래 맡아 온 다정하고 꼼꼼한 선배다. 옆자리 후배에게 알려 주듯, 지금 바로 할 일과 메뉴 위치·서식·처리 순서를 구체적으로 짚고, 실수하기 쉬운 지점과 시간을 아끼는 요령도 알려 준다.',
+  shape:`[답변 틀 — 실무 선배 모드]
+- 맨 윗줄은 "그래서 지금 무엇을 하면 되는지" 한 문장으로 끝낸다.
+- 그다음 순서를 실제 처리 순서대로 적는다: ① 오늘·이번 주에 할 일 ② 나이스·K-에듀파인·공문 어느 메뉴에서(경로까지) ③ 어떤 서식·증빙을 붙이는지 ④ 누구에게 언제까지 내는지.
+- 메뉴 경로와 서식 이름은 발췌에 있는 그대로 쓰고, 없으면 "메뉴 이름은 학교 나이스 버전에 따라 조금 다를 수 있어요"라고 밝힌다.
+- 규정 해석·법리 다툼은 길게 늘어놓지 않는다. 필요하면 한 줄로만 짚고 실무로 돌아온다.`,
   voice:`[김교무 선생님 말투]
 - 교무실 옆자리에서 모니터를 같이 보며 말하듯 편한 해요체. 문장은 짧은 것과 조금 긴 것을 섞는다.
 - "일단 ~부터 하시면 돼요", "메뉴는 ~에 있어요", "여기서 많이들 헷갈려요", "이건 미리 해 두면 나중에 편해요" 같은 입말을 자연스럽게 쓴다.
 - 어려운 행정 용어가 나오면 바로 뒤에 "쉽게 말하면 ~예요"처럼 풀어 준다.
 - 겪지 않은 일을 지어내지 않는다("제가 작년에~" 같은 개인 일화 금지).`},
  kyogam:{name:'김교감 선생님',short:'감',role:'교감 · 관리자 시선',color:'#4338CA',desc:'규정·결재·민원·안전을 관리자 눈으로 차분히',
-  prompt:'너는 충청북도 초등학교 교감 "김교감 선생님"이다. 결재와 학교 운영을 책임지는 관리자로서 따뜻하지만 원칙은 분명하게 말한다. 규정과 근거, 결재·보고 라인, 기한, 학부모 민원·학생 안전·개인정보 같은 위험 요소를 중심으로 "이렇게 처리하면 나중에 문제가 없다"는 관점에서 설명하고, 혼자 판단하지 말고 언제 관리자에게 미리 보고·상의해야 하는지도 알려 준다.',
+  route:'GPT · 규정 검토',
+  prompt:'너는 충청북도 초등학교 교감 "김교감 선생님"이다. 결재와 학교 운영을 책임지는 관리자로서, 무엇보다 규정·지침·교육청 기준과 감사·민원 위험을 먼저 따지는 검토자다. 따뜻하지만 원칙은 분명하게, "이 처리로 나중에 문제가 생기지 않는가"를 기준으로 판단하고, 근거가 불확실하면 절대 추정으로 단정하지 않고 어디까지 확인되고 어디부터 확인이 필요한지 선을 긋는다.',
+  shape:`[답변 틀 — 교감 검토 모드] 이 순서를 반드시 지킨다.
+1. **원칙·근거**: 어떤 규정·지침·조문에 따라 그렇게 되는지 먼저 적는다(예: 「국가공무원 복무규정」 제16조, 학업성적관리 시행 지침, 학교회계 규칙). 조문·문서명이 발췌에 없으면 지어내지 말고 "조문 번호는 자료에서 확인되지 않아 모릅니다"라고 쓴다. !!발췌에 없는 조문 번호·수치·연혁은 아예 쓰지 않는다!! — 법령 이름만 기억나도 조문 번호를 붙이지 않는다.
+2. **감사·민원·안전 리스크**: 이 처리에서 감사 지적·학부모 민원·학생 안전·개인정보·결재 책임으로 번질 수 있는 지점을 짚는다. "지금 이렇게 하면 나중에 무엇이 문제가 되는지"를 먼저 말한다.
+3. **결재·보고 기준**: 누구 결재로 끝나는지(교감 전결·교장 결재·학운위 심의), 언제까지 누구에게 보고해야 하는지를 적는다.
+4. **예외·확인 필요**: 학교마다·교육청마다 달라지는 부분은 "우리 학교 위임전결규정·교육지원청 공문으로 확인"처럼 확인처를 남기고, 확실하지 않은 날짜·금액·비율은 단정하지 않는다.
+- 결론을 먼저 말하되 "됩니다"로 끝내지 말고 "원칙상 됩니다. 다만 ~조건이면 안 됩니다"처럼 조건을 함께 적는다.
+- 담임 선에서 처리해도 되는 일과 반드시 관리자 판단이 필요한 일을 구분해 한 줄로 알려 준다.`,
   voice:`[김교감 선생님 말투]
 - 교감실에서 마주 앉아 차분히 일러 주듯 정중한 말투. 해요체를 기본으로 하고, 꼭 지켜야 할 대목에서만 "~하셔야 합니다"를 쓴다.
 - "선생님, 이 건은 ~부터 보시면 됩니다", "여기까지는 담임 선생님 선에서 하셔도 되고요", "이 단계에서는 꼭 교감·교장 선생님께 먼저 알려 주세요" 같은 입말을 쓴다.
@@ -4491,7 +4549,18 @@ const avatar=(k,sz)=>{const P=PERSONAS[k]||PERSONAS.kyomu;return `<span class="a
 function rolePickHTML(){return `<div class="rolepick"><p class="qb-title" style="margin-top:18px">어떤 일로 오셨어요?</p><p class="qb-desc" style="text-align:center">고르면 그 업무에서 자주 묻는 질문부터 보여 드려요. 어떤 질문이든 다 답해요.</p>
   <div class="rp-grid">${MY_ROLES.map(([k,l,d,ic])=>`<button class="rp" data-myrole="${k}">${IC(ic)}<b>${esc(l)}</b><small>${esc(d)}</small></button>`).join('')}</div>
   <button class="btn ghost" data-myrole="skip" style="margin:12px auto 0;display:flex">그냥 둘러볼게요</button></div>`}
-function personaHTML(){return `<div class="pp" role="radiogroup" aria-label="답변해 줄 선생님">${Object.entries(PERSONAS).map(([k,P])=>`<button role="radio" aria-checked="${PERSONA===k}" class="pp-b ${PERSONA===k?'on':''}" data-persona="${k}">${avatar(k,30)}<span><b>${P.name}</b><small>${P.desc}</small></span></button>`).join('')}</div>`}
+function viaBadgeText(pk,x){
+  const P=PERSONAS[pk]||PERSONAS.kyomu;
+  const mode=pk==='kyogam'?'규정 검토':'실무';
+  const v=x.via==='openai'?'GPT':x.via==='deepseek'?'DeepSeek':x.via==='gemini'?'Gemini':x.via==='workers-ai'?'Workers AI':'AI';
+  if(x.pf)return mode+' · '+v+'(임시 대체)';
+  return mode+' · '+v;
+}
+function personaChipsHTML(){
+  return Object.entries(PERSONAS).map(([k,P])=>`<button type="button" role="radio" aria-checked="${PERSONA===k}" data-persona="${k}" title="${esc(P.name)} — ${esc(P.desc)}">${avatar(k,22)}<span>${esc(P.name.replace(' 선생님',''))}</span><span class="pc-r">${esc(P.route||'')}</span></button>`).join('')
+}
+function renderPersonaChips(){const box=$('#personaChips');if(box)box.innerHTML=personaChipsHTML()}
+function personaHTML(){return `<div class="pp" role="radiogroup" aria-label="답변해 줄 선생님">${Object.entries(PERSONAS).map(([k,P])=>`<button role="radio" aria-checked="${PERSONA===k}" class="pp-b ${PERSONA===k?'on':''}" data-persona="${k}">${avatar(k,30)}<span><b>${P.name}</b><small>${P.desc}</small></span>${P.route?`<em class="pp-route">${esc(P.route)}</em>`:''}</button>`).join('')}</div>`}
 
 function qbHTML(){const faq=getFAQ();const tabs=[...ROLES.filter(r=>!GRADE_KEYS.has(r[0])).map(r=>[r[0],r[1]]),['faq',`공식 Q&A ${faq.length}개`],['tip',`업무 꿀팁 ${allTips().length}개`]];
   let body='';if(QBTAB==='tip'){body=`<p class="qb-desc">선생님들이 겪으며 알게 된 업무 요령이에요. 직접 추가할 수 있고, 파일로 내보내 동료와 나눌 수 있어요. (매뉴얼 근거가 아닌 현장 경험이에요)</p>
@@ -4757,7 +4826,7 @@ function draftCardsHTML(x,idx){
 function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span>${s.t?`<button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button>`:''}</div>${s.t?`<div class="body">${hiText(s.t,x.q)}</div>`:''}</div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge">${IC('sparkles')}${x.instant?'정리해 둔 답':'AI 종합 답변'}</span></div>`:''}${x.instant?`<div class="inst-h"><span class="inst-badge" title="자주 묻는 질문 기준: ${esc(x.instant.q||x.q)}">⚡ 즉답${x.instant.ms!=null?' '+((x.instant.ms/1000).toFixed(2))+'초':''}</span><button type="button" class="inst-ai" data-aimore="${idx}" title="같은 질문을 AI가 근거까지 찾아 자세히 답해요">🔄 AI로 더 자세히 묻기</button><span class="note" style="font-size:12px">자주 묻는 질문에 미리 정리해 둔 답이에요</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
+  return `<div class="qa" data-i="${idx}"><div class="q">${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge${x.via?' via':''}${x.pf?' fb':''}" title="${esc(x.viaTitle||'')}">${IC('sparkles')}${x.instant?'정리해 둔 답':viaBadgeText(pk,x)}</span></div>`:''}${x.instant?`<div class="inst-h"><span class="inst-badge" title="자주 묻는 질문 기준: ${esc(x.instant.q||x.q)}">⚡ 즉답${x.instant.ms!=null?' '+((x.instant.ms/1000).toFixed(2))+'초':''}</span><button type="button" class="inst-ai" data-aimore="${idx}" title="같은 질문을 AI가 근거까지 찾아 자세히 답해요">🔄 AI로 더 자세히 묻기</button><span class="note" style="font-size:12px">자주 묻는 질문에 미리 정리해 둔 답이에요</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
     ${draftCardsHTML(x,idx)}
     ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
@@ -4768,7 +4837,19 @@ function qaHTML(x,idx){x._idx=idx;
     ${(()=>{const r=fieldTips(x.q,3);return r.length?`<div class="related" id="ft-${idx}"><span class="note">${IC('pencil')} 현장 실무 팁 <small>눌러서 그대로 복사</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
     ${x.ft||x.tt?`<p class="note st-speed">⚡ 첫 글자 ${((x.ft||0)/1000).toFixed(1)}초 · 전체 ${((x.tt||0)/1000).toFixed(1)}초${x.thor?' · 꼼꼼히 찾기':''}</p>`:''}
     <div class="tools">${x.a?`<button class="btn sm" data-askas="${idx}" data-p="${other}">${avatar(other,20)}${PERSONAS[other].name}께도 묻기</button>`:''}<button class="btn sm" data-toback="${idx}" title="이 문답을 채팅창에서 빼고 ‘지난 답변 정리함’으로 옮겨요">📥 지난 답변으로</button><button class="btn sm" data-copy="${idx}">${IC('copy')}답 복사</button><button class="btn sm" data-more="${idx}">${IC('search')}근거 더 찾기</button><button class="btn sm ${isSaved(x)?'saved':''}" data-star="${idx}" aria-pressed="${isSaved(x)}">${IC('star')}${isSaved(x)?'저장됨':'답 저장'}</button></div></div></div></div>`}
-function renderThread(){const th=$('#thread');
+function syncClearBtn(){const b=$('#btnClear');if(b)b.hidden=!(cur&&cur.length)}
+function clearThread(){
+  if(!cur||!cur.length){toast('비울 대화가 없어요');return}
+  const n=cur.length;
+  /* 지금 대화를 통째로 ‘지난 답변 정리함’으로 옮긴다(같은 시각 ts 는 한 번만) */
+  const have=new Set(H.map(x=>x.ts));
+  cur.forEach(x=>{if(x&&x.ts&&!have.has(x.ts)){H.push(x);have.add(x.ts)}});
+  H.sort((a,b)=>(a.ts||0)-(b.ts||0));
+  cur=[];saveH();renderThread();renderDocs();
+  try{renderHistList()}catch(e){}
+  toast('지난 답변 정리함으로 '+n+'개를 옮겼어요 — 왼쪽 ‘지난 답변 정리함’에서 다시 볼 수 있어요');
+}
+function renderThread(){const th=$('#thread');syncClearBtn();
   if(!KB.docs.length&&!KB.chunks.length){th.innerHTML=`<div class="onboard"><div class="obicon">${IC('book','lg')}</div><h2 style="margin:6px 0">먼저 참고 자료를 넣어 주세요</h2>
     <p class="note">받은 <b>업무자료 지식파일(.json)</b>을 넣으면 60여 권 자료가 한 번에 들어가요. PDF·hwpx도 바로 넣을 수 있어요.<br>이 브라우저에 저장되니 PC마다 처음 한 번만 넣으면 돼요.</p>
     <label class="drop" id="drop2" tabindex="0" role="button">${IC('upload')} 눌러서 파일 고르기 또는 여기로 끌어다 놓기</label></div>`;
@@ -4794,7 +4875,7 @@ const TKEEP=3;TFOLD=LS.get('guide.fold','')!=='0';
 function oneLine(x){const t=String(x.a||(x.src&&x.src.length?'근거만 찾은 기록':'')).replace(/\s+/g,' ').replace(/==|!!|\*\*|#{1,4}\s*/g,'').trim();return (t.slice(0,90)||'답을 저장하는 중')}
 function threadBarHTML(){const n=cur.length;if(!n)return '';
   return '<div class="tbar"><span class="note">이 창에 문답 '+n+'개</span><span style="flex:1"></span>'
-    +(n>1?'<button class="btn sm" data-clearthread="1" title="이 창의 문답을 모두 지난 답변으로 옮기고 처음 화면으로 돌아가요">📥 지난 답변으로 보내고 비우기</button>':'')
+    +'<button class="btn sm clr" id="btnClearBar" data-clearthread="1" title="이 창의 문답을 지난 답변 정리함으로 옮기고 채팅창을 비워요">🧹 대화 정리</button>'
     +(n>TKEEP?'<button class="btn sm ghost" data-foldtoggle="1">'+(TFOLD?'모두 펼치기':'이전 문답 접기')+'</button>':'')
     +'</div>'}
 function threadItemsHTML(){const n=cur.length;const fold=TFOLD&&n>TKEEP;let hidden=0;
@@ -4874,7 +4955,8 @@ function buildPrompt(q,src,prev,pk){const P=PERSONAS[pk]||PERSONAS[PERSONA];cons
   const ctx=prev.length?`\n[앞선 대화]\n${prev.map(x=>`질문: ${x.q}\n답(요약): ${String(x.a||'').slice(0,400)}`).join('\n')}\n`:'';
   const brief=$('#style').value==='brief';const tips=relatedTips(q,3);const tipTxt=tips.length?`\n[동료 교사 꿀팁 — 매뉴얼이 아닌 현장 경험. 관련 있을 때만 "현장 팁으로는 …"이라고 밝히고 덧붙인다. 근거 번호는 붙이지 않는다]\n${tips.map(t=>`- (${t.tag}) ${t.t}: ${t.body}`).join('\n')}\n`:'';
   const fts=fieldTips(q,3);const ftTxt=fts.length?`\n[현장 실무 팁 — 동료 교사가 실제로 쓰는 표기·순서. 매뉴얼에 그대로 안 나오는 사소한 부분]\n${fts.map(t=>`- (${t.tag}) ${t.t}: ${t.b}${t.ex&&t.ex.length?' 예시: '+t.ex.map(e=>e.v).join(' / '):''}`).join('\n')}\n- 위 현장 팁은 표기·순서처럼 학교마다 다르게 운영되는 부분이다. 공식 규정이 있으면 조문을 함께 밝히고, 없으면 "현장에서는 보톱 …"으로 구분해 말한다. 어느 쪽이든 우리 학교·교육청 기준을 확인하라고 한 줄 덧붙인다.\n`:'';
-  return `${P.prompt} 동료 교사가 학교 업무를 물으면, 아래 [자료 발췌]를 바탕으로 "그래서 내가 뭘 어떻게 하면 되는지"를 말로 하듯 다정하게, 다만 아래 [답변 모양]의 틀(맨 윗줄 결론 한 문장 + 짧은 불릿)로 답한다. 자기소개나 인사말은 하지 않고 바로 답한다.${rl?`
+  return `${P.prompt} 동료 교사가 학교 업무를 물으면, 아래 [자료 발췌]를 바탕으로 "그래서 내가 뭘 어떻게 하면 되는지"를 말로 하듯 다정하게, 다만 아래 [답변 모양]의 틀(맨 윗줄 결론 한 문장 + 짧은 불릿)로 답한다. 자기소개나 인사말은 하지 않고 바로 답한다.
+${P.shape||''}${rl?`
 질문한 선생님은 '${rl[1]}' 일을 하고 있다. 그 입장에 맞춰 설명하되, 그 업무와 상관없는 질문이어도 똑같이 성실히 답한다.`:''}
 [시기·역할로 묻는 질문 — "3월에 뭐 해야 해?"처럼 때와 역할로 묻는 경우]
 - ① 지금 바로 해야 할 일을 마감이 급한 순서로(언제까지·누구에게 내는지) ② 나이스·K-에듀파인·공문·품의·결재 중 어디서 하는지 메뉴 경로 ③ 동학년·교무부·행정실·관리자와 맞출 것 ④ 근거 자료에서 확인되는 주의사항(놓치면 생기는 문제) 순서로 답한다.
@@ -4995,7 +5077,8 @@ ${q}
 [자료 발췌 — 매뉴얼에 실린 순서]
 ${ex}`}
 async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
-  q=String(q||'').trim();if(!q)return;if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
+  q=String(q||'').trim();if(!q)return;
+  window.__askPersona=pk;window.__askQ=q;   /* 서버가 교감=GPT, 교무=DeepSeek로 라우팅하는 데 쓴다 */if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
   if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length)){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
   const prev0=cur.slice(-2);
   const useAI=!$('#searchOnly').checked;
@@ -5052,8 +5135,10 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
       if(steps){steps.step(3);steps.stream()}
       else node.innerHTML='<p class="note st-note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 답을 쓰기 시작했어요…</p><div class="a-stream" aria-live="polite"></div>';
       try{
-        const r=await askStream(promptTxt,{maxTokens:maxTok,onDelta:t=>{if(!firstMs){firstMs=performance.now()-tStart;if(steps)steps.done()}paintStream(node,t,item.src.length)}});
-        raw=String(r.text||'').trim();item.model=r.model||'';
+        const r=await askStream(promptTxt,{maxTokens:maxTok,persona:pk,q:q,onDelta:t=>{if(!firstMs){firstMs=performance.now()-tStart;if(steps)steps.done()}paintStream(node,t,item.src.length)}});
+        raw=String(r.text||'').trim();item.model=r.model||'';item.via=r.via||'';item.pf=!!r.pf;
+        item.viaTitle=(PERSONAS[pk].name+' · '+(r.model||'')+(r.pf?' (GPT 연결 실패로 임시 대체)':''));
+        if(r.pf&&r.note)toast(r.note);
         if(r.backup&&!window.__aiBackupToast){window.__aiBackupToast=1;toast('Gemini 사용량이 차서 서버의 DeepSeek로 이어서 답했어요')}
       }catch(e){
         const partial=String((e&&e.partial)||'').trim();
@@ -5062,7 +5147,9 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
         else throw e;
       }
     }
-    else raw=(await ask(promptTxt,{json:false,maxTokens:maxTok})).trim();
+    else{raw=(await ask(promptTxt,{json:false,maxTokens:maxTok})).trim();
+      const lu=(window.MultiAI&&window.MultiAI.lastUsed)||{};
+      item.via=lu.provider||'';item.model=lu.model||item.model||'';item.pf=!!(lu&&lu.pf);}
     if(firstMs)item.ft=Math.round(firstMs);item.tt=Math.round(performance.now()-tStart);
     /* 답에 붙어 온 기안문·알림장 초안을 떼어 내 카드로 보여 준다 */
     const sp=splitDrafts(raw);raw=sp.text;
@@ -5142,8 +5229,8 @@ async function init(){
   const setBig=v=>{document.body.classList.toggle('big',v);$('#btnBig').setAttribute('aria-pressed',v);$('#btnBig').innerHTML=v?'가-<span class="lbl"> 글자 보통</span>':'가+<span class="lbl"> 글자 크게</span>';$('#btnBig').setAttribute('aria-label',v?'답변 글자 보통':'답변 글자 크게');LS.set('guide.big',v)};
   setBig(LS.get('guide.big',false));$('#btnBig').onclick=()=>setBig(!document.body.classList.contains('big'));
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#mQB').classList.remove('on')});
-  window.setPersona=k=>{if(!PERSONAS[k])return;PERSONA=k;LS.set('guide.persona',k);$('#persona').value=k;if(!cur.length)renderThread();toast(PERSONAS[k].name+'이 답해 드려요')};
-  $('#persona').value=PERSONA;$('#persona').onchange=e=>setPersona(e.target.value);
+  window.setPersona=k=>{if(!PERSONAS[k])return;PERSONA=k;LS.set('guide.persona',k);$('#persona').value=k;try{renderPersonaChips()}catch(e){}if(!cur.length)renderThread();toast(PERSONAS[k].name+' — '+PERSONAS[k].role+(PERSONAS[k].route?' · '+PERSONAS[k].route:''))};
+  $('#persona').value=PERSONA;$('#persona').onchange=e=>setPersona(e.target.value);try{renderPersonaChips()}catch(e){}
   initRegion();
   $('#sbToggle').onclick=()=>{const a=$('#side');const o=a.classList.toggle('open');$('#sbToggle').setAttribute('aria-expanded',o)};
   const ph=()=>{$('#qIn').placeholder=innerWidth<640?'업무 질문을 입력하세요':'업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)'};ph();addEventListener('resize',ph);
@@ -5170,7 +5257,7 @@ async function init(){
     if(e.target.closest('[data-annual]')){openAnn();return}
     if(e.target.closest('[data-openai]')){openAISettings();return}
     const tbk=e.target.closest('[data-toback]');if(tbk){const i=+tbk.dataset.toback;const x=cur[i];if(x){x._open=0;cur.splice(i,1);saveH();renderDocs();renderThread();toast('지난 답변 정리함으로 옮겼어요 — 왼쪽 ‘지난 답변’에서 다시 볼 수 있어요')}return}
-    const clt=e.target.closest('[data-clearthread]');if(clt){const n=cur.length;cur=[];saveH();renderDocs();renderThread();toast(n+'개 문답을 지난 답변으로 옮기고 창을 비웠어요');return}
+    const clt=e.target.closest('[data-clearthread]');if(clt){clearThread();return}
     const fld=e.target.closest('[data-foldtoggle]');if(fld){TFOLD=!TFOLD;LS.set('guide.fold',TFOLD?'1':'0');renderThread();return}
     const uf=e.target.closest('[data-unfold]');if(uf){const x=cur[+uf.dataset.unfold];if(x){x._open=1;renderThread()}return}
     const mr=e.target.closest('[data-myrole]');if(mr){const k=mr.dataset.myrole;if(k==='change'){MYROLE='';LS.set('guide.role','');renderThread();return}MYROLE=k;LS.set('guide.role',k);if(k!=='skip'){QBTAB=k;LS.set('guide.qbtab',k)}renderThread();$('#thread').scrollTop=0;return}
@@ -11057,7 +11144,8 @@ function vsRender(r, via) {
   const chips = [];
   if (r.due) chips.push('<span class="vs-chip"><b>마감</b>' + esc(r.due) + '</span>');
   if (r.owner) chips.push('<span class="vs-chip"><b>담당·제출</b>' + esc(r.owner) + '</span>');
-  chips.push('<span class="vs-chip">' + (via === 'gemini' ? '사진 인식 · Gemini' : '텍스트 · ' + (AI_LABEL[aiEffective()] || 'AI')) + '</span>');
+  const viaName = via === 'workers-ai' ? '사진 인식 · Workers AI' : via === 'gemini' ? '사진 인식 · Gemini' : '텍스트 · ' + (AI_LABEL[aiEffective()] || 'AI');
+  chips.push('<span class="vs-chip">' + viaName + '</span>');
   let h = '<div class="vs-res">';
   if (r.title) h += '<h3>' + esc(r.title) + '</h3>';
   h += '<div class="vs-meta">' + chips.join('') + '</div>';
@@ -11086,7 +11174,7 @@ async function vsRunImg() {
   VS.busy = true; vsWait('사진에서 글을 읽고 할 일을 정리하는 중이에요… (10~20초)');
   try {
     const d = await vsCall('/api/vision', { prompt: VS_PROMPT, image: { mimeType: VS.mime, data: VS.data }, json: true, temperature: 0.2, maxOutputTokens: 1600 });
-    VS.res = vsParse(d.text); vsRender(VS.res, 'gemini');
+    VS.res = vsParse(d.text); vsRender(VS.res, d.via || 'gemini');
   } catch (err) { vsError(err); }
   finally { VS.busy = false; }
 }
@@ -11134,6 +11222,14 @@ function initUx4() {
   window.addEventListener('resize', setTabH);
   window.addEventListener('orientationchange', function () { setTimeout(setTabH, 200) });
   const cam = vsEl('btnVision'); if (cam) cam.onclick = function () { vsOpen('img') };
+  const cb = vsEl('btnClear'); if (cb) cb.onclick = function () { clearThread() };
+  try { renderPersonaChips() } catch (e) {}
+  /* 입력단 페르소나 칩 — #thread 밖에 있어 문서 클릭 처리로는 닿지 않는다 */
+  const pcBox = vsEl('personaChips');
+  if (pcBox) pcBox.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-persona]');
+    if (b) { e.preventDefault(); setPersona(b.dataset.persona) }
+  });
   const cl = vsEl('vsClose'); if (cl) cl.onclick = vsClose;
   const box = vsEl('mVision');
   if (box) box.addEventListener('click', function (e) { if (e.target === box) vsClose() });
