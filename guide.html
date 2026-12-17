@@ -2757,7 +2757,8 @@ const IDB={db:null,
   open(){return new Promise(res=>{try{const r=indexedDB.open('workGuide',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
   get(k){return new Promise(res=>{if(!this.db)return res(null);try{const r=this.db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result??null);r.onerror=()=>res(null)}catch(e){res(null)}})},
   set(k,v){return new Promise(res=>{if(!this.db)return res(false);try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})}};
-const saveKB=()=>IDB.set('kb',{docs:KB.docs,chunks:KB.chunks});
+const saveKB=()=>IDB.set('kb',{v:2,docs:KB.docs.filter(d=>!d.remote),chunks:KB_API.on?KB.chunks:[]});
+const saveOff=()=>{const o={};KB.docs.forEach(d=>{if(d.remote&&d.on===false)o[d.name]=false});LS.set('guide.docOff',o)};
 
 /* ===== 검색 (BM25, 한글은 두 글자씩) ===== */
 let IDX=null;
@@ -2834,8 +2835,8 @@ function normQ(q){return String(q||'').replace(/[?？!.,~ㆍ]/g,' ').split(/\s+/
     for(let i=0;i<2;i++){const y=x.replace(JOSA_RE,'');if(y.length>=2&&y!==x)x=y;else break}
     return x}).filter(Boolean).join(' ')}
 const DISPUTE_RE=/징계|소청|견책|감봉|정직|해임|파면|강등|불문경고|직위해제|처분|불복|재심|행정심판|소송|교권|교육활동 ?침해|침해|괴롭힘|갑질|고소|명예훼손|손해배상|성희롱|성비위|음주|품위|복종|겸직|아동학대|학대|체벌|폭언|재임용|전보|승진|임용|휴직|복직|면직|직권/;
-function search(q,k=8,extra='',opt={}){
-  if(!IDX)return [];const qt=[...new Set(toks(normQ(q)))].filter(t=>!STOP.has(t));const et=[...new Set(toks(extra))].filter(t=>!STOP.has(t)&&!qt.includes(t));
+function localSearch(q,k=8,extra='',opt={}){
+  if(!IDX)return [];const LB=KB_API.on?API_BASE_ID:0;const qt=[...new Set(toks(normQ(q)))].filter(t=>!STOP.has(t));const et=[...new Set(toks(extra))].filter(t=>!STOP.has(t)&&!qt.includes(t));
   const onDoc=KB.docs.map(d=>d.on!==false);const k1=1.4,b=.72;const acc=new Map();
   const add=(t,w)=>{const id=IDX.vocab.get(t);if(id===undefined)return;const arr=IDX.post[id];const n=arr.length/2;const idf=Math.log(1+(IDX.N-n+.5)/(n+.5));
     for(let j=0;j<arr.length;j+=2){const i=arr[j];const di=KB.chunks[i][0];if(opt.only?!isCase(di):!onDoc[di])continue;const f=arr[j+1];acc.set(i,(acc.get(i)||0)+w*idf*(f*(k1+1))/(f+k1*(1-b+b*IDX.len[i]/IDX.avg)))}};
@@ -2865,8 +2866,66 @@ function search(q,k=8,extra='',opt={}){
   let sc=[...acc].map(([i,v])=>[v*regB(KB.chunks[i][0])*docB(KB.chunks[i][0])*nameB(KB.chunks[i][0]),i]).sort((a,b)=>b[0]-a[0]).slice(0,300);
   sc=sc.map(([v,i])=>{const raw=KB.chunks[i][2].replace(/\s/g,'');qq.forEach(w=>{if(raw.includes(w))v*=1.08});return [v,i]}).sort((a,b)=>b[0]-a[0]);
   const cap=opt.only?1e9:(opt.caseCap??1);let nc=0;
-  const out=[],seen=new Set();for(const [s,i] of sc){const c=KB.chunks[i];const key=c[0]+':'+c[1];if(seen.has(key)&&out.length>=3)continue;if(isCase(c[0])){if(nc>=cap)continue;nc++}seen.add(key);out.push({i,s,d:c[0],p:c[1],t:c[2],l:c[3]||0});if(out.length>=k)break}
+  const out=[],seen=new Set();for(const [s,i] of sc){const c=KB.chunks[i];const key=c[0]+':'+c[1];if(seen.has(key)&&out.length>=3)continue;if(isCase(c[0])){if(nc>=cap)continue;nc++}seen.add(key);out.push({i:i+LB,s,d:c[0],p:c[1],t:c[2],l:c[3]||0});if(out.length>=k)break}
   return out}
+/* ===== D1 고속 검색 (2026-12-17) ==========================================
+   이 홈페이지(Cloudflare Worker)에서는 23MB 자료를 미리 받지 않는다.
+   첫 화면은 /api/meta 로 116권 목록만 받고, 검색할 때 /api/search 로
+   서버(D1·SQLite FTS5)에서 찾는다. 서버가 없거나(GitHub Pages·오프라인)
+   검색이 실패하면 예전처럼 정적 JSON을 받아 브라우저에서 찾는다(폴백).
+   내가 올린 자료(KB.chunks)는 서버와 별개로 브라우저에서 함께 찾는다. */
+const KB_API={on:false,fails:0,chunks:0,faq:0,mj:0,built:'',ms:0};
+const API_BASE_ID=1000000;   /* 서버 조각 id(0~)와 내 자료 id(0~)가 겹치지 않게 */
+function apiURL(path,params){const u=new URL(path,location.href);
+  if(params)Object.keys(params).forEach(k=>{const v=params[k];if(v!==undefined&&v!==null&&v!=='')u.searchParams.set(k,v)});return u.toString()}
+async function apiJSON(path,params,ms=6000){const ctl=new AbortController();const tid=setTimeout(()=>ctl.abort(),ms);
+  try{const r=await fetch(apiURL(path,params),{cache:'no-store',signal:ctl.signal});
+    if(!r.ok){let j=null;try{j=await r.json()}catch(e){}return {ok:false,err:(j&&j.error)||('HTTP '+r.status)}}
+    return await r.json()}catch(e){return {ok:false,err:e.name==='AbortError'?'시간 초과':(e.message||'연결 실패')}}
+  finally{clearTimeout(tid)}}
+async function loadMeta(){
+  const m=await apiJSON('/api/meta',null,5000);
+  if(!m||!m.ok||!Array.isArray(m.docs)||!m.docs.length)return false;
+  KB_API.on=true;KB_API.chunks=m.chunks||0;KB_API.faq=m.faq||0;KB_API.mj=m.mj||0;KB_API.built=m.built||'';
+  const off=LS.get('guide.docOff',{})||{};
+  KB.docs=m.docs.map(d=>({name:d.name,pages:d.pages||0,region:d.region||'',src:d.src||'',ch:d.ch||0,remote:true,on:off[d.name]===false?false:true}));
+  return true}
+async function refreshMeta(){const ok=await loadMeta();if(!ok){toast('서버 검색이 아직 응답하지 않아요');return false}
+  const keep=KB.docs.filter(d=>d.local);KB.docs=KB.docs.filter(d=>!d.local).concat(keep);
+  renderDocs();if(!cur.length)renderThread();toast(`서버 자료 ${KB.docs.filter(d=>d.remote).length}권을 새로 확인했어요`);return true}
+async function getChunkById(pin){
+  if(pin>=API_BASE_ID){const c=KB.chunks[pin-API_BASE_ID];return c?{i:pin,d:c[0],p:c[1],t:c[2],l:c[3]||0,s:0}:null}
+  if(KB.chunks[pin]){const c=KB.chunks[pin];return {i:pin,d:c[0],p:c[1],t:c[2],l:c[3]||0,s:0}}
+  const r=await apiJSON('/api/chunk',{id:pin},5000);return r&&r.ok?{i:r.i,d:r.d,p:r.p,t:r.t,l:r.l,s:0}:null}
+async function fetchFaq(q,n=3){if(!KB_API.on)return [];const r=await apiJSON('/api/faq',{q,n},5000);return r&&r.ok?(r.items||[]):[]}
+/* 명지초 자료 카탈로그도 D1에 있다. 화면에 심어 둔 목록과 개수가 다를 때만 서버 목록으로 바꾼다. */
+async function syncMjCatalog(want){if(!KB_API.on||!want||want===MJ_ITEMS.length)return;
+  const r=await apiJSON('/api/mj',{all:1},8000);
+  if(!r||!r.ok||!Array.isArray(r.items)||r.items.length<1)return;
+  try{MJ_ITEMS.length=0;r.items.forEach(x=>MJ_ITEMS.push([x.c,x.n,x.g,x.t,x.d,x.s,x.k]))}catch(e){}}
+let FALLBACK_P=null;
+function ensureLocalKB(){if(FALLBACK_P)return FALLBACK_P;
+  FALLBACK_P=(async()=>{const box=progBox();box.set('업무 자료를 받는 중…(서버 검색이 안 될 때만)',0.15);
+    let ok=false;
+    try{const r=await fetch(bust('kb.json'),{cache:'no-store'});if(r.ok){importPack(await r.json(),true);ok=true}}catch(e){}
+    if(!ok)ok=await fetchRemoteKB(false);
+    if(ok){buildIndex();renderDocs();if(!cur.length)renderThread()}
+    box.done();return ok})();
+  return FALLBACK_P}
+/* 서버 우선 검색 — 내가 올린 자료 결과를 앞에 두고 서버 결과를 붙인다. 실패하면 폴백. */
+async function search(q,k=8,extra='',opt={}){
+  const local=localSearch(q,k,extra,opt);
+  if(KB_API.on){
+    const off=[];KB.docs.forEach((d,i)=>{if(d.remote&&d.on===false)off.push(i)});
+    const r=await apiJSON('/api/search',{q,extra,k,only:opt.only?'1':'',caseCap:opt.caseCap,region:MYREGION,off:off.join(',')},9000);
+    if(r&&r.ok){KB_API.ms=r.ms||0;const api=r.results||[];
+      if(!local.length)return api;
+      const key=x=>x.d+':'+x.p+':'+String(x.t).slice(0,20);const have=new Set(api.map(key));
+      return [...local.filter(x=>!have.has(key(x))),...api]}
+    if(!KB_API.fails)toast('서버 검색이 잠시 안 돼서 자료를 직접 받아 찾을게요(조금 느려요)');
+    KB_API.fails++;KB_API.on=false;await ensureLocalKB();await IDX_P}
+  return localSearch(q,k,extra,opt)}
+
 
 /* ===== 자료 추가 ===== */
 function chunkText(t,n=900){t=t.replace(/\r/g,'').replace(/[ \t ]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{2,}/g,'\n').trim();if(!t)return[];if(t.length<=n)return[t];
@@ -2948,7 +3007,9 @@ function wikiBlock(q,n=3){const ms=wikiMatch(q,n);if(!ms.length)return '';
     ms.map((t,i)=>`${i+1}. ${t.title}\n`+(t.summary||[]).map(s=>`   - ${s}`).join('\n')+
       ((t.refs||[]).length?`\n   근거: ${t.refs.slice(0,4).map(wikiRefTxt).join(' · ')}`:'')).join('\n')+
     `\n- 요약은 원문을 줄인 것이니 숫자·기한·조문은 [자료 발췌]와 대조해 확인하고, 발췌에 없으면 요약만 보고 단정하지 않는다.\n`}
-function removeDoc(i,silent){KB.chunks=KB.chunks.filter(c=>c[0]!==i).map(c=>[c[0]>i?c[0]-1:c[0],...c.slice(1)]);KB.docs.splice(i,1);if(!silent){buildIndex();saveKB();renderDocs();renderThread()}}
+function removeDoc(i,silent){const doc=KB.docs[i];
+  if(doc&&doc.remote&&!silent){doc.on=false;if(!silent){saveOff();renderDocs();renderThread();toast('서버 자료라 목록에서 꺼 두었어요(다시 켤 수 있어요)')}return}
+  KB.chunks=KB.chunks.filter(c=>c[0]!==i).map(c=>[c[0]>i?c[0]-1:c[0],...c.slice(1)]);KB.docs.splice(i,1);if(!silent){buildIndex();saveKB();renderDocs();renderThread()}}
 function progBox(){let el=$('#progToast');if(!el){el=document.createElement('div');el.id='progToast';el.style.cssText='position:fixed;right:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:150;min-width:260px;font-size:13px';document.body.appendChild(el)}
   el.style.display='block';return{set(t,p){el.innerHTML=`${esc(t)}<div class="prog"><i style="width:${Math.round((p||0)*100)}%"></i></div>`},done(){el.style.display='none'}}}
 
@@ -4071,18 +4132,18 @@ function qaHTML(x,idx){x._idx=idx;
     ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
     ${webHTML(x)}${x.disp||DISPUTE_RE.test(x.q)?caseLinks(x):''}
     ${x.follow&&x.follow.length?`<div class="follow"><span class="note">${IC('message')} 이어서 물어보기</span>${x.follow.map(f=>`<button class="chip" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div>`:''}
-    ${(()=>{const r=relatedFAQ(x.q);return r.length?`<div class="related"><span class="note">${IC('book-open')} 공식 Q&A에 있는 비슷한 질문</span>${r.map(f=>`<button data-q="${esc(f.q)}" data-pin="${f.ci}">${esc(f.q)}<small>${esc(KB.docs[f.d]?KB.docs[f.d].name.replace(/^2026\.?\s*/,''):'')} · ${pageLabel(f.p,f.l)}</small></button>`).join('')}</div>`:''})()}
+    ${(()=>{const r=(x.faq&&x.faq.length)?x.faq:relatedFAQ(x.q);return r.length?`<div class="related"><span class="note">${IC('book-open')} 공식 Q&A에 있는 비슷한 질문</span>${r.map(f=>`<button data-q="${esc(f.q)}" data-pin="${f.ci}">${esc(f.q)}<small>${esc(KB.docs[f.d]?KB.docs[f.d].name.replace(/^2026\.?\s*/,''):'')} · ${pageLabel(f.p,f.l)}</small></button>`).join('')}</div>`:''})()}
     ${(()=>{const r=relatedTips(x.q);return r.length?`<div class="related"><span class="note">${IC('star')} 관련 업무 꿀팁 <small>현장 경험</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
     ${(()=>{const r=fieldTips(x.q,3);return r.length?`<div class="related" id="ft-${idx}"><span class="note">${IC('pencil')} 현장 실무 팁 <small>눌러서 그대로 복사</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
     <div class="tools">${x.a?`<button class="btn sm" data-askas="${idx}" data-p="${other}">${avatar(other,20)}${PERSONAS[other].name}께도 묻기</button>`:''}<button class="btn sm" data-copy="${idx}">${IC('copy')}답 복사</button><button class="btn sm" data-more="${idx}">${IC('search')}근거 더 찾기</button><button class="btn sm ${isSaved(x)?'saved':''}" data-star="${idx}" aria-pressed="${isSaved(x)}">${IC('star')}${isSaved(x)?'저장됨':'답 저장'}</button></div></div></div></div>`}
 function renderThread(){const th=$('#thread');
-  if(!KB.chunks.length){th.innerHTML=`<div class="onboard"><div class="obicon">${IC('book','lg')}</div><h2 style="margin:6px 0">먼저 참고 자료를 넣어 주세요</h2>
+  if(!KB.docs.length&&!KB.chunks.length){th.innerHTML=`<div class="onboard"><div class="obicon">${IC('book','lg')}</div><h2 style="margin:6px 0">먼저 참고 자료를 넣어 주세요</h2>
     <p class="note">받은 <b>업무자료 지식파일(.json)</b>을 넣으면 60여 권 자료가 한 번에 들어가요. PDF·hwpx도 바로 넣을 수 있어요.<br>이 브라우저에 저장되니 PC마다 처음 한 번만 넣으면 돼요.</p>
     <label class="drop" id="drop2" tabindex="0" role="button">${IC('upload')} 눌러서 파일 고르기 또는 여기로 끌어다 놓기</label></div>`;
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${KB.chunks.length.toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myHome">${searchHomeHTML()}<div class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${pinsHTML()}</div><div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -4095,8 +4156,8 @@ function renderThread(){const th=$('#thread');
         </div></details><div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div></div>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div>`;return}
   th.innerHTML=cur.map(qaHTML).join('');th.scrollTop=1e9}
 function renderDocs(){
-  $('#docList').innerHTML=KB.docs.length?KB.docs.map((d,i)=>`<label class="docrow"><input type="checkbox" data-doc="${i}" ${d.on!==false?'checked':''}><span class="nm">${esc(d.name)}</span>${regTagHTML(d)}<span class="ct">${KB.chunks.filter(c=>c[0]===i).length}</span><button class="x" data-del="${i}" title="자료 빼기" aria-label="${esc(d.name)} 자료 빼기">${IC('x')}</button></label>`).join(''):'<p class="note">아직 자료가 없어요.</p>';
-  const on=KB.docs.filter(d=>d.on!==false).length;$('#docCnt').textContent=KB.docs.length?`${on}/${KB.docs.length}`:'없음';$('#docBox').open=!KB.docs.length;$('#scope').textContent=KB.docs.length?`찾는 범위: 자료 ${on}개 / ${KB.docs.length}개`:'';
+  $('#docList').innerHTML=KB.docs.length?KB.docs.map((d,i)=>`<label class="docrow"><input type="checkbox" data-doc="${i}" ${d.on!==false?'checked':''}><span class="nm">${esc(d.name)}</span>${regTagHTML(d)}<span class="ct">${d.ch!=null?d.ch:KB.chunks.filter(c=>c[0]===i).length}</span><button class="x" data-del="${i}" title="자료 빼기" aria-label="${esc(d.name)} 자료 빼기">${IC('x')}</button></label>`).join(''):'<p class="note">아직 자료가 없어요.</p>';
+  const on=KB.docs.filter(d=>d.on!==false).length;$('#docCnt').textContent=KB.docs.length?`${on}/${KB.docs.length}`:'없음';$('#docBox').open=!KB.docs.length;$('#scope').textContent=KB.docs.length?`찾는 범위: 자료 ${on}개 / ${KB.docs.length}개${KB_API.on?' · 서버 색인':' · 브라우저 색인'}`:'';
   $('#hist').innerHTML=H.slice(-8).reverse().map((x,i)=>`<button data-h="${H.length-1-i}" title="${esc(x.q)}">${esc(x.q)}</button>`).join('')||'<span class="note">물어본 답이 여기 저장돼요.</span>';$('#btnHist').textContent=H.length?`전체 보기 (${H.length})`:'전체 보기'}
 const fmtDay=ts=>{const d=new Date(ts);return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`};
 function renderHistList(){const q=$('#histQ').value.trim();const ws=q.split(/\s+/).filter(Boolean);let last='';
@@ -4230,8 +4291,8 @@ ${q}
 [자료 발췌 — 매뉴얼에 실린 순서]
 ${ex}`}
 async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
-  q=String(q||'').trim();if(!q)return;if(!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
-  if(!IDX||IDX.N!==KB.chunks.length){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
+  q=String(q||'').trim();if(!q)return;if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
+  if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length)){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
   const prev=cur.slice(-2);let extra=prev.map(x=>x.q).join(' ');
   const useAI=!$('#searchOnly').checked;
   const item={q,a:'',src:[],docNames:{},ts:Date.now(),persona:pk};cur.push(item);$('#qIn').value='';autoGrow();renderThread();
@@ -4241,11 +4302,12 @@ async function askQ(q,pin,pk){pk=PERSONAS[pk]?pk:PERSONA;
       if(Array.isArray(o.keywords)){extra+=' '+o.keywords.join(' ');item.kw=o.keywords.slice(0,6)}}catch(e){}}
   const conf=isConflict(q,prev);item.conf=conf;extra+=' '+colloq(isFollow(q,prev)?q+' '+prev[prev.length-1].q:q);
   const disp=DISPUTE_RE.test(q+' '+prev.map(x=>x.q).join(' '));item.disp=disp||conf;
-  let found=search(q,8,extra,{caseCap:disp?3:conf?2:1});
-  if(disp&&found.filter(s=>isCase(s.d)).length<2){const cs=search(q,3,extra,{only:true}).filter(c=>!found.some(f=>f.i===c.i));const need=Math.min(cs.length,3-found.filter(s=>isCase(s.d)).length);if(need>0){const keep=found.filter(s=>!isCase(s.d)).slice(0,8-need-found.filter(s=>isCase(s.d)).length);found=[...keep,...found.filter(s=>isCase(s.d)),...cs.slice(0,need)]}}if(pin!=null&&KB.chunks[pin]&&!found.some(s=>s.i===+pin)){const c=KB.chunks[pin];found=[{i:+pin,d:c[0],p:c[1],t:c[2],l:c[3]||0},...found.slice(0,7)]}
+  let found=await search(q,8,extra,{caseCap:disp?3:conf?2:1});
+  if(disp&&found.filter(s=>isCase(s.d)).length<2){const cs=(await search(q,3,extra,{only:true})).filter(c=>!found.some(f=>f.i===c.i));const need=Math.min(cs.length,3-found.filter(s=>isCase(s.d)).length);if(need>0){const keep=found.filter(s=>!isCase(s.d)).slice(0,8-need-found.filter(s=>isCase(s.d)).length);found=[...keep,...found.filter(s=>isCase(s.d)),...cs.slice(0,need)]}}if(pin!=null&&!found.some(s=>s.i===+pin)){const c=await getChunkById(+pin);if(c)found=[c,...found.slice(0,7)]}
   const src=found.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l,i:s.i})).sort((a,b)=>a.d-b.d||a.p-b.p||a.i-b.i).map(({i,...s})=>s);item.src=src;item.docNames=Object.fromEntries(src.map(s=>[s.d,KB.docs[s.d]&&KB.docs[s.d].name]));
   if(!WIKI.ready){try{await Promise.race([fetchWiki(),new Promise(r=>setTimeout(r,1500))])}catch(e){}}
   item.wiki=wikiMatch(q,3).map(t=>({id:t.id,title:t.title,refs:(t.refs||[]).slice(0,3)}));
+  try{item.faq=await fetchFaq(q,3)}catch(e){}
   if(!useAI){if(!src.length){const fts=fieldTips(q,3);item.a=fts.length?'자료에서 딱 맞는 근거는 못 찾았어요. 그래도 현장에서 쓰는 표기·순서는 아래에 정리했어요.': '올려 둔 자료에서 관련 내용을 찾지 못했어요. 다른 낱말로 물어보거나 ‘참고 자료’ 체크를 확인해 주세요.'}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}H.push(item);saveH();renderThread();renderDocs();return}
   const node=$('#thread .qa:last-child .a');node.innerHTML=`<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> ${pk==='kyogam'?'김교감 선생님이 규정을 확인하고 있어요…':'김교무 선생님이 매뉴얼을 넘겨 보고 있어요…'}</p>`;
   const wantWeb=$('#webQ').checked&&!!webEntry();
@@ -4270,24 +4332,32 @@ async function init(){
   initAI();
   {const w=$('#webQ');w.checked=LS.get('guide.web','')==='1';w.onchange=()=>{LS.set('guide.web',w.checked?'1':'');if(w.checked&&!webEntry())toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있어야 켜져요. 위쪽 ‘AI 연결’에서 확인해 주세요.')}}
   await IDB.open();const saved=await IDB.get('kb');
-  if(saved&&Array.isArray(saved.chunks)){KB.docs=saved.docs;KB.chunks=saved.chunks}
+  const oldKB=(saved&&saved.v!==2&&Array.isArray(saved.chunks)&&Array.isArray(saved.docs))?saved:null;
   const hs=await IDB.get('hist');if(Array.isArray(hs)){const have=new Set(hs.map(x=>x.ts));H=[...hs,...H.filter(x=>!have.has(x.ts))].sort((a,b)=>a.ts-b.ts)}if(H.length)IDB.set('hist',H);
+  const metaOK=await loadMeta();
+  if(metaOK){
+    if(saved&&saved.v===2){if(Array.isArray(saved.chunks))KB.chunks=saved.chunks;(saved.docs||[]).forEach(d=>KB.docs.push(Object.assign({},d,{local:true})))}
+    else if(saved)await IDB.set('kb',{v:2,docs:[],chunks:[]});   /* 예전 23MB 저장본은 버린다 */
+    buildIndex();renderDocs();renderThread();fetchWiki();syncMjCatalog(KB_API.mj);
+  }else{
+  if(oldKB){KB.docs=oldKB.docs;KB.chunks=oldKB.chunks}
   buildIndex();renderDocs();renderThread();fetchWiki();
-  if(!KB.chunks.length){$('#thread').innerHTML='<div class="onboard"><div class="obicon">'+IC('inbox','lg')+'</div><h2 style="margin:6px 0">업무 자료를 받는 중이에요…</h2><p class="note">처음 한 번만 받아요(약 23MB). 다음부터는 바로 열려요.</p></div>';
-    let ok=false;try{const r=await fetch('kb.json');if(r.ok){importPack(await r.json(),true);buildIndex();await saveKB();ok=true}}catch(e){}
+  if(!KB.chunks.length){$('#thread').innerHTML='<div class="onboard"><div class="obicon">'+IC('inbox','lg')+'</div><h2 style="margin:6px 0">업무 자료를 받는 중이에요…</h2><p class="note">서버 검색이 안 될 때만 한 번 받아요(약 23MB).</p></div>';
+    let ok=false;try{const r=await fetch('kb.json');if(r.ok){importPack(await r.json(),true);buildIndex();ok=true}}catch(e){}
     if(!ok)ok=await fetchRemoteKB(false);renderDocs();renderThread()}
   else{const today=new Date().toDateString();if(LS.get('guide.kbChecked','')!==today){LS.set('guide.kbChecked',today);
     (async()=>{for(const u of KB_SOURCES){try{try{const vr=await fetch(u.replace('guide-kb.json','guide-kb.ver.json')+(u.includes('raw.githubusercontent')?'?t='+Date.now():''),{cache:'no-store'});if(vr.ok){const v=await vr.json();if(v&&v.built&&v.built===LS.get('guide.kbBuilt',''))return}}catch(e){}
       const s=await fetchPackSet(u);if(!s.ok)continue;
       if(s.main.built&&s.main.built!==LS.get('guide.kbBuilt','')){const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();if(!cur.length)renderThread();toast('새 업무 자료가 들어왔어요')}}return}catch(e){}}})()}}
+  }
   $('#btnAdd').onclick=()=>$('#fileIn').click();
   $('#fileIn').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
   bindDrop($('#side'));
-  $('#docList').addEventListener('change',e=>{const i=e.target.dataset.doc;if(i==null)return;KB.docs[+i].on=e.target.checked;saveKB();renderDocs()});
+  $('#docList').addEventListener('change',e=>{const i=e.target.dataset.doc;if(i==null)return;KB.docs[+i].on=e.target.checked;saveOff();if(!KB_API.on)saveKB();renderDocs()});
   $('#docList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;e.preventDefault();const i=+b.dataset.del;
     if(b.dataset.sure){removeDoc(i);toast('자료를 뺐어요')}else{b.dataset.sure='1';b.textContent='빼기?';b.style.color='var(--bad)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=IC('x');b.style.color=''}},2500)}});
-  $('#btnRefresh').onclick=e=>busy(e.currentTarget,'받는 중…',()=>fetchRemoteKB(true));
-  $('#btnExport').onclick=()=>{if(!KB.chunks.length){toast('내보낼 자료가 없어요');return}download('업무자료_묶음.json',JSON.stringify({v:1,docs:KB.docs.map(d=>({name:d.name,pages:d.pages,region:d.region||'',src:d.src||''})),chunks:KB.chunks}),'application/json')};
+  $('#btnRefresh').onclick=e=>busy(e.currentTarget,'받는 중…',()=>KB_API.on?refreshMeta():fetchRemoteKB(true));
+  $('#btnExport').onclick=async()=>{if(!KB.chunks.length){if(KB_API.on){try{const r=await fetch(bust('kb.json'),{cache:'no-store'});if(r.ok){download('업무자료_묶음.json',await r.text(),'application/json');toast('서버 자료 116권을 파일로 받았어요');return}}catch(e){}}toast('내보낼 자료가 없어요');return}download('업무자료_묶음.json',JSON.stringify({v:1,docs:KB.docs.map(d=>({name:d.name,pages:d.pages,region:d.region||'',src:d.src||''})),chunks:KB.chunks}),'application/json')};
   $('#btnNew').onclick=()=>{cur=[];saveH();renderThread();$('#qIn').focus()};
   $('#btnAsk').onclick=()=>askQ($('#qIn').value);
   $('#style').value=LS.get('guide.style','kind');$('#style').onchange=()=>LS.set('guide.style',$('#style').value);
@@ -4352,11 +4422,11 @@ async function init(){
     const cp=e.target.closest('[data-copy]');if(cp){const x=cur[+cp.dataset.copy];const txt=`${x.a||''}\n\n[근거]\n`+(x.src||[]).map((s,i)=>`${i+1}. ${docName(s,x.docNames)} ${pageLabel(s.p,s.l)}`).join('\n');toast(await copyText(txt)?'답을 복사했어요':'복사하지 못했어요');return}
     const st=e.target.closest('[data-star]');if(st){const x=cur[+st.dataset.star];const i=SAVED.findIndex(s=>s.ts===x.ts);if(i>=0){SAVED.splice(i,1);toast('저장을 뺐어요')}else{SAVED.push(x);toast('답을 저장했어요. 왼쪽 ‘저장한 답’에서 다시 볼 수 있어요')}LS.set('guide.saved',SAVED.slice(-60));renderSaved();renderThread();return}
     const cb=e.target.closest('[data-cases]');if(cb){const x=cur[+cb.dataset.cases];if(!x)return;const have=new Set((x.src||[]).map(s=>s.d+':'+s.p));
-      const more=search(x.q,12,(x.kw||[]).join(' '),{only:true}).filter(s=>!have.has(s.d+':'+s.p)).slice(0,4);
+      const more=(await search(x.q,12,(x.kw||[]).join(' '),{only:true})).filter(s=>!have.has(s.d+':'+s.p)).slice(0,4);
       if(!more.length){toast(KB.docs.some((d,i)=>isCase(i))?'결정문집에서 더 찾은 사례가 없어요':'결정문집 자료가 없어요. 참고 자료에서 받아 주세요');return}
       x.src=[...(x.src||[]),...more.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l}))];x.docNames=x.docNames||{};more.forEach(s=>{x.docNames[s.d]=KB.docs[s.d]&&KB.docs[s.d].name});saveH();renderThread();
       const q=$(`#thread .qa[data-i="${cur.indexOf(x)}"] details.srcs`);if(q)q.open=true;toast(`결정문집 사례 ${more.length}개를 근거에 붙였어요`);return}
-    const m=e.target.closest('[data-more]');if(m){const x=cur[+m.dataset.more];const have=new Set((x.src||[]).map(s=>s.d+':'+s.p+':'+s.t.slice(0,20)));const more=search(x.q,16).filter(s=>!have.has(s.d+':'+s.p+':'+s.t.slice(0,20))).slice(0,6);
+    const m=e.target.closest('[data-more]');if(m){const x=cur[+m.dataset.more];const have=new Set((x.src||[]).map(s=>s.d+':'+s.p+':'+s.t.slice(0,20)));const more=(await search(x.q,16)).filter(s=>!have.has(s.d+':'+s.p+':'+s.t.slice(0,20))).slice(0,6);
       if(!more.length){toast('더 찾은 근거가 없어요');return}x.src=[...(x.src||[]),...more.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l}))];more.forEach(s=>{x.docNames=x.docNames||{};x.docNames[s.d]=KB.docs[s.d]&&KB.docs[s.d].name});saveH();renderThread();toast(`근거 ${more.length}개를 더 붙였어요`)}});
 }
 /* ===== 시도 선택 ===== */
@@ -5112,9 +5182,9 @@ function annHowHTML(t,h){
 async function annHow(t,box,force){
   const h=!force&&ANN_HOW[t.id];if(h){box.innerHTML=annHowHTML(t,h);return}
   box.innerHTML='<p class="note"><span class="spin" style="border-color:#cbd5e1;border-top-color:var(--pri)"></span> 자료에서 하는 법을 찾는 중이에요…</p>';
-  if(!IDX||IDX.N!==KB.chunks.length)await IDX_P;
+  if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length))await IDX_P;
   const R=annRole(t.r);const q=t.t+' '+t.d;
-  const found=search(q,8,R.n+' '+colloq(q),{caseCap:0});
+  const found=await search(q,8,R.n+' '+colloq(q),{caseCap:0});
   const src=found.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l}));
   const rec={a:'',follow:[],ts:Date.now(),src:src.map(s=>({n:KB.docs[s.d]?KB.docs[s.d].name:'',pl:pageLabel(s.p,s.l),t:String(s.t).slice(0,600)}))};
   if(!$('#searchOnly').checked){try{const raw=(await ask(annHowPrompt(t,src),{json:false})).trim();const k=raw.search(/^#{1,4}\s*💬/m);
