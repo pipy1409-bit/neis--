@@ -10090,7 +10090,8 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
     brand.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome({smooth:true})}};
   }
   try{new MutationObserver(navTick).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}
-  document.addEventListener('click',()=>setTimeout(navTick,0),false);
+  /* '이전'으로 화면을 되돌린 직후 곧바로 다른 탭을 눌러도 그 이동이 기록되도록 */
+  document.addEventListener('click',()=>{if(NAV.lock)NAV.lock=false;setTimeout(navTick,0)},false);
   document.addEventListener('keydown',e=>{
     if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();navBack();return}
     setTimeout(navTick,0);
