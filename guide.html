@@ -11537,11 +11537,11 @@ window.vsOpen = vsOpen;
       if (b) b.hidden = true;
       if (mi) mi.hidden = true;
       return;
-    }
-    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var canPrompt = !!SG.deferred;
-    if (b) b.hidden = !(canPrompt || ios);
-    if (mi) mi.hidden = !(canPrompt || ios);
+    var mobile = window.innerWidth <= 860;   /* 폰에서는 설치 버튼을 늘 보이게 둔다(자동 설치 안내가 안 떠도 찾을 수 있게) */
+    if (b) b.hidden = !(canPrompt || ios || mobile);
+    if (mi) mi.hidden = false;
     if (!n) return;
     if (canPrompt) n.innerHTML = '한 번 설치하면 주소창 없이 앱처럼 열리고, 인터넷이 약해도 화면과 자주 묻는 즉답이 열려요.';
     else if (ios) n.innerHTML = '아이폰·아이패드는 <b>사파리 공유 버튼 → ‘홈 화면에 추가’</b>를 누르면 앱처럼 열려요.';
@@ -11735,6 +11735,7 @@ window.vsOpen = vsOpen;
       });
     };
     if (cl) cl.onclick = function () { setCode(''); if (inp) inp.value = ''; renderCodeState(); toastMsg('접속 코드를 지웠어요.'); };
+    window.addEventListener('resize', function () { try { installNote(); } catch (e) {} });
     renderCodeState();
     installNote();
   }
