@@ -6154,10 +6154,16 @@ async function init(){
   /* ➕ 2026-12-18 — 머리줄의 ‘자료 추가’: 같은 업로드 창을 열고, 넣은 뒤 ‘참고 자료’ 목록을 펼쳐 보여 준다 */
   const btnAddTop=$('#btnAddTop');
   if(btnAddTop)btnAddTop.onclick=()=>{const box=$('#docBox');if(box){box.open=true;box.dataset.keepOpen='1'}$('#fileIn').click()};
-  $('#fileIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const before=KB.docs.length;await addFiles(fs);
+  $('#fileIn').onchange=async e=>{const fs=[...e.target.files];e.target.value='';const beforeNames=new Set(KB.docs.map(d=>d.name));await addFiles(fs);
     const box=$('#docBox');const keep=box&&box.dataset.keepOpen;if(keep)delete box.dataset.keepOpen;
     if(keep&&box)box.open=true;
-    if(keep&&KB.docs.length>before){const t=$('#sbToggle');if(t&&t.getAttribute('aria-expanded')!=='true'&&window.innerWidth<=900)t.click();
+    const added=KB.docs.map(d=>d.name).filter(n=>!beforeNames.has(n));
+    if(keep&&added.length){
+      const narrow=window.innerWidth<=900;
+      const t=$('#sbToggle');if(narrow&&t&&t.getAttribute('aria-expanded')!=='true')t.click();
+      /* 넓은 화면: 왼쪽 목록(자체 스크롤)에서 새 줄로 이동 · 폰: 목록이 270개라 페이지가 크게 튀므로 토스트로만 알린다 */
+      if(!narrow){try{const names=new Set(added);const row=[...document.querySelectorAll('#docList .docrow')].find(r=>{const nm=r.querySelector('.nm');return nm&&names.has(nm.textContent.trim())});
+        if(row){row.scrollIntoView({block:'center'});row.style.boxShadow='0 0 0 2px var(--pri3)';row.style.borderRadius='10px';setTimeout(()=>{if(row.isConnected){row.style.boxShadow='';row.style.borderRadius=''}},2600)}}catch(err){}}
       toast('자료를 참고 자료에 넣었어요 — 체크를 풀면 답의 근거에서 빠져요')}};
   bindDrop($('#side'));
   $('#docList').addEventListener('change',e=>{const i=e.target.dataset.doc;if(i==null)return;KB.docs[+i].on=e.target.checked;saveOff();if(!KB_API.on)saveKB();renderDocs()});
