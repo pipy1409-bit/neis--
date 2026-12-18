@@ -3081,6 +3081,11 @@ label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;min-heig
 /* 폰: '새 질문'은 이름을 보여 주고, 공문 사진은 입력단의 📷 로 (머리줄에서 겹치지 않게) */
 @media(max-width:768px){header.top #btnNew .lbl2{display:inline;font-size:13px}}
 @media(max-width:430px){header.top #btnVisionTop{display:none}}
+/* ⋯ 메뉴 — 옮겨 온 단추들의 이름이 줄바꿈되지 않게, 줄 높이 44px */
+.toss-menu .mi{min-height:44px!important;white-space:nowrap;align-items:center}
+.toss-menu .mi .lbl,.toss-menu .mi .lbl2,.toss-menu .mi span{white-space:nowrap}
+.toss-menu .mi .lbl{flex:0 0 auto}
+.toss-menu .mi .i{width:18px;height:18px;flex:none}
 
 </style>
 </head>
@@ -15363,15 +15368,26 @@ window.gmAttachBlock = gmAttachBlock;
       }), first);
     }
 
-    /* 6) 메뉴가 위에서 잘리지 않게 화면 안으로 밀어 넣는다 */
+    /* 6) 메뉴는 머리줄(overflow:hidden)에 잘리므로 body 로 옮겨 화면 위에 띄운다 */
     var moreBtn = $('#tossMoreBtn');
     if (moreBtn && menu) {
-      moreBtn.addEventListener('click', function () {
-        menu.style.right = '0px';
-        var r = menu.getBoundingClientRect();
-        if (r.left < 8) menu.style.right = (r.left - 8) + 'px';
-        if (r.right > innerWidth - 8) menu.style.right = '0px';
-      });
+      var place = function () {
+        if (menu.parentElement !== D.body) D.body.appendChild(menu);
+        menu.style.position = 'fixed';
+        menu.style.zIndex = '120';
+        menu.style.left = 'auto';
+        menu.style.minWidth = '248px';
+        menu.style.maxWidth = 'min(92vw, 340px)';
+        var r = moreBtn.getBoundingClientRect();
+        menu.style.top = Math.round(r.bottom + 8) + 'px';
+        menu.style.right = Math.max(8, Math.round(innerWidth - r.right)) + 'px';
+        menu.style.maxHeight = Math.max(160, Math.round(innerHeight - r.bottom - 24)) + 'px';
+        menu.style.overflowY = 'auto';
+      };
+      moreBtn.addEventListener('click', function () { setTimeout(place, 0); });
+      window.addEventListener('resize', function () { if (menu.classList.contains('on')) place(); });
+      window.addEventListener('scroll', function () { if (menu.classList.contains('on')) place(); }, true);
+      place();
     }
   }
 
