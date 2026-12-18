@@ -6,14 +6,14 @@
  *  · AI 엔드포인트(/api/ask-stream·/api/gemini·/api/vision·/api/ai)는 절대 캐시하지 않는다.
  *    무료 즉답(/api/instant)만 잠깐 캐시해 두었다가, 인터넷이 끊기면 그 사본을 보여 준다.
  */
-const SW_BUILD = '2026-12-18-addtop2';
+const SW_BUILD = '2026-12-18-icon1';
 const SHELL_CACHE = 'sg-shell-' + SW_BUILD;
 const INSTANT_CACHE = 'sg-instant-' + SW_BUILD;
 const INSTANT_MAX = 120;
 
 const SCOPE = self.registration.scope;
 const abs = (p) => new URL(p, SCOPE).href;
-const SHELL = [abs(''), abs('index.html'), abs('manifest.json'), abs('icon-192.png'), abs('icon-512.png')];
+const SHELL = [abs(''), abs('index.html'), abs('manifest.json'), abs('icon-192.png'), abs('icon-512.png'), abs('icon-maskable-512.png'), abs('apple-touch-icon.png'), abs('favicon.svg')];
 const INSTANT_PATH = new URL('api/instant', SCOPE).pathname;
 const OFF_LINE = abs('index.html');
 
