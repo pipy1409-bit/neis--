@@ -3634,6 +3634,7 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     if (Array.isArray(opts.history) && opts.history.length) body.history = opts.history;
     if (window.__askPersona) body.persona = window.__askPersona;
     if (window.__askQ) body.q = window.__askQ;
+    if (window.__askSimple) body.simple = true;
     var m = opts.model != null && opts.model !== '' ? opts.model : modelForEntry({ provider: 'gemini', source: 'server' });
     if (m) body.model = m;
     if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
@@ -3713,6 +3714,7 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     if (Array.isArray(opts.history) && opts.history.length) body.history = opts.history;
     if (window.__askPersona) body.persona = window.__askPersona;
     if (window.__askQ) body.q = window.__askQ;
+    if (window.__askSimple) body.simple = true;
     if (typeof opts.temperature === 'number') body.temperature = opts.temperature;
     if (opts.maxTokens) body.maxTokens = opts.maxTokens;
     var r;
@@ -4033,13 +4035,14 @@ function streamable(){
     return true;
   }catch(e){return false}
 }
-async function askStream(prompt,{maxTokens,onDelta,persona,q,system,history}={}){
+async function askStream(prompt,{maxTokens,onDelta,persona,q,system,history,simple}={}){
   const body={prompt:prompt};
   if(system)body.system=system;
   if(Array.isArray(history)&&history.length)body.history=history;
   if(maxTokens)body.maxOutputTokens=maxTokens;
   if(persona)body.persona=persona;
   if(q)body.q=q;
+  if(simple!==undefined)body.simple=!!simple;   /* 🔀 tok4: 단순 확인형이면 서버가 Flash-Lite 1순위로 보낸다(서버 재검증) */
   const m=(AI.cfg.model||'').trim();if(m)body.model=m;
   const ac=new AbortController();const tid=setTimeout(function(){ac.abort()},180000);
   let r;
@@ -6472,6 +6475,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   const conf=isConflict(q,prev);item.conf=conf;extra+=' '+colloq(isFollow(q,prev)?q+' '+prev[prev.length-1].q:q);
   const disp=DISPUTE_RE.test(q+' '+prev.map(x=>x.q).join(' '));item.disp=disp||conf;
   const SIMPLEQ=!THOR&&ptSimpleQ(q,prev);const N=THOR?12:(SIMPLEQ?4:6);   /* tok3: 단순 확인형 4조각 · 빠른 모드 6조각 · 꼼꼼히 12조각 */
+  window.__askSimple=SIMPLEQ;   /* 🔀 tok4: 서버가 단순 확인형만 Flash-Lite 1순위로 보내도록 힌트(서버 재검증) */
   let found=await search(q,N,extra,{caseCap:disp?3:conf?2:1});
   if(steps)steps.step(2,'근거 문서 '+found.length+'건 정리 중');
   if(disp&&found.filter(s=>isCase(s.d)).length<2){const cs=(await search(q,3,extra,{only:true})).filter(c=>!found.some(f=>f.i===c.i));const need=Math.min(cs.length,3-found.filter(s=>isCase(s.d)).length);if(need>0){const keep=found.filter(s=>!isCase(s.d)).slice(0,N-need-found.filter(s=>isCase(s.d)).length);found=[...keep,...found.filter(s=>isCase(s.d)),...cs.slice(0,need)]}}if(pin!=null&&!found.some(s=>s.i===+pin)){const c=await getChunkById(+pin);if(c)found=[c,...found.slice(0,N-1)]}
@@ -6495,7 +6499,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
       if(steps){steps.step(3);steps.stream()}
       else node.innerHTML='<p class="note st-note"><span class="spin" style="border-color:var(--pri3);border-top-color:var(--pri)"></span> 답을 쓰기 시작했어요…</p>'+skelHTML()+'<div class="a-stream" aria-live="polite"></div>';
       try{
-        const r=await askStream(promptTxt,{maxTokens:maxTok,persona:pk,q:q,system:sysTxt,history:histTxt,onDelta:t=>{if(!firstMs){firstMs=performance.now()-tStart;if(steps)steps.done()}paintStream(node,t,item.src.length)}});
+        const r=await askStream(promptTxt,{maxTokens:maxTok,persona:pk,q:q,system:sysTxt,history:histTxt,simple:SIMPLEQ,onDelta:t=>{if(!firstMs){firstMs=performance.now()-tStart;if(steps)steps.done()}paintStream(node,t,item.src.length)}});
         raw=String(r.text||'').trim();item.model=r.model||'';item.via=r.via||'';item.pf=!!r.pf;
         item.viaTitle=(PERSONAS[pk].name+' · '+(r.model||'')+(r.pf?' (GPT 연결 실패로 임시 대체)':''));
         if(r.pf&&r.note)toast(r.note);
