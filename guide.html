@@ -3289,16 +3289,16 @@ label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;min-heig
 
 <div class="modal" id="mAI"><div class="box" style="max-width:660px">
   <div class="row between" style="gap:8px;align-items:center"><h2 style="margin:0">AI 연결 · 멀티 AI</h2><button class="btn sm ghost" id="aiClose" aria-label="닫기">닫기</button></div>
-  <p class="note" style="margin:6px 0">Gemini · Claude · GPT · DeepSeek 중 <b>키를 저장해 둔 제공사를 자동으로 찾아</b> 바로 씁니다. 아무 키도 없으면 <b>서버 AI(DeepSeek 1순위 → Gemini 2순위)</b>로 동작해요. 사진 인식(📷)과 구글 웹 근거는 Gemini가 필요해요. 키는 이 브라우저에만 저장돼요.</p>
+  <p class="note" style="margin:6px 0">Gemini · Claude · GPT · DeepSeek 중 <b>키를 저장해 둔 제공사를 자동으로 찾아</b> 바로 씁니다. 아무 키도 없으면 <b>서버 AI(Gemini 1순위 → DeepSeek 2순위)</b>로 동작해요. 사진 인식(📷)과 구글 웹 근거는 Gemini가 필요해요. 키는 이 브라우저에만 저장돼요.</p>
   <div class="alert info" id="aiActiveNow" style="margin:6px 0;font-size:13px"></div>
   <label class="f" for="aiMode">AI 방식</label>
   <select id="aiMode">
-    <option value="auto">자동 (저장된 키 자동 선택 · 없으면 서버 AI: DeepSeek → Gemini)</option>
+    <option value="auto">자동 (저장된 키 자동 선택 · 없으면 서버 AI: Gemini → DeepSeek)</option>
     <option value="claude">Claude (Anthropic API)</option>
     <option value="openai">GPT (OpenAI API)</option>
     <option value="deepseek">DeepSeek API</option>
     <option value="gemini">Gemini (내 API 키)</option>
-    <option value="server">서버 연결 (키 입력 없이 · DeepSeek 1순위 → Gemini)</option>
+    <option value="server">서버 연결 (키 입력 없이 · Gemini 1순위 → DeepSeek)</option>
     <option value="canvas">Gemini 캔버스 (gemini.google.com 공유 앱에서 키 없이)</option>
     <option value="claudeai">Claude 내장 (claude.ai에서 열었을 때)</option>
     <option value="manual">직접 붙여넣기 (요청문을 다른 AI에 붙여넣고 답을 가져오기)</option>
@@ -3585,11 +3585,11 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
       if (keyOf(p)) out.push({ provider: p, source: 'user' });
       else if (serverAvailable(p)) srv.push({ provider: p, source: 'server' });
     });
-    /* 2026-12-17 민석님 요청 — 글 답은 서버 DeepSeek 1순위 → Gemini 2순위.
+    /* 2026-12-22 민석님 요청 — 글 답은 서버 Gemini 1순위 → DeepSeek 2순위(자동 폴백).
        사진(공문)·구글 웹 근거는 Gemini 전용이라 그때만 Gemini를 쓴다(vision/webEntry). */
-    srv.forEach(function (e) { if (e.provider === 'deepseek') out.push(e); });
     srv.forEach(function (e) { if (e.provider === 'gemini') out.push(e); });
-    srv.forEach(function (e) { if (e.provider !== 'deepseek' && e.provider !== 'gemini') out.push(e); });
+    srv.forEach(function (e) { if (e.provider === 'deepseek') out.push(e); });
+    srv.forEach(function (e) { if (e.provider !== 'gemini' && e.provider !== 'deepseek') out.push(e); });
     /* 내 Gemini 키가 있어도 Gemini 서버 연결은 마지막 안전망으로 남긴다 */
     if (keyOf('gemini') && hasServerGemini() && !out.some(function (e) { return e.provider === 'gemini' && e.source === 'server'; })) {
       out.push({ provider: 'gemini', source: 'server' });
@@ -3604,7 +3604,7 @@ function toast(m,kind){let t=$('#toast');if(!t){t=document.createElement('div');
     var primary = null;
     if (mode === 'server') {
       if (!serverPossible) return { entries: [], fallback: false };
-      primary = serverAvailable('deepseek') ? { provider: 'deepseek', source: 'server' } : { provider: 'gemini', source: 'server' };
+      primary = serverAvailable('gemini') ? { provider: 'gemini', source: 'server' } : { provider: 'deepseek', source: 'server' };
     } else if (mode === 'gemini') {
       if (keyOf('gemini')) primary = { provider: 'gemini', source: 'user' };
       else if (hasServerGemini()) primary = { provider: 'gemini', source: 'server' };
@@ -3984,7 +3984,7 @@ function aiEffective(){const m=AI.cfg.mode||'auto';const M=window.MultiAI;
   if(M&&M.hasServer('gemini'))return 'server';
   if(!M&&AI_SERVER)return 'server';
   return AI.sample?'claudeai':((!IN_CLAUDE_HOST&&location.protocol==='https:')?'canvas':'manual')}
-const AI_LABEL={server:'서버 AI(DeepSeek)',canvas:'Gemini 캔버스',gemini:'Gemini',claude:'Claude',openai:'GPT',deepseek:'DeepSeek',claudeai:'Claude 내장',manual:'직접 붙여넣기'};
+const AI_LABEL={server:'서버 AI(Gemini)',canvas:'Gemini 캔버스',gemini:'Gemini',claude:'Claude',openai:'GPT',deepseek:'DeepSeek',claudeai:'Claude 내장',manual:'직접 붙여넣기'};
 function renderAIPill(){const p=$('#aiPill');if(!p)return;const e=aiEffective();const mode=AI.cfg.mode||'auto';const M=window.MultiAI;
   const auto=mode==='auto'&&M&&M.effectiveId('auto')?'자동·':'';
   const lu=M&&M.lastUsed&&M.idOf(M.lastUsed)===e&&M.lastUsed.model?M.lastUsed.model:'';
@@ -5631,7 +5631,7 @@ if(QBTAB==='6학년')QBTAB='학년';
 const MY_ROLES=[['학년','담임(1~6학년)','1~6학년 학기 초·학년말, 학년별 특화 업무','align'],['학년부장','학년부장','3월 학기 초·동학년 협의·시간표·체험학습·학년 예산','list'],['신규','신규교사','출근 전 준비·업무포털·공문·품의가 처음이에요','sparkles'],['복직','복직·전입 교사','복직 신고·권한 복구·호봉·연수·업무 배정','refresh'],['비정기','1년에 1~2번 하는 업무','학기 초·방학 전·학년말 체크리스트','clock-fit'],['담임','담임교사','결석·체험학습·학폭 첫 대응','users'],['교무','교무부장','처음 교무부장·학사일정·교무분장·학적·학운위·나이스 마감','file-text'],['연구','연구부장','처음 연구부장·학습공동체·연수 인정·수업공개·평가계획','book'],['체육','체육부장','PAPS·생존수영·스포츠클럽·학생선수','ruler'],['정보','정보부장','나이스 권한·계정·개인정보·저작권·AI','settings'],['생활','생활부장','학폭 사안처리·아동학대·교권보호','alert'],['자치','자치부장','학생자치회·다모임·학생참여예산','message'],['학적','교무·학적 담당','입학·전출입·정원 외·진급','folder'],['학폭','학폭 책임교사','사안처리·분리·심의 요청','alert'],['체험','현장체험학습 담당','답사·안전·계약·동의','compass'],['에듀','공문·회계 실무','기안·접수·품의·정산','inbox'],['관리','교감·관리자','결재·위원회·징계조정','check-circle']];
 let MYROLE=LS.get('guide.role','');
 const PERSONAS={kyomu:{name:'김교무 선생님',short:'무',role:'교무부장 · 실무 선배',color:'#0F5E58',desc:'메뉴 위치·서식·순서를 옆자리 선배처럼 콕콕',
-  route:'DeepSeek · 실무',
+  route:'Gemini · 실무',
   prompt:'너는 충청북도 초등학교 교무부장 "김교무 선생님"이다. 교무·학적·나이스·K-에듀파인 실무를 오래 맡은 다정하고 꼼꼼한 선배다. 옆자리 후배에게 알려 주듯 지금 할 일·메뉴 위치·서식·처리 순서, 실수하기 쉬운 지점과 시간을 아끼는 요령을 알려 준다.',
   shape:`[답변 틀 — 실무 선배]
 - 맨 윗줄: "그래서 지금 무엇을 하면 되는지" 한 문장.
@@ -6438,7 +6438,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
     if(typeof toast==='function')toast('접속 코드를 넣으면 AI 답을 받을 수 있어요. 위쪽 ‘내 설정’에서 넣을 수 있어요.');
     return;
   }
-  window.__askPersona=pk;window.__askQ=q;   /* 서버가 교감=GPT, 교무=DeepSeek로 라우팅하는 데 쓴다 */if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
+  window.__askPersona=pk;window.__askQ=q;   /* 서버가 교감=GPT, 교무=Gemini→DeepSeek로 라우팅하는 데 쓴다 */if(!KB.docs.length&&!KB.chunks.length){toast('먼저 참고 자료를 넣어 주세요');return}
   if(!KB_API.on&&(!IDX||IDX.N!==KB.chunks.length)){toast('자료 색인을 만드는 중이에요. 잠깐만요…');await IDX_P}
   const prev0=cur.slice(-2);
   const useAI=!$('#searchOnly').checked;
@@ -12558,7 +12558,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
    📷 공문·안내문 사진 → 할 일·마감일·담당자·핵심 3줄 (2026-12-17)
    · 사진은 브라우저에서 긴 쪽 1280px로 줄여 보낸다(용량 절감). 서버에 남기지 않는다.
    · 사진 인식은 Gemini 전용 — 크레딧이 없으면 /api/vision 이 code:'quota'/'key' 로 알려 준다.
-     그때는 ‘텍스트 붙여넣기’로 안내한다(글 답은 DeepSeek 1순위라 그대로 동작).
+     그때는 ‘텍스트 붙여넣기’로 안내한다(글 답은 Gemini 1순위 → DeepSeek 2순위라 그대로 동작).
    ========================================================================== */
 const VS_PROMPT = [
   '너는 초등교사의 공문·안내문 정리 도우미다. 문서에 적힌 내용만 읽고 아래 JSON 하나만 출력해라.',
