@@ -4529,6 +4529,19 @@ function normQ(q){return String(q||'').replace(/[?？!.,~ㆍ]/g,' ').split(/\s+/
     for(let i=0;i<2;i++){const y=x.replace(JOSA_RE,'');if(y.length>=2&&y!==x)x=y;else break}
     return x}).filter(Boolean).join(' ')}
 const DISPUTE_RE=/징계|소청|견책|감봉|정직|해임|파면|강등|불문경고|직위해제|처분|불복|재심|행정심판|소송|교권|교육활동 ?침해|침해|괴롭힘|갑질|고소|명예훼손|손해배상|성희롱|성비위|음주|품위|복종|겸직|아동학대|학대|체벌|폭언|재임용|전보|승진|임용|휴직|복직|면직|직권/;
+/* ── ⚡ tok5: 중복 발췌 제거(Diversity) — 서버 kb-search.mjs 와 같은 규칙(2026-12-23) ──
+   정규화(공백·구두점 제거)가 같으면 중복, 아니면 정규화 문자 3-gram Jaccard ≥ 0.82(같은 문서)/0.90(다른 문서)이면
+   거의 같은 중복 문단으로 보고 건너뛰고 다음 순위 후보로 채운다.
+   보수 가드: 길이 60자 미만은 정확히 같을 때만 · 길이 차가 0.55배를 넘으면 유지 · 수치·날짜가 다르면 둘 다 유지 */
+function ddNorm(s){return String(s==null?'':s).toLowerCase().replace(/[\s\u00a0]+/g,'').replace(/[·•\-–—.,;:()\[\]{}"'“”‘’~|/\\<>…!?？！]/g,'')}
+function ddNums(s){const o=new Set();(String(s==null?'':s).match(/\d+(?:[.,]\d+)*/g)||[]).forEach(x=>o.add(x));return o}
+function ddProfile(t){const n=ddNorm(t);const set=new Set();if(n.length<3){if(n)set.add(n)}else for(let i=0;i+3<=n.length;i++)set.add(n.slice(i,i+3));return {n,set,nums:ddNums(t)}}
+function ddJaccard(a,b){if(!a.set.size||!b.set.size)return 0;let inter=0;const [sm,lg]=a.set.size<=b.set.size?[a.set,b.set]:[b.set,a.set];for(const x of sm)if(lg.has(x))inter++;return inter/(a.set.size+b.set.size-inter)}
+function ddNearDup(pa,pb,sameDoc){if(!pa||!pb||!pa.n||!pb.n)return false;if(pa.n===pb.n)return true;
+  const sh=Math.min(pa.n.length,pb.n.length),lo=Math.max(pa.n.length,pb.n.length);if(sh<60)return false;if(sh/lo<0.55)return false;
+  if(ddJaccard(pa,pb)<(sameDoc?0.82:0.90))return false;
+  const na=pa.nums,nb=pb.nums;if(na.size||nb.size){if(na.size!==nb.size)return false;for(const x of na)if(!nb.has(x))return false}
+  return true}
 function localSearch(q,k=8,extra='',opt={}){
   if(!IDX)return [];const LB=KB_API.on?API_BASE_ID:0;const qt=[...new Set(toks(normQ(q)))].filter(t=>!STOP.has(t));const et=[...new Set(toks(extra))].filter(t=>!STOP.has(t)&&!qt.includes(t));
   const onDoc=KB.docs.map(d=>d.on!==false);const k1=1.4,b=.72;const acc=new Map();
@@ -4560,7 +4573,9 @@ function localSearch(q,k=8,extra='',opt={}){
   let sc=[...acc].map(([i,v])=>[v*regB(KB.chunks[i][0])*docB(KB.chunks[i][0])*nameB(KB.chunks[i][0]),i]).sort((a,b)=>b[0]-a[0]).slice(0,300);
   sc=sc.map(([v,i])=>{const raw=KB.chunks[i][2].replace(/\s/g,'');qq.forEach(w=>{if(raw.includes(w))v*=1.08});return [v,i]}).sort((a,b)=>b[0]-a[0]);
   const cap=opt.only?1e9:(opt.caseCap??1);let nc=0;
-  const out=[],seen=new Set();for(const [s,i] of sc){const c=KB.chunks[i];const key=c[0]+':'+c[1];if(seen.has(key)&&out.length>=3)continue;if(isCase(c[0])){if(nc>=cap)continue;nc++}seen.add(key);out.push({i:i+LB,s,d:c[0],p:c[1],t:c[2],l:c[3]||0});if(out.length>=k)break}
+  const out=[],seen=new Set(),kept=[];for(const [s,i] of sc){const c=KB.chunks[i];const key=c[0]+':'+c[1];if(seen.has(key)&&out.length>=3)continue;if(isCase(c[0])&&nc>=cap)continue;
+    const prof=ddProfile(c[2]);if(kept.some(x=>ddNearDup(prof,x.prof,c[0]===x.d)))continue;
+    if(isCase(c[0]))nc++;seen.add(key);kept.push({d:c[0],prof});out.push({i:i+LB,s,d:c[0],p:c[1],t:c[2],l:c[3]||0});if(out.length>=k)break}
   return out}
 /* ===== D1 고속 검색 (2026-12-17) ==========================================
    이 홈페이지(Cloudflare Worker)에서는 23MB 자료를 미리 받지 않는다.
@@ -4618,7 +4633,10 @@ async function search(q,k=8,extra='',opt={}){
     if(r&&r.ok){KB_API.ms=r.ms||0;const api=r.results||[];
       if(!local.length)return api;
       const key=x=>x.d+':'+x.p+':'+String(x.t).slice(0,20);const have=new Set(api.map(key));
-      return [...local.filter(x=>!have.has(key(x))),...api]}
+      /* ⚡ tok5: 내 자료(local)+서버 결과를 합칠 때도 거의 같은 발췌는 한 번만 — 서로 다른 근거는 모두 남긴다(기존 개수 유지) */
+      const out=[],keptP=[];
+      for(const x of [...local.filter(x=>!have.has(key(x))),...api]){const prof=ddProfile(x.t||'');if(keptP.some(k=>ddNearDup(prof,k.prof,x.d===k.d)))continue;keptP.push({d:x.d,prof});out.push(x)}
+      return out}
     if(!KB_API.fails)toast('서버 검색이 잠시 안 돼서 자료를 직접 받아 찾을게요(조금 느려요)');
     KB_API.fails++;KB_API.on=false;await ensureLocalKB();await IDX_P}
   return localSearch(q,k,extra,opt)}
@@ -6799,7 +6817,13 @@ P.voice||'',
 `[제천 명지초 기본 정보]
 - 규모: 일반 33학급(1·4·5학년 6반, 2·3·6학년 5반)+특수 2(꿈자람·꿈나래), 유치원 4학급. 교원 51명. 6학년 5반 125명(1반 25·2반 24·3반 25·4반 25·5반 26).
 - 문의처: 출결·학적·학사일정·생기부 → 교무부장 / 평가·학업성적관리위·수업공개·동료장학·예술강사·평가회 → 연구부장 / 학폭·생활지도·안전교육·교권보호 → 생활안전부장 / 정보기기·나이스 권한·스마트기기·체육·체육관·생존수영 → 정보체육부장 / 과학·예술·진로·축제·학생·학부모자치 → 과학자치부장 / 기초학력·진단평가·총괄평가·학습클리닉 → 기초학력전담 / 방과후·늘봄 → 늘봄실장.
-- 위는 2026 학교 자료의 실제값. 일반론보다 이 학교 값을 먼저 말하고, 확인 안 된 결재선·예산·변경은 지어내지 말고 "학사일정·공지로 확인".`
+- 위는 2026 학교 자료의 실제값. 일반론보다 이 학교 값을 먼저 말하고, 확인 안 된 결재선·예산·변경은 지어내지 말고 "학사일정·공지로 확인".`,
+`[업무 답변 3요소 — 꼭 지킨다]
+- 업무·절차·계획·행정 질문(품의·기안·공문·위원회·행사·신청·정산·복무·학적·생기부·안전·시설 등)에는 ① 해야 하는 일 ② 순서 ③ 담당자를 모두 담는다. 단순 날짜·숫자·용어 확인 질문은 간결하게 답해도 되지만, 절차·업무 질문은 세 요소를 하나도 빠뜨리지 않는다.
+- ① 해야 하는 일: 항목마다 맨 앞에 [필수] 또는 [선택]을 붙인다([필수]는 법정·감사·기한에 걸린 것, [선택]은 권장이거나 학교별·상황별로 다른 것). 꼴: "- [필수] **라벨**: 내용" 또는 번호를 붙일 때 "1. [필수] **라벨**: 내용". 해당되는 [선택] 항목이 없으면 억지로 만들지 않는다.
+- ② 순서: 항목을 실제 진행 순서대로 늘어놓고 반드시 번호(1. 2. 3.…)를 매기거나 "1단계 → 2단계 → 3단계"처럼 화살표·단계 표시로 흐름을 드러낸다(순서 있는 절차는 번호·단계 표시 없이 불릿만 나열하지 않는다). 각 단계에 시기·마감 기한을 함께 적는다.
+- ③ 담당자: 항목마다 누가 하는지(담임·학년부장·교무부장·연구부장·생활안전부장·과학자치부장·체육부장·정보부장·교감·교장·행정실 등)를 "(담당: ○○)"처럼 밝힌다. 자료에 근거가 없으면 "담당자는 학교 조직표 확인"이라고 적고 임의로 단정하지 않는다.
+- 기존 형식(맨 윗줄 결론, **라벨** 불릿, 형광펜·빨간 밑줄 표시, [1] 근거 번호)은 그대로 지키면서 세 요소를 자연스럽게 넣는다.`
   ].filter(Boolean).join('\n');
 
   /* ── user: 질문마다 달라지는 부분 ── */
