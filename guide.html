@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="sg-build" content="2026-12-24-acc11">
+<meta name="sg-build" content="2026-12-24-acc12">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
@@ -5390,9 +5390,14 @@ async function smartFind(q,prev,extra,k,opt){
   if(!AI_SERVER||!KB_API.on||Date.now()<FIND_OFF||!codeHead()['X-Access-Code'])return null;
   const off=[];KB.docs.forEach((d,i)=>{if(d.remote&&d.on===false)off.push(i)});
   if(lkCode()){try{
-      const op=lkOpt(opt);const [j,ex]=await Promise.all([lkCall({t:'smart',q,prev,extra,k,opt:op,api:location.origin+'/api/find',head:codeHead()},16000),lkExtra(q,extra,opt)]);
+      const op=lkOpt(opt);let qs0=null;
+      {const c0=new AbortController();const t0=setTimeout(()=>c0.abort(),7000);
+        try{const r0=await fetch('/api/find',{method:'POST',signal:c0.signal,headers:{'Content-Type':'application/json',...codeHead()},body:JSON.stringify({step:1,q,prev})});qs0=r0.ok?((await r0.json()).queries||[]):[]}catch(e){qs0=[]}finally{clearTimeout(t0)}}
+      if(!qs0.length){FIND_OFF=Date.now()+60000;return null}   /* 서버 AI가 막혔으면 1분 동안은 바로 낱말 검색 */
+      const tc=ftCands(q,qs0.join(' '),8);
+      const [j,ex]=await Promise.all([lkCall({t:'smart',q,prev,extra,k,opt:op,queries:qs0,tipList:ftListTxt(tc),api:location.origin+'/api/find',head:codeHead()},16000),lkExtra(q,extra,opt)]);
       if(j.stop){FIND_OFF=Date.now()+60000;return null}
-      const got=lkOut(j.results||[]);if(got.length)return {hits:[...localSearch(q,4,extra,opt||{}),...got.slice(0,6),...ex,...got.slice(6)],ai:!!j.ai,none:!!j.none&&!ex.length,queries:j.queries||[],here:1}}
+      const got=lkOut(j.results||[]);if(got.length)return {hits:[...localSearch(q,4,extra,opt||{}),...got.slice(0,6),...ex,...got.slice(6)],ai:!!j.ai,none:!!j.none&&!ex.length,queries:j.queries||[],here:1,tips:Array.isArray(j.tips)?j.tips.map(n=>tc[n-1]).filter(Boolean).map(t=>t.k):null}}
     catch(e){if(/find 4|find 5|시간 초과/.test(e.message)){FIND_OFF=Date.now()+(/find 5/.test(e.message)?15000:60000);return null}lkOff(e.message)}}
   const ctl=new AbortController();const tid=setTimeout(()=>ctl.abort(),15000);const offS=off.join(',');
   const post=async b=>{const r=await fetch('/api/find',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',...codeHead()},body:JSON.stringify(b)});if(!r.ok)throw new Error('find '+r.status);return r.json()};
@@ -5404,10 +5409,11 @@ async function smartFind(q,prev,extra,k,opt){
     const more=await Promise.all(qs.map(t=>look(t,'',20,1)));
     const acc=new Map();[plain,...more].forEach(L=>L.forEach((h,i)=>acc.set(h.i,(acc.get(h.i)||0)+1/(12+i))));
     const ids=[...acc].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]);if(!ids.length)return null;
-    const j=await post({step:3,q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k});
+    const tc=ftCands(q,qs.join(' '),8);
+    const j=await post({step:3,q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k,tipList:ftListTxt(tc)});
     if(!j||!j.ok||!(j.results||[]).length)return null;
     const mine=localSearch(q,4,extra,opt||{});
-    return {hits:[...mine,...j.results],ai:!!j.ai,none:!!j.none,queries:qs}}
+    return {hits:[...mine,...j.results],ai:!!j.ai,none:!!j.none,queries:qs,tips:Array.isArray(j.tips)?j.tips.map(n=>tc[n-1]).filter(Boolean).map(t=>t.k):null}}
   catch(e){FIND_OFF=Date.now()+(/find 5/.test(e.message)?15000:60000);return null}finally{clearTimeout(tid)}}
 /* 서버 우선 검색 — 내가 올린 자료 결과를 앞에 두고 서버 결과를 붙인다. 실패하면 폴백. */
 async function search(q,k=8,extra='',opt={}){
@@ -6862,15 +6868,29 @@ const FIELD_TIPS=[
  {k:"hd14",tag:"정보공개",t:"정보공개 결정 10일(권장 7일)·정보부존재 7일(권장 5일) · 초일 산입·토요일 제외 · 10일 이내 연장 · 심의회 5~7명·외부전문가 2/3",b:"공개 결정·종결 통지는 10일(권장 7일), 정보부존재·진정·질의 통지는 7일(권장 5일) 안에 해요. 기간은 초일을 산입하고 공휴일·토요일은 산입하지 않으며, 부득이하면 10일 이내 한 차례 연장(사유 안내)할 수 있어요. 이의신청은 받은 날부터 7일 이내 처리(7일 연장). 정보공개심의회는 위원장 포함 5~7명, 위원 3분의 2 이상은 외부전문가, 임기 2년·1차 연임 가능. 정보공개제도 교육은 기관별 연 1회 이상 의무. 원문정보 공개율 목표 88%, 기안자는 주 1회 공개 여부를 재검토하고 담당자는 월 1회 모니터링해요.",ex:[{v:"결정 10일(권장 7일) / 정보부존재 7일(권장 5일)",d:"처리기한"},{v:"초일 산입·토요일 제외·10일 이내 연장",d:"기간 계산"},{v:"심의회 5~7명·외부전문가 2/3·임기 2년",d:"심의회"}],steps:["공개 결정·종결 → 10일(권장 7일) 이내 통지","정보부존재·진정·질의 → 7일(권장 5일) 이내 통지","기간은 초일 산입·공휴일·토요일 제외, 부득이하면 10일 이내 한 차례 연장(사유 안내)","이의신청은 받은 날부터 7일 이내 처리(7일 연장)"],cautions:["처리기한을 넘기면 정보공개법 위반 민원이 된다.","기안자는 주 1회, 담당자는 월 1회 공개 여부를 점검한다(원문공개율 목표 88%)."],req:"[필수]",when:"정보공개 청구 접수 시",owner:"정보공개 담당자·정보부",q:"정보공개 처리기한 10일 7일 정보부존재 5일 초일 산입 토요일 제외 연장 10일 이내 이의신청 7일 심의회 5~7명 외부전문가 3분의 2 원문공개율 88%",src:"충북 기준"},
  {k:"hd15",tag:"체험학습·안전",t:"충북 현장체험학습 기준: 숙박형 학생·학부모 80% 이상 동의 · 계약 2천만원·1억원 · 사전답사 1회 이상 · 평가 결과 공개 14일",b:"2026 충북 현장체험학습 운영 매뉴얼 기준이에요. 숙박형은 학생·학부모 80% 이상 동의(서울 자료의 70%를 그대로 쓰면 안 돼요), 국외는 해당 학년 전체 학부모 80% 이상 동의·실시 30일 전 대면 컨설팅. 계약은 2천만원 이하 1인 견적·1억원 이하 2인 이상 견적·1억원 초과 입찰. 사전답사는 1회 이상(1일형은 안전대책이 명확하고 학운위 심의가 있으면 생략 가능하나 고위험 활동은 생략 불가). 정산은 종료 후 10일, 공개는 정산일부터 10일, 평가 결과는 도교육청 홈페이지 14일 이내 공개해요.",ex:[{v:"숙박형 학생·학부모 80% 이상 동의 · 국외 80% + 30일 전 대면 컨설팅",d:"동의"},{v:"2천만원 이하 1인 / 1억원 이하 2인 이상 / 1억원 초과 입찰",d:"계약"},{v:"사전답사 1회 이상 · 평가 결과 공개 14일 이내",d:"답사·공개"}],cautions:["서울 자료의 70%·2천/5천만원·2회 답사는 서울 기준 — 충북 기준과 섞지 않는다."],req:"[필수]",when:"체험학습 계획·정산",owner:"체험학습 담당·행정실",q:"충북 현장체험학습 기준 숙박형 80% 동의 국외 30일 전 대면 컨설팅 계약 2천만원 1억원 사전답사 1회 이상 평가 결과 공개 14일",ch:"서울교육연수원 자료의 70%·2천/5천만원·2회 답사는 서울 기준이에요. 충북은 숙박형 80%, 계약 2천만/1억원, 사전답사 1회 이상, 평가 결과 공개 14일 기준이에요.",src:"충북 기준"},
 ];
-function fieldTips(q,n=3){const r=ftScore(q,n);if(r.length)return r;
-  /* 짧은 구어체(“밥 사도 돼”)는 낱말이 하나뿐이라 팁에 안 걸린다 — 뜻으로 편 공식 용어로 한 번 더 찾는다 */
-  const ex=colloq(q);if(!ex)return[];
-  return ftScore(q+' '+ex,n)}
-function ftScore(q,n=3){
-  const qt=new Set(toks(normQ(q)).filter(t=>!STOP.has(t)&&t.length>1));if(!qt.size)return[];
-  return FIELD_TIPS.map(t=>{const hy=t.tag+' '+t.t+' '+t.b+' '+(t.q||'')+' '+(t.ex||[]).map(e=>e.v+' '+(e.d||'')).join(' ')+' '+(t.src||'')+' '+(t.ch||'')+' '+(t.steps||[]).join(' ')+' '+(t.cautions||[]).join(' ')+' '+(t.owner||'')+' '+(t.when||'');
-    const tk=new Set(toks(hy));let s=0;qt.forEach(x=>{if(tk.has(x))s++});
-    return [s/Math.sqrt(qt.size),t]}).filter(x=>x[0]>=.62).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1])}
+/* 현장 팁 고르기(acc12) — 본문 두 글자 겹침 대신, 제목·찾는말에 질문 낱말이 맞는 팁만.
+   fq = AI가 매뉴얼 말로 바꾼 검색어. 후보(ftCands)를 넓게 뽑아 '고르기' AI에게 보이고, AI가 고른 것만 답에 쓴다.
+   AI가 없을 때는 엄격한 기준(ftScore)으로 직접 고른다. */
+let FT_IX=null;
+function ftIx(){if(FT_IX&&FT_IX.n===FIELD_TIPS.length)return FT_IX;
+  const rows=FIELD_TIPS.map(t=>({t,h:(t.tag+' '+t.t+' '+(t.q||'')).toLowerCase(),b:(t.b+' '+(t.ex||[]).map(e=>e.v+' '+(e.d||'')).join(' ')+' '+(t.ch||'')+' '+(t.steps||[]).join(' ')+' '+(t.cautions||[]).join(' ')).toLowerCase()}));
+  return FT_IX={n:FIELD_TIPS.length,rows,df:new Map()}}
+const FT_GEN=new Set(['학생','교사','교원','학교','초등학교','초등','절차','지침','기준','매뉴얼','규정','방법','처리','관련','신청','제출','서류','기간','기한','일수','횟수','시기','안내','업무','운영','관리','작성','경우','어떻게','며칠','언제','얼마','누가','무엇','대상','요건','교육','계획','결과','확인','자료','공무원','담임','선생님','우리','가능','해야','되나','있어','하면','해도','지방공무원','국가공무원','교육공무원','복무규정','시행령','조례','고시','예규','법령','규칙','교육청','교육부','금지','요청','입력','조치','대응','사항','필요','이상','이내','시간','기재','기재요령']);
+function ftWords(s){return [...new Set(normQ(String(s||'').toLowerCase()).split(/\s+/).map(w=>{w=w.replace(/[^가-힣a-z0-9]/g,'');const y=w.replace(/(이라면|이면|하면|해도|해야|하고|해서|하는|했는데|인데|해)$/,'');return y.length>=2?y:w}).filter(w=>w.length>=2&&!STOP.has(w)&&!FT_GEN.has(w)&&!(w.length===2&&/[도면어아해서고요나돼]$/.test(w))))]}
+function ftRank(q,fq){
+  const ix=ftIx(),N=ix.rows.length;const w0=ftWords(q),w1=ftWords(fq||'').filter(w=>!w0.includes(w));
+  if(!w0.length&&!w1.length)return[];
+  const idf=w=>{let d=ix.df.get(w);if(d==null){d=0;for(const r of ix.rows)if(r.h.includes(w))d++;ix.df.set(w,d)}return d?Math.log(1+N/d):0};
+  const out=[];
+  for(const r of ix.rows){let s=0,h0=0,h1=0,big0=0,big1=0;
+    for(const w of w0){const v=idf(w);if(!v)continue;if(r.h.includes(w)){s+=v;h0++;if(v>=3.2)big0++}else if(r.b.includes(w))s+=v*.25}
+    for(const w of w1){const v=idf(w);if(!v)continue;if(r.h.includes(w)){s+=v*.7;h1++;if(v>=3.2)big1++}else if(r.b.includes(w))s+=v*.15}
+    if(h0+h1)out.push({s,t:r.t,strict:(big0>=1&&h0+h1>=2&&s>=9)||big0>=2})}
+  return out.sort((a,b)=>b.s-a.s)}
+function ftScore(q,n=3,fq){const L=ftRank(q,fq).filter(x=>x.strict);const top=L.length?L[0].s:0;return L.filter(x=>x.s>=top*.7).slice(0,n).map(x=>x.t)}
+function ftCands(q,fq,n=8){return ftRank(q,fq).filter(x=>x.s>=3.5).slice(0,n).map(x=>x.t)}
+function ftListTxt(L){return L.map((t,i)=>`[T${i+1}] (${t.tag}) ${String(t.t).slice(0,70)} — ${String(t.b||'').replace(/\s+/g,' ').slice(0,90)}`).join('\n')}
+function fieldTips(q,n=3,fq){return ftScore(q,n,fq)}
 function fieldTipByK(k){return FIELD_TIPS.find(t=>t.k===k)||null}
 const SEG_ICON={'🏫':'users','🛡️':'scale','🛡':'scale','⚖️':'scale','🔍':'search','🔎':'search','💡':'star','🚩':'compass','🧾':'file-text','⚽':'ruler','💻':'settings','🖥️':'settings','🖥':'settings','📝':'pencil','📄':'file-text','💰':'folder','🚗':'compass','🗓️':'clock-fit','🗓':'clock-fit','📅':'clock-fit','📕':'book','📊':'list','🎓':'book-open','🧩':'sparkles','📚':'book','📌':'star','🌱':'sparkles','📎':'file-text','🗂️':'folder','🧭':'compass','💼':'inbox','⏰':'clock-fit','✍️':'pencil'};
 function segLabel(l){const s=String(l);const i=s.indexOf(' ');if(i>0){const p=s.slice(0,i);const ic=SEG_ICON[p];if(ic)return IC(ic)+esc(s.slice(i+1))}return esc(s)}
@@ -7411,7 +7431,7 @@ function qaHTML(x,idx){x._idx=idx;
     ${x.follow&&x.follow.length?`<div class="follow"><span class="note">${IC('message')} 이어서 물어보기</span>${x.follow.map(f=>`<button class="chip" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div>`:''}
     ${(()=>{const r=(x.faq&&x.faq.length)?x.faq:relatedFAQ(x.q);return r.length?`<div class="related"><span class="note">${IC('book-open')} 공식 Q&A에 있는 비슷한 질문</span>${r.map(f=>`<button data-q="${esc(f.q)}" data-pin="${f.ci}">${esc(f.q)}<small>${esc(KB.docs[f.d]?KB.docs[f.d].name.replace(/^2026\.?\s*/,''):'')} · ${pageLabel(f.p,f.l)}</small></button>`).join('')}</div>`:''})()}
     ${(()=>{const r=relatedTips(x.q);return r.length?`<div class="related"><span class="note">${IC('star')} 관련 업무 꿀팁 <small>현장 경험</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
-    ${(()=>{const r=fieldTips(x.q,3);return r.length?`<div class="related" id="ft-${idx}"><span class="note">${IC('pencil')} 현장 실무 팁 <small>눌러서 그대로 복사</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
+    ${(()=>{const r=Array.isArray(x.ftk)?x.ftk.map(fieldTipByK).filter(Boolean):fieldTips(x.q,3,(x.fq||[]).join(' '));return r.length?`<div class="related" id="ft-${idx}"><span class="note">${IC('pencil')} 현장 실무 팁 <small>눌러서 그대로 복사</small></span>${r.map(t=>tipCard(t)).join('')}</div>`:''})()}
     ${x.ft||x.tt?`<p class="note st-speed">⚡ 첫 글자 ${((x.ft||0)/1000).toFixed(1)}초 · 전체 ${((x.tt||0)/1000).toFixed(1)}초${x.thor?' · 꼼꼼히 찾기':''}</p>`:''}
     <div class="tools">${x.a?`<button class="btn sm" data-askas="${idx}" data-p="${other}">${avatar(other,20)}${PERSONAS[other].name}께도 묻기</button>`:''}<button class="btn sm" data-toback="${idx}" title="이 문답을 채팅창에서 빼고 ‘지난 답변 정리함’으로 옮겨요">📥 지난 답변으로</button><button class="btn sm" data-copy="${idx}">${IC('copy')}답 복사</button><button class="btn sm" data-more="${idx}">${IC('search')}근거 더 찾기</button><button class="btn sm ${isSaved(x)?'saved':''}" data-star="${idx}" aria-pressed="${isSaved(x)}">${IC('star')}${isSaved(x)?'저장됨':'답 저장'}</button>${x.a?`<button class="btn sm" data-toskill="${idx}" title="이 답변의 틀을 내 스킬로 저장해 반복 사용">⭐ 스킬로 저장</button>`:''}</div></div></div></div>`}
 function syncClearBtn(){const b=$('#btnClear');if(b)b.hidden=!(cur&&cur.length)}
@@ -7645,7 +7665,7 @@ function buildPromptParts(q,src,prev,pk,opt){
   const history=[];prevUse.forEach(x=>{const hq=String(x.q||'').trim(),ha=ptClean(x.a,180);if(hq)history.push({role:'user',content:hq});if(ha)history.push({role:'assistant',content:ha})});
   const ctx=opt.inlinePrev&&prevUse.length?`\n[앞선 대화]\n${prevUse.map(x=>`질문: ${x.q}\n답(요약): ${ptClean(x.a,180)}`).join('\n')}\n`:'';
   const tips=relatedTips(q,2);const tipTxt=tips.length?`\n[동료 교사 꿀팁 — 현장 경험(매뉴얼 아님). 관련 있을 때만 "현장 팁으로는 …"이라고 밝혀 덧붙인다. 근거 번호 없음]\n${tips.map(t=>`- (${t.tag}) ${t.t}: ${ptClip(t.body,160)}`).join('\n')}\n`:'';
-  const fts=fieldTips(q,2);const ftHasSeoul=fts.some(t=>t.src&&String(t.src).indexOf('서울')>=0);const ftTxt=fts.length?`\n[현장 실무 팁 — 동료 교사가 실제로 쓰는 표기·순서]\n${fts.map(t=>`- ${(t.src&&String(t.src).indexOf('서울')>=0)?'[타 시도 참고 · 서울교육연수원] ':(t.src?'[현장 팁 · 노하우] ':'')}(${t.tag}) ${t.t}: ${ptClip(t.b,200)}${t.ex&&t.ex.length?' 예시: '+t.ex.slice(0,2).map(e=>e.v).join(' / '):''}${t.ch?' ※ 충북 기준 확인: '+ptClip(t.ch,120):''}`).join('\n')}\n- 이 팁은 학교마다 다른 표기·순서다. 공식 규정이 있으면 조문을 함께 밝히고, 없으면 "현장에서는 보통 …"으로 구분해 말하며, 우리 학교·교육청 기준을 확인하라고 한 줄 덧붙인다.${ftHasSeoul?'\n- [타 시도 참고 · 서울교육연수원] 팁은 서울 기준이다. 충북 기준·공식 자료와 섞지 말고 "타 시도 참고로는 …"처럼 분리해 안내하며, 답에 충북 기준 확인(chungbuk_check)을 함께 적는다.':''}\n`:'';
+  const ftAI=Array.isArray(opt.tips);const fts=ftAI?opt.tips.map(fieldTipByK).filter(Boolean).slice(0,3):fieldTips(q,2,opt.fq);const ftHasSeoul=fts.some(t=>t.src&&String(t.src).indexOf('서울')>=0);const ftTxt=fts.length?`\n[현장 실무 팁 — 동료 교사가 실제로 쓰는 표기·순서]\n${fts.map(t=>`- ${(t.src&&String(t.src).indexOf('서울')>=0)?'[타 시도 참고 · 서울교육연수원] ':(t.src?'[현장 팁 · 노하우] ':'')}(${t.tag}) ${t.t}: ${ptClip(t.b,ftAI?360:200)}${ftAI&&t.steps&&t.steps.length?' 순서: '+ptClip(t.steps.slice(0,4).join(' → '),200):''}${t.ex&&t.ex.length?' 예시: '+t.ex.slice(0,2).map(e=>e.v).join(' / '):''}${t.ch?' ※ 충북 기준 확인: '+ptClip(t.ch,120):''}`).join('\n')}\n- 이 팁은 학교마다 다른 표기·순서다. 공식 규정이 있으면 조문을 함께 밝히고, 없으면 "현장에서는 보통 …"으로 구분해 말하며, 우리 학교·교육청 기준을 확인하라고 한 줄 덧붙인다.${ftAI?'\n- 위 팁은 이 질문에 쓸모 있는 것으로 골라 둔 것이다. 공식 기준을 먼저 답한 다음 "- **현장 팁**: …" 불릿으로 팁마다 한 줄씩 꼭 덧붙인다(요령·순서·흔한 실수를 구체적으로). 팁의 숫자·기한이 [자료 발췌]와 다르면 자료를 따르고, 팁 쪽은 "학교마다 다를 수 있어요"라고 말한다.':''}${ftHasSeoul?'\n- [타 시도 참고 · 서울교육연수원] 팁은 서울 기준이다. 충북 기준·공식 자료와 섞지 말고 "타 시도 참고로는 …"처럼 분리해 안내하며, 답에 충북 기준 확인(chungbuk_check)을 함께 적는다.':''}\n`:'';
 
   /* ── system: 질문과 무관하게 매번 같은 부분(프롬프트 캐시 대상) — tok2 압축(중복 지시 통합) ── */
   const sys=[
@@ -7817,7 +7837,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   if(steps)steps.step(1);
   const pq0=prev.map(x=>x.q).join(' / ');
   const SF=useAI&&aiEffective()!=='manual'?await smartFind(q,pq0,extra+' '+colloq(q),THOR?16:12,{caseCap:DISPUTE_RE.test(q)?3:1}):null;
-  item.fq=SF?SF.queries:null;item.here=SF&&SF.here?1:0;
+  item.fq=SF?SF.queries:null;item.ftk=SF&&SF.tips?SF.tips:null;item.here=SF&&SF.here?1:0;
   if(!SF&&useAI&&$('#deep').checked&&aiEffective()!=='manual'){node0.innerHTML='<p class="note"><span class="spin" style="border-color:var(--pri3);border-top-color:var(--pri)"></span> 찾을 낱말을 고르는 중…</p>';
     try{const o=parseJSON(await ask(`학교 업무 자료(학교폭력·체험학습·학적·나이스 설명서·복무·민원·아동학대·안전·학운위·정보공개 등 매뉴얼)에서 아래 질문의 답을 찾으려 한다. 매뉴얼 본문에 실제로 나올 법한 공식 용어·법령 용어·유의어를 6~10개 골라라. JSON만: {"keywords":["…"]}\n질문: ${q}${prev.length?'\n앞선 질문: '+prev.map(x=>x.q).join(' / '):''}`));
       if(Array.isArray(o.keywords)){extra+=' '+o.keywords.join(' ');item.kw=o.keywords.slice(0,6)}}catch(e){}}
@@ -7839,7 +7859,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   if($('#webQ').checked&&!wantWeb)toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있을 때만 돼요. 이번에는 자료에서만 찾았어요.');
   if(wantWeb)node.innerHTML+=`<p class="note">${IC('search')} 웹에서 판례·결정례도 찾는 중이에요(조금 더 걸려요)…</p>`;
   if(SKILL){item.skill={id:SKILL.id,name:SKILL.name,emoji:SKILL.emoji||'🧩'};item.chk=[0,0,0];}
-  const parts=buildPromptParts(q,src,prev,pk,{thorough:THOR,skill:SKILL,fq:SF?SF.queries.join(' '):'',none:!!(SF&&SF.none)});
+  const parts=buildPromptParts(q,src,prev,pk,{thorough:THOR,skill:SKILL,fq:SF?SF.queries.join(' '):'',none:!!(SF&&SF.none),tips:SF&&SF.tips?SF.tips:null});
   const promptTxt=parts.user;const sysTxt=parts.system;const histTxt=parts.history||[];
   const maxTok=THOR?8192:2600;item.thor=THOR;
   const tStart=performance.now();let firstMs=0;
@@ -20990,7 +21010,8 @@ const pickPrompt = (q, prev, list) =>
 - 같은 내용이면 최신 자료, 우리 지역(충북)·교육부 자료, 원문 매뉴얼을 먼저 고른다. 표지·목차·서식보다 본문을 고른다.
 - 중요한 순서로 최대 ${PICK}개. 답이 되는 후보가 없으면 빈 배열로 둔다.
 - direct: 고른 후보에 질문이 묻는 내용의 답(그 대상의 기준·숫자·절차·가능 여부)이 직접 적혀 있으면 true. 주제나 낱말만 비슷하고 묻는 내용 자체는 보이지 않으면 false. 확신이 없으면 false.
-JSON만: {"pick":[번호,…],"direct":true}
+- 목록 끝에 [현장 팁 후보]가 있으면: 동료 교사의 경험·요령이다. 이 질문에 답할 때 바로 쓸모 있는 것만 tips에 T 뒤의 번호로 적는다(최대 3개). 낱말만 겹치고 주제가 다르면 적지 않는다. 없으면 빈 배열.
+JSON만: {"pick":[번호,…],"direct":true,"tips":[]}
 ${prev ? '앞선 질문: ' + prev + '\n' : ''}질문: ${q}
 
 ${list}`;
@@ -21142,10 +21163,14 @@ async function choose(env, member, body, llm) {
   const plainOnly = (extra) => ({ ok: true, ai: false, ms: Date.now() - t0, queries, cand: cand.length, results: mix(plain, cand).slice(0, n).map(out), ...extra });
   const words = [...new Set((q + ' ' + queries.join(' ')).split(/[\s?.,!]+/).map((w) => w.replace(/(은|는|이|가|을|를|에|의|도|로|와|과)$/, '')).filter((w) => w.length >= 2))].slice(0, 14);
   const list = cand.map((c, i) => `[${i + 1}] ${String(c.n || '').slice(0, 40)} ${c.p ? c.p + '쪽' : ''}\n${peek(c.t, words)}`).join('\n');
-  const po = body.ask ? await body.ask(q, prev, list).catch(() => null) : parseObj(await llm(pickPrompt(q, prev, list), 6500).catch(() => null));
+  const tipList = String(body.tipList || '').slice(0, 1800);
+  const full = tipList ? list + '\n\n[현장 팁 후보]\n' + tipList : list;
+  const po = body.ask ? await body.ask(q, prev, full).catch(() => null) : parseObj(await llm(pickPrompt(q, prev, full), 6500).catch(() => null));
   if (!po || !Array.isArray(po.pick)) return plainOnly();
+  /* AI가 고른 현장 팁 번호(후보를 보냈을 때만). 고르기가 실패하면 tips는 비워 두고 화면이 직접 고른다 */
+  const tips = tipList ? tipNums(po.tips) : undefined;
   const idx = [...new Set(po.pick.map(Number))].filter((x) => Number.isInteger(x) && x >= 1 && x <= cand.length).slice(0, PICK);
-  if (!idx.length) return plainOnly({ none: true });
+  if (!idx.length) return plainOnly({ none: true, tips });
   const chosen = [], seen = new Set();
   for (const x of idx) {
     const c = cand[x - 1], k = c.d + ':' + (c.p || 'c' + c.i);
@@ -21155,7 +21180,7 @@ async function choose(env, member, body, llm) {
   const pg = chosen.filter((c) => c.p);
   const rows = env.MEM ? env.MEM.pages(pg) : pg.length ? (await env.DB.prepare('SELECT id,doc,page,text FROM chunks WHERE ' + pg.map((c) => `(doc=${Number(c.d)} AND page BETWEEN ${Number(c.p) - 1} AND ${Number(c.p) + 1})`).join(' OR ') + ' ORDER BY id').all()).results || [] : [];
   const secs = chosen.map((c) => (c.p ? sectionOf(out(c), rows.filter((x) => x.doc === c.d)) : out(c)));
-  return { ok: true, ai: true, ms: Date.now() - t0, queries, cand: cand.length, picked: secs.length, none: po.direct === false || undefined, results: [...secs, ...tail(chosen.map((c) => c.i), 10)] };
+  return { ok: true, ai: true, ms: Date.now() - t0, queries, cand: cand.length, picked: secs.length, none: po.direct === false || undefined, tips, results: [...secs, ...tail(chosen.map((c) => c.i), 10)] };
 }
 
 /* step 4: 브라우저가 찾은 후보 목록(미리보기)만 받아 AI에게 고르게 한다 — DB를 읽지 않는다 */
@@ -21164,8 +21189,9 @@ async function pickOnly(body, llm) {
   const list = String(body.list || '').slice(0, 24000);
   if (!list) return { ok: true, pick: null };
   const o = parseObj(await llm(pickPrompt(q, String(body.prev || '').trim().slice(0, 200), list), 6500).catch(() => null));
-  return { ok: true, pick: o && Array.isArray(o.pick) ? o.pick.map(Number).filter(Number.isInteger).slice(0, PICK) : null, direct: o ? o.direct !== false : true };
+  return { ok: true, pick: o && Array.isArray(o.pick) ? o.pick.map(Number).filter(Number.isInteger).slice(0, PICK) : null, direct: o ? o.direct !== false : true, tips: o ? tipNums(o.tips) : [] };
 }
+function tipNums(a) { return [...new Set((Array.isArray(a) ? a : []).map((x) => Number(String(x).replace(/^T/i, ''))).filter((x) => Number.isInteger(x) && x >= 1 && x <= 12))].slice(0, 3); }
 
 return {parseObj,rewritePrompt,pickPrompt,joinChunks,find,rewrite,choose,pickOnly}})();
 
@@ -21209,12 +21235,12 @@ const search=async p=>{const r=await S.handleSearch(new Request('https://x/api/s
 const post=async(m,b)=>{const r=await fetch(m.api,{method:'POST',headers:{'Content-Type':'application/json',...m.head},body:JSON.stringify(b)});if(!r.ok)throw new Error('find '+r.status);return r.json()};
 /* 두 단계 찾기: AI에게는 질문과 미리보기 목록만 보낸다 */
 async function smart(m){const {q,prev}=m;
-  const [rw,plain]=await Promise.all([post(m,{step:1,q,prev}),search({...m.opt,q,extra:m.extra,k:28,deep:'1',lite:'1'})]);
+  const [rw,plain]=await Promise.all([m.queries?{queries:m.queries}:post(m,{step:1,q,prev}),search({...m.opt,q,extra:m.extra,k:28,deep:'1',lite:'1'})]);
   const qs=(rw&&rw.queries)||[];if(!qs.length)return {stop:1};
   const more=await Promise.all(qs.map(t=>search({...m.opt,q:t,extra:'',k:20,deep:'1',lite:'1',raw:'1'})));
   const acc=new Map();[plain,...more].forEach(L=>L.forEach((h,i)=>acc.set(h.i,(acc.get(h.i)||0)+1/(12+i))));
   const ids=[...acc].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]);if(!ids.length)return {stop:1};
-  const r=await FN.choose({MEM},true,{q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k:m.k,ask:async(a,b,list)=>{const j=await post(m,{step:4,q:a,prev:b,list});return j&&Array.isArray(j.pick)?{pick:j.pick,direct:j.direct}:null}},null);
+  const r=await FN.choose({MEM},true,{q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k:m.k,tipList:m.tipList||'',ask:async(a,b,list)=>{const j=await post(m,{step:4,q:a,prev:b,list});return j&&Array.isArray(j.pick)?{pick:j.pick,direct:j.direct,tips:j.tips}:null}},null);
   return {...r,queries:qs}}
 self.onmessage=async e=>{const m=e.data;try{const v=m.t==='load'?await load(m):m.t==='search'?await search(m.p):await smart(m);self.postMessage({id:m.id,ok:1,v})}catch(x){self.postMessage({id:m.id,ok:0,e:String(x&&x.message||x)})}};
 </script>
