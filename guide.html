@@ -5350,13 +5350,21 @@ let FIND_OFF=0;
 async function smartFind(q,prev,extra,k,opt){
   if(!AI_SERVER||!KB_API.on||Date.now()<FIND_OFF||!codeHead()['X-Access-Code'])return null;
   const off=[];KB.docs.forEach((d,i)=>{if(d.remote&&d.on===false)off.push(i)});
-  const ctl=new AbortController();const tid=setTimeout(()=>ctl.abort(),15000);
-  try{const r=await fetch('/api/find',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',...codeHead()},body:JSON.stringify({q,prev,extra,k,region:MYREGION,off:off.join(','),caseCap:opt&&opt.caseCap})});
-    const j=r.ok?await r.json():null;if(!j||!j.ok||!(j.results||[]).length){if(!r.ok)FIND_OFF=Date.now()+60000;return null}
-    if(!j.ai&&!(j.queries||[]).length)FIND_OFF=Date.now()+60000;   /* 서버 AI가 막혔으면 1분 동안은 바로 낱말 검색 */
+  const ctl=new AbortController();const tid=setTimeout(()=>ctl.abort(),15000);const offS=off.join(',');
+  const post=async b=>{const r=await fetch('/api/find',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',...codeHead()},body:JSON.stringify(b)});if(!r.ok)throw new Error('find '+r.status);return r.json()};
+  const look=async(t,x,n,raw)=>{const r=await apiJSON('/api/search',{q:t,extra:x,k:n,raw:raw?'1':'',deep:'1',lite:'1',region:MYREGION,off:offS,caseCap:opt&&opt.caseCap},8000);return r&&r.ok?(r.results||[]):[]};
+  try{
+    /* 요청을 나눠 부른다 — 서버가 한 요청에서 쓸 수 있는 계산 시간이 짧다 */
+    const [rw,plain]=await Promise.all([post({step:1,q,prev}),look(q,extra,28)]);
+    const qs=(rw&&rw.queries)||[];if(!qs.length){FIND_OFF=Date.now()+60000;return null}   /* 서버 AI가 막혔으면 1분 동안은 바로 낱말 검색 */
+    const more=await Promise.all(qs.map(t=>look(t,'',20,1)));
+    const acc=new Map();[plain,...more].forEach(L=>L.forEach((h,i)=>acc.set(h.i,(acc.get(h.i)||0)+1/(12+i))));
+    const ids=[...acc].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]);if(!ids.length)return null;
+    const j=await post({step:3,q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k});
+    if(!j||!j.ok||!(j.results||[]).length)return null;
     const mine=localSearch(q,4,extra,opt||{});
-    return {hits:[...mine,...j.results],ai:!!j.ai,none:!!j.none,queries:j.queries||[]}}
-  catch(e){FIND_OFF=Date.now()+60000;return null}finally{clearTimeout(tid)}}
+    return {hits:[...mine,...j.results],ai:!!j.ai,none:!!j.none,queries:qs}}
+  catch(e){FIND_OFF=Date.now()+(/find 5/.test(e.message)?15000:60000);return null}finally{clearTimeout(tid)}}
 /* 서버 우선 검색 — 내가 올린 자료 결과를 앞에 두고 서버 결과를 붙인다. 실패하면 폴백. */
 async function search(q,k=8,extra='',opt={}){
   if(KB_API.on&&MJ_P){try{await MJ_P;await IDX_P}catch(e){}}
