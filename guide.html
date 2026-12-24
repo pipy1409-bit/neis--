@@ -3391,6 +3391,158 @@ body:not(.sg-inst-on) #moreInstall,body:not(.sg-inst-on) #homeInstallWrap{displa
 .welcome .srchome{position:sticky;top:66px;z-index:7}
 @media(max-width:860px){.welcome .srchome{top:62px}}
 </style>
+<style id="handover-css">
+/* ══════════════════════════════════════════════════════════════════════
+   🧰 2026-12-24-handover — 1년 업무 · 인수인계서 생성기 (📌 내 업무 · 할 일 하단)
+   · 100% 브라우저 로컬(webkitdirectory). 파일 내용 열람 0 · 서버 업로드/API 0 · 외부 전송 0건.
+   · 모든 클래스는 hg- 접두사로 격리(id 는 hg…). 글자 12px 미만 금지.
+   ══════════════════════════════════════════════════════════════════════ */
+#hgCard{
+  --hg-bg:var(--bg,#F2F4F6); --hg-card:var(--card,#FFFFFF); --hg-text:var(--ink,#191F28); --hg-sub:var(--sub,#4E5968); --hg-sub2:var(--faint,#64707C);
+  --hg-line:var(--line,#E5E8EB); --hg-line2:var(--line2,#EEF1F4);
+  --hg-pri:var(--fill,#1B64DA); --hg-pri-h:var(--pri-h,#1450B0); --hg-pri-weak:var(--tabon-soft,#E8F3FF); --hg-pri-text:var(--pri-ink,#1B64DA);
+  --hg-red:var(--bad,#B91C1C); --hg-red-weak:var(--bad2,#FEE2E2);
+  --hg-amber:var(--warn,#B45309); --hg-amber-weak:var(--warn2,#FEF3C7);
+  --hg-green:var(--ok,#15803D); --hg-green-weak:var(--ok2,#DCFCE7);
+  --hg-violet:#5B4BD6; --hg-violet-weak:#F1EFFF;
+  --hg-mono:"D2Coding","Consolas","Menlo",monospace;
+  margin-top:12px; color:var(--hg-text); line-height:1.55;
+}
+html[data-theme="dark"] #hgCard{ --hg-violet:#B4A8FF; --hg-violet-weak:#26224A; }
+#hgCard *{box-sizing:border-box}
+#hgCard .hg-lead{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:var(--hg-sub)}
+#hgCard .hg-drop{border:2px dashed var(--hg-line);border-radius:16px;padding:16px 14px;text-align:center;background:var(--hg-bg);transition:border-color .15s,background .15s}
+#hgCard .hg-drop.over{border-color:var(--hg-pri);background:var(--hg-pri-weak)}
+#hgCard .hg-pickrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+#hgCard .hg-btn{background:var(--hg-card);border:1px solid var(--hg-line);border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;line-height:1.3;color:var(--hg-text);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;cursor:pointer}
+#hgCard .hg-btn:hover{border-color:var(--hg-pri);color:var(--hg-pri-text)}
+#hgCard .hg-btn.pri{background:var(--hg-pri);border-color:var(--hg-pri);color:#fff}
+#hgCard .hg-btn.pri:hover{background:var(--hg-pri-h);border-color:var(--hg-pri-h);color:#fff}
+#hgCard .hg-btn.big{font-size:15.5px;padding:12px 22px;border-radius:14px}
+#hgCard .hg-btn:disabled{opacity:.5;cursor:not-allowed}
+#hgCard .hg-hint{margin:8px 0 0;font-size:12.5px;color:var(--hg-sub);line-height:1.5}
+#hgCard .hg-picked{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:10px}
+#hgCard .hg-picked:empty{display:none}
+#hgCard .hg-pill{display:inline-flex;align-items:center;gap:6px;background:var(--hg-card);border:1px solid var(--hg-line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;line-height:1.35;color:var(--hg-text)}
+#hgCard .hg-settings{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--hg-line)}
+#hgCard label.hg-field{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:700;color:var(--hg-sub);cursor:default;letter-spacing:0;line-height:1.4}
+#hgCard select.hg-sel{border:1px solid var(--hg-line);background:var(--hg-card);color:var(--hg-text);border-radius:10px;padding:6px 10px;font:inherit;font-size:13.5px;font-weight:700;min-height:40px;width:auto;max-width:100%}
+#hgCard .hg-privacy{margin-left:auto;font-size:12px;font-weight:700;color:var(--hg-green);line-height:1.5}
+#hgCard .hg-hidden{display:none!important}
+#hgCard .hg-prog{margin-top:10px;padding:10px 12px;border:1px solid var(--hg-line);border-radius:12px;background:var(--hg-bg)}
+#hgCard .hg-prog-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#hgCard .hg-prog-h b{font-size:13px;font-weight:800;line-height:1.4}
+#hgCard .hg-progress-track{height:8px;background:var(--hg-line);border-radius:999px;overflow:hidden;margin-top:8px}
+#hgCard .hg-progress-bar{height:100%;width:0;background:var(--hg-pri);border-radius:999px;transition:width .12s}
+#hgCard .hg-err{margin-top:10px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--hg-red) 40%,transparent);border-radius:12px;background:var(--hg-red-weak);color:var(--hg-red);font-size:13.5px;font-weight:700;line-height:1.5}
+#hgCard .hg-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+#hgCard .hg-stat{background:var(--hg-bg);border:1px solid var(--hg-line);border-radius:14px;padding:12px 13px;min-width:0}
+#hgCard .hg-stat .k{font-size:12.5px;color:var(--hg-sub);font-weight:700;margin-bottom:2px;line-height:1.4}
+#hgCard .hg-stat .v{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--hg-text)}
+#hgCard .hg-stat .v small{font-size:12.5px;font-weight:700;color:var(--hg-sub);margin-left:2px}
+#hgCard .hg-stat.red .v{color:var(--hg-red)}
+#hgCard .hg-stat.amber .v{color:var(--hg-amber)}
+#hgCard .hg-stat .d{font-size:12px;color:var(--hg-sub2);margin-top:2px;line-height:1.45;word-break:keep-all}
+#hgCard .hg-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--hg-line);border-radius:14px;background:var(--hg-bg)}
+#hgCard .hg-meta{font-size:12px;color:var(--hg-sub);width:100%;line-height:1.45}
+#hgCard .hg-sec{border:1px solid var(--hg-line);border-radius:16px;background:var(--hg-bg);padding:14px 15px;margin-top:12px}
+#hgCard .hg-sec>h4{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--hg-text);line-height:1.4}
+#hgCard .hg-count-chip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;background:var(--hg-pri-weak);color:var(--hg-pri-text);padding:2px 9px;border-radius:999px;white-space:nowrap;line-height:1.5}
+#hgCard .hg-count-chip.red{background:var(--hg-red-weak);color:var(--hg-red)}
+#hgCard .hg-count-chip.amber{background:var(--hg-amber-weak);color:var(--hg-amber)}
+#hgCard .hg-count-chip.violet{background:var(--hg-violet-weak);color:var(--hg-violet)}
+#hgCard .hg-count-chip.gray{background:var(--hg-line2);color:var(--hg-sub)}
+#hgCard .hg-sec-sub{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--hg-sub)}
+#hgCard .hg-warn-banner{display:flex;gap:10px;align-items:flex-start;background:var(--hg-red-weak);border:1px solid color-mix(in srgb,var(--hg-red) 35%,transparent);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+#hgCard .hg-warn-banner .big{font-weight:800;color:var(--hg-red);font-size:14px;line-height:1.45}
+#hgCard .hg-warn-banner p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--hg-sub)}
+#hgCard .hg-ok-banner{display:flex;gap:8px;align-items:center;background:var(--hg-green-weak);border-radius:12px;padding:11px 13px;font-size:13px;font-weight:700;line-height:1.5;color:var(--hg-green)}
+#hgCard .hg-table-wrap{overflow-x:auto;border:1px solid var(--hg-line);border-radius:12px;background:var(--hg-card)}
+#hgCard table.hg-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:520px;background:transparent}
+#hgCard table.hg-tbl th{background:var(--hg-bg);text-align:left;font-weight:800;color:var(--hg-sub);padding:8px 11px;border-bottom:1px solid var(--hg-line);white-space:nowrap;font-size:12px;position:static;line-height:1.45}
+#hgCard table.hg-tbl td{padding:8px 11px;border-bottom:1px solid var(--hg-line2);vertical-align:top;word-break:break-all;color:var(--hg-text);font-size:13px;line-height:1.5;background:transparent}
+#hgCard table.hg-tbl tr:last-child td{border-bottom:0}
+#hgCard .hg-mono{font-family:var(--hg-mono);font-size:12.5px;background:var(--hg-line2);padding:1px 6px;border-radius:6px;word-break:break-all}
+#hgCard .hg-badge{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;margin:1px 3px 1px 0;line-height:1.4}
+#hgCard .hg-badge.red{background:var(--hg-red-weak);color:var(--hg-red)}
+#hgCard .hg-badge.amber{background:var(--hg-amber-weak);color:var(--hg-amber)}
+#hgCard .hg-badge.violet{background:var(--hg-violet-weak);color:var(--hg-violet)}
+#hgCard .hg-badge.gray{background:var(--hg-line2);color:var(--hg-sub)}
+#hgCard .hg-nowrap{white-space:nowrap}
+#hgCard .hg-timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#hgCard .hg-mcard{border:1px solid var(--hg-line);border-radius:14px;padding:12px 13px;background:var(--hg-card);min-width:0}
+#hgCard .hg-mcard.empty{opacity:.72}
+#hgCard .hg-mcard.out{border-style:dashed;margin-top:10px}
+#hgCard .hg-mhead{display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap}
+#hgCard .hg-mnum{font-size:17px;font-weight:800;letter-spacing:-.02em}
+#hgCard .hg-myr{font-size:12.5px;color:var(--hg-sub);font-weight:700}
+#hgCard .hg-mhint{font-size:12px;color:var(--hg-sub2);margin-bottom:6px;line-height:1.45}
+#hgCard .hg-mgroup{margin-top:8px}
+#hgCard .hg-mdir{font-size:12.5px;font-weight:800;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#hgCard .hg-mdir .n{font-weight:700;color:var(--hg-sub2);font-size:12px}
+#hgCard .hg-mgroup ul{margin:4px 0 0;padding:0;list-style:none}
+#hgCard .hg-mgroup li{font-size:12.5px;padding:4px 0;border-top:1px dashed var(--hg-line);display:flex;flex-direction:column;gap:2px;line-height:1.45}
+#hgCard .hg-mgroup li .fname{font-weight:700;word-break:break-all}
+#hgCard .hg-mgroup li .fmeta{font-size:12px;color:var(--hg-sub2);line-height:1.5}
+#hgCard .hg-more-note{font-size:12px;color:var(--hg-sub);margin-top:6px;line-height:1.5}
+#hgCard .hg-empty-note{font-size:12.5px;color:var(--hg-sub2);padding:4px 0}
+#hgCard details.hg-folder{border:1px solid var(--hg-line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--hg-card)}
+#hgCard details.hg-folder>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 13px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:800;line-height:1.45;background:var(--hg-bg)}
+#hgCard details.hg-folder>summary::-webkit-details-marker{display:none}
+#hgCard details.hg-folder>summary::before{content:"▸";font-size:12px;color:var(--hg-sub);flex:none}
+#hgCard details.hg-folder[open]>summary::before{content:"▾"}
+#hgCard details.hg-folder>summary .fcount{font-size:12px;font-weight:700;color:var(--hg-sub)}
+#hgCard .hg-folder-body{padding:10px 12px 12px}
+#hgCard .hg-ext-line{font-size:12px;color:var(--hg-sub);margin:2px 0 8px;line-height:1.5}
+#hgCard .hg-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#hgCard .hg-form-grid label{display:flex;flex-direction:column;gap:4px;margin:0;font-size:12.5px;font-weight:700;color:var(--hg-sub);line-height:1.45;letter-spacing:0;cursor:default}
+#hgCard input.hg-frm,#hgCard textarea.hg-frm{border:1px solid var(--hg-line);background:var(--hg-card);color:var(--hg-text);border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;font-weight:500;width:100%;min-width:0;min-height:42px;line-height:1.5}
+#hgCard input.hg-frm:focus,#hgCard textarea.hg-frm:focus{outline:none;border-color:var(--hg-pri);box-shadow:var(--ring)}
+#hgCard textarea.hg-frm{min-height:110px;resize:vertical}
+#hgCard .hg-subhead{font-size:14.5px;font-weight:800;margin:18px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.45}
+#hgCard .hg-subnote{font-size:12px;color:var(--hg-sub);margin:0 0 8px;line-height:1.5}
+#hgCard .hg-addbtn{border:1px dashed var(--hg-line);background:transparent;border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--hg-sub);margin-top:8px;min-height:40px;cursor:pointer}
+#hgCard .hg-addbtn:hover{border-color:var(--hg-pri);color:var(--hg-pri-text)}
+#hgCard table.hg-form-tbl{min-width:100%}
+#hgCard table.hg-form-tbl th{font-size:12px;padding:6px}
+#hgCard table.hg-form-tbl td{padding:3px 4px}
+#hgCard table.hg-form-tbl input.hg-frm{font-size:13px;padding:7px 8px}
+#hgCard .hg-ai-list{margin:0;padding-left:20px;font-size:12.5px;color:var(--hg-sub);line-height:1.8}
+#hgCard .hg-modal-bg{position:fixed;inset:0;background:rgba(15,20,25,.55);display:none;align-items:center;justify-content:center;z-index:150;padding:16px}
+#hgCard .hg-modal-bg.show{display:flex}
+#hgCard .hg-modal{background:var(--hg-card);border-radius:18px;max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#hgCard .hg-modal h3{margin:0 0 4px;font-size:16.5px;font-weight:800;line-height:1.4}
+#hgCard .hg-modal p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:var(--hg-sub)}
+#hgCard .hg-modal textarea{width:100%;flex:1;min-height:240px;border:1px solid var(--hg-line);border-radius:12px;padding:12px;font-family:var(--hg-mono);font-size:12.5px;line-height:1.55;background:var(--hg-bg);color:var(--hg-text);resize:vertical}
+#hgCard .hg-modal .hg-mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+@media(max-width:900px){
+  #hgCard .hg-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  #hgCard .hg-timeline{grid-template-columns:1fr}
+  #hgCard .hg-form-grid{grid-template-columns:1fr}
+  #hgCard .hg-privacy{margin-left:0}
+  #hgCard .hg-actions .hg-btn{flex:1 1 auto}
+  #hgCard .hg-sec{padding:12px}
+}
+@media(max-width:420px){
+  #hgCard .hg-stats{gap:8px}
+  #hgCard .hg-stat{padding:10px}
+  #hgCard .hg-stat .v{font-size:19px}
+}
+/* 인쇄/PDF — 인수인계서 리포트만 종이로 */
+@media print{
+  body.hg-print header.top,body.hg-print .tabbar,body.hg-print #myView>.myv-head,body.hg-print #myView>.myv-roles,body.hg-print #myView>.myv-grid,body.hg-print #myView>.myv-msg,body.hg-print #myView .hg-noprint{display:none!important}
+  body.hg-print main{display:none!important}
+  body.hg-print #myView{display:block!important;padding:0;max-width:none}
+  body.hg-print #hgCard{border:0;box-shadow:none;padding:0;margin:0;background:#fff;color:#111}
+  body.hg-print #hgCard .hg-sec,body.hg-print #hgCard .hg-stat,body.hg-print #hgCard .hg-mcard,body.hg-print #hgCard details.hg-folder{break-inside:avoid;box-shadow:none}
+  body.hg-print #hgCard .hg-table-wrap{overflow:visible;border:0}
+  body.hg-print #hgCard table.hg-tbl{min-width:0}
+  body.hg-print #hgCard .hg-addbtn,body.hg-print #hgCard .hg-modal-bg{display:none!important}
+}
+#hgCard .hg-sec,#hgCard #hgResultTop{scroll-margin-top:calc(var(--headh,64px) + 14px)}
+</style>
 </head>
 <body>
 <header class="top">
@@ -3819,6 +3971,105 @@ body:not(.sg-inst-on) #moreInstall,body:not(.sg-inst-on) #homeInstallWrap{displa
     <p class="note" style="margin:4px 0 0">⚠️ <b>학생 이름·성적 등 개인정보는 저장하지 않아요.</b> 붙여넣은 글도 저장하지 않고 이 화면에서만 처리해요.</p>
     <div id="myMsgOut" aria-live="polite"></div>
   </div>
+
+  <section class="myv-card hg-wrap" id="hgCard" aria-label="1년 업무 · 인수인계서 생성기 — 업무 폴더 파일 이름만 분석해 인수인계서 초안 만들기">
+    <div class="myv-ch"><h3>🧰 1년 업무 · 인수인계서 생성기 <small>파일 이름만 분석 · 내용 안 읽음 · 외부 전송 0건</small></h3><span class="myv-cnt" id="hgCnt">폴더 선택 전</span></div>
+    <p class="hg-lead">1년치 업무 폴더를 고르면 <b>파일 이름·경로·수정일·크기</b>만으로 <b>인수인계서 초안(.md)</b>이 나와요. 파일 <b>내용은 열지 않고</b>, 인터넷으로 아무것도 보내지 않아요(외부 전송 0건). 컴퓨터(Chrome·Edge)에서 폴더를 고르는 기능이에요.</p>
+    <div class="hg-drop" id="hgDropZone">
+      <input id="hgDirInput" type="file" webkitdirectory directory multiple hidden aria-label="업무 폴더 선택">
+      <div class="hg-pickrow">
+        <button type="button" id="hgPickBtn" class="hg-btn pri big">📂 업무 폴더 선택해서 분석</button>
+        <button type="button" id="hgDemoBtn" class="hg-btn">샘플로 미리 보기</button>
+      </div>
+      <p class="hg-hint">또는 이 칸에 폴더를 끌어다 놓으세요. 폴더 안의 파일 <b>이름만</b> 읽고 내용은 열지 않아요.</p>
+      <div class="hg-picked" id="hgPickedInfo"></div>
+    </div>
+    <div class="hg-settings">
+      <label class="hg-field" for="hgYearSel">학년도 시작 연도</label>
+      <select id="hgYearSel" class="hg-sel" aria-label="학년도 시작 연도"></select>
+      <span class="hg-pill" id="hgYearRange"></span>
+      <span class="hg-privacy">🔒 파일 내용 열람 0 · 서버 업로드 0 · 외부 전송 0건</span>
+    </div>
+    <div class="hg-prog hg-hidden" id="hgProgressCard" aria-live="polite">
+      <div class="hg-prog-h"><b id="hgProgressText">폴더 읽는 중…</b><span class="hg-pill" id="hgProgressCount">0</span></div>
+      <div class="hg-progress-track"><div class="hg-progress-bar" id="hgProgressBar"></div></div>
+    </div>
+    <div class="hg-err hg-hidden" id="hgErrorCard" role="alert"></div>
+    <div id="hgResultTop" class="hg-hidden">
+      <div class="hg-stats" id="hgStatGrid"></div>
+      <div class="hg-actions hg-noprint" id="hgActionBar">
+        <button type="button" class="hg-btn pri" id="hgDlMdBtn">⬇️ 인수인계서 초안.md 내려받기</button>
+        <button type="button" class="hg-btn" id="hgAiBtn">🤖 AI 다듬기 프롬프트 복사</button>
+        <button type="button" class="hg-btn" id="hgPrintBtn">🖨️ 인쇄/PDF</button>
+        <span class="hg-meta" id="hgActionMeta"></span>
+      </div>
+    </div>
+    <div id="hgReport" class="hg-hidden">
+      <section class="hg-sec" id="hgSecSensitive">
+        <h4>⚠️ 인수인계 전 분리할 민감 파일 <span class="hg-count-chip red" id="hgSensCount">0개</span></h4>
+        <p class="hg-sec-sub">파일 <b>이름</b>에 명단·주민·성적·생기부·상담·학폭·GPKI·인증서·연락처·이수증·통장·비밀번호 같은 키워드가 들어간 파일을 자동으로 찾았어요. <b>인수인계 폴더를 전달하기 전에 다른 폴더로 옮기거나 삭제하세요!</b></p>
+        <div id="hgSensBody"></div>
+      </section>
+      <section class="hg-sec" id="hgSecCleanup">
+        <h4>🧹 정리 후보 — 임시·중복 의심 파일 <span class="hg-count-chip amber" id="hgCleanCount">0개</span></h4>
+        <p class="hg-sec-sub">임시 파일(Thumbs.db, ~$, tmp …)과 복사·최종_최종처럼 보이는 파일이에요. 넘기기 전에 정리하면 깔끔해져요.</p>
+        <div id="hgCleanBody"></div>
+      </section>
+      <section class="hg-sec" id="hgSecTimeline">
+        <h4>🗓️ 월별 업무 타임라인 <span class="hg-count-chip" id="hgTimeCount">12개월</span></h4>
+        <p class="hg-sec-sub">파일을 <b>마지막으로 저장한 날(수정일)</b> 기준으로 3월 → 다음 해 2월 순으로 묶었어요. <b>참고 키워드</b>는 일반적인 초등학교 학사 흐름이라 우리 학교와 다를 수 있어요.</p>
+        <div class="hg-timeline" id="hgTimelineGrid"></div>
+        <div id="hgOutRange"></div>
+      </section>
+      <section class="hg-sec" id="hgSecFolders">
+        <h4>📁 폴더별 문서·서식 목록 <span class="hg-count-chip" id="hgFolderCountChip">0개 폴더</span></h4>
+        <p class="hg-sec-sub">폴더별로 어떤 문서·서식이 있는지 모았어요(폴더 이름을 누르면 펼쳐져요). 파일 내용은 보지 않았고 이름·수정일·크기만 보여 줍니다.</p>
+        <div id="hgFolderBody"></div>
+      </section>
+      <section class="hg-sec" id="hgSecForm">
+        <h4>📝 빈칸 채우기 — 인수인계서 본문 <span class="hg-count-chip violet hg-noprint">여기서 입력 → md에 반영</span></h4>
+        <p class="hg-sec-sub">여기에 쓴 내용은 저장되지 않아요(화면을 닫으면 사라져요). 입력한 뒤 <b>⬇️ 인수인계서 초안.md 내려받기</b>를 누르면 파일에 그대로 들어가요.</p>
+        <div class="hg-subhead">5-0. 기본 정보</div>
+        <div class="hg-form-grid" id="hgFormInfo"></div>
+        <div class="hg-subhead">5-1. 계정 · 비밀번호 <span class="hg-badge red">📍 위치만! 비밀번호는 적지 마세요</span></div>
+        <p class="hg-subnote">"어디에 보관하는지"만 적고, 인수자에게는 인수 후 직접 변경하도록 안내하세요.</p>
+        <div class="hg-table-wrap"><table class="hg-tbl hg-form-tbl" id="hgTblAccounts"></table></div>
+        <button type="button" class="hg-addbtn hg-noprint" data-hgadd="accounts">+ 행 추가</button>
+        <div class="hg-subhead">5-2. 업체 · 내선 연락처</div>
+        <div class="hg-table-wrap"><table class="hg-tbl hg-form-tbl" id="hgTblContacts"></table></div>
+        <button type="button" class="hg-addbtn hg-noprint" data-hgadd="contacts">+ 행 추가</button>
+        <div class="hg-subhead">5-3. 작년 예산</div>
+        <div class="hg-table-wrap"><table class="hg-tbl hg-form-tbl" id="hgTblBudgets"></table></div>
+        <button type="button" class="hg-addbtn hg-noprint" data-hgadd="budgets">+ 행 추가</button>
+        <div class="hg-subhead">5-4. 실수 · 주의 포인트 (작년에 겪은 일)</div>
+        <p class="hg-subnote">한 줄에 하나씩 적어 주세요. "이건 이렇게 하면 안 돼요" 같은 소소한 팁이 인수자에게 제일 소중해요.</p>
+        <textarea class="hg-frm" id="hgCautionsInput" placeholder="예) 3월 첫 주간학습안내는 수요일까지 제출&#10;예) 현장체험학습 차량은 2주 전에 예약해야 함&#10;예) 생기부 마감은 방과후에 몰아서 하면 늦음"></textarea>
+        <div class="hg-subhead">5-5. 내년 2~3월에 먼저 할 일</div>
+        <div class="hg-table-wrap"><table class="hg-tbl hg-form-tbl" id="hgTblTodos"></table></div>
+        <button type="button" class="hg-addbtn hg-noprint" data-hgadd="todos">+ 행 추가</button>
+      </section>
+      <section class="hg-sec" id="hgSecAi">
+        <h4>🤖 AI로 다듬기 (선택)</h4>
+        <p class="hg-sec-sub">위 <b>🤖 AI 다듬기 프롬프트 복사</b>를 누르면 <b>민감 파일 이름을 뺀 요약</b>이 담긴 창이 열려요. 이 초안(.md)과 함께 AI에 붙여넣고 "인수인계서로 다듬어 줘"라고 하면 끝!</p>
+        <ul class="hg-ai-list">
+          <li>AI에는 <b>학생 실명 · 연락처 · 계정 비밀번호</b>를 넣지 마세요.</li>
+          <li>파일 이름에 학생 이름이 들어 있으면 자동으로 걸러지지 않을 수 있으니, 복사 전에 창에서 한 번 확인하세요.</li>
+          <li>AI가 지어낸 내용은 사실과 다를 수 있으니 꼭 본인이 확인하세요.</li>
+        </ul>
+      </section>
+    </div>
+    <div class="hg-modal-bg" id="hgAiModal" role="dialog" aria-modal="true" aria-labelledby="hgAiModalTitle">
+      <div class="hg-modal">
+        <h3 id="hgAiModalTitle">🤖 AI로 다듬기 프롬프트</h3>
+        <p>아래 내용이 복사돼요. <b>민감 키워드가 걸린 파일 이름은 빼고 개수만</b> 들어갔어요. 파일 이름에 학생 실명이 있으면 걸러지지 않으니 붙여넣기 전에 한 번 확인하세요.</p>
+        <textarea id="hgAiPromptText" readonly aria-label="AI로 다듬기 프롬프트"></textarea>
+        <div class="hg-mfoot">
+          <button type="button" class="hg-btn" id="hgAiCloseBtn">닫기</button>
+          <button type="button" class="hg-btn pri" id="hgAiCopyBtn">📋 이 내용 복사하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </section>
 
 <div class="more-sheet" id="morePanel" role="dialog" aria-modal="true" aria-label="더보기 메뉴">
@@ -3838,6 +4089,7 @@ body:not(.sg-inst-on) #moreInstall,body:not(.sg-inst-on) #homeInstallWrap{displa
       <button type="button" data-more="search"><span class="ic" aria-hidden="true">🔍</span>통합 검색</button>
       <button type="button" data-more="qb"><span class="ic" aria-hidden="true">📚</span>질문 모음</button>
       <button type="button" data-more="me"><span class="ic" aria-hidden="true">⚙️</span>내 설정</button>
+      <button type="button" data-more="handover"><span class="ic" aria-hidden="true">🧰</span>인수인계서</button>
     </div>
   </div>
 </div>
@@ -17872,6 +18124,1141 @@ window.gmAttachBlock = gmAttachBlock;
   else bindAll();
 })();
 
+</script>
+
+<script id="handover-js">
+/* ══════════════════════════════════════════════════════════════════════════
+   🧰 2026-12-24-handover — 1년 업무 · 인수인계서 생성기 (📌 내 업무 · 할 일 하단)
+   · 100% 브라우저 로컬: <input type=file webkitdirectory multiple> 또는 드래그&드롭.
+     파일 이름·경로·수정일·크기만 읽는다(파일 내용 열람 0 · 서버 업로드/API 호출 0 · 외부 전송 0건).
+   · 민감 파일은 이름 키워드로 경고. AI 프롬프트에는 민감 파일 이름을 넣지 않는다(개수만).
+   · 입력한 빈칸은 저장하지 않는다(localStorage 사용 안 함).
+   ══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var collator = new Intl.Collator('ko', { numeric: true, sensitivity: 'base' });
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function mdCell(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
+  }
+  function mdCode(s) {
+    return '`' + String(s).replace(/`/g, '´').replace(/\|/g, '\\|') + '`';
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtDate(ms) { var d = new Date(ms); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function fmtMD(ms) { var d = new Date(ms); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function fmtSize(n) {
+    if (n < 1024) return n + ' B';
+    var kb = n / 1024;
+    if (kb < 1024) return (kb >= 10 ? Math.round(kb).toLocaleString('ko-KR') : (Math.round(kb * 10) / 10).toFixed(1)) + ' KB';
+    var mb = kb / 1024;
+    if (mb < 1024) return (Math.round(mb * 10) / 10).toFixed(1) + ' MB';
+    return (Math.round(mb / 1024 * 100) / 100).toFixed(2) + ' GB';
+  }
+  function todayStr() { return fmtDate(Date.now()); }
+  function defaultSchoolYear(d) { d = d || new Date(); return (d.getMonth() + 1) < 3 ? d.getFullYear() - 1 : d.getFullYear(); }
+  function downloadText(name, text, mime) {
+    var blob = new Blob(['\ufeff' + text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+  function hgToast(msg) {
+    try { if (typeof window.toast === 'function') { window.toast(msg); return; } } catch (e) {}
+    var t = $('toast');
+    if (t) { t.textContent = msg; t.classList.add('on'); }
+  }
+  function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext !== false) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+      }
+    } catch (e) {}
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ===================== 규칙 ===================== */
+  var SENSITIVE_RULES = [
+    ['주민등록', '주민'], ['주민', '주민'], ['생기부', '생기부'], ['성적', '성적'], ['상담', '상담'],
+    ['학폭', '학폭'], ['학교폭력', '학폭'], ['GPKI', 'GPKI'], ['인증서', '인증서'], ['연락처', '연락처'],
+    ['이수증', '이수증'], ['통장', '통장'], ['비밀번호', '비밀번호'], ['비번', '비밀번호'], ['패스워드', '비밀번호'],
+    ['password', '비밀번호'], ['명단', '명단'], ['명부', '명부'], ['계좌', '계좌'], ['개인정보', '개인정보'],
+    ['가정환경', '가정환경'], ['건강', '건강'], ['진단', '진단']
+  ];
+  function matchSensitive(pathLower) {
+    var out = [];
+    for (var i = 0; i < SENSITIVE_RULES.length; i++) {
+      var k = SENSITIVE_RULES[i][0], label = SENSITIVE_RULES[i][1];
+      if (pathLower.indexOf(k.toLowerCase()) >= 0 && out.indexOf(label) < 0) out.push(label);
+    }
+    return out;
+  }
+  function tempReason(name) {
+    var n = name.toLowerCase();
+    if (n === 'thumbs.db' || n === 'desktop.ini' || n === '.ds_store' || n === '.localized') return 'OS 임시 파일(' + name + ')';
+    if (name.indexOf('~$') === 0) return 'Office 잠금 파일(~$)';
+    if (n.slice(-4) === '.tmp' || n.indexOf('tmp') >= 0) return '임시 파일(tmp)';
+    if (n.slice(-5) === '.temp') return '임시 파일(temp)';
+    if (n.slice(-4) === '.bak') return '백업 파일(bak)';
+    if (n.slice(-5) === '.part') return '받다 만 파일(part)';
+    if (n.slice(-10) === '.crdownload') return '받다 만 파일(crdownload)';
+    if (name.slice(-1) === '~') return '백업 파일(~)';
+    return '';
+  }
+  function dupPatternReason(name) {
+    var out = [];
+    if (/사본|복사본/.test(name)) out.push('사본·복사본 표시');
+    if (/\bcopy\b/i.test(name)) out.push('copy 표시');
+    if (/\(\s*\d+\s*\)/.test(name)) out.push('번호 붙은 사본 (1)');
+    if (/최종[_\- ]?최종|진짜\s?최종|final[_\- ]?final/i.test(name)) out.push('최종_최종 표시');
+    return out;
+  }
+  function extOf(name) {
+    var i = name.lastIndexOf('.');
+    if (i <= 0) return '(없음)';
+    return name.slice(i + 1).toLowerCase();
+  }
+  var EXT_LABEL = { hwp: '한글', hwpx: '한글', doc: '문서', docx: '문서', txt: '텍스트', md: '텍스트', xls: '표', xlsx: '표', csv: '표', ppt: '발표', pptx: '발표', pdf: 'PDF', zip: '압축', png: '이미지', jpg: '이미지', jpeg: '이미지', gif: '이미지', webp: '이미지' };
+
+  var MONTH_HINTS = [
+    '새 학년 시작 · 반 편성 · 학급경영계획 · 입학식',
+    '현장체험학습 · 학부모상담 주간 · 중간 점검',
+    '어버이날 · 체육행사 · 소규모 테마형 체험',
+    '1학기말 평가 준비 · 수업공개 · 안전교육',
+    '1학기 생기부 마감 · 여름방학 · 성적 처리',
+    '2학기 준비 · 교원연수 · 방학 중 근무',
+    '2학기 시작 · 2학기 학급경영계획 · 추석',
+    '2학기 현장체험학습 · 체육대회 · 학교축제',
+    '학부모상담 · 독서행사 · 2학기 평가 준비',
+    '2학기말 평가 · 연말 정산 · 겨울방학 준비',
+    '겨울방학 · 학년말 정리 · 졸업식 준비',
+    '졸업식 · 종업식 · 생기부 마감 · 인수인계'
+  ];
+  function monthDef(i, startYear) {
+    var y = startYear + (i >= 10 ? 1 : 0);
+    var m = ((i + 2) % 12) + 1; /* i=0 -> 3 ... i=9 -> 12, i=10 -> 1, i=11 -> 2 */
+    return { idx: i, year: y, month: m, label: y + '년 ' + m + '월', short: m + '월', hint: MONTH_HINTS[i] };
+  }
+  function slotOf(ms, startYear) {
+    var d = new Date(ms); var y = d.getFullYear(); var m = d.getMonth() + 1;
+    if (y === startYear && m >= 3) return m - 3;
+    if (y === startYear + 1 && m <= 2) return 10 + (m - 1);
+    if (y < startYear || (y === startYear && m < 3)) return -1; /* 이전 학년도 */
+    return -2; /* 다음 학년도 */
+  }
+
+  /* ===================== 상태 ===================== */
+  var state = { rootName: '(없음)', entries: [], year: defaultSchoolYear(), analysis: null, source: 'none' };
+
+  /* ===================== 분석 ===================== */
+  function analyzeEntries(entries, rootName, year) {
+    var files = [];
+    var hiddenSkipped = 0;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var parts = e.path.split('/');
+      var name = parts[parts.length - 1];
+      if (!name) continue;
+      var dirParts = parts.slice(0, -1);
+      var hidden = false;
+      for (var h = 0; h < dirParts.length; h++) { if (dirParts[h].charAt(0) === '.' || dirParts[h] === '__MACOSX') { hidden = true; break; } }
+      if (hidden) { hiddenSkipped++; continue; }
+      var dir = dirParts.join('/');
+      var pathLower = e.path.toLowerCase();
+      var sens = matchSensitive(pathLower);
+      var tReason = tempReason(name);
+      var dReasons = dupPatternReason(name);
+      files.push({
+        path: e.path, dir: dir, name: name, size: e.size, mtime: e.mtime,
+        ext: extOf(name), slot: slotOf(e.mtime, year),
+        sensitive: sens, temp: tReason, dup: dReasons, dupSame: false
+      });
+    }
+    /* 같은 이름 + 같은 크기 = 중복 의심 */
+    var seen = {};
+    for (var f1 = 0; f1 < files.length; f1++) {
+      var f = files[f1];
+      var k = f.name.toLowerCase() + '|' + f.size;
+      if (!seen[k]) seen[k] = [];
+      seen[k].push(f);
+    }
+    Object.keys(seen).forEach(function (k) {
+      var arr = seen[k];
+      if (arr.length > 1) {
+        var first = arr[0].path, diff = false;
+        for (var a = 1; a < arr.length; a++) { if (arr[a].path !== first) { diff = true; break; } }
+        if (diff) arr.forEach(function (x) { x.dupSame = true; });
+      }
+    });
+    for (var f2 = 0; f2 < files.length; f2++) {
+      var ff = files[f2];
+      ff.isTemp = !!ff.temp;
+      ff.isDup = ff.dup.length > 0 || ff.dupSame;
+      ff.isCleanup = ff.isTemp || ff.isDup;
+      ff.isSensitive = ff.sensitive.length > 0;
+      if (ff.dupSame && ff.dup.indexOf('같은 이름·크기 파일이 여러 폴더에 있음') < 0) ff.dup.push('같은 이름·크기 파일이 여러 폴더에 있음');
+    }
+
+    var months = []; for (var mi = 0; mi < 12; mi++) months.push({ def: monthDef(mi, year), files: [] });
+    var prevFiles = [], nextFiles = [];
+    var byFolder = {};
+    var totalSize = 0;
+    for (var f3 = 0; f3 < files.length; f3++) {
+      var fx = files[f3];
+      totalSize += fx.size;
+      if (!byFolder[fx.dir]) byFolder[fx.dir] = [];
+      byFolder[fx.dir].push(fx);
+      if (fx.isTemp) continue; /* 임시 파일은 타임라인에서 제외 */
+      if (fx.slot >= 0) months[fx.slot].files.push(fx);
+      else if (fx.slot === -1) prevFiles.push(fx);
+      else nextFiles.push(fx);
+    }
+    var folderList = Object.keys(byFolder).sort(function (a, b) { return collator.compare(a || ' ', b || ' '); }).map(function (dir) {
+      var fl = byFolder[dir].slice().sort(function (a, b) { return collator.compare(a.name, b.name); });
+      var extCount = {};
+      var size = 0, sensN = 0, cleanN = 0;
+      for (var j = 0; j < fl.length; j++) {
+        var g = fl[j];
+        extCount[g.ext] = (extCount[g.ext] || 0) + 1; size += g.size;
+        if (g.isSensitive) sensN++; if (g.isCleanup) cleanN++;
+      }
+      return { dir: dir, display: dir || '(최상위 폴더)', files: fl, size: size, extCount: extCount, sensN: sensN, cleanN: cleanN, depth: dir ? dir.split('/').length - 1 : 0 };
+    });
+    for (var m1 = 0; m1 < months.length; m1++) {
+      var mm = months[m1];
+      mm.files.sort(function (a, b) { return (a.dir === b.dir ? collator.compare(a.name, b.name) : collator.compare(a.dir || ' ', b.dir || ' ')); });
+      mm.byFolder = {};
+      for (var q = 0; q < mm.files.length; q++) {
+        var mf = mm.files[q];
+        if (!mm.byFolder[mf.dir]) mm.byFolder[mf.dir] = [];
+        mm.byFolder[mf.dir].push(mf);
+      }
+      mm.folders = Object.keys(mm.byFolder).sort(function (a, b) { return collator.compare(a || ' ', b || ' '); });
+    }
+    var sensitive = files.filter(function (x) { return x.isSensitive; }).sort(function (a, b) { return collator.compare(a.dir || ' ', b.dir || ' ') || collator.compare(a.name, b.name); });
+    var cleanup = files.filter(function (x) { return x.isCleanup; }).sort(function (a, b) { return collator.compare(a.dir || ' ', b.dir || ' ') || collator.compare(a.name, b.name); });
+    return {
+      rootName: rootName, year: year, files: files, shownFiles: files, hiddenSkipped: hiddenSkipped,
+      total: files.length, totalSize: totalSize, folderCount: folderList.length,
+      months: months, prevFiles: prevFiles, nextFiles: nextFiles, folderList: folderList, sensitive: sensitive, cleanup: cleanup,
+      counts: {
+        sensitive: sensitive.length, cleanup: cleanup.length,
+        temp: files.filter(function (x) { return x.isTemp; }).length,
+        dup: files.filter(function (x) { return x.isDup; }).length
+      }
+    };
+  }
+
+  /* ===================== 폴더 읽기 ===================== */
+  var busy = false;
+  function setBusy(on, text, count) {
+    busy = on;
+    var pc = $('hgProgressCard'); if (!pc) return;
+    pc.classList.toggle('hg-hidden', !on);
+    if (text) $('hgProgressText').textContent = text;
+    if (count != null) $('hgProgressCount').textContent = count;
+    if (!on) $('hgProgressBar').style.width = '0%';
+  }
+  function showError(msg) {
+    var c = $('hgErrorCard'); c.textContent = msg; c.classList.remove('hg-hidden');
+  }
+  function clearError() { var c = $('hgErrorCard'); if (c) c.classList.add('hg-hidden'); }
+
+  function normalizeAndRun(raw, sourceLabel) {
+    if (!raw.length) { hgToast('파일을 찾지 못했어요. 다른 폴더를 골라 주세요.'); setBusy(false); return; }
+    var rootSet = {};
+    for (var i = 0; i < raw.length; i++) {
+      var rp = raw[i].relPath;
+      rootSet[rp.indexOf('/') >= 0 ? rp.split('/')[0] : ''] = 1;
+    }
+    var roots = Object.keys(rootSet);
+    var rootName, entries = [];
+    if (roots.length === 1 && roots[0] !== '') {
+      rootName = roots[0];
+      for (var a = 0; a < raw.length; a++) {
+        var p = raw[a].relPath;
+        if (p.indexOf('/') >= 0) p = p.split('/').slice(1).join('/');
+        if (p && p.slice(-1) !== '/') entries.push({ path: p, size: raw[a].size, mtime: raw[a].mtime });
+      }
+    } else if (roots.length === 1) {
+      rootName = '(끌어온 파일)';
+      for (var b = 0; b < raw.length; b++) entries.push({ path: raw[b].relPath, size: raw[b].size, mtime: raw[b].mtime });
+    } else {
+      rootName = '(여러 폴더)';
+      for (var c = 0; c < raw.length; c++) entries.push({ path: raw[c].relPath, size: raw[c].size, mtime: raw[c].mtime });
+    }
+    state.rootName = rootName;
+    state.entries = entries;
+    state.source = sourceLabel || 'folder';
+    state.year = parseInt($('hgYearSel').value, 10) || defaultSchoolYear();
+    runAnalysis();
+  }
+
+  function runAnalysis() {
+    setBusy(true, '파일 목록 정리 중…', state.entries.length + '개');
+    clearError();
+    setTimeout(function () {
+      try {
+        var t0 = performance.now();
+        var a = analyzeEntries(state.entries, state.rootName, state.year);
+        state.analysis = a;
+        renderAll(a);
+        setBusy(false);
+        $('hgPickedInfo').innerHTML = '<span class="hg-pill">📁 <b>' + esc(a.rootName) + '</b> · ' + a.total.toLocaleString('ko-KR') + '개 파일</span>';
+        var ms = Math.round(performance.now() - t0);
+        $('hgActionMeta').textContent = a.total.toLocaleString('ko-KR') + '개 파일 분석 · ' + ms + 'ms · 외부 전송 0건';
+        var cnt = $('hgCnt'); if (cnt) cnt.textContent = a.total + '개 파일 · 민감 ' + a.sensitive.length + '개';
+        setTimeout(function () { try { $('hgResultTop').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+      } catch (err) {
+        try { console.error(err); } catch (e2) {}
+        showError('분석 중 문제가 생겼어요: ' + (err && err.message ? err.message : err));
+        setBusy(false);
+      }
+    }, 30);
+  }
+
+  /* ===================== 렌더 ===================== */
+  function badgeHtml(f) {
+    var h = '';
+    if (f.isSensitive) h += '<span class="hg-badge red">🔒 민감: ' + esc(f.sensitive.join(', ')) + '</span>';
+    if (f.isTemp) h += '<span class="hg-badge amber">🧹 임시</span>';
+    if (f.isDup) h += '<span class="hg-badge violet">♻️ 중복 의심</span>';
+    return h;
+  }
+  function badgeText(f) {
+    var b = [];
+    if (f.isSensitive) b.push('🔒 민감: ' + f.sensitive.join(', '));
+    if (f.isTemp) b.push('🧹 임시');
+    if (f.isDup) b.push('♻️ 중복 의심');
+    return b.join(' / ');
+  }
+
+  function renderAll(a) {
+    $('hgResultTop').classList.remove('hg-hidden');
+    $('hgReport').classList.remove('hg-hidden');
+    renderStats(a);
+    renderSensitive(a);
+    renderCleanup(a);
+    renderTimeline(a);
+    renderFolders(a);
+    renderForm();
+  }
+
+  function renderStats(a) {
+    var g = $('hgStatGrid');
+    var y = a.year;
+    g.innerHTML =
+      '<div class="hg-stat"><div class="k">전체 파일</div><div class="v">' + a.total.toLocaleString('ko-KR') + '<small>개</small></div><div class="d">' + fmtSize(a.totalSize) + '</div></div>' +
+      '<div class="hg-stat"><div class="k">폴더</div><div class="v">' + a.folderCount + '<small>개</small></div><div class="d">' + y + '.3 ~ ' + (y + 1) + '.2 학년도</div></div>' +
+      '<div class="hg-stat red"><div class="k">🔒 민감 파일</div><div class="v">' + a.counts.sensitive + '<small>개</small></div><div class="d">전달 전 분리 필요</div></div>' +
+      '<div class="hg-stat amber"><div class="k">🧹 정리 후보</div><div class="v">' + a.counts.cleanup + '<small>개</small></div><div class="d">임시 ' + a.counts.temp + ' · 중복 의심 ' + a.counts.dup + '</div></div>' +
+      '<div class="hg-stat"><div class="k">학년도 밖 파일</div><div class="v">' + (a.prevFiles.length + a.nextFiles.length) + '<small>개</small></div><div class="d">이전 ' + a.prevFiles.length + ' · 이후 ' + a.nextFiles.length + '</div></div>';
+  }
+
+  function renderSensitive(a) {
+    $('hgSensCount').textContent = a.sensitive.length + '개';
+    var body = $('hgSensBody');
+    if (!a.sensitive.length) {
+      body.innerHTML = '<div class="hg-ok-banner">✅ 파일 이름 기준으로 찾은 민감 파일이 없어요. 그래도 이름에 없는 민감 파일이 있을 수 있으니 직접 한 번 더 확인하세요.</div>';
+      return;
+    }
+    var rows = '';
+    for (var i = 0; i < a.sensitive.length; i++) {
+      var f = a.sensitive[i];
+      rows += '<tr>' +
+        '<td><span class="hg-mono">' + esc(f.dir || '(최상위)') + '</span></td>' +
+        '<td><span class="hg-mono">' + esc(f.name) + '</span></td>' +
+        '<td>' + f.sensitive.map(function (k) { return '<span class="hg-badge red">' + esc(k) + '</span>'; }).join('') + '</td>' +
+        '<td class="hg-nowrap">' + fmtDate(f.mtime) + '</td>' +
+        '</tr>';
+    }
+    body.innerHTML =
+      '<div class="hg-warn-banner">' +
+        '<span style="font-size:22px" aria-hidden="true">🚨</span>' +
+        '<div>' +
+          '<div class="big">인수인계 폴더를 전달하기 전에, 아래 ' + a.sensitive.length + '개 파일은 다른 폴더로 옮기거나 삭제하세요!</div>' +
+          '<p>파일 이름에 민감 키워드가 들어간 파일을 자동으로 찾았어요. 이름에 키워드가 없는 민감 파일도 있을 수 있으니 꼭 직접 확인하세요. (비밀번호·주민번호는 이 문서에도 적지 마세요)</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hg-table-wrap"><table class="hg-tbl">' +
+        '<thead><tr><th>폴더</th><th>파일</th><th>걸린 키워드</th><th>수정일</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table></div>';
+  }
+
+  function renderCleanup(a) {
+    $('hgCleanCount').textContent = a.cleanup.length + '개';
+    var body = $('hgCleanBody');
+    if (!a.cleanup.length) {
+      body.innerHTML = '<div class="hg-ok-banner">✅ 임시·중복 의심 파일이 없어요. 깔끔해요!</div>';
+      return;
+    }
+    var rows = '';
+    for (var i = 0; i < a.cleanup.length; i++) {
+      var f = a.cleanup[i];
+      var kinds = [];
+      if (f.isTemp) kinds.push('<span class="hg-badge amber">🧹 임시</span>');
+      if (f.isDup) kinds.push('<span class="hg-badge violet">♻️ 중복 의심</span>');
+      var reasons = [];
+      if (f.temp) reasons.push(f.temp);
+      for (var r = 0; r < f.dup.length; r++) reasons.push(f.dup[r]);
+      rows += '<tr>' +
+        '<td><span class="hg-mono">' + esc(f.dir || '(최상위)') + '</span></td>' +
+        '<td><span class="hg-mono">' + esc(f.name) + '</span></td>' +
+        '<td>' + kinds.join(' ') + '</td>' +
+        '<td>' + esc(reasons.join(' / ')) + '</td>' +
+        '<td class="hg-nowrap">' + fmtSize(f.size) + '</td>' +
+        '</tr>';
+    }
+    body.innerHTML = '<div class="hg-table-wrap"><table class="hg-tbl">' +
+      '<thead><tr><th>폴더</th><th>파일</th><th>구분</th><th>이유</th><th>크기</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+      '</table></div>';
+  }
+
+  function renderTimeline(a) {
+    var grid = $('hgTimelineGrid');
+    var html = '';
+    for (var i = 0; i < a.months.length; i++) {
+      var m = a.months[i];
+      var d = m.def;
+      var n = m.files.length;
+      html += '<div class="hg-mcard ' + (n ? '' : 'empty') + '">' +
+        '<div class="hg-mhead">' +
+          '<span class="hg-mnum">' + d.short + '</span><span class="hg-myr">' + d.year + '년</span>' +
+          '<span class="hg-count-chip ' + (n ? '' : 'gray') + '">' + n + '개</span>' +
+        '</div>' +
+        '<div class="hg-mhint">참고: ' + esc(d.hint) + '</div>';
+      if (!n) {
+        html += '<div class="hg-empty-note">이 달에 수정된 파일이 없어요</div>';
+      } else {
+        var shown = 0; var CAP = 12;
+        for (var fi = 0; fi < m.folders.length; fi++) {
+          var dir = m.folders[fi];
+          var fl = m.byFolder[dir];
+          html += '<div class="hg-mgroup"><div class="hg-mdir">📁 ' + esc(dir || '(최상위)') + ' <span class="n">' + fl.length + '개</span></div><ul>';
+          for (var fj = 0; fj < fl.length; fj++) {
+            if (shown >= CAP) break;
+            var f = fl[fj];
+            html += '<li><span class="fname">' + esc(f.name) + '</span><span class="fmeta">' + fmtMD(f.mtime) + ' · ' + fmtSize(f.size) + ' ' + badgeHtml(f) + '</span></li>';
+            shown++;
+          }
+          html += '</ul></div>';
+          if (shown >= CAP) break;
+        }
+        if (n > shown) html += '<div class="hg-more-note">…외 ' + (n - shown) + '개 (아래 <b>폴더별 문서·서식 목록</b>과 md 파일에서 모두 볼 수 있어요)</div>';
+      }
+      html += '</div>';
+    }
+    grid.innerHTML = html;
+
+    /* 학년도 밖 파일 */
+    var out = $('hgOutRange');
+    var oh = '';
+    if (a.prevFiles.length || a.nextFiles.length) {
+      var y = a.year;
+      oh += '<div class="hg-mcard out">' +
+        '<div class="hg-mhead"><span class="hg-mnum">📦</span><span class="hg-myr">학년도 밖 파일</span>' +
+        '<span class="hg-count-chip amber">' + (a.prevFiles.length + a.nextFiles.length) + '개</span></div>' +
+        '<div class="hg-mhint">' + y + '. 3. 이전 자료는 작년 참고용, ' + (y + 1) + '. 3. 이후 자료는 날짜를 확인해 보세요.</div>';
+      if (a.prevFiles.length) {
+        oh += '<div class="hg-mgroup"><div class="hg-mdir">이전 학년도 자료 (' + y + '. 3. 이전) <span class="n">' + a.prevFiles.length + '개</span></div><ul>';
+        a.prevFiles.slice(0, 15).forEach(function (f) { oh += '<li><span class="fname">' + esc(f.path) + '</span><span class="fmeta">' + fmtDate(f.mtime) + ' · ' + fmtSize(f.size) + ' ' + badgeHtml(f) + '</span></li>'; });
+        if (a.prevFiles.length > 15) oh += '<li><span class="fmeta">…외 ' + (a.prevFiles.length - 15) + '개</span></li>';
+        oh += '</ul></div>';
+      }
+      if (a.nextFiles.length) {
+        oh += '<div class="hg-mgroup"><div class="hg-mdir">다음 학년도 자료 (' + (y + 1) + '. 3. 이후) <span class="n">' + a.nextFiles.length + '개</span></div><ul>';
+        a.nextFiles.slice(0, 15).forEach(function (f) { oh += '<li><span class="fname">' + esc(f.path) + '</span><span class="fmeta">' + fmtDate(f.mtime) + ' · ' + fmtSize(f.size) + ' ' + badgeHtml(f) + '</span></li>'; });
+        if (a.nextFiles.length > 15) oh += '<li><span class="fmeta">…외 ' + (a.nextFiles.length - 15) + '개</span></li>';
+        oh += '</ul></div>';
+      }
+      oh += '</div>';
+    }
+    out.innerHTML = oh;
+    var withFiles = a.months.filter(function (m) { return m.files.length; }).length;
+    $('hgTimeCount').textContent = withFiles + '개월에 파일 있음 · 12개월';
+  }
+
+  function renderFolders(a) {
+    $('hgFolderCountChip').textContent = a.folderCount + '개 폴더';
+    var body = $('hgFolderBody');
+    if (!a.folderList.length) { body.innerHTML = '<div class="hg-empty-note">폴더가 없습니다.</div>'; return; }
+    var html = '';
+    for (var i = 0; i < a.folderList.length; i++) {
+      var fo = a.folderList[i];
+      var extEntries = Object.keys(fo.extCount).map(function (e) { return [e, fo.extCount[e]]; }).sort(function (x, y) { return y[1] - x[1] || collator.compare(x[0], y[0]); });
+      var extLine = extEntries.map(function (x) { return esc(x[0]) + ' ' + x[1]; }).join(' · ');
+      var CAP = 100;
+      var fl = fo.files.slice(0, CAP);
+      var rows = '';
+      for (var j = 0; j < fl.length; j++) {
+        var f = fl[j];
+        rows += '<tr>' +
+          '<td><span class="hg-mono">' + esc(f.name) + '</span></td>' +
+          '<td class="hg-nowrap">' + fmtDate(f.mtime) + '</td>' +
+          '<td class="hg-nowrap">' + fmtSize(f.size) + '</td>' +
+          '<td>' + badgeHtml(f) + '</td>' +
+          '</tr>';
+      }
+      html += '<details class="hg-folder">' +
+        '<summary>' +
+          '<span class="fname">📁 ' + esc(fo.display) + '</span>' +
+          '<span class="fcount">' + fo.files.length + '개 · ' + fmtSize(fo.size) + '</span>' +
+          (fo.sensN ? '<span class="hg-badge red">🔒 민감 ' + fo.sensN + '</span>' : '') +
+          (fo.cleanN ? '<span class="hg-badge amber">🧹 정리 후보 ' + fo.cleanN + '</span>' : '') +
+        '</summary>' +
+        '<div class="hg-folder-body">' +
+          '<div class="hg-ext-line">문서 종류: ' + extLine + '</div>' +
+          '<div class="hg-table-wrap"><table class="hg-tbl">' +
+            '<thead><tr><th>파일</th><th>수정일</th><th>크기</th><th>표시</th></tr></thead>' +
+            '<tbody>' + rows + '</tbody>' +
+          '</table></div>' +
+          (fo.files.length > CAP ? '<div class="hg-more-note">…외 ' + (fo.files.length - CAP) + '개 (md 파일에는 앞의 30개까지 적혀요)</div>' : '') +
+        '</div>' +
+      '</details>';
+    }
+    body.innerHTML = html;
+  }
+
+  /* ===================== 빈칸 양식 ===================== */
+  var FORM_DEF = {
+    info: [
+      { key: 'handover', label: '인계자 → 인수자', ph: '예) 6-3 담임 ( ) → ( )' },
+      { key: 'duty', label: '담당 학급·업무', ph: '예) 6학년 3반 담임 / 6학년 부장' },
+      { key: 'hdate', label: '인수인계 예정일', ph: '예) 2027-02-20' }
+    ],
+    accounts: {
+      cols: ['서비스', '아이디 / 담당', '비밀번호 보관 위치 (적지 말 것!)', '인계 방법', '비고'],
+      rows: [['나이스 업무용', '', '', '', ''], ['K-에듀파인(학교회계)', '', '', '', ''], ['업무용 이메일·클라우드', '', '', '', ''], ['학급 알림(밴드/알림톡)', '', '', '', ''], ['학교 홈페이지·업무포털', '', '', '', ''], ['', '', '', '', '']],
+      ph: ['예) 나이스 업무용', '예) 아이디 또는 담당자', '예) 개인 금고 / 비번관리 앱', '예) 인수 후 직접 변경', '예) 권한 승인 필요']
+    },
+    contacts: {
+      cols: ['구분 / 업체', '연락처', '무슨 일', '비고'],
+      rows: [['', '', '', ''], ['', '', '', ''], ['', '', '', '']],
+      ph: ['예) 교재 업체 / 급식실', '예) 000-0000-0000 / 내선 000', '예) 교재 주문·반품', '']
+    },
+    budgets: {
+      cols: ['항목', '예산(원)', '집행(원)', '남은 금액·비고'],
+      rows: [['학급운영비', '', '', ''], ['현장체험학습비', '', '', ''], ['학년·부서 업무추진비', '', '', ''], ['', '', '', '']],
+      ph: ['', '예) 1,200,000', '예) 1,150,000', '예) 잔액 50,000 / 카드 결제']
+    },
+    todos: {
+      cols: ['할 일', '기한', '담당 / 부서', '참고'],
+      rows: [['', '', '', ''], ['', '', '', ''], ['', '', '', '']],
+      ph: ['예) 학급 편성표 확인', '예) 2월 마지막 주', '예) 교무실', '']
+    }
+  };
+  var TBL_ID = { accounts: 'hgTblAccounts', contacts: 'hgTblContacts', budgets: 'hgTblBudgets', todos: 'hgTblTodos' };
+
+  function formTableHtml(kind) {
+    var def = FORM_DEF[kind];
+    var h = '<thead><tr>' + def.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    def.rows.forEach(function (row, r) {
+      h += '<tr data-hgkind="' + kind + '" data-row="' + r + '">';
+      row.forEach(function (cell, c) {
+        var ph = def.ph[c] || '';
+        h += '<td><input class="hg-frm" type="text" data-hgkind="' + kind + '" data-row="' + r + '" data-col="' + c + '" value="' + esc(cell) + '" placeholder="' + esc(ph) + '" aria-label="' + esc(def.cols[c]) + '"></td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody>';
+    return h;
+  }
+  function renderForm() {
+    if ($('hgTblAccounts').querySelector('tbody')) return; /* 이미 그렸으면 입력값 유지 */
+    $('hgFormInfo').innerHTML = FORM_DEF.info.map(function (f) {
+      return '<label><span>' + esc(f.label) + '</span><input class="hg-frm" type="text" data-hginfo="' + f.key + '" placeholder="' + esc(f.ph) + '"></label>';
+    }).join('');
+    $('hgTblAccounts').innerHTML = formTableHtml('accounts');
+    $('hgTblContacts').innerHTML = formTableHtml('contacts');
+    $('hgTblBudgets').innerHTML = formTableHtml('budgets');
+    $('hgTblTodos').innerHTML = formTableHtml('todos');
+    if (!$('hgCautionsInput').value) $('hgCautionsInput').value = '';
+  }
+
+  function addFormRow(kind) {
+    var tbl = $(TBL_ID[kind]); if (!tbl) return;
+    var def = FORM_DEF[kind];
+    var tbody = tbl.querySelector('tbody');
+    var r = tbody.children.length;
+    var tr = document.createElement('tr'); tr.dataset.hgkind = kind; tr.dataset.row = String(r);
+    def.cols.forEach(function (col, c) {
+      var td = document.createElement('td');
+      var inp = document.createElement('input');
+      inp.className = 'hg-frm'; inp.type = 'text'; inp.dataset.hgkind = kind; inp.dataset.row = String(r); inp.dataset.col = String(c);
+      inp.placeholder = def.ph[c] || ''; inp.setAttribute('aria-label', col);
+      td.appendChild(inp); tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+    var first = tr.querySelector('input'); if (first) first.focus();
+  }
+
+  function readForm() {
+    var out = { info: {}, accounts: [], contacts: [], budgets: [], todos: [], cautions: '' };
+    var infos = document.querySelectorAll('#hgCard [data-hginfo]');
+    for (var i = 0; i < infos.length; i++) out.info[infos[i].dataset.hginfo] = infos[i].value.trim();
+    Object.keys(TBL_ID).forEach(function (kind) {
+      var trs = $(TBL_ID[kind]).querySelectorAll('tbody tr');
+      for (var j = 0; j < trs.length; j++) {
+        var row = []; var inps = trs[j].querySelectorAll('input');
+        for (var k = 0; k < inps.length; k++) row.push(inps[k].value.trim());
+        out[kind].push(row);
+      }
+    });
+    out.cautions = $('hgCautionsInput').value || '';
+    return out;
+  }
+
+  /* ===================== Markdown 생성 ===================== */
+  function fileLineMd(f) {
+    var b = [];
+    if (f.isSensitive) b.push('🔒 민감: ' + f.sensitive.join(', '));
+    if (f.isDup) b.push('♻️ 중복 의심');
+    return '- ' + mdCode(f.name) + ' — ' + fmtMD(f.mtime) + ' · ' + fmtSize(f.size) + (b.length ? ' · ' + b.join(' · ') : '');
+  }
+  function cellVal(v) { return v && v.length ? mdCell(v) : ''; }
+
+  function buildMarkdown(a, form) {
+    var y = a.year, y2 = y + 1;
+    var fd = form || { info: {}, accounts: [], contacts: [], budgets: [], todos: [], cautions: '' };
+    var I = fd.info || {};
+    var L = [];
+    L.push('# ' + y + '학년도 업무 인수인계서 초안');
+    L.push('');
+    L.push('> 이 문서는 「1년 업무 · 인수인계서 생성기」(학교업무 길잡이)가 폴더의 **파일 이름·경로·수정일·크기**만으로 자동 정리한 **초안**입니다.  ');
+    L.push('> 파일 내용은 열지 않았고, 외부로 아무것도 보내지 않았습니다. 빈칸을 선생님 경험으로 채워 주세요.');
+    L.push('');
+
+    L.push('## 📌 한눈에 보기');
+    L.push('');
+    L.push('| 항목 | 내용 |');
+    L.push('| --- | --- |');
+    L.push('| 학년도 | ' + y + '. 3. ~ ' + y2 + '. 2. |');
+    L.push('| 기준 폴더 | ' + mdCode(a.rootName) + ' |');
+    L.push('| 인계자 → 인수자 | ' + (I.handover ? mdCell(I.handover) : '____ → ____') + ' |');
+    L.push('| 담당 학급·업무 | ' + (I.duty ? mdCell(I.duty) : '____') + ' |');
+    L.push('| 인수인계 예정일 | ' + (I.hdate ? mdCell(I.hdate) : '____') + ' |');
+    L.push('| 전체 파일 | ' + a.total + '개 · ' + fmtSize(a.totalSize) + ' |');
+    L.push('| 폴더 | ' + a.folderCount + '개 |');
+    L.push('| 🔒 민감 파일 (이름 기준) | ' + a.sensitive.length + '개 — 전달 전 분리! |');
+    L.push('| 🧹 정리 후보 (임시·중복 의심) | ' + a.cleanup.length + '개 |');
+    L.push('| 학년도 밖 파일 | ' + (a.prevFiles.length + a.nextFiles.length) + '개 (이전 ' + a.prevFiles.length + ' · 이후 ' + a.nextFiles.length + ') |');
+    L.push('| 만든 날 | ' + todayStr() + ' |');
+    L.push('');
+
+    L.push('## 0. ✅ 인수인계 전 체크리스트');
+    L.push('');
+    L.push('- [ ] 🔒 민감 파일 ' + a.sensitive.length + '개를 인수인계 폴더에서 분리했습니다 (다른 폴더로 이동 또는 삭제).');
+    L.push('- [ ] 파일 이름 키워드로 잡히지 않은 민감 파일도 직접 확인했습니다.');
+    L.push('- [ ] 계정 비밀번호는 문서에 적지 않고, **보관 위치만** 적었습니다.');
+    L.push('- [ ] 🧹 정리 후보 ' + a.cleanup.length + '개(임시·중복 의심)를 정리했습니다.');
+    L.push('- [ ] 5번 빈칸을 모두 채웠습니다.');
+    L.push('- [ ] 인수자와 함께 폴더를 한 번 훑어 보았습니다.');
+    L.push('');
+
+    /* 1. 민감 파일 */
+    L.push('## 1. ⚠️ 인수인계 전 분리할 민감 파일 (' + a.sensitive.length + '개)');
+    L.push('');
+    if (!a.sensitive.length) {
+      L.push('✅ 파일 이름 기준으로 찾은 민감 파일이 없습니다. 그래도 이름에 없는 민감 파일이 있을 수 있으니 직접 한 번 더 확인하세요.');
+    } else {
+      L.push('> **인수인계 폴더를 넘기기 전에 이 파일들은 다른 폴더로 옮기거나 삭제하세요!**  ');
+      L.push('> 파일 이름에 아래 키워드가 들어간 파일을 자동으로 찾았습니다. 이름에 없는 민감 파일도 있으니 꼭 직접 확인하세요.');
+      L.push('');
+      L.push('| 폴더 | 파일 | 걸린 키워드 | 수정일 |');
+      L.push('| --- | --- | --- | --- |');
+      for (var s = 0; s < a.sensitive.length; s++) {
+        var sf = a.sensitive[s];
+        L.push('| ' + mdCode(sf.dir || '(최상위)') + ' | ' + mdCode(sf.name) + ' | ' + mdCell(sf.sensitive.join(', ')) + ' | ' + fmtDate(sf.mtime) + ' |');
+      }
+    }
+    L.push('');
+
+    /* 2. 정리 후보 */
+    L.push('## 2. 🧹 정리 후보 — 임시·중복 의심 파일 (' + a.cleanup.length + '개)');
+    L.push('');
+    if (!a.cleanup.length) {
+      L.push('✅ 임시·중복 의심 파일이 없습니다.');
+    } else {
+      L.push('| 폴더 | 파일 | 구분 | 이유 | 크기 |');
+      L.push('| --- | --- | --- | --- | --- |');
+      for (var c = 0; c < a.cleanup.length; c++) {
+        var cf = a.cleanup[c];
+        var kinds = [];
+        if (cf.isTemp) kinds.push('🧹 임시');
+        if (cf.isDup) kinds.push('♻️ 중복 의심');
+        var reasons = [];
+        if (cf.temp) reasons.push(cf.temp);
+        for (var dr = 0; dr < cf.dup.length; dr++) reasons.push(cf.dup[dr]);
+        L.push('| ' + mdCode(cf.dir || '(최상위)') + ' | ' + mdCode(cf.name) + ' | ' + kinds.join(' / ') + ' | ' + mdCell(reasons.join(' / ')) + ' | ' + fmtSize(cf.size) + ' |');
+      }
+    }
+    L.push('');
+
+    /* 3. 월별 타임라인 */
+    L.push('## 3. 🗓️ 월별 업무 타임라인 (' + y + '. 3. → ' + y2 + '. 2.)');
+    L.push('');
+    L.push('> 수정일(파일을 마지막으로 저장한 날) 기준입니다. *참고*는 일반적인 초등학교 학사 흐름이라 학교와 다를 수 있어요. 임시 파일은 빼고 적었습니다.');
+    L.push('');
+    var CAP_MONTH_FILES = 40;
+    for (var mi = 0; mi < a.months.length; mi++) {
+      var m = a.months[mi];
+      var d = m.def;
+      L.push('### ' + d.label + ' · 참고: ' + d.hint);
+      L.push('');
+      if (!m.files.length) {
+        L.push('_이 달에 수정된 파일이 없습니다._');
+        L.push('');
+        continue;
+      }
+      var shown = 0;
+      for (var fi = 0; fi < m.folders.length; fi++) {
+        var dir = m.folders[fi];
+        var fl = m.byFolder[dir];
+        L.push('**' + (dir || '(최상위)') + '** (' + fl.length + '개)');
+        for (var fj = 0; fj < fl.length; fj++) {
+          if (shown >= CAP_MONTH_FILES) break;
+          L.push(fileLineMd(fl[fj]));
+          shown++;
+        }
+        L.push('');
+        if (shown >= CAP_MONTH_FILES) break;
+      }
+      if (m.files.length > shown) {
+        L.push('_…외 ' + (m.files.length - shown) + '개 (4번 폴더별 목록 참고)_');
+        L.push('');
+      }
+    }
+    if (a.prevFiles.length || a.nextFiles.length) {
+      L.push('### 📦 학년도 밖 파일');
+      L.push('');
+      if (a.prevFiles.length) {
+        L.push('- **이전 학년도 자료 (' + y + '. 3. 이전)** — ' + a.prevFiles.length + '개');
+        for (var p1 = 0; p1 < Math.min(30, a.prevFiles.length); p1++) L.push('  - ' + mdCode(a.prevFiles[p1].path) + ' — ' + fmtDate(a.prevFiles[p1].mtime) + ' · ' + fmtSize(a.prevFiles[p1].size));
+        if (a.prevFiles.length > 30) L.push('  - _(…외 ' + (a.prevFiles.length - 30) + '개)_');
+      }
+      if (a.nextFiles.length) {
+        L.push('- **다음 학년도 자료 (' + y2 + '. 3. 이후)** — ' + a.nextFiles.length + '개');
+        for (var n1 = 0; n1 < Math.min(30, a.nextFiles.length); n1++) L.push('  - ' + mdCode(a.nextFiles[n1].path) + ' — ' + fmtDate(a.nextFiles[n1].mtime) + ' · ' + fmtSize(a.nextFiles[n1].size));
+        if (a.nextFiles.length > 30) L.push('  - _(…외 ' + (a.nextFiles.length - 30) + '개)_');
+      }
+      L.push('');
+    }
+
+    /* 4. 폴더별 목록 */
+    L.push('## 4. 📁 폴더별 문서·서식 목록');
+    L.push('');
+    if (!a.folderList.length) {
+      L.push('_폴더가 없습니다._');
+      L.push('');
+    }
+    var CAP_FOLDER_FILES = 30;
+    for (var fo1 = 0; fo1 < a.folderList.length; fo1++) {
+      var fo = a.folderList[fo1];
+      var extEntries = Object.keys(fo.extCount).map(function (e) { return [e, fo.extCount[e]]; }).sort(function (x, z) { return z[1] - x[1] || collator.compare(x[0], z[0]); });
+      L.push('### 📁 ' + (fo.dir ? mdCode(fo.dir) : '(최상위 폴더)') + ' — ' + fo.files.length + '개 · ' + fmtSize(fo.size));
+      L.push('');
+      L.push('문서 종류: ' + extEntries.map(function (x) { return x[0] + ' ' + x[1]; }).join(' · '));
+      L.push('');
+      L.push('| 파일 | 수정일 | 크기 | 표시 |');
+      L.push('| --- | --- | --- | --- |');
+      for (var ff1 = 0; ff1 < Math.min(CAP_FOLDER_FILES, fo.files.length); ff1++) {
+        var gf = fo.files[ff1];
+        L.push('| ' + mdCode(gf.name) + ' | ' + fmtDate(gf.mtime) + ' | ' + fmtSize(gf.size) + ' | ' + mdCell(badgeText(gf)) + ' |');
+      }
+      if (fo.files.length > CAP_FOLDER_FILES) {
+        L.push('');
+        L.push('_…외 ' + (fo.files.length - CAP_FOLDER_FILES) + '개_');
+      }
+      L.push('');
+    }
+
+    /* 5. 빈칸 */
+    L.push('## 5. 📝 빈칸 채우기 — 인수인계서 본문');
+    L.push('');
+    L.push('### 5-0. 기본 정보');
+    L.push('');
+    L.push('| 항목 | 내용 |');
+    L.push('| --- | --- |');
+    L.push('| 인계자 → 인수자 | ' + cellVal(I.handover) + ' |');
+    L.push('| 담당 학급·업무 | ' + cellVal(I.duty) + ' |');
+    L.push('| 인수인계 예정일 | ' + cellVal(I.hdate) + ' |');
+    L.push('');
+
+    L.push('### 5-1. 계정 · 비밀번호 (📍 위치만!)');
+    L.push('');
+    L.push('> ⚠️ **비밀번호는 절대 이 문서에 적지 마세요.** "어디에 보관하는지"만 적고, 인수자에게는 인수 후 직접 변경하도록 안내하세요.');
+    L.push('');
+    L.push('| 서비스 | 아이디 / 담당 | 비밀번호 보관 위치 (적지 말 것!) | 인계 방법 | 비고 |');
+    L.push('| --- | --- | --- | --- | --- |');
+    for (var a1 = 0; a1 < fd.accounts.length; a1++) L.push('| ' + FORM_DEF.accounts.cols.map(function (_, c2) { return cellVal(fd.accounts[a1][c2]); }).join(' | ') + ' |');
+    L.push('');
+
+    L.push('### 5-2. 업체 · 내선 연락처');
+    L.push('');
+    L.push('| 구분 / 업체 | 연락처 | 무슨 일 | 비고 |');
+    L.push('| --- | --- | --- | --- |');
+    for (var a2 = 0; a2 < fd.contacts.length; a2++) L.push('| ' + FORM_DEF.contacts.cols.map(function (_, c3) { return cellVal(fd.contacts[a2][c3]); }).join(' | ') + ' |');
+    L.push('');
+
+    L.push('### 5-3. 작년 예산');
+    L.push('');
+    L.push('| 항목 | 예산(원) | 집행(원) | 남은 금액·비고 |');
+    L.push('| --- | --- | --- | --- |');
+    for (var a3 = 0; a3 < fd.budgets.length; a3++) L.push('| ' + FORM_DEF.budgets.cols.map(function (_, c4) { return cellVal(fd.budgets[a3][c4]); }).join(' | ') + ' |');
+    L.push('');
+
+    L.push('### 5-4. 실수 · 주의 포인트 (작년에 겪은 일)');
+    L.push('');
+    var caut = (fd.cautions || '').split(/\r?\n/).map(function (s2) { return s2.trim(); }).filter(Boolean);
+    if (caut.length) { for (var c1 = 0; c1 < caut.length; c1++) L.push('- ' + caut[c1]); }
+    else { L.push('- ____'); L.push('- ____'); L.push('- ____'); }
+    L.push('');
+
+    L.push('### 5-5. ' + y2 + '년 2~3월에 먼저 할 일');
+    L.push('');
+    L.push('| 할 일 | 기한 | 담당 / 부서 | 참고 |');
+    L.push('| --- | --- | --- | --- |');
+    for (var a4 = 0; a4 < fd.todos.length; a4++) L.push('| ' + FORM_DEF.todos.cols.map(function (_, c5) { return cellVal(fd.todos[a4][c5]); }).join(' | ') + ' |');
+    L.push('');
+
+    L.push('## 6. 🤖 AI로 다듬기 (선택)');
+    L.push('');
+    L.push('길잡이의 **`🤖 AI 다듬기 프롬프트 복사`** 버튼을 누르면 민감 파일 이름을 뺀 요약이 복사됩니다.');
+    L.push('복사한 내용을 이 초안과 함께 AI에 붙여넣고 "초등학교 교사용 인수인계서로 다듬어 줘"라고 요청하세요.');
+    L.push('');
+    L.push('- AI에는 **학생 실명·연락처·계정 비밀번호를 넣지 마세요.**');
+    L.push('- AI가 지어낸 내용은 사실과 다를 수 있으니 꼭 본인이 확인하세요.');
+    L.push('');
+    L.push('---');
+    L.push('_1년 업무 · 인수인계서 생성기(학교업무 길잡이 내장) · 파일 내용은 읽지 않음 · 외부 전송 0%_');
+    L.push('');
+    return L.join('\n');
+  }
+
+  /* ===================== AI 프롬프트 (민감 파일 이름 제외) ===================== */
+  function buildAiPrompt(a) {
+    var y = a.year, y2 = y + 1;
+    var L = [];
+    L.push('초등학교 교사의 학년 업무 인수인계서 초안을 다듬어 주세요.');
+    L.push('');
+    L.push('[규칙]');
+    L.push('1. 아래 자료에 없는 사실은 지어내지 마세요. 모르면 "확인 필요"라고 남기세요.');
+    L.push('2. 초등학교 교사가 바로 쓸 수 있는 자연스러운 한국어로, "월별 업무 타임라인 → 폴더별 업무 → 인수인계 본문(계정·연락처·예산·주의점·2~3월 할 일)" 순서로 정리하세요.');
+    L.push('3. 학생 이름·연락처·주민번호·계정 비밀번호 같은 개인정보는 쓰지 마세요.');
+    L.push('4. "비밀번호 보관 위치", "실수·주의 포인트", "2~3월 먼저 할 일"은 제가 채울 빈칸이니, 예시 문장을 3개씩만 제안해 주세요.');
+    L.push('5. 결과는 Markdown으로, 제목은 "# ' + y + '학년도 업무 인수인계서"로 시작하세요.');
+    L.push('');
+    L.push('[자료]');
+    L.push('- 학년도: ' + y + '. 3. ~ ' + y2 + '. 2.');
+    L.push('- 기준 폴더: ' + a.rootName);
+    L.push('- 전체 파일: ' + a.total + '개 / 폴더 ' + a.folderCount + '개 / 민감 파일 ' + a.sensitive.length + '개(이름 비공개) / 정리 후보 ' + a.cleanup.length + '개');
+    L.push('- 만든 날: ' + todayStr());
+    L.push('');
+    L.push('## 월별로 수정된 파일 (수정일 기준, 민감 파일 이름은 빼고 개수만)');
+    var CAP = 10;
+    for (var i = 0; i < a.months.length; i++) {
+      var m = a.months[i];
+      var d = m.def;
+      if (!m.files.length) { L.push('- ' + d.label + ': 없음'); continue; }
+      var sensN = m.files.filter(function (f) { return f.isSensitive; }).length;
+      L.push('- ' + d.label + ' (참고: ' + d.hint + '): ' + m.files.length + '개' + (sensN ? ', 민감 ' + sensN + '개 이름 생략' : ''));
+      var shown = 0;
+      for (var fi = 0; fi < m.folders.length; fi++) {
+        var dir = m.folders[fi];
+        var fl = m.byFolder[dir].filter(function (f) { return !f.isSensitive; });
+        if (!fl.length) continue;
+        var names = [];
+        for (var fj = 0; fj < fl.length; fj++) {
+          if (shown >= CAP) break;
+          names.push(fl[fj].name + '(' + fmtMD(fl[fj].mtime) + ')');
+          shown++;
+        }
+        if (names.length) L.push('    · ' + (dir || '(최상위)') + ': ' + names.join(', '));
+        if (shown >= CAP) break;
+      }
+      var safeAll = m.files.filter(function (f) { return !f.isSensitive; }).length;
+      if (safeAll > shown) L.push('    · …외 ' + (safeAll - shown) + '개');
+    }
+    if (a.prevFiles.length || a.nextFiles.length) {
+      L.push('');
+      L.push('## 학년도 밖 파일');
+      L.push('- 이전 학년도 자료 ' + a.prevFiles.length + '개 / 다음 학년도 자료 ' + a.nextFiles.length + '개');
+    }
+    L.push('');
+    L.push('## 폴더별 파일 (민감 파일은 개수만)');
+    for (var fo1 = 0; fo1 < a.folderList.length; fo1++) {
+      var fo = a.folderList[fo1];
+      var safe = fo.files.filter(function (f) { return !f.isSensitive && !f.isTemp; });
+      var sensN2 = fo.files.filter(function (f) { return f.isSensitive; }).length;
+      L.push('- ' + (fo.dir || '(최상위)') + ' — 전체 ' + fo.files.length + '개' + (sensN2 ? ' (민감 ' + sensN2 + '개 이름 생략)' : ''));
+      var names2 = safe.slice(0, 12).map(function (f) { return f.name + '(' + fmtDate(f.mtime) + ', ' + fmtSize(f.size) + ')'; });
+      if (names2.length) L.push('    · ' + names2.join(', ') + (safe.length > 12 ? ', …외 ' + (safe.length - 12) + '개' : ''));
+    }
+    L.push('');
+    L.push('## 제가 채울 빈칸');
+    L.push('- 계정·비밀번호 보관 위치(비밀번호 자체는 적지 않음) / 업체·내선 연락처 / 작년 예산 / 실수·주의 포인트 / ' + y2 + '년 2~3월 먼저 할 일');
+    return L.join('\n');
+  }
+
+  /* ===================== 데모(샘플) 데이터 ===================== */
+  function demoEntries(year) {
+    var defs = [
+      ['01_학년부', '2026_학년부_회의록_3월.hwp', '2026-03-04', 34816],
+      ['01_학년부', '2026_3월_주간학습안내_1주.hwp', '2026-03-05', 18432],
+      ['02_학급경영', '2026_1학기_학급경영계획.hwp', '2026-03-06', 40960],
+      ['10_기타', '2026_학부모총회_자료.pptx', '2026-03-18', 2202009],
+      ['02_학급경영', '2026_봄현장체험학습_계획서.hwp', '2026-04-07', 29696],
+      ['05_예산', '2026_현장체험학습_경비정산.xlsx', '2026-04-21', 16384],
+      ['04_학부모상담', '학부모상담_일지_5월.hwp', '2026-05-12', 27648],
+      ['04_학부모상담', '학생명단_연락처_2026.xlsx', '2026-05-02', 20480],
+      ['05_예산', '2026_1분기_예산집행내역.xlsx', '2026-05-15', 22528],
+      ['05_예산', '~$2026_1분기_예산집행내역.xlsx', '2026-05-15', 165],
+      ['05_예산', '2026_예산안_최종_최종.xlsx', '2026-05-20', 20480],
+      ['05_예산', '2026_예산안_사본.xlsx', '2026-05-16', 19456],
+      ['06_연수', '2026_교원연수_이수증.pdf', '2026-06-19', 184320],
+      ['07_안전', '2026_여름철_물놀이_안전교육_계획.hwp', '2026-06-22', 26624],
+      ['03_생기부', '2026_1학기_생기부_기초자료.xlsx', '2026-07-06', 35840],
+      ['01_학년부', '2026_학년부_회의록_7월.hwp', '2026-07-02', 36864],
+      ['02_학급경영', '2026_여름방학_생활안내_가정통신문.hwp', '2026-07-17', 17408],
+      ['02_학급경영', '2026_2학기_학급경영계획.hwp', '2026-08-19', 43008],
+      ['10_기타', 'Thumbs.db', '2026-08-10', 24576],
+      ['01_학년부/2학기', '2026_2학기_학년회의_회의록_9월.hwp', '2026-09-03', 22528],
+      ['07_안전', '2026_학교안전교육_계획.hwp', '2026-09-08', 29696],
+      ['07_안전', '학생_주민등록번호_수집대장.xlsx', '2026-09-08', 14336],
+      ['08_체육', '2026_체육대회_운영안.hwp', '2026-10-06', 38912],
+      ['08_체육', '2026_체육대회_명단_및_대진표.xlsx', '2026-10-12', 20480],
+      ['09_인사', '2026_GPKI_인증서_목록.txt', '2026-10-20', 512],
+      ['03_생기부', '2026_2학기_생기부_예시문_초안.hwp', '2026-11-24', 32768],
+      ['05_예산', '2026_학급운영비_정산.xlsx', '2026-12-10', 18432],
+      ['03_생기부', '2026_2학기_학폭예방교육_기록.hwp', '2026-12-04', 17408],
+      ['10_기타', '2027_1월_겨울방학_운영계획.hwp', '2027-01-05', 24576],
+      ['10_기타', '2027_비밀번호_목록.txt', '2027-01-22', 256],
+      ['10_기타', '2027_2월_졸업식_준비.hwp', '2027-02-02', 20480],
+      ['03_생기부', '2027_2월_생기부_마감_체크리스트.hwp', '2027-02-11', 19456],
+      ['10_기타', '2025_작년_자료_참고.hwp', '2025-11-20', 20480],
+      ['01_학년부', '2026_학기초_준비물_안내.hwp', '2026-03-03', 15360],
+      ['02_학급경영', '2026_학기초_준비물_안내.hwp', '2026-03-03', 15360]
+    ];
+    var shift = year - 2026;
+    return defs.map(function (d) {
+      var ymd = d[2].split('-').map(Number);
+      return { relPath: '샘플_' + year + '학년도/' + d[0] + '/' + d[1], size: d[3], mtime: new Date(ymd[0] + shift, ymd[1] - 1, ymd[2], 10, 0, 0).getTime() };
+    });
+  }
+
+  /* ===================== 학년도 선택 ===================== */
+  function initYear() {
+    var cur = defaultSchoolYear();
+    state.year = cur;
+    var sel = $('hgYearSel');
+    if (!sel) return;
+    var opts = '';
+    for (var y = cur - 3; y <= cur + 2; y++) opts += '<option value="' + y + '"' + (y === state.year ? ' selected' : '') + '>' + y + '학년도 (' + y + '.3 ~ ' + (y + 1) + '.2)</option>';
+    sel.innerHTML = opts;
+    updateYearRange();
+    sel.addEventListener('change', function () {
+      state.year = parseInt(sel.value, 10) || defaultSchoolYear();
+      updateYearRange();
+      if (state.entries.length) runAnalysis();
+    });
+  }
+  function updateYearRange() {
+    var y = state.year;
+    var r = $('hgYearRange'); if (r) r.textContent = y + '. 3. ~ ' + (y + 1) + '. 2.';
+  }
+
+  /* ===================== 읽기 입력 ===================== */
+  function readEntriesFromNative(files) {
+    var raw = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      raw.push({ relPath: f.webkitRelativePath || f.name, size: f.size, mtime: f.lastModified });
+    }
+    return raw;
+  }
+  function readAllEntries(reader) {
+    return new Promise(function (resolve, reject) {
+      var all = [];
+      var read = function () {
+        reader.readEntries(function (batch) {
+          if (!batch.length) return resolve(all);
+          for (var i = 0; i < batch.length; i++) all.push(batch[i]);
+          read();
+        }, reject);
+      };
+      read();
+    });
+  }
+  function walkEntry(entry, out, onFile) {
+    if (entry.isFile) {
+      return new Promise(function (res) { entry.file(function (f) { out.push({ relPath: entry.fullPath.replace(/^\//, ''), size: f.size, mtime: f.lastModified }); if (onFile) onFile(); res(); }, function () { res(); }); });
+    }
+    if (entry.isDirectory) {
+      if (entry.name.charAt(0) === '.' || entry.name === '__MACOSX') return Promise.resolve();
+      return readAllEntries(entry.createReader()).then(function (children) {
+        return children.reduce(function (p, c) { return p.then(function () { return walkEntry(c, out, onFile); }); }, Promise.resolve());
+      });
+    }
+    return Promise.resolve();
+  }
+
+  /* ===================== 이벤트 연결 ===================== */
+  var bound = false;
+  function bind() {
+    if (bound) return; bound = true;
+    var pick = $('hgPickBtn'); if (pick) pick.addEventListener('click', function () { $('hgDirInput').click(); });
+    var di = $('hgDirInput');
+    if (di) di.addEventListener('change', function (ev) {
+      var fl = ev.target.files;
+      if (!fl || !fl.length) return;
+      var raw = readEntriesFromNative(fl);
+      ev.target.value = '';
+      setBusy(true, '폴더 읽는 중…', raw.length + '개');
+      setTimeout(function () { normalizeAndRun(raw, 'folder'); }, 20);
+    });
+    var dz = $('hgDropZone');
+    if (dz) {
+      ['dragenter', 'dragover'].forEach(function (evn) { dz.addEventListener(evn, function (e) { e.preventDefault(); e.stopPropagation(); dz.classList.add('over'); }); });
+      ['dragleave', 'dragend'].forEach(function (evn) { dz.addEventListener(evn, function (e) { e.preventDefault(); e.stopPropagation(); dz.classList.remove('over'); }); });
+      dz.addEventListener('drop', function (e) {
+        e.preventDefault(); e.stopPropagation(); dz.classList.remove('over');
+        if (busy) return;
+        var items = e.dataTransfer && e.dataTransfer.items ? Array.prototype.slice.call(e.dataTransfer.items) : [];
+        if (!items.length) return;
+        setBusy(true, '폴더 읽는 중…', '0');
+        var raw = [];
+        var processed = 0;
+        var onFile = function () { processed++; if (processed % 200 === 0) $('hgProgressCount').textContent = raw.length + '개'; };
+        var chain = Promise.resolve();
+        items.forEach(function (it) {
+          chain = chain.then(function () {
+            var entry = it.webkitGetAsEntry ? it.webkitGetAsEntry() : null;
+            if (entry) return walkEntry(entry, raw, onFile).catch(function () {});
+            var f = it.getAsFile ? it.getAsFile() : null;
+            if (f) raw.push({ relPath: f.name, size: f.size, mtime: f.lastModified });
+          });
+        });
+        chain.then(function () {
+          $('hgProgressCount').textContent = raw.length + '개';
+          if (!raw.length) { showError('폴더를 읽지 못했어요. 폴더를 다시 끌어다 놓거나 [📂 업무 폴더 선택해서 분석]을 눌러 주세요.'); setBusy(false); return; }
+          normalizeAndRun(raw, 'drop');
+        }).catch(function () {
+          if (!raw.length) { showError('폴더를 읽지 못했어요. 폴더를 다시 끌어다 놓거나 [📂 업무 폴더 선택해서 분석]을 눌러 주세요.'); setBusy(false); return; }
+          normalizeAndRun(raw, 'drop');
+        });
+      });
+    }
+    var demo = $('hgDemoBtn');
+    if (demo) demo.addEventListener('click', function () {
+      state.year = defaultSchoolYear();
+      var sel = $('hgYearSel'); if (sel) sel.value = String(state.year);
+      updateYearRange();
+      setBusy(true, '샘플 데이터 준비 중…', '0');
+      setTimeout(function () { normalizeAndRun(demoEntries(state.year), 'demo'); }, 20);
+    });
+    var dl = $('hgDlMdBtn');
+    if (dl) dl.addEventListener('click', function () {
+      var a = state.analysis; if (!a) return;
+      var md = buildMarkdown(a, readForm());
+      var name = a.year + '_인수인계서_초안.md';
+      downloadText(name, md, 'text/markdown');
+      hgToast('⬇️ ' + name + ' 내려받기 시작!');
+    });
+    var pb = $('hgPrintBtn');
+    if (pb) pb.addEventListener('click', function () {
+      var dts = Array.prototype.slice.call(document.querySelectorAll('#hgCard details.hg-folder'));
+      var prev = dts.map(function (d) { return d.open; });
+      dts.forEach(function (d) { d.open = true; });
+      document.body.classList.add('hg-print');
+      try { window.print(); } catch (e) {}
+      setTimeout(function () {
+        document.body.classList.remove('hg-print');
+        dts.forEach(function (d, i) { d.open = prev[i]; });
+      }, 400);
+    });
+    var ab = $('hgAiBtn');
+    if (ab) ab.addEventListener('click', function () {
+      var a = state.analysis; if (!a) return;
+      $('hgAiPromptText').value = buildAiPrompt(a);
+      $('hgAiModal').classList.add('show');
+    });
+    var ac = $('hgAiCloseBtn'); if (ac) ac.addEventListener('click', closeAiModal);
+    var am = $('hgAiModal'); if (am) am.addEventListener('click', function (e) { if (e.target === am) closeAiModal(); });
+    var acp = $('hgAiCopyBtn');
+    if (acp) acp.addEventListener('click', function () {
+      var t = $('hgAiPromptText').value;
+      copyText(t).then(function (ok) {
+        if (ok) { hgToast('📋 복사됐어요! 민감 파일 이름은 뺐어요 — AI에 붙여넣어 보세요.'); closeAiModal(); }
+        else { $('hgAiPromptText').focus(); $('hgAiPromptText').select(); hgToast('복사가 안 되면 Ctrl+C로 복사해 주세요.'); }
+      });
+    });
+
+    /* 행 추가 · 입력은 #hgCard 안에서만 처리 */
+    var card = $('hgCard');
+    if (card) card.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var b = t.closest('[data-hgadd]');
+      if (b) { addFormRow(b.getAttribute('data-hgadd')); return; }
+      if (t.id === 'hgFormInfo') return;
+    });
+
+    /* Escape: AI 프롬프트 창이 열려 있으면 창만 닫는다(캡처 단계에서 먼저 가로챔) */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var m = $('hgAiModal');
+      if (m && m.classList.contains('show')) { e.stopImmediatePropagation(); e.preventDefault(); closeAiModal(); }
+    }, true);
+
+    /* 더보기 시트 → 🧰 인수인계서: 내 업무 화면을 열고 생성기 카드로 이동 */
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var mb = t.closest('#morePanel [data-more="handover"]');
+      if (!mb) return;
+      var panel = $('morePanel'); if (panel) panel.classList.remove('on');
+      try { if (typeof window.openMy === 'function') window.openMy(); } catch (err) {}
+      setTimeout(function () {
+        var c = $('hgCard');
+        if (c && c.scrollIntoView) { try { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} }
+      }, 180);
+    });
+
+    initYear();
+  }
+  function closeAiModal() { var m = $('hgAiModal'); if (m) m.classList.remove('show'); }
+
+  /* 테스트·검증용 로컬 핸들 (외부 전송 없음) */
+  window.__HG = {
+    state: state,
+    analyzeEntries: analyzeEntries,
+    buildMarkdown: buildMarkdown,
+    buildAiPrompt: buildAiPrompt,
+    demoEntries: demoEntries,
+    defaultSchoolYear: defaultSchoolYear,
+    matchSensitive: matchSensitive
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
 </script>
 </body>
 </html>
