@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="sg-build" content="2026-12-24-acc9">
+<meta name="sg-build" content="2026-12-24-acc11">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
@@ -5351,8 +5351,8 @@ function ensureLocalKB(){if(FALLBACK_P)return FALLBACK_P;
 const LK={ready:false,w:null,n:0,q:new Map(),map:[],back:new Map(),miss:0,why:''};
 function lkCall(m,ms){return new Promise((ok,no)=>{const id=++LK.n;const t=setTimeout(()=>{LK.q.delete(id);no(new Error('시간 초과'))},ms);LK.q.set(id,{ok:v=>{clearTimeout(t);ok(v)},no:e=>{clearTimeout(t);no(e)}});LK.w.postMessage({...m,id})})}
 function lkOff(why){LK.ready=false;LK.why=why;try{LK.w&&LK.w.terminate()}catch(e){}LK.w=null;LK.q.forEach(x=>x.no(new Error(why)));LK.q.clear()}
-function lkWanted(){
-  if(!AI_SERVER||!KB_API.on||LK.w||typeof Worker!=='function')return false;
+function lkWanted(force){
+  if(!AI_SERVER||LK.w||typeof Worker!=='function')return false;if(force)return true;if(!KB_API.on)return false;
   const c=navigator.connection||{};if(c.saveData||/2g|3g/.test(c.effectiveType||''))return false;
   if((navigator.deviceMemory||8)<4)return false;
   return !(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches)}   /* 손가락으로만 쓰는 기기는 서버로 */
@@ -5360,7 +5360,12 @@ function lkWanted(){
 function lkMap(names){const by=new Map();KB.docs.forEach((d,i)=>{if(d.remote&&!by.has(d.name))by.set(d.name,i)});
   LK.map=names.map(n=>by.has(n)?by.get(n):-1);LK.back=new Map();LK.map.forEach((v,i)=>{if(v>=0)LK.back.set(v,i)});
   LK.miss=KB.docs.filter((d,i)=>d.remote&&!d.locked&&!/^학교 내부 자료 \d+$/.test(d.name||'')&&!LK.back.has(i)).length}
-async function lkStart(){if(!lkWanted())return;
+/* 서버 DB가 막힌 날(무료 한도 초과 등): 자료 목록까지 파일에서 받아 이 기기에서 찾는다. 휴대폰도 이때는 이 방식이 낫다(예전에는 23MB를 화면에서 직접 받았다). */
+async function lkAdopt(){try{await lkStart(true)}catch(e){}if(!LK.ready||!LK.info||!LK.info.meta)return false;
+  const off=LS.get('guide.docOff',{})||{};
+  KB.docs=LK.info.meta.map(([name,pages,region,src])=>({name,pages:pages||0,region:region||'',src:src||'',ch:0,remote:true,locked:false,on:off[name]===false?false:true}));
+  KB_API.on=true;KB_API.noDB=true;KB_API.chunks=LK.info.n;return true}
+async function lkStart(force){if(!lkWanted(force))return;
   try{const vr=await fetch('/guide-kb.ver.json',{cache:'no-store'});if(!vr.ok)return;const ver=JSON.stringify(await vr.json());
     const src=document.getElementById('kb-worker-src').textContent;const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
     LK.w=new Worker(u);LK.w.onmessage=e=>{const x=LK.q.get(e.data.id);if(!x)return;LK.q.delete(e.data.id);e.data.ok?x.ok(e.data.v):x.no(new Error(e.data.e))};LK.w.onerror=()=>lkOff('작업자 오류');
@@ -7686,7 +7691,7 @@ P.voice||'',
 
   /* ── user: 질문마다 달라지는 부분 ── */
   const u=[];
-  if(opt.none)u.push('[근거 부족] 찾은 자료에 이 질문의 답이 바로 적힌 쪽이 없었다. 첫 줄에 "올려 둔 자료에서 이 기준을 찾지 못했어요"라고 밝히고, 발췌에 관련 내용이 있으면 그 범위만 말하고, 어디에 확인할지 적는다. 숫자·기한을 짐작해 쓰지 않는다.');
+  if(opt.none)u.push('[근거 주의] 자료를 고르는 단계에서 이 질문의 답이 바로 적힌 쪽을 확인하지 못했다. 아래 발췌에 답이 분명히 적혀 있으면 그대로 답한다. 적혀 있지 않으면 첫 줄에 "올려 둔 자료에서 이 기준을 찾지 못했어요"라고 밝히고, 발췌에 있는 관련 내용과 어디에 확인할지만 적는다. 비슷한 다른 규정의 숫자·기한을 가져다 쓰지 않는다.');
   if(opt.skill){const __sb=skillBlock(opt.skill);if(__sb)u.push(__sb);}
   if(rl)u.push(`질문한 선생님은 '${rl[1]}' 일을 하고 있다. 그 입장에 맞춰 설명하되, 그 업무와 상관없는 질문이어도 똑같이 성실히 답한다.`);
   if(brief)u.push('[분량] 이번 답은 전체를 4~6문장 안으로 짧게 쓴다. 다른 분량 안내보다 이 줄을 우선한다. 맨 끝 "### 💬 이어서" 후속 질문 목록은 쓰지 않는다.');
@@ -7884,7 +7889,8 @@ async function init(){
   const oldKB=(saved&&saved.v!==2&&Array.isArray(saved.chunks)&&Array.isArray(saved.docs))?saved:null;
   const savedKB=(saved&&(saved.v===2||saved.v===3)&&Array.isArray(saved.chunks))?saved:null;
   const hs=await IDB.get('hist');if(Array.isArray(hs)){const have=new Set(hs.map(x=>x.ts));H=[...hs,...H.filter(x=>!have.has(x.ts))].sort((a,b)=>a.ts-b.ts)}if(H.length)IDB.set('hist',H);
-  const metaOK=await loadMeta();
+  let metaOK=await loadMeta();
+  if(!metaOK){$('#thread').innerHTML='<div class="onboard"><div class="obicon">'+IC('inbox','lg')+'</div><h2 style="margin:6px 0">업무 자료를 준비하는 중이에요…</h2><p class="note">서버 자료실이 잠시 쉬는 중이라 이 기기로 받아서 찾아요(처음 한 번, 약 6MB).</p></div>';metaOK=await lkAdopt()}
   if(metaOK){
     if(savedKB&&savedKB.api===1){const base=KB.docs.length;KB.chunks=savedKB.v===3?savedKB.chunks.map(c=>[c[0]+base,...c.slice(1)]):savedKB.chunks;(savedKB.docs||[]).forEach(d=>KB.docs.push(Object.assign({},d,{local:true})))}
     else if(saved)await IDB.set('kb',{v:2,api:1,docs:[],chunks:[]});   /* 서버 검색을 쓰면 예전 23MB 저장본은 버린다 */
@@ -20967,6 +20973,8 @@ const rewritePrompt = (q, prev) =>
 - 먼저 누구 일인지 정한다. "애", "애들", "우리 반", "학부모", 전학·결석·체험학습·생기부는 학생 일이다. "나", "내", 휴가·출장·수당·연수·겸직은 교사 일이다.
 - 학생 일이면 검색어에 "학생"을 넣고 "교사", "교원"은 넣지 않는다. 묻는 사람이 교사라는 이유로 "교사"를 붙이지 않는다.
 - 누구 일인지 알 수 없으면 queries 하나는 학생 일로, 하나는 교사 일로 만든다.
+- "애기", "우리 애", "내 아이"처럼 교사 자신의 자녀 때문에 교사가 쉬거나 일찍 가는 이야기는 교사 일이다(가족돌봄휴가, 육아시간 같은 말로 바꾼다).
+- 그 밖에는 두 검색어 모두 질문과 같은 제도 안에서 낱말만 달리한다. 질문에 없는 다른 제도로 넘어가지 않는다. 교권침해(교육활동 침해)와 학교폭력은 다른 제도이고, 학교가 가는 현장체험학습과 가정이 신청하는 교외체험학습도 다른 제도다.
 - 입말을 매뉴얼에 실제로 적히는 말로 바꾼다. 없는 용어를 지어내지 않는다. "지침", "매뉴얼", "규정", "업무" 같은 흔한 말은 빼고 내용 낱말만 쓴다.
 - queries는 서로 다른 낱말을 쓴 검색어 2개, 각각 낱말 3~6개. 답을 짐작한 숫자는 넣지 않는다.
 예: "할머니 돌아가시면 며칠 쉬어" → {"queries":["경조사 출석인정 결석 학생 조부모 사망","경조사휴가 일수 조부모 사망"]}
@@ -20981,7 +20989,8 @@ const pickPrompt = (q, prev, list) =>
 - 학생 일을 물었으면 학생에 관한 쪽, 교사 일을 물었으면 교사에 관한 쪽을 고른다. 누구 일인지 알 수 없으면 둘 다 고른다.
 - 같은 내용이면 최신 자료, 우리 지역(충북)·교육부 자료, 원문 매뉴얼을 먼저 고른다. 표지·목차·서식보다 본문을 고른다.
 - 중요한 순서로 최대 ${PICK}개. 답이 되는 후보가 없으면 빈 배열로 둔다.
-JSON만: {"pick":[번호,…]}
+- direct: 고른 후보에 질문이 묻는 내용의 답(그 대상의 기준·숫자·절차·가능 여부)이 직접 적혀 있으면 true. 주제나 낱말만 비슷하고 묻는 내용 자체는 보이지 않으면 false. 확신이 없으면 false.
+JSON만: {"pick":[번호,…],"direct":true}
 ${prev ? '앞선 질문: ' + prev + '\n' : ''}질문: ${q}
 
 ${list}`;
@@ -21120,10 +21129,15 @@ async function choose(env, member, body, llm) {
   const out = (x) => ({ i: x.i, d: x.d, p: x.p || 0, l: x.l == null || x.l === '' ? 0 : /^\d+$/.test(String(x.l)) ? Number(x.l) : String(x.l), t: x.t });
   const cand = ids.map((i) => by.get(i)).filter(Boolean);
   const plain = plainIds.map((i) => by.get(i)).filter(Boolean);
+  /* AI가 고르지 않은 쪽도 안전망으로 함께 보낸다: 여러 검색에서 거듭 나온 앞 8개, 그다음 원래 질문으로 찾은 앞순위.
+     (실측: 놓친 질문 넷 모두 정답이 후보 5~22위 안에 있었는데 AI가 고르지 않았다) */
   const tail = (skip, m) => {
     const o = [], had = new Set(skip);
-    for (const x of [...plain, ...cand]) if (!had.has(x.i)) { had.add(x.i); o.push(out(x)); }
-    return o.slice(0, m);
+    const put = (x) => { if (o.length < m && !had.has(x.i)) { had.add(x.i); o.push(out(x)); } };
+    cand.slice(0, 8 + skip.length).forEach((x) => { if (o.length < 8) put(x); });
+    plain.forEach(put);
+    cand.forEach(put);
+    return o;
   };
   const plainOnly = (extra) => ({ ok: true, ai: false, ms: Date.now() - t0, queries, cand: cand.length, results: mix(plain, cand).slice(0, n).map(out), ...extra });
   const words = [...new Set((q + ' ' + queries.join(' ')).split(/[\s?.,!]+/).map((w) => w.replace(/(은|는|이|가|을|를|에|의|도|로|와|과)$/, '')).filter((w) => w.length >= 2))].slice(0, 14);
@@ -21141,7 +21155,7 @@ async function choose(env, member, body, llm) {
   const pg = chosen.filter((c) => c.p);
   const rows = env.MEM ? env.MEM.pages(pg) : pg.length ? (await env.DB.prepare('SELECT id,doc,page,text FROM chunks WHERE ' + pg.map((c) => `(doc=${Number(c.d)} AND page BETWEEN ${Number(c.p) - 1} AND ${Number(c.p) + 1})`).join(' OR ') + ' ORDER BY id').all()).results || [] : [];
   const secs = chosen.map((c) => (c.p ? sectionOf(out(c), rows.filter((x) => x.doc === c.d)) : out(c)));
-  return { ok: true, ai: true, ms: Date.now() - t0, queries, cand: cand.length, picked: secs.length, results: [...secs, ...tail(chosen.map((c) => c.i), Math.max(6, n - secs.length))] };
+  return { ok: true, ai: true, ms: Date.now() - t0, queries, cand: cand.length, picked: secs.length, none: po.direct === false || undefined, results: [...secs, ...tail(chosen.map((c) => c.i), 10)] };
 }
 
 /* step 4: 브라우저가 찾은 후보 목록(미리보기)만 받아 AI에게 고르게 한다 — DB를 읽지 않는다 */
@@ -21150,7 +21164,7 @@ async function pickOnly(body, llm) {
   const list = String(body.list || '').slice(0, 24000);
   if (!list) return { ok: true, pick: null };
   const o = parseObj(await llm(pickPrompt(q, String(body.prev || '').trim().slice(0, 200), list), 6500).catch(() => null));
-  return { ok: true, pick: o && Array.isArray(o.pick) ? o.pick.map(Number).filter(Number.isInteger).slice(0, PICK) : null };
+  return { ok: true, pick: o && Array.isArray(o.pick) ? o.pick.map(Number).filter(Number.isInteger).slice(0, PICK) : null, direct: o ? o.direct !== false : true };
 }
 
 return {parseObj,rewritePrompt,pickPrompt,joinChunks,find,rewrite,choose,pickOnly}})();
@@ -21190,7 +21204,7 @@ async function load(m){const t0=performance.now();
     texts(ids){return {results:String(ids).split(',').map(Number).map(i=>({id:i,text:T[i]}))}},
     rows(ids){return {results:ids.filter(i=>i<N).map(i=>({i,d:D[i],p:P[i],l:L[i],t:T[i],n:docs[D[i]].name,src:docs[D[i]].src}))}},
     pages(pg){const o=[];const seen=new Set();for(const c of pg)for(let p=c.p-1;p<=c.p+1;p++)for(const i of byPage.get(c.d+':'+p)||[])if(!seen.has(i)){seen.add(i);o.push({id:i,doc:D[i],page:P[i],text:T[i]})}return o.sort((a,b)=>a.id-b.id)}};
-  return {n:N,docs:docs.map(d=>d.name),get:Math.round(t1-t0),index:Math.round(performance.now()-t1)}}
+  return {n:N,docs:docs.map(d=>d.name),meta:docs.map(d=>[d.name,d.pages,d.region,d.src]),get:Math.round(t1-t0),index:Math.round(performance.now()-t1)}}
 const search=async p=>{const r=await S.handleSearch(new Request('https://x/api/search',{method:'POST',body:JSON.stringify(p)}),{MEM},true);const j=await r.json();if(!j.ok)throw new Error(j.error||'search');return j.results};
 const post=async(m,b)=>{const r=await fetch(m.api,{method:'POST',headers:{'Content-Type':'application/json',...m.head},body:JSON.stringify(b)});if(!r.ok)throw new Error('find '+r.status);return r.json()};
 /* 두 단계 찾기: AI에게는 질문과 미리보기 목록만 보낸다 */
@@ -21200,7 +21214,7 @@ async function smart(m){const {q,prev}=m;
   const more=await Promise.all(qs.map(t=>search({...m.opt,q:t,extra:'',k:20,deep:'1',lite:'1',raw:'1'})));
   const acc=new Map();[plain,...more].forEach(L=>L.forEach((h,i)=>acc.set(h.i,(acc.get(h.i)||0)+1/(12+i))));
   const ids=[...acc].sort((a,b)=>b[1]-a[1]).slice(0,40).map(x=>x[0]);if(!ids.length)return {stop:1};
-  const r=await FN.choose({MEM},true,{q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k:m.k,ask:async(a,b,list)=>{const j=await post(m,{step:4,q:a,prev:b,list});return j&&Array.isArray(j.pick)?{pick:j.pick}:null}},null);
+  const r=await FN.choose({MEM},true,{q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k:m.k,ask:async(a,b,list)=>{const j=await post(m,{step:4,q:a,prev:b,list});return j&&Array.isArray(j.pick)?{pick:j.pick,direct:j.direct}:null}},null);
   return {...r,queries:qs}}
 self.onmessage=async e=>{const m=e.data;try{const v=m.t==='load'?await load(m):m.t==='search'?await search(m.p):await smart(m);self.postMessage({id:m.id,ok:1,v})}catch(x){self.postMessage({id:m.id,ok:0,e:String(x&&x.message||x)})}};
 </script>
