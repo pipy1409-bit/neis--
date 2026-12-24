@@ -2076,6 +2076,11 @@ mark.mj-hl{background:var(--warn2);color:inherit;border-radius:3px;padding:0 1px
 #mjView .rf-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--mj-line)}#mjView .rf-row:first-child{border-top:0}
 #mjView .rf-k{font-weight:700;padding-top:4px}#mjView .rf-tag{font-weight:700;margin-right:2px}#mjView .rf-tag.필수{color:#B42318}[data-theme="dark"] #mjView .rf-tag.필수{color:#FF9C92}
 @media(max-width:560px){#mjView .rf-row{grid-template-columns:1fr;gap:2px}}
+
+.numwarn{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:12px 14px;border:1.5px solid #d99a1c;border-radius:12px;background:#fff8e6;color:#5b3d00;font-size:15px;line-height:1.6}
+.numwarn mark{background:#ffe08a;color:inherit;padding:1px 6px;border-radius:6px;font-weight:700}
+.numwarn small{display:block;font-size:13.5px;margin-top:2px}
+.wk{padding:12px 14px;border-top:1px solid var(--line,#ddd)}.wk h4{margin:0 0 8px;font-size:16px}.wk ul{margin:4px 0 10px;padding-left:20px}.wk li{margin:6px 0;line-height:1.6;font-size:15px}.wk li small{display:block;font-size:13px;opacity:.75}.wk-l{font-size:13.5px;color:#0b6b5e}.wk-l.x{color:#a8321e}.wk-r{font-style:normal;font-size:13px;font-weight:700;background:#fdeccb;color:#6b4300;border-radius:6px;padding:1px 6px}.wk-old{margin:0 0 8px;font-size:14px;color:#8a5a00}
 </style>
 <style id="tidy-css">/* toss-theme:v1 */
 /* 2026-12-17 — 스트리밍 답변 · 긴 채팅창 접기 · 지난 답변 정리함 */
@@ -5003,7 +5008,7 @@ async function instantLookup(q){
 /* ── ⏳ 질문 직후 3단계 로딩 ────────────────────────────────────────────────
    1) 관련 D1 지침 검색 중 → 2) 근거 문서 N건 정리 중 → 3) 답변 작성 중
    검색이 끝난 시점·스트림이 시작한 시점에 맞춰 넘어간다. 첫 글자가 오면 사라진다. */
-const LOAD_STEPS=['관련 D1 지침 검색 중','근거 문서 정리 중','답변 작성 중'];
+const LOAD_STEPS=['매뉴얼에서 맞는 쪽 찾는 중','근거 문서 정리 중','답변 작성 중'];
 function stepsUI(node){
   if(!node)return null;
   const t0=Date.now();
@@ -5339,13 +5344,26 @@ function ensureLocalKB(){if(FALLBACK_P)return FALLBACK_P;
     if(ok){buildIndex();renderDocs();if(!cur.length)renderThread();await saveKB()}
     box.done();return ok})();
   return FALLBACK_P}
+/* 두 단계 찾기(acc5) — 접속 코드가 있을 때 서버 AI가 질문을 매뉴얼 말로 바꾸고 맞는 쪽을 골라 앞뒤까지 보내 준다.
+   안 되면 null → 예전 낱말 검색으로 이어진다. */
+let FIND_OFF=0;
+async function smartFind(q,prev,extra,k,opt){
+  if(!AI_SERVER||!KB_API.on||Date.now()<FIND_OFF||!codeHead()['X-Access-Code'])return null;
+  const off=[];KB.docs.forEach((d,i)=>{if(d.remote&&d.on===false)off.push(i)});
+  const ctl=new AbortController();const tid=setTimeout(()=>ctl.abort(),15000);
+  try{const r=await fetch('/api/find',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',...codeHead()},body:JSON.stringify({q,prev,extra,k,region:MYREGION,off:off.join(','),caseCap:opt&&opt.caseCap})});
+    const j=r.ok?await r.json():null;if(!j||!j.ok||!(j.results||[]).length){if(!r.ok)FIND_OFF=Date.now()+60000;return null}
+    if(!j.ai&&!(j.queries||[]).length)FIND_OFF=Date.now()+60000;   /* 서버 AI가 막혔으면 1분 동안은 바로 낱말 검색 */
+    const mine=localSearch(q,4,extra,opt||{});
+    return {hits:[...mine,...j.results],ai:!!j.ai,none:!!j.none,queries:j.queries||[]}}
+  catch(e){FIND_OFF=Date.now()+60000;return null}finally{clearTimeout(tid)}}
 /* 서버 우선 검색 — 내가 올린 자료 결과를 앞에 두고 서버 결과를 붙인다. 실패하면 폴백. */
 async function search(q,k=8,extra='',opt={}){
   if(KB_API.on&&MJ_P){try{await MJ_P;await IDX_P}catch(e){}}
   const local=localSearch(q,k,extra,opt);
   if(KB_API.on){
     const off=[];KB.docs.forEach((d,i)=>{if(d.remote&&d.on===false)off.push(i)});
-    const r=await apiJSON('/api/search',{q,extra,k,only:opt.only?'1':'',caseCap:opt.caseCap,region:MYREGION,off:off.join(',')},9000);
+    const r=await apiJSON('/api/search',{q,extra,k,deep:k>=12?'1':'',only:opt.only?'1':'',caseCap:opt.caseCap,region:MYREGION,off:off.join(',')},9000);
     if(r&&r.ok){KB_API.ms=r.ms||0;const api=r.results||[];
       if(!local.length)return api;
       const key=x=>x.d+':'+x.p+':'+String(x.t).slice(0,20);const have=new Set(api.map(key));
@@ -5442,18 +5460,22 @@ function wikiMatch(q,n=3){if(!WIKI.ready||!WIKI.topics.length)return[];
   const qs=String(q||'');const qt=new Set(toks(qs).filter(x=>!STOP.has(x)&&x.length>1));if(!qt.size)return[];
   const H=wikiIndexCache();
   return H.items.map(({t,strong,all,kws})=>{let s=0,keys=0;
-      kws.forEach(k=>{if(k.length>1&&qs.includes(k)){s+=Math.min(6,2+k.length*0.45);keys++}});
+      const qf=qs.replace(/\s/g,''),hit=new Set();kws.forEach(k=>{const f=k.replace(/\s/g,'');if(f.length>1&&qf.includes(f)&&![...hit].some(h=>h.includes(f))){hit.add(f);s+=Math.min(6,2+f.length*0.45);keys++}});
       let st=0;strong.forEach(x=>{if(qt.has(x))st++});if(strong.size)s+=2.4*(st/strong.size);
       let ov=0;all.forEach(x=>{if(qt.has(x))ov++});if(all.size)s+=1.4*(ov/all.size);
       return {t,s,keys,ov}})
     .filter(x=>x.s>=2.4&&(x.keys>0||x.ov>=2)).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.t)}
 function wikiRefName(r){const d=WIKI.docs&&WIKI.docs[r.d];return r.n||(d&&(d.short||d.name))||(KB.docs[r.d]&&KB.docs[r.d].name)||'자료'}
 function wikiRefTxt(r){return `《${wikiRefName(r)}》 ${r.p?r.p+'쪽':(r['h']||'본문')}`}
+const wikiFacts=t=>(t.facts&&t.facts.length?t.facts:(t.summary||[]).map(x=>({s:x})));
+const wikiFactRef=f=>f.p?`《${wikiRefName({d:f.d})}》 ${f.p}쪽`:'';
 function wikiBlock(q,n=3){const ms=wikiMatch(q,n);if(!ms.length)return '';
-  return `\n[WIKI 주제 요약 — 공식 자료를 주제별로 미리 정리한 것. 발췌에 없어도 규정·숫자·절차를 놓치지 않게 함께 본다]\n`+
-    ms.map((t,i)=>`${i+1}. ${t.title}\n`+(t.summary||[]).slice(0,3).map(s=>`   - ${s}`).join('\n')+
-      ((t.refs||[]).length?`\n   근거: ${t.refs.slice(0,3).map(wikiRefTxt).join(' · ')}`:'')).join('\n')+
-    `\n- 요약은 원문을 줄인 것이니 숫자·기한·조문은 [자료 발췌]와 대조하고, 발췌에 없으면 요약만 보고 단정하지 않는다.\n`}
+  return `\n[업무 위키 — 공식 자료를 주제별로 정리한 기준·예외]\n`+
+    ms.map((t,i)=>`${i+1}. ${t.title}${t.old?' (2025년 이전 자료 기준 — 최신 확인 필요)':''}\n`+wikiFacts(t).slice(0,10).map(f=>`   - ${f.r?'[타 시도 참고 · '+f.r+'] ':''}${f.x?'[예외·주의] ':''}${f.s}${f.p?' ('+wikiFactRef(f)+')':''}`).join('\n')).join('\n')+
+    `\n- 위키에 이 질문의 기준과 예외가 있으면 빠뜨리지 않는다. [자료 발췌]와 다르면 2026 발췌를 따른다. 발췌에 없는 위키 내용은 [n] 대신 (자료명 쪽수)로 근거를 적는다.\n`}
+function wikiHTML(x){const L=(x.wiki||[]).map(w=>WIKI.topics.find(t=>t.id===w.id)).filter(Boolean);if(!L.length)return '';
+  return `<details class="srcs wikis"><summary>업무 위키 — 기준과 예외 (주제 ${L.length}개)</summary>`+L.map(t=>{const fs=wikiFacts(t),li=f=>`<li>${f.r?`<em class="wk-r">${esc(f.r)} 기준</em> `:''}${esc(f.s)}${f.p?`<small>${esc(wikiFactRef(f))}</small>`:''}</li>`,a=fs.filter(f=>!f.x),b=fs.filter(f=>f.x);
+    return `<div class="wk"><h4>${esc(t.title)}</h4>${t.old?'<p class="wk-old">2025년 이전 자료로 정리한 주제예요. 최신 공문을 함께 확인하세요.</p>':''}<b class="wk-l">기준</b><ul>${a.map(li).join('')}</ul>${b.length?`<b class="wk-l x">예외·주의</b><ul>${b.map(li).join('')}</ul>`:''}</div>`}).join('')+'</details>'}
 function removeDoc(i,silent){const doc=KB.docs[i];
   if(doc&&doc.remote&&!silent){doc.on=false;if(!silent){saveOff();renderDocs();renderThread();toast('서버 자료라 목록에서 꺼 두었어요(다시 켤 수 있어요)')}return}
   KB.chunks=KB.chunks.filter(c=>c[0]!==i).map(c=>[c[0]>i?c[0]-1:c[0],...c.slice(1)]);KB.docs.splice(i,1);if(!silent){buildIndex();saveKB();renderDocs();renderThread()}}
@@ -7326,11 +7348,11 @@ function check3HTML(x,idx){const c=(x&&Array.isArray(x.chk))?x.chk:[0,0,0];retur
 function qaHTML(x,idx){x._idx=idx;
   const src=(x.src||[]).map((s,i)=>`<div class="src" id="s${idx}-${i+1}"><div class="h"><span class="n">${i+1}</span>${esc(docName(s,x.docNames))} · ${pageLabel(s.p,s.l)}<span style="flex:1"></span>${s.t?`<button class="btn sm ghost" data-open="${idx}-${i+1}">펼치기</button>`:''}</div>${s.t?`<div class="body">${hiText(s.t,x.q)}</div>`:''}</div>`).join('');
   const pk=PERSONAS[x.persona]?x.persona:null,other=pk==='kyogam'?'kyomu':'kyogam';
-  return `<div class="qa" data-i="${idx}"><div class="q">${x.skill?`<span class="q-skill">🧩 ${esc(x.skill.name)}</span>`:''}${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge${x.via?' via':''}${x.pf?' fb':''}" title="${esc(x.viaTitle||'')}">${IC('sparkles')}${x.instant?'정리해 둔 답':viaBadgeText(pk,x)}</span></div>`:''}${x.instant?`<div class="inst-h"><span class="inst-badge" title="자주 묻는 질문 기준: ${esc(x.instant.q||x.q)}">⚡ 즉답${x.instant.ms!=null?' '+((x.instant.ms/1000).toFixed(2))+'초':''}</span><button type="button" class="inst-ai" data-aimore="${idx}" title="같은 질문을 AI가 근거까지 찾아 자세히 답해요">🔄 AI로 더 자세히 묻기</button><span class="note" style="font-size:12px">자주 묻는 질문에 미리 정리해 둔 답이에요</span></div>`:''}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
+  return `<div class="qa" data-i="${idx}"><div class="q">${x.skill?`<span class="q-skill">🧩 ${esc(x.skill.name)}</span>`:''}${esc(x.q)}</div><div class="a">${pk&&x.a?`<div class="who">${avatar(pk,38)}<span class="who-tx"><b>${PERSONAS[pk].name}</b><small>${PERSONAS[pk].role}</small></span><span class="who-badge${x.via?' via':''}${x.pf?' fb':''}" title="${esc(x.viaTitle||'')}">${IC('sparkles')}${x.instant?'정리해 둔 답':viaBadgeText(pk,x)}</span></div>`:''}${x.instant?`<div class="inst-h"><span class="inst-badge" title="자주 묻는 질문 기준: ${esc(x.instant.q||x.q)}">⚡ 즉답${x.instant.ms!=null?' '+((x.instant.ms/1000).toFixed(2))+'초':''}</span><button type="button" class="inst-ai" data-aimore="${idx}" title="같은 질문을 AI가 근거까지 찾아 자세히 답해요">🔄 AI로 더 자세히 묻기</button><span class="note" style="font-size:12px">자주 묻는 질문에 미리 정리해 둔 답이에요</span></div>`:''}${numWarnHTML(x)}<div class="a-body">${(!x.a&&x.src&&x.src.length)?keyBoxHTML(x):''}${x.a?mdToHTML(x.a,(x.src||[]).length):((x.src&&x.src.length)?'<p class="note">AI 없이 찾은 근거예요. 아래 발췌를 확인하세요.</p>':'<p class="note"><b>자료에서 딱 맞는 문장을 못 찾았어요.</b> 이렇게 해보세요 — ① 낱말을 바꿔 다시 물어보기 ② 위쪽 AI 버튼에서 연결 확인 ③ 공문 사진(📷)을 올려 할 일 뽑기</p>'+fallbackCardsHTML(x.q))}
     ${x.skill?check3HTML(x,idx):''}
     ${draftCardsHTML(x,idx)}
-    ${x.wiki&&x.wiki.length?`<details class="srcs wikis"><summary>분야별 WIKI 주제 요약 ${x.wiki.length}개 보기</summary>${x.wiki.map((t,i)=>`<div class="src"><div class="h"><span class="n">W${i+1}</span>${esc(t.title)}<span style="flex:1"></span><span class="note">${t.id}</span></div><div class="body">${(t.refs||[]).map(r=>esc(wikiRefTxt(r))).join(' · ')}</div></div>`).join('')}</details>`:''}
-    ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${src}</details>`:''}
+    ${wikiHTML(x)}
+    ${x.src&&x.src.length?`<details class="srcs" ${x.a?'':'open'}><summary>근거 자료 ${x.src.length}개 보기</summary>${x.fq&&x.fq.length?`<p class="note" style="margin:8px 2px">이 말로도 찾았어요: ${x.fq.map(esc).join(' / ')}</p>`:''}${src}</details>`:''}
     ${webHTML(x)}${x.disp||DISPUTE_RE.test(x.q)?caseLinks(x):''}
     ${x.follow&&x.follow.length?`<div class="follow"><span class="note">${IC('message')} 이어서 물어보기</span>${x.follow.map(f=>`<button class="chip" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div>`:''}
     ${(()=>{const r=(x.faq&&x.faq.length)?x.faq:relatedFAQ(x.q);return r.length?`<div class="related"><span class="note">${IC('book-open')} 공식 Q&A에 있는 비슷한 질문</span>${r.map(f=>`<button data-q="${esc(f.q)}" data-pin="${f.ci}">${esc(f.q)}<small>${esc(KB.docs[f.d]?KB.docs[f.d].name.replace(/^2026\.?\s*/,''):'')} · ${pageLabel(f.p,f.l)}</small></button>`).join('')}</div>`:''})()}
@@ -7481,7 +7503,7 @@ const PT_RE={
    짧은 용어·서식·일정 확인형(복합·분쟁·감사·복무·회계·생기부·학폭 등이 없는 질문)만
    발췌를 4개(600/600/400/260자)로 줄인다. 그 밖의 질문은 tok2 상한 그대로 둔다. */
 const PT_SIMPLE_BLOCK_RE=/(분쟁|다툼|갈등|감사|지적|징계|소청|교권|복무|연가|병가|휴가|조퇴|외출|회계|예산|품의|지출|정산|계약|결산|이월|재물|출장|여비|생기부|생활\s*기록부|기재\s*요령|평어|행발|학폭|학교\s*폭력|사안|사고|안전|민원|소송|판례|결정례|소청심사|위원회|심의|기안|공문|알림장|안내장|초안|결과\s*보고|회의록|예외|단서|조건|복합|비교|차이|충돌|모순|해석|책임|처벌|이의|재심|불복|개인정보|정보\s*공개|다채움|기초학력|성취|평가|성적|교육과정|시수|편제|중학교|배정|졸업|진급|학적|표창|승진|인사|연수|당직|숙직|권한|계정|인수인계|가정통신문|급식|방과후|돌봄|수선|시설|물품|안전공제|공제급여|학교규칙|교칙)/;
-function ptSimpleQ(q,prev){const t=String(q||'').trim();if(!t||t.length>40)return false;if((prev&&prev.length)||t.split(/\s+/).filter(Boolean).length>8||/[?？].*[?？]/.test(t))return false;return !PT_SIMPLE_BLOCK_RE.test(t)}
+function ptSimpleQ(q,prev){const t=String(q||'').trim();if(!t||t.length>40||/몇|며칠|언제까지|얼마|기한|금액|한도|비율|꼭|해야|되나|돼/.test(t))return false;if((prev&&prev.length)||t.split(/\s+/).filter(Boolean).length>8||/[?？].*[?？]/.test(t))return false;return !PT_SIMPLE_BLOCK_RE.test(t)}
 function ptClean(t,cap){
   let s=String(t==null?'':t).replace(/\r/g,'').replace(/[ \t\u00a0]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   if(cap&&s.length>cap)s=s.slice(0,cap).replace(/\s+\S*$/,'')+'…';
@@ -7499,33 +7521,49 @@ function ptClip(t,cap){
   if(m&&m[0].length>=cap*0.55)cut=m[0]; else cut=cut.replace(/\s+\S*$/,'');
   return cut.trim()+'…';
 }
-function ptDedupeExcerpts(src,capOf){
-  const bank=[],out=[];
-  for(let i=0;i<src.length;i++){
-    const s=src[i]||{};
-    let doc='';try{doc=docName(s)||''}catch(e){}
-    const raw=ptClean(s.t,0);
-    let paras=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
-    const firstN=paras.length?ptNorm(paras[0]).slice(0,40):'';
-    const related=bank.filter(b=>(b.doc&&doc&&b.doc===doc)||(firstN.length>=24&&b.text.includes(firstN)));
-    if(related.length&&paras.length){
-      const bankParas=related.reduce((a,b)=>a.concat(b.paras),[]);
-      const bankText=related.map(b=>b.text).join('|');
-      paras=paras.filter(p=>{
-        const n=ptNorm(p);
-        if(n.length<12)return true;
-        for(const bp of bankParas){if(bp&&(bp===n||(bp.length>=n.length&&bp.includes(n))||(n.length>=bp.length&&n.includes(bp))))return false}
-        return !bankText.includes(n);
-      });
-    }
-    let t=paras.join('\n');
-    if(!t&&raw)t='(위 발췌와 같은 내용)';
-    t=ptClip(t,capOf(i));
-    out.push(t);
-    bank.push({doc,paras:t.split(/\n+/).map(ptNorm).filter(x=>x.length>=12),text:ptNorm(t)});
-  }
-  return out;
+/* 관련도 순위로 분량을 정한다 */
+function capFor(s,{THOR,simple}){const r=s&&s.r!=null?s.r:9;if(s&&s.sec)return r<4?2700:1800;return THOR?(r<4?1500:r<8?1100:800):simple?(r<3?1100:700):(r<3?1300:r<6?900:r<10?650:500)}
+/* 정답이 있을 만한 곳을 가운데 두고 자른다 — 앞에서부터 자르지 않는다 */
+function ptFocusWords(q){return String(q||'').replace(/[?？!.,~]/g,' ').split(/\s+/).map(w=>w.replace(/(으로|에서|에게|까지|부터|하면|받으면|되면|은|는|이|가|을|를|에|의|도|로|와|과)$/,'')).filter(w=>w.length>=2&&!/^(몇|며칠|언제|얼마나?|누가|어디|무엇|어떻게|필요해?|있어|해야|하루|최대|가능해?|적어야|적어도|알려줘)$/.test(w))}
+function ptShape(q){return /몇\s?명|인원/.test(q)?/\d+\s?(명|인)/:/몇\s?시간/.test(q)?/\d+\s?시간/:/며칠|몇\s?일|언제|기한|기간/.test(q)?/\d+\s?(일|개월|주|년|시간)|당일|즉시|지체\s?없이/:/얼마|금액|한도/.test(q)?/\d[\d,]*\s?(만|천)?\s?원/:null}
+function ptFocusClip(t,cap,q){
+  const s=String(t==null?'':t);if(!cap||s.length<=cap)return s;
+  const ws=ptFocusWords(q),sh=ptShape(String(q||''));if(!ws.length)return ptClip(s,cap);
+  /* 줄·문장으로 나눠 점수를 매기고, 가장 점수가 높은 연속 구간을 고른다 */
+  const seg=s.split(/(?<=\n)|(?<=[.!?。]\s)/).filter(Boolean);
+  const df=ws.map(w=>seg.filter(x=>x.replace(/\s/g,'').includes(w)).length);
+  const sc=seg.map(x=>{const f=x.replace(/\s/g,'');let v=0;ws.forEach((w,i)=>{if(f.includes(w))v+=2/(1+Math.log(1+df[i]))});if(sh&&sh.test(x))v+=1;if(/※|다만|단,|제외|예외/.test(x))v+=.3;return v});
+  let bi=0,bj=0,bv=-1;
+  for(let i=0;i<seg.length;i++){let len=0,v=0;for(let j=i;j<seg.length;j++){len+=seg[j].length;if(len>cap&&j>i)break;v+=sc[j];if(v>bv+1e-9){bv=v;bi=i;bj=j}}}
+  let len=seg.slice(bi,bj+1).join('').length;
+  while(true){let g=false;if(bj+1<seg.length&&len+seg[bj+1].length<=cap){bj++;len+=seg[bj].length;g=true}if(bi>0&&len+seg[bi-1].length<=cap){bi--;len+=seg[bi].length;g=true}if(!g)break}
+  let out=seg.slice(bi,bj+1).join('').trim();if(out.length>cap)out=ptClip(out,cap);
+  return (bi>0?'… ':'')+out+(bj<seg.length-1&&!/…$/.test(out)?' …':'');
 }
+function ptDedupeExcerpts(src,capOf,q){
+  const ord=src.map((s,i)=>i).sort((a,b)=>((src[a]||{}).r??a)-((src[b]||{}).r??b));   /* 관련도 높은 것부터 — 겹친 문단은 아래 순위에서 뺀다 */
+  const bank=[],out=[];
+  for(const i of ord){const s=src[i]||{};let doc='';try{doc=docName(s)||''}catch(e){}
+    const raw=ptClean(s.t,0);let paras=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    const rel=bank.filter(b=>b.doc&&doc&&b.doc===doc);
+    if(rel.length&&paras.length){const bt=rel.map(b=>b.text).join('|');paras=paras.filter(p=>{const n=ptNorm(p);return n.length<24||!bt.includes(n)})}
+    let t=paras.join('\n');if(!t&&raw)t='(위 발췌와 같은 내용)';
+    t=ptFocusClip(t,capOf(i),q);out[i]=t;bank.push({doc,text:ptNorm(t)})}
+  return out}
+/* ── 숫자 대조 (acc4): 답에 적힌 숫자·기한이 AI에게 준 근거에 정말 있는지 화면에서 다시 본다 ── */
+const PT_NUM_RE=/\d[\d,.]*\s?(?:만\s?원|천\s?원|억\s?원|원|명|인|일|주|개월|년|시간|분|회|번|차시|퍼센트|%|학급|점|자)(?![가-힣]*호)/g;
+function ptNumKey(x){return String(x).replace(/[\s,]/g,'').replace(/퍼센트/,'%').replace(/번$/,'회').replace(/인$/,'명').replace(/\.$/,'')}
+function ptNumsIn(t){const o=new Set();(String(t||'').match(PT_NUM_RE)||[]).forEach(x=>o.add(ptNumKey(x)));return o}
+function ptCheckNums(a,given){
+  const g=String(given||'').replace(/(\d+)\s?천\s?만/g,(_,n)=>n+'000만').replace(/(\d+)\s?백\s?만/g,(_,n)=>n+'00만').replace(/(\d+)\s?천\s?원/g,(_,n)=>n+'000원');
+  const have=ptNumsIn(g);[...have].forEach(k=>{let m;if((m=k.match(/^(\d+)만원$/)))have.add(m[1]*10000+'원');if((m=k.match(/^(\d+)원$/))&&m[1]%10000===0)have.add(m[1]/10000+'만원');if((m=k.match(/^(\d+)년$/)))have.add(m[1]*12+'개월');if((m=k.match(/^(\d+)개월$/))&&m[1]%12===0)have.add(m[1]/12+'년')});
+  const flat=g.replace(/[\s,]/g,'').replace(/인(?=[^가-힣])/g,'명'),esc1=t=>t.replace(/[.%]/g,'\\$&');
+  const inFlat=k=>new RegExp('(^|[^\\d.])'+esc1(k)).test(flat);
+  const t=String(a||'').replace(/\[\d[\d,\s]*\]/g,'').replace(/(\d+)\s?천\s?만/g,(_,n)=>n+'000만').replace(/==|!!|\*\*/g,'');const out=[];let m;PT_NUM_RE.lastIndex=0;
+  while((m=PT_NUM_RE.exec(t))){const k=ptNumKey(m[0]);const bef=/(일|주|개월|시간)$/.test(k)&&/^\s?전(?![가-힣]*(체|부|원|기))/.test(t.slice(m.index+m[0].length));
+    const good=bef?inFlat(k+'전')||inFlat(k+'이전'):have.has(k)||inFlat(k);const lab=m[0].trim()+(bef?' 전':'');if(!good&&!out.includes(lab))out.push(lab)}
+  PT_NUM_RE.lastIndex=0;return out.slice(0,6)}
+function numWarnHTML(x){return x.nochk&&x.nochk.length?`<div class="numwarn" role="note">${IC('alert')}<span><b>근거에서 찾지 못한 숫자</b> ${x.nochk.map(n=>'<mark>'+esc(n)+'</mark>').join(' ')}<small>AI가 덧붙인 값일 수 있어요. 아래 근거 자료나 담당자에게 확인한 뒤 쓰세요.</small></span></div>`:''}
 /* 2026-12-24-skills-ux — 스킬 지침 블록(user 맨 앞·≤400자). system 고정부는 건드리지 않는다(프리픽스 캐시 유지) */
 function skillBlock(s){if(!s)return '';const head='[업무 스킬 — '+(s.name||'')+']';let out=head+'\n'+String(s.prompt||'').trim();if(out.length>400)out=out.slice(0,399)+'…';return out}
 function buildPromptParts(q,src,prev,pk,opt){
@@ -7541,10 +7579,10 @@ function buildPromptParts(q,src,prev,pk,opt){
   /* ⚡ tok3: 단순 확인형만 발췌 4개·600/600/400/260자, 복합·분쟁·감사·복무·회계·생기부·학폭 등은 tok2 상한 유지 */
   const simpleQ=!opt.skill&&!brief&&!opt.thorough&&ptSimpleQ(q,prev);
   const srcAll=src||[];
-  const srcUse=brief?srcAll.slice(0,3):(simpleQ?srcAll.slice(0,4):srcAll);
-  const capOf=i=>brief?500:(opt.thorough?(i<2?1300:750):(simpleQ?(i<2?600:i<3?400:260):(i<2?900:i<4?550:350)));
+  const srcUse=srcAll;   /* 자르면 화면의 근거 번호와 어긋난다 — 개수는 검색에서 정한다 */
+  const capOf=i=>brief?700:capFor(srcUse[i],{THOR:!!opt.thorough,simple:simpleQ});   /* acc4: 자료 번호순이 아니라 관련도순으로 분량을 준다 */
   const noSrc=!srcUse.length;
-  const exT=noSrc?[]:ptDedupeExcerpts(srcUse,capOf);
+  const exT=noSrc?[]:ptDedupeExcerpts(srcUse,capOf,(isFollow(q,prev)?q+' '+prevQ:q)+(opt.fq?' '+opt.fq:''));
   const ex=noSrc?'[자료 발췌 없음]':srcUse.map((s,i)=>`[${i+1}] 《${docName(s)}》${docRegion(s)?` (${docRegion(s)})`:''} ${pageLabel(s.p,s.l)}\n${exT[i]}`).join('\n\n');
   const noSrcTxt=noSrc?'\n[이번 질문은 자료 발췌 없이 들어왔다]\n- 올려 둔 매뉴얼에서 이 질문에 맞는 발췌를 찾지 못했다. [추론] 규칙대로 일반적인 학교 업무 지식으로 추론해 답하되, 답 앞부분에 "자료에 없어 추론입니다"라고 밝혀 구분한다. 근거 번호 [1] 표시는 쓰지 않는다. 확실하지 않은 날짜·수치·규정은 모른다고 말하고 확인 방법을 안내한다.\n':'';
   /* 후속 질문(최근 2턴·답 180자) — API에는 history 배열로 따로 보내고(시스템 맨 앞 고정 → 프리픽스 캐시 적중),
@@ -7577,12 +7615,16 @@ P.voice||'',
 - 문의처: 출결·학적·학사일정·생기부 → 교무부장 / 평가·학업성적관리위·수업공개·동료장학·예술강사·평가회 → 연구부장 / 학폭·생활지도·안전교육·교권보호 → 생활안전부장 / 정보기기·나이스 권한·스마트기기·체육·체육관·생존수영 → 정보체육부장 / 과학·예술·진로·축제·학생·학부모자치 → 과학자치부장 / 기초학력·진단평가·총괄평가·학습클리닉 → 기초학력전담 / 방과후·늘봄 → 늘봄실장.
 - 위는 2026 학교 자료의 실제값. 일반론보다 이 학교 값을 먼저 말하고, 확인 안 된 결재선·예산·변경은 지어내지 말고 "학사일정·공지로 확인".`,
 `[업무 답변 3요소 — 꼭 지킨다]
+- 몇 명·며칠·얼마·되는지처럼 기준 하나를 묻는 질문은 아래 세 요소보다 그 기준과 예외를 먼저, 짧게 답한다.
 - 업무·절차·계획·행정 질문(품의·기안·공문·위원회·행사·신청·정산·복무·학적·생기부·안전·시설 등)에는 ① 해야 하는 일 ② 순서 ③ 담당자를 모두 담는다. 단순 날짜·숫자·용어 확인 질문은 간결하게 답해도 되지만, 절차·업무 질문은 세 요소를 하나도 빠뜨리지 않는다.
 - ① 해야 하는 일: 항목마다 맨 앞에 [필수] 또는 [선택]을 붙인다([필수]는 법정·감사·기한에 걸린 것, [선택]은 권장이거나 학교별·상황별로 다른 것). 꼴: "- [필수] **라벨**: 내용" 또는 번호를 붙일 때 "1. [필수] **라벨**: 내용". 해당되는 [선택] 항목이 없으면 억지로 만들지 않는다.
-- ② 순서: 항목을 실제 진행 순서대로 늘어놓고 반드시 번호(1. 2. 3.…)를 매기거나 "1단계 → 2단계 → 3단계"처럼 화살표·단계 표시로 흐름을 드러낸다(순서 있는 절차는 번호·단계 표시 없이 불릿만 나열하지 않는다). 각 단계에 시기·마감 기한을 함께 적는다.
+- ② 순서: 항목을 실제 진행 순서대로 늘어놓고 반드시 번호(1. 2. 3.…)를 매기거나 "1단계 → 2단계 → 3단계"처럼 화살표·단계 표시로 흐름을 드러낸다(순서 있는 절차는 번호·단계 표시 없이 불릿만 나열하지 않는다). 시기·마감 기한은 발췌에 있을 때만 적는다.
 - ③ 담당자: 항목마다 누가 하는지(담임·학년부장·교무부장·연구부장·생활안전부장·과학자치부장·체육부장·정보부장·교감·교장·행정실 등)를 "(담당: ○○)"처럼 밝힌다. 자료에 근거가 없으면 "담당자는 학교 조직표 확인"이라고 적고 임의로 단정하지 않는다.
 - 기존 형식(맨 윗줄 결론, **라벨** 불릿, 형광펜·빨간 밑줄 표시, [1] 근거 번호)은 그대로 지키면서 세 요소를 자연스럽게 넣는다.`,
 `[근거·예외·표시 — 꼭 지킨다]
+- 질문에 나온 바로 그 낱말에 답한다. 비슷하지만 다른 것(안전요원↔인솔자, 병가↔병조퇴, 출석인정↔기타결석, 전출↔전입)의 숫자로 대신하지 않는다. 발췌에 그 낱말의 기준이 없으면 없다고 먼저 말한다.
+- 유형·규모·학년에 따라 답이 갈리면 첫 줄에 갈린다고 쓰고, 갈래를 모두 표나 불릿으로 적는다. 발췌의 표가 줄글로 풀려 칸이 헷갈리면 추측해 맞추지 말고 원문 쪽수를 안내한다.
+- 날짜·일수·금액·인원·담당 부장 이름은 발췌문이나 학교 기본 정보에 있을 때만 쓴다. 없으면 그 칸을 비운다(예: "출발 2주 전"처럼 그럴듯한 시기를 만들지 않는다).
 - 근거 번호는 그 발췌문에 실제로 있는 문장에만 붙인다.
 - 발췌문에 없는 내용은 빼거나 [확인 필요]로 적는다.
 - 감사 지적 사례가 발췌문에 있으면 주의점으로 꼭 적는다.
@@ -7594,6 +7636,7 @@ P.voice||'',
 
   /* ── user: 질문마다 달라지는 부분 ── */
   const u=[];
+  if(opt.none)u.push('[근거 부족] 찾은 자료에 이 질문의 답이 바로 적힌 쪽이 없었다. 첫 줄에 "올려 둔 자료에서 이 기준을 찾지 못했어요"라고 밝히고, 발췌에 관련 내용이 있으면 그 범위만 말하고, 어디에 확인할지 적는다. 숫자·기한을 짐작해 쓰지 않는다.');
   if(opt.skill){const __sb=skillBlock(opt.skill);if(__sb)u.push(__sb);}
   if(rl)u.push(`질문한 선생님은 '${rl[1]}' 일을 하고 있다. 그 입장에 맞춰 설명하되, 그 업무와 상관없는 질문이어도 똑같이 성실히 답한다.`);
   if(brief)u.push('[분량] 이번 답은 전체를 4~6문장 안으로 짧게 쓴다. 다른 분량 안내보다 이 줄을 우선한다. 맨 끝 "### 💬 이어서" 후속 질문 목록은 쓰지 않는다.');
@@ -7695,7 +7738,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   /* '🔄 AI로 더 자세히'는 같은 문답 칸을 비우고 다시 쓴다(새 칸을 만들지 않는다) */
   let item;const isReuse=typeof opt.reuse==='number'&&!!cur[opt.reuse];
   if(isReuse){item=cur.splice(opt.reuse,1)[0];cur.push(item);
-    item.a='';item.instant=null;item.follow=null;item.faq=null;item.wiki=null;item.drafts=null;item.kw=null;item.ft=0;item.tt=0}
+    item.a='';item.nochk=null;item.instant=null;item.follow=null;item.faq=null;item.wiki=null;item.drafts=null;item.kw=null;item.ft=0;item.tt=0}
   else{item={q,a:'',src:[],docNames:{},ts:Date.now(),persona:pk};cur.push(item)}
   const prev=prev0.filter(x=>x!==item);let extra=prev.map(x=>x.q).join(' ');
   $('#qIn').value='';autoGrow();renderThread();
@@ -7717,19 +7760,22 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   }
   const steps=(useAI&&!wantWebQ)?stepsUI(node0):null;
   if(steps)steps.step(1);
-  if(useAI&&$('#deep').checked&&aiEffective()!=='manual'){node0.innerHTML='<p class="note"><span class="spin" style="border-color:var(--pri3);border-top-color:var(--pri)"></span> 찾을 낱말을 고르는 중…</p>';
+  const pq0=prev.map(x=>x.q).join(' / ');
+  const SF=useAI&&aiEffective()!=='manual'?await smartFind(q,pq0,extra+' '+colloq(q),THOR?16:12,{caseCap:DISPUTE_RE.test(q)?3:1}):null;
+  item.fq=SF?SF.queries:null;
+  if(!SF&&useAI&&$('#deep').checked&&aiEffective()!=='manual'){node0.innerHTML='<p class="note"><span class="spin" style="border-color:var(--pri3);border-top-color:var(--pri)"></span> 찾을 낱말을 고르는 중…</p>';
     try{const o=parseJSON(await ask(`학교 업무 자료(학교폭력·체험학습·학적·나이스 설명서·복무·민원·아동학대·안전·학운위·정보공개 등 매뉴얼)에서 아래 질문의 답을 찾으려 한다. 매뉴얼 본문에 실제로 나올 법한 공식 용어·법령 용어·유의어를 6~10개 골라라. JSON만: {"keywords":["…"]}\n질문: ${q}${prev.length?'\n앞선 질문: '+prev.map(x=>x.q).join(' / '):''}`));
       if(Array.isArray(o.keywords)){extra+=' '+o.keywords.join(' ');item.kw=o.keywords.slice(0,6)}}catch(e){}}
   const conf=isConflict(q,prev);item.conf=conf;extra+=' '+colloq(isFollow(q,prev)?q+' '+prev[prev.length-1].q:q);
   const disp=DISPUTE_RE.test(q+' '+prev.map(x=>x.q).join(' '));item.disp=disp||conf;
-  const SIMPLEQ=!SKILL&&!THOR&&ptSimpleQ(q,prev);const N=THOR?12:(SIMPLEQ?4:6);   /* tok3: 단순 확인형 4조각 · 빠른 모드 6조각 · 꼼꼼히 12조각 */
+  const SIMPLEQ=!SKILL&&!THOR&&ptSimpleQ(q,prev);const N=THOR?16:(SIMPLEQ?8:14);   /* tok3: 단순 확인형 4조각 · 빠른 모드 6조각 · 꼼꼼히 12조각 */
   window.__askSimple=SIMPLEQ;   /* 🔀 tok4: 서버가 단순 확인형만 Flash-Lite 1순위로 보내도록 힌트(서버 재검증) */
-  let found=await search(q,N,extra,{caseCap:disp?3:conf?2:1});
+  let found=SF?SF.hits:await search(q,N,extra,{caseCap:disp?3:conf?2:1});
   if(steps)steps.step(2,'근거 문서 '+found.length+'건 정리 중');
   if(disp&&found.filter(s=>isCase(s.d)).length<2){const cs=(await search(q,3,extra,{only:true})).filter(c=>!found.some(f=>f.i===c.i));const need=Math.min(cs.length,3-found.filter(s=>isCase(s.d)).length);if(need>0){const keep=found.filter(s=>!isCase(s.d)).slice(0,N-need-found.filter(s=>isCase(s.d)).length);found=[...keep,...found.filter(s=>isCase(s.d)),...cs.slice(0,need)]}}if(pin!=null&&!found.some(s=>s.i===+pin)){const c=await getChunkById(+pin);if(c)found=[c,...found.slice(0,N-1)]}
-  const src=found.map(s=>({d:s.d,p:s.p,t:s.t,l:s.l,i:s.i})).sort((a,b)=>a.d-b.d||a.p-b.p||a.i-b.i).map(({i,...s})=>s);item.src=src;item.docNames=Object.fromEntries(src.map(s=>[s.d,KB.docs[s.d]&&KB.docs[s.d].name]));
+  const src=found.map((s,r)=>({d:s.d,p:s.p,t:s.t,l:s.l,i:s.i,r,...(s.sec?{sec:1}:{})})).sort((a,b)=>a.d-b.d||a.p-b.p||a.i-b.i).map(({i,...s})=>s);item.src=src;item.docNames=Object.fromEntries(src.map(s=>[s.d,KB.docs[s.d]&&KB.docs[s.d].name]));
   if(!WIKI.ready){try{await Promise.race([fetchWiki(),new Promise(r=>setTimeout(r,1500))])}catch(e){}}
-  item.wiki=wikiMatch(q,3).map(t=>({id:t.id,title:t.title,refs:(t.refs||[]).slice(0,3)}));
+  item.wiki=wikiMatch(q,2).map(t=>({id:t.id,title:t.title,refs:(t.refs||[]).slice(0,3)}));
   try{item.faq=await fetchFaq(q,3)}catch(e){}
   if(!useAI){if(!src.length){const fts=fieldTips(q,3);item.a=fts.length?'자료에서 딱 맞는 근거는 못 찾았어요. 그래도 현장에서 쓰는 표기·순서는 아래에 정리했어요.': '올려 둔 자료에서 관련 내용을 찾지 못했어요. 다른 낱말로 물어보거나 ‘참고 자료’ 체크를 확인해 주세요.'}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}H.push(item);saveH();renderThread();renderDocs();return}
   const node=$('#thread .qa:last-child .a');
@@ -7738,7 +7784,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
   if($('#webQ').checked&&!wantWeb)toast('웹 판례 찾기는 Gemini(서버 연결 또는 내 Gemini 키)가 있을 때만 돼요. 이번에는 자료에서만 찾았어요.');
   if(wantWeb)node.innerHTML+=`<p class="note">${IC('search')} 웹에서 판례·결정례도 찾는 중이에요(조금 더 걸려요)…</p>`;
   if(SKILL){item.skill={id:SKILL.id,name:SKILL.name,emoji:SKILL.emoji||'🧩'};item.chk=[0,0,0];}
-  const parts=buildPromptParts(q,src,prev,pk,{thorough:THOR,skill:SKILL});
+  const parts=buildPromptParts(q,src,prev,pk,{thorough:THOR,skill:SKILL,fq:SF?SF.queries.join(' '):'',none:!!(SF&&SF.none)});
   const promptTxt=parts.user;const sysTxt=parts.system;const histTxt=parts.history||[];
   const maxTok=THOR?8192:2600;item.thor=THOR;
   const tStart=performance.now();let firstMs=0;
@@ -7773,6 +7819,7 @@ async function askQ(q,pin,pk,opt){opt=opt||{};pk=PERSONAS[pk]?pk:PERSONA;
     /* 굵게(**)는 이제 불릿 라벨로 쓰므로 지우지 않는다(렌더러가 라벨 줄로 바꿔 보여 준다) */
     const tidy=t=>t.replace(/\s*[—–]\s*/g,', ').split('\n').filter(l=>!/^(도움이 ?되(셨|었)?(으면|길)|궁금한 ?(점|것)이 ?(있으시면|있으면|생기면)|언제든(지)? ?(물어|문의|편하게)|좋은 질문)/.test(l.trim())).join('\n').trim();
     if(k>=0){item.a=tidy(raw.slice(0,k));item.follow=raw.slice(k).split('\n').slice(1).map(l=>l.replace(/^\s*[-•·*\d.)]+\s*/,'').trim().replace(/[?？]+$/,'')).filter(l=>l.length>3&&l.length<50).slice(0,2)}else item.a=tidy(raw);
+    try{item.nochk=wantWeb?null:ptCheckNums(item.a,q+'\n'+promptTxt+'\n'+src.map(s=>s.t).join('\n'))}catch(e){item.nochk=null}
     if(steps)steps.done()}
   catch(e){if(steps)steps.done();item.a='';toast(e.message||String(e));if(String(e.message).includes('취소')){}const tp=draftTemplates(q);if(tp.length){item.drafts=tp;item.draftsTpl=true}}
   if(!isReuse)H.push(item);saveH();renderThread();renderDocs()}
