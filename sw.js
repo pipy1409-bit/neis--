@@ -6,7 +6,7 @@
  *  · AI 엔드포인트(/api/ask-stream·/api/gemini·/api/vision·/api/ai)는 절대 캐시하지 않는다.
  *    무료 즉답(/api/instant)만 잠깐 캐시해 두었다가, 인터넷이 끊기면 그 사본을 보여 준다.
  */
-const SW_BUILD = '2026-12-24-handover';
+const SW_BUILD = '2026-12-24-core-merged';
 const SHELL_CACHE = 'sg-shell-' + SW_BUILD;
 const INSTANT_CACHE = 'sg-instant-' + SW_BUILD;
 const INSTANT_MAX = 120;
@@ -123,6 +123,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.pathname.indexOf(new URL('api/', SCOPE).pathname) === 0) return; /* AI·검색 API 는 그대로 */
+
+  if (url.pathname.includes('guide-kb-myeongji')) return; /* 학교 내부 자료는 기기에 남기지 않는다 */
 
   if (req.mode === 'navigate') {
     event.respondWith(navigationResponse(req));
