@@ -3382,6 +3382,14 @@ body:not(.sg-inst-on) #moreInstall,body:not(.sg-inst-on) #homeInstallWrap{displa
 #mOnboard #obGo{flex:1;justify-content:center}
 @media(min-width:861px){#homeInstallWrap{display:none!important}}
 
+
+/* ── 2026-12-24 보강: tok5 배지 · 추론 머리 배지 · 첫 화면 검색 고정 ── */
+.reqbadge,.optbadge{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.7;vertical-align:1px;white-space:nowrap}
+.reqbadge{background:var(--u-teal,#0f5e58);color:#fff}
+.optbadge{background:transparent;color:var(--sub,#4e5968);border:1px solid var(--u-hair,#e5e8eb)}
+.inferbadge{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:9px 13px;border-radius:12px;background:#fff7e8;border:1px solid #f0d9a8;color:#7a5410;font-size:13px;font-weight:700;line-height:1.5}
+.welcome .srchome{position:sticky;top:66px;z-index:7}
+@media(max-width:860px){.welcome .srchome{top:62px}}
 </style>
 </head>
 <body>
@@ -6639,6 +6647,10 @@ function lawifyHTML(html) {
 function mdToHTML(t,nSrc){let h=markUp(esc(String(t||'').trim()));
   h=h.split('\n').map(l=>l.replace(NUMRE,'<span class="nb">$1</span>')).join('\n');
   h=h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  /* tok5 [필수]/[선택]을 배지로, 추론 선언은 답변 머리 배지로 */
+  h=h.replace(/\[필수\]/g,'<span class="reqbadge">필수</span>').replace(/\[선택\]/g,'<span class="optbadge">선택</span>');
+  let inferHead='';
+  if(/^[^\n]{0,80}자료에 없어 추론입니다/.test(h)){inferHead='<div class="inferbadge">자료에 없어 추론입니다 — 확인된 자료가 아니라 일반 업무 지식으로 추론한 답변이에요. 날짜·수치·규정은 확인처에서 다시 확인하세요.</div>';h=h.replace(/자료에 없어 추론입니다[.!。]?\s*/,'')}
   h=h.replace(/[ \t]*\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\][ \t]*([.,。]?)/g,(m,g,p)=>"<span class=\"cw\">"+g.split(/\s*,\s*/).map(n=>+n<=nSrc&&+n>0?`<button class=\"cite\" data-n=\"${n}\">${n}</button>`:'').join('')+p+"</span>");
   const lines=h.split('\n');let out='',list=null,buf=[];
   /* 목록은 모아 두었다가 닫을 때 한 번에 그린다 — 라벨 줄이면 카드 줄(.lbl), 아니면 보통 목록(.bl) */
@@ -6671,7 +6683,7 @@ function mdToHTML(t,nSrc){let h=markUp(esc(String(t||'').trim()));
       const who=/확인|문의/.test(l)&&/(교무|생활교육|학생생활|교육지원청|장학사|담당|행정실|교감|교장)/.test(l)&&l.length<160;
       out+=`<p${who?' class="askwho"':''}>${l.replace(/^#+\s*/,'')}</p>`}}}
   flush();
-  return lawifyHTML(out.replace(/^<p>(.*?)<\/p>/,(m,x)=>{const k=x.search(/[.!?。](\s|$)/);return k>0&&k<x.length-2?`<p class="lead">${x.slice(0,k+1)}</p><p>${x.slice(k+1).trim()}</p>`:`<p class="lead">${x}</p>`}))}
+  return inferHead+lawifyHTML(out.replace(/^<p>(.*?)<\/p>/,(m,x)=>{const k=x.search(/[.!?。](\s|$)/);return k>0&&k<x.length-2?`<p class="lead">${x.slice(0,k+1)}</p><p>${x.slice(k+1).trim()}</p>`:`<p class="lead">${x}</p>`}))}
 /* 근거만 볼 때(AI 없이) — 발췌에서 기한·금액·주의 문구를 뽑아 같은 형광펜·빨간 밑줄로 보여 준다
    (발췌는 문장부호 없이 줄바꿈으로 끊긴 조각이 많아, 값 주변만 잘라 쓴다) */
 const KEYVAL=/(\d{4}\s*[.\-]\s*\d{1,2}\s*[.\-]\s*\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일(?:\([월화수목금토일]\))?|\d{1,2}\s*[.\/]\s*\d{1,2}(?!\d)|\d+\s*(?:일|시간|주|개월|년)\s*(?:이내|안|전|후|까지)|\d[\d,]*(?:\.\d+)?\s*(?:만\s?원|원|%|명|회|차시))/g;
