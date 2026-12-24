@@ -3619,6 +3619,42 @@ header.top #btnNewbie{display:none!important}
 #hgCard .hg-privacy{color:#0E7A4E}
 [data-theme="dark"] #hgCard .hg-privacy{color:#7FD9A8}
 </style>
+<style id="ui1-css">
+/* ── 2026-12-24-core-ui1 — 사이드바 카드·모바일 헤더·지난 답변 말줄임·간격만 손봄 (기능·데이터 불변) ── */
+*,*::before,*::after{box-sizing:border-box}
+/* ① 사이드바: flex 열에서 자식이 줄어들어 44px로 찌그러지며 글자가 박스 밖으로 나오던 것 */
+aside#side{min-width:0}
+aside#side>*{flex-shrink:0!important;min-width:0}
+aside#side .sb{min-width:0;max-width:100%}
+.my-card{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:100%;height:auto!important;min-height:44px;max-height:none!important;margin:0!important;padding:10px 12px;text-align:left;white-space:normal!important;overflow:visible!important;line-height:1.35;flex:0 0 auto!important}
+.my-card b{display:block;width:100%;font-size:14.5px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.my-card small{display:block;width:100%;font-size:12.5px;line-height:1.4;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+/* ③ 지난 답변 정리함·저장한 답: flex 라서 text-overflow 가 먹지 않던 것 → 한 줄 말줄임 */
+.hist{width:100%;min-width:0;max-width:100%}
+.hist button{display:block!important;width:100%;min-width:0;max-width:100%;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;box-sizing:border-box}
+.hist button svg{vertical-align:-2px;margin-right:4px}
+/* ④ 동학년·공유·간격 정돈 */
+.sb-share{gap:6px}
+.sb-share .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:auto;min-height:44px;padding:10px 12px;white-space:normal;text-align:center;line-height:1.35;border-radius:12px}
+.sb-share .note{margin:4px 0 0;padding:0 2px;font-size:12.5px;line-height:1.5}
+.sb .sb-h{min-width:0}
+.sb .sb-h>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ② 좁은 화면: 상단 가로 탭을 접고 하단 탭바만 쓴다 (PC 1280px 이상은 그대로) */
+@media(max-width:900px){
+  header.top .hnav{display:none!important}
+  header.top{overflow-x:visible!important;overflow-y:visible!important}
+  header.top .brand{min-width:0}
+  header.top .brand>div{min-width:0;overflow:hidden}
+  header.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .top-tools{min-width:0}
+  aside#side{padding:12px 14px!important;gap:14px!important}
+}
+@media(max-width:360px){
+  .my-card{padding:9px 11px}
+  .my-card b{font-size:14px}
+  .my-card small{font-size:12px}
+}
+</style>
 </head>
 <body>
 <header class="top">
