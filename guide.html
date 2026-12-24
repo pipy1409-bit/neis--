@@ -3655,6 +3655,13 @@ aside#side .sb{min-width:0;max-width:100%}
   .my-card small{font-size:12px}
 }
 </style>
+<style id="ui2-css">
+/* ── 2026-12-24-core-ui2 — 모바일 입력창(placeholder) 둘째 줄 잘림만 수정: 44px 박스에 2줄(약 60px)이 잘리던 것 ── */
+@media(max-width:640px){
+  .composer #qIn{min-height:60px;height:auto;line-height:1.55;padding:5px 4px;overflow-y:hidden;font-size:15.5px}
+  .composer .ctop{align-items:center}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -7844,7 +7851,7 @@ async function init(){
   $('#persona').value=PERSONA;$('#persona').onchange=e=>setPersona(e.target.value);try{renderPersonaChips()}catch(e){}
   initRegion();
   $('#sbToggle').onclick=()=>{const a=$('#side');const o=a.classList.toggle('open');$('#sbToggle').setAttribute('aria-expanded',o)};
-  const ph=()=>{$('#qIn').placeholder=innerWidth<640?'업무 질문을 입력하세요':'업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)'};ph();addEventListener('resize',ph);
+  const ph=()=>{$('#qIn').placeholder=innerWidth<380?'업무 질문':innerWidth<640?'업무 질문을 입력하세요':'업무 질문을 입력하세요 (Enter 보내기, Shift+Enter 줄바꿈)';try{autoGrow()}catch(e){}};ph();addEventListener('resize',ph);
   $('#btnHist').onclick=()=>{$('#histQ').value='';renderHistList();$('#mHist').classList.add('on');$('#histQ').focus()};
   $('#histClose').onclick=()=>$('#mHist').classList.remove('on');
   $('#mHist').addEventListener('click',e=>{if(e.target.id==='mHist')$('#mHist').classList.remove('on')});
