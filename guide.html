@@ -3304,6 +3304,13 @@ body.my-on #myView{display:block}
 .myv-list .mv-doe{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
 .myv-list .mv-del{flex:none;min-height:44px;min-width:44px;padding:0 8px;border:0;background:none;color:var(--faint);font-size:12.5px;cursor:pointer}
 .myv-list .mv-go{flex:none}
+/* 📌 내 업무 D-day 줄 — 제목 flex:1·min-width:0(줄바꿈) · 오른쪽 태그 고정 (2026-12-24-mob-pwa) */
+.myv-list li.mv-dday-li{gap:10px;align-items:center}
+.myv-list .mv-dday-date{flex:none;white-space:nowrap}
+.myv-list .mv-dday-tx{flex:1;min-width:0;display:flex;align-items:center}
+.myv-list .mv-dday-tx button.mv-go{display:flex;flex:1;width:100%;min-width:0;white-space:normal;text-align:left;justify-content:flex-start;height:auto;min-height:34px;line-height:1.45;padding:4px 8px;word-break:keep-all;overflow-wrap:anywhere}
+.myv-list .mv-dday-src{flex-shrink:0;white-space:nowrap}
+.myv-list .mv-doe b{color:var(--pri-ink);font-weight:800}
 .myv-empty{margin:4px 0;padding:10px;border:1px dashed var(--line);border-radius:11px;font-size:12.5px;color:var(--sub);text-align:left;line-height:1.55}
 .myv-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .myv-card .note{margin:8px 0 0;font-size:12px;line-height:1.5}
@@ -3322,6 +3329,9 @@ body.my-on #myView{display:block}
 .myv-pv-item .pvi-req{padding:0 10px;font-weight:700;cursor:pointer}
 .myv-pv-item .pvi-req.on{background:var(--tabon-soft);border-color:var(--pri);color:var(--pri-ink)}
 .myv-say{font-size:12.5px;color:var(--sub);line-height:1.5}
+.myv-donebar{display:flex;justify-content:flex-end;margin:-2px 0 4px}
+.myv-donebar .btn{min-height:32px;padding:4px 8px;font-size:12px;border:1px solid var(--line2)}
+.myv-donebar [hidden]{display:none!important}
 .myv-busy{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
 
 /* ── 더보기 시트(모바일 하단 탭 5개 → 더보기 패널) ── */
@@ -3334,6 +3344,43 @@ body.my-on #myView{display:block}
 .more-sheet .ms-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;padding:6px 4px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink2);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .more-sheet .ms-grid button span.ic{font-size:19px;line-height:1}
 .more-sheet .ms-grid button.on{border-color:var(--pri);background:var(--tabon-soft);color:var(--pri-ink)}
+
+/* ── 📲 홈 화면에 앱으로 설치 (2026-12-24-mob-pwa) ── */
+#moreInstall[hidden],#homeInstallWrap[hidden]{display:none!important}
+body:not(.sg-inst-on) #moreInstall,body:not(.sg-inst-on) #homeInstallWrap{display:none!important}
+.more-sheet .ms-install{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:11px 12px;min-height:56px;border:1px solid var(--pri3);border-radius:13px;background:var(--pri2);color:var(--pri-ink);font:inherit;text-align:left;cursor:pointer}
+.more-sheet .ms-install .msi-ic{flex:none;font-size:22px;line-height:1}
+.more-sheet .ms-install .msi-tx{flex:1;min-width:0;display:block}
+.more-sheet .ms-install .msi-tx b{display:block;font-size:14.5px;line-height:1.35;font-weight:800}
+.more-sheet .ms-install .msi-tx small{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.45;color:var(--sub)}
+.more-sheet .ms-install .msi-go{flex:none;font-size:18px;line-height:1;font-weight:800;color:var(--pri)}
+#homeInstallWrap{max-width:1040px;margin:0 0 10px}
+.home-install{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:10px 12px;min-height:54px;border:1px solid var(--pri3);border-radius:14px;background:var(--pri2);color:var(--pri-ink);font:inherit;text-align:left;cursor:pointer}
+.home-install .hi-ic{flex:none;font-size:21px;line-height:1}
+.home-install .hi-tx{flex:1;min-width:0;display:block}
+.home-install .hi-tx b{display:block;font-size:14px;line-height:1.35;font-weight:800}
+.home-install .hi-tx small{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.45;color:var(--sub)}
+.home-install .hi-go{flex:none;font-size:18px;line-height:1;font-weight:800;color:var(--pri)}
+.install-guide-line{margin:0 0 8px;padding:9px 11px;border:1px solid var(--line2);border-radius:11px;background:var(--bg);font-size:14px;font-weight:600;line-height:1.5;color:var(--ink2)}
+.install-guide-line b{font-weight:800;color:var(--pri-ink)}
+.install-guide-line:last-child{margin-bottom:0}
+
+/* ── 👋 첫 방문 직무 선택 온보딩 시트 (2026-12-24-mob-pwa) ── */
+#mOnboard{z-index:130}
+#mOnboard .box{max-width:440px;width:100%;padding:20px 18px 16px;border-radius:20px;max-height:92vh}
+#mOnboard .ob-title{margin:0 0 6px;font-size:18px;line-height:1.4;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+#mOnboard .ob-sub{margin:0 0 14px;font-size:13px;line-height:1.55;font-weight:500;color:var(--sub)}
+#mOnboard .ob-sec{margin:0 0 12px}
+#mOnboard .ob-lab{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:13px;line-height:1.4;font-weight:800;color:var(--ink2)}
+#mOnboard .ob-lab small{font-size:12px;font-weight:600;color:var(--sub)}
+#mOnboard .ob-chips{display:flex;flex-wrap:wrap;gap:6px}
+#mOnboard .ob-chip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);font:inherit;font-size:13px;line-height:1.3;font-weight:700;cursor:pointer}
+#mOnboard .ob-chip.on{border-color:var(--pri);background:var(--pri2);color:var(--pri-ink)}
+#mOnboard .ob-hint{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--sub)}
+#mOnboard .ob-acts{display:flex;gap:8px;align-items:center;margin-top:14px}
+#mOnboard .ob-acts .btn{min-height:46px;flex:none}
+#mOnboard #obGo{flex:1;justify-content:center}
+@media(min-width:861px){#homeInstallWrap{display:none!important}}
 
 </style>
 </head>
@@ -3729,11 +3776,13 @@ body.my-on #myView{display:block}
   <div class="myv-grid">
     <section class="myv-card" aria-label="메신저에서 뽑은 내 할 일">
       <div class="myv-ch"><h3>① 메신저에서 뽑은 내 할 일 <small>기한순</small></h3><span class="myv-cnt" id="myTodoCnt">0개</span></div>
+      <div class="myv-donebar"><button type="button" class="btn sm ghost" id="myDoneToggle" hidden>완료 숨김 (0개 보기)</button></div>
       <div id="myTodoList"></div>
       <div class="myv-actions">
         <button type="button" class="btn sm pri" id="myOpenMsg">📨 메신저 → 할 일 정리</button>
         <button type="button" class="btn sm" id="myIcs">⬇ .ics 캘린더 파일</button>
-        <button type="button" class="btn sm ghost" id="myTodoClear">완료 지우기</button>
+        <button type="button" class="btn sm" id="myPickleCopy" title="저장한 할 일을 피클 채팅에 붙여넣어 D-7·D-3·D-1 알림과 캘린더 등록을 요청해요">📋 피클 알림 요청 복사</button>
+        <button type="button" class="btn sm ghost" id="myTodoClear">완료 모두 삭제</button>
       </div>
       <p class="note">학생 이름·성적 등 개인정보는 저장하지 않아요. 할 일은 이 브라우저(localStorage: <code>sg_todos_v1</code>)에만 저장돼요.</p>
     </section>
@@ -3767,6 +3816,11 @@ body.my-on #myView{display:block}
 <div class="more-sheet" id="morePanel" role="dialog" aria-modal="true" aria-label="더보기 메뉴">
   <div class="ms-box">
     <div class="ms-h"><b>더보기</b><button type="button" class="btn sm ghost" id="moreClose">닫기</button></div>
+    <button type="button" class="ms-install" id="moreInstall" hidden>
+      <span class="msi-ic" aria-hidden="true">📲</span>
+      <span class="msi-tx"><b>홈 화면에 앱으로 설치</b><small id="moreInstallSub">한 번 누르면 바로 설치돼요</small></span>
+      <span class="msi-go" aria-hidden="true">›</span>
+    </button>
     <div class="ms-grid">
       <button type="button" data-more="end"><span class="ic" aria-hidden="true">🗓️</span>학기말</button>
       <button type="button" data-more="mj"><span class="ic" aria-hidden="true">🏫</span>명지초</button>
@@ -3779,6 +3833,31 @@ body.my-on #myView{display:block}
     </div>
   </div>
 </div>
+
+<div class="more-sheet" id="installGuide" role="dialog" aria-modal="true" aria-label="홈 화면에 앱으로 설치하는 방법">
+  <div class="ms-box">
+    <div class="ms-h"><b>📲 홈 화면에 앱으로 설치</b><button type="button" class="btn sm ghost" id="installGuideClose">닫기</button></div>
+    <p class="install-guide-line"><b>Chrome:</b> ⋮ → 홈 화면에 추가</p>
+    <p class="install-guide-line"><b>iPhone:</b> 공유 → 홈 화면에 추가</p>
+  </div>
+</div>
+
+<div class="modal" id="mOnboard"><div class="box" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <h2 class="ob-title" id="obTitle">👋 처음 오셨나요? 맡으신 직무를 골라 주세요</h2>
+  <p class="ob-sub">선택하시면 「내 업무 · 할 일」과 「2027 첫 출발」이 내 역할에 맞춰 열려요. (언제든 바꿀 수 있어요)</p>
+  <div class="ob-sec">
+    <div class="ob-lab" id="obGradeLab">① 담임 학년 <small>1개 · 담임이 아니면 ‘전담/비담임’</small></div>
+    <div class="ob-chips" id="obGrades" role="group" aria-labelledby="obGradeLab"></div>
+  </div>
+  <div class="ob-sec">
+    <div class="ob-lab" id="obDeptLab">② 담당 부서 <small>복수 선택 · 없으면 비워 두세요</small></div>
+    <div class="ob-chips" id="obDepts" role="group" aria-labelledby="obDeptLab"></div>
+  </div>
+  <div class="ob-acts">
+    <button type="button" class="btn" id="obSkip">건너뛰기</button>
+    <button type="button" class="btn pri" id="obGo">이대로 시작하기</button>
+  </div>
+</div></div>
 
 
 <section id="mjView" aria-label="명지초 2026학년도 현행 자료·부서별 업무 가이드·2027학년도 대비" aria-hidden="true">
@@ -6857,7 +6936,7 @@ function renderThread(){const th=$('#thread');syncClearBtn();
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div><div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${KB.docs.length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div><div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${KB.docs.length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${KB.docs.length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${KB.docs.length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://raw.githubusercontent.com/pipy1409-bit/neis--/main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -6867,7 +6946,7 @@ function renderThread(){const th=$('#thread');syncClearBtn();
           </ol>
           <div class="ag-warn">${IC('alert')}<span>키는 이 브라우저에만 저장돼요. 다른 사람에게 알려 주지 말고, 여럿이 쓰는 PC라면 다 쓴 뒤 AI 연결에서 키를 지워 주세요. 무료 사용량으로 쓰면 질문과 답 내용이 Google 서비스 개선에 쓰일 수 있으니 학생 이름 같은 개인정보는 넣지 마세요.</span></div>
           <button class="btn sm pri" data-openai="1">${IC('plug')}AI 연결 열기</button>
-        </div></details><div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div></div>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div></div></details></div>`;return}
+        </div></details><div class="ownkb">${IC('upload')}<div><b>우리 학교·우리 시도 자료도 넣을 수 있어요</b><small>업무 계획서, 교육청 공문 붙임, 학교 규정처럼 가진 PDF·한글(hwpx)·워드(docx)·txt 파일을 넣으면 그 내용까지 같이 찾아서 답해요. 넣은 자료는 이 브라우저에만 저장돼요.</small></div><button class="btn sm" data-addkb="1">자료 넣기</button></div></div>${MYROLE?`<div class="myrole">${MYROLE==='skip'?'둘러보는 중':'내 업무: <b>'+esc((MY_ROLES.find(r=>r[0]===MYROLE)||[,''])[1])+'</b>'} <button class="btn sm ghost" data-myrole="change">업무 바꾸기</button></div><p class="qb-title" style="margin-top:14px">답변해 줄 선생님을 고르세요</p>${personaHTML()}<p class="qb-title">자주 묻는 질문</p>${qbHTML()}`:rolePickHTML()}</div></div></details></div>`;try{if(window.__sgSyncInstall)window.__sgSyncInstall();}catch(e){}return}
   th.innerHTML=threadBarHTML()+threadItemsHTML();th.scrollTop=1e9}
 /* ── 긴 채팅창 정리 (2026-12-17) ───────────────────────────────────────────────
    문답이 3개를 넘으면 이전 문답은 한 줄로 접고, '지난 답변으로 보내고 비우기'로 창을 비운다.
@@ -14314,8 +14393,25 @@ window.vsOpen = vsOpen;
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     } catch (e) { return false; }
   }
+  var installed = false;
+  try { installed = localStorage.getItem('guide.installed') === '1'; } catch (e) {}
+  /* 더보기 시트 맨 위·첫 화면 상단의 ‘📲 홈 화면에 앱으로 설치’ 버튼 — 설치됐거나 앱처럼 열고 있으면 숨긴다 */
+  function syncInstallUi() {
+    var hide = isStandalone() || installed;
+    try { document.body.classList.toggle('sg-inst-on', !hide); } catch (e) {}
+    ['moreInstall', 'homeInstallWrap'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = hide;
+    });
+    var subTxt = SG.deferred ? '한 번 누르면 바로 설치돼요' : '누르면 설치 방법을 알려 드려요';
+    ['moreInstallSub', 'homeInstallSub'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = subTxt;
+    });
+  }
   function installNote() {
     var n = document.getElementById('mePwaNote'), b = document.getElementById('btnInstall'), mi = document.getElementById('meInstall');
+    syncInstallUi();
     if (isStandalone()) {
       if (n) n.innerHTML = '이미 <b>앱처럼 설치되어</b> 열려 있어요. 주소창 없이 쓰고 있어요.';
       if (b) b.hidden = true;
@@ -14336,7 +14432,11 @@ window.vsOpen = vsOpen;
       var p = SG.deferred; SG.deferred = null;
       p.prompt();
       p.userChoice.then(function (c) {
-        if (c && c.outcome === 'accepted') toastMsg('홈 화면에 추가했어요. 앱처럼 열려요.', 'ok');
+        if (c && c.outcome === 'accepted') {
+          installed = true;
+          try { localStorage.setItem('guide.installed', '1'); } catch (e) {}
+          toastMsg('홈 화면에 추가했어요. 앱처럼 열려요.', 'ok');
+        }
         installNote();
       }).catch(function () { installNote(); });
       return;
@@ -14344,6 +14444,25 @@ window.vsOpen = vsOpen;
     installNote();
     toastMsg('브라우저 메뉴의 ‘홈 화면에 추가’로 설치할 수 있어요.');
   }
+  /* beforeinstallprompt가 없는 브라우저(삼성 인터넷·iOS 사파리 등)는 2줄 설치 안내 시트를 띄운다 */
+  function showInstallGuide() {
+    var g = document.getElementById('installGuide');
+    if (g) { g.classList.add('on'); return; }
+    toastMsg('Chrome: ⋮ → 홈 화면에 추가 · iPhone: 공유 → 홈 화면에 추가');
+  }
+  function hideInstallGuide() { var g = document.getElementById('installGuide'); if (g) g.classList.remove('on'); }
+  function doInstallClick() {
+    if (SG.deferred) { doInstall(); return; }
+    showInstallGuide();
+  }
+  window.__SG_INSTALL = { canPrompt: function () { return !!SG.deferred; }, isStandalone: isStandalone, installed: function () { return installed; }, doInstall: doInstall, doInstallClick: doInstallClick, sync: syncInstallUi };
+  window.__sgSyncInstall = syncInstallUi;
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('#homeInstall') || t.closest('#moreInstall')) { doInstallClick(); return; }
+    if (t.closest('#installGuideClose') || t.id === 'installGuide') { hideInstallGuide(); return; }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideInstallGuide(); });
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     SG.deferred = e;
@@ -14357,7 +14476,7 @@ window.vsOpen = vsOpen;
       }
     } catch (err) {}
   });
-  window.addEventListener('appinstalled', function () { SG.deferred = null; installNote(); toastMsg('설치했어요. 홈 화면에서 바로 열 수 있어요.', 'ok'); });
+  window.addEventListener('appinstalled', function () { SG.deferred = null; installed = true; try { localStorage.setItem('guide.installed', '1'); } catch (e) {} installNote(); toastMsg('설치했어요. 홈 화면에서 바로 열 수 있어요.', 'ok'); });
 
   /* 서비스 워커 — 새 배포가 오면 옛 캐시를 지우고, 화면은 딱 한 번만 새로 고침한다 */
   function registerSW() {
@@ -16459,7 +16578,7 @@ async function vsRunDoc() {
 }
 
 /* ───────────────── ③ 내 데이터 전체 백업 ───────────────── */
-const BK_SKIP = ['ai.cfg', 'guide.access.v1', 'guide.installHint', 'guide.kbChecked', 'guide.kbBuilt'];
+const BK_SKIP = ['ai.cfg', 'guide.access.v1', 'guide.installHint', 'guide.installed', 'guide.kbChecked', 'guide.kbBuilt'];
 const BK_GRAD_KEYS = ['toss.gradDone', 'toss.theme', 'toss.fs', 'toss.mineOnly'];
 function bkCollect(withCode) {
   const out = {};
@@ -16889,6 +17008,17 @@ window.gmAttachBlock = gmAttachBlock;
       output: '안내 제목 / 대상·기간 / 신청 절차·기한 / 보고서 제출 / 출결 처리 / 유의사항',
       example: '대상·기간=6학년 가족여행 2027.5.10~5.12, 신청=5.6까지, 보고서=5.13까지',
       prompt: '초등 담임의 교외체험학습 안내문 비서다. 입력: 대상·기간·장소·신청·보고 기한. 규칙: 신청서(3일 전 신청)·보고서·출석인정 결석 처리 순서를 담는다, 기한·일수는 학교 규정·공문 확인 문구를 붙인다, 날짜가 없으면 [확인 필요]. 출력: 안내 제목 / 대상·기간 / 신청 절차·기한 / 보고서 제출 / 출결 처리 / 유의사항. 금지: 없는 기한·일수, 학생 이름·성적.'
+    },
+    {
+      id: 'revise-last-doc', name: '작년 공문 → 바꿀 부분만 체크', emoji: '📄', builtin: true,
+      goal: '작년 기안문·안내문을 붙여넣으면 새 초안 없이 바꿔야 할 부분만 6가지로 짚어 줘요.',
+      inputs: ['작년 공문·안내문 원문', '올해 학년도·날짜', '대상·인원·장소', '금액·예산(선택)'],
+      rules: ['초안을 새로 쓰지 않고 바꿀 부분만 [원문 → 바꿀 값/확인 필요 · 이유] 표로', '①학년도·연도·날짜·요일 ②근거·문서번호·지침명 ③대상·학년·반·인원·장소 ④금액·단가·산출식·예산 과목 ⑤담당자·결재선·수신처·문의번호·붙임 파일명 ⑥오타·구식 용어·학생 개인정보', '자료에 없는 금액·날짜·근거는 [확인 필요], 끝에 그대로 둬도 되는 부분 1~2줄', '학생 실명·연락처·성적은 바꿀 부분으로만 표시하고 답에 다시 적지 않는다'],
+      confirm: ['바꿀 값·날짜·금액 확인', '결재·발송은 담당자가 직접'],
+      forbid: ['초안 전체를 새로 쓰기', '없는 숫자·날짜·근거 만들기', '학생 실명·연락처·성적 옮기기'],
+      output: '바꿀 부분 표(6항목, 원문→바꿀 값/확인 필요·이유) / 그대로 둬도 되는 부분 1~2줄 / 실행 전 검수 3줄',
+      example: '작년 공문·안내문 원문=2026학년도 현장체험학습 실시 안내 / 1. 일시: 2026. 5. 12.(화) 09:00~15:00 / 2. 대상: 3학년 120명 / 3. 장소: 청주랜드 / 4. 경비: 1인 12000원(차량비·입장료) / 5. 담당: 3학년부장 / 6. 붙임: 안내문 1부, 올해 학년도·날짜=2027. 5. 11.(화) 09:00~15:00, 대상·인원·장소=3학년 118명·청주랜드, 금액·예산(선택)=예산 과목·단가 확인 필요',
+      prompt: '작년 기안문·안내문을 올해용으로 고치는 검토 비서다. 새 초안을 쓰지 말고 바꿀 부분만 [원문 → 바꿀 값/확인 필요 · 이유] 표로 6가지: ①학년도·연도·날짜·요일(2025/2026→2027, 요일 일치) ②근거·문서번호·지침명(최신 공문 확인) ③대상·학년·반·인원·장소 ④금액·단가·산출식·예산 과목(없으면 [확인 필요]) ⑤담당자·결재선·수신처·문의번호·붙임 파일명 ⑥오타·구식 용어·학생 개인정보(실명·연락처·성적) 제거. 끝에 「그대로 둬도 되는 부분」 1~2줄. 출력: 바꿀 부분 표 / 그대로 둬도 되는 부분 / 실행 전 검수 3줄. 금지: 없는 숫자·날짜, 초안 전체 재작성.'
     }
   ];
 
@@ -17105,7 +17235,7 @@ window.gmAttachBlock = gmAttachBlock;
     try {
       var o = LS.get(ROLE_KEY, null);
       if (o && typeof o === 'object' && !Array.isArray(o)) {
-        var grade = MY_GRADES.some(function (g) { return g[0] === o.grade; }) ? o.grade : 'g6';
+        var grade = (o.grade === '' || MY_GRADES.some(function (g) { return g[0] === o.grade; })) ? o.grade : 'g6';
         var depts = Array.isArray(o.depts) ? o.depts.filter(function (k) { return MY_DEPTS.some(function (d) { return d[0] === k; }); }) : [];
         return { grade: grade, depts: depts.filter(function (v, i, a) { return a.indexOf(v) === i; }), head: !!o.head };
       }
@@ -17129,11 +17259,20 @@ window.gmAttachBlock = gmAttachBlock;
     if (MYROLES.head) ks.push('common');
     return ks;
   }
+  /* 2027 첫 출발에서 먼저 열 역할 — 담당 부서 → 학년부장 공통 → 담임 학년 (온보딩·‘내 역할 전체 보기’ 공통) */
+  function myPrimaryUnit() {
+    var ks = [];
+    MYROLES.depts.forEach(function (d) { ks.push(d); });
+    if (MYROLES.head) ks.push('common');
+    if (MYROLES.grade) ks.push(MYROLES.grade);
+    return ks.filter(function (x) { return MJ_R26.units.some(function (u) { return u.k === x; }); })[0] || 'gyomu';
+  }
   function myRoleLabel() {
     var g = (MY_GRADES.filter(function (x) { return x[0] === MYROLES.grade; })[0] || ['', ''])[1];
     var d = MYROLES.depts.map(function (k) { return (MY_DEPTS.filter(function (x) { return x[0] === k; })[0] || ['', ''])[1]; });
     var arr = [];
     if (g) arr.push(g + ' 담임');
+    else if (MYROLES.grade === '') arr.push('전담/비담임');
     if (MYROLES.head) arr.push('학년부장(공통)');
     d.forEach(function (x) { arr.push(x); });
     return arr.join(' · ') || '역할을 골라 주세요';
@@ -17145,7 +17284,7 @@ window.gmAttachBlock = gmAttachBlock;
     b.innerHTML =
       '<div class="mr-row"><span class="mr-lab">담임 학년</span>' + MY_GRADES.map(function (g) {
         return '<button type="button" class="mr-chip' + (MYROLES.grade === g[0] ? ' on' : '') + '" data-myrg="' + g[0] + '" aria-pressed="' + (MYROLES.grade === g[0]) + '">' + g[1] + ' 담임</button>';
-      }).join('') + '</div>' +
+      }).join('') + '<button type="button" class="mr-chip' + (MYROLES.grade === '' ? ' on' : '') + '" data-myrg="" aria-pressed="' + (MYROLES.grade === '') + '">전담/비담임</button></div>' +
       '<div class="mr-row"><span class="mr-lab">담당 부서 (복수)</span>' + MY_DEPTS.map(function (d) {
         var on = MYROLES.depts.indexOf(d[0]) >= 0;
         return '<button type="button" class="mr-chip' + (on ? ' on' : '') + '" data-mydept="' + d[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + d[1] + '</button>';
@@ -17163,13 +17302,27 @@ window.gmAttachBlock = gmAttachBlock;
       return (a.x.order || 99) - (b.x.order || 99) || ((a.x.ts || 0) - (b.x.ts || 0));
     });
   }
+  var MY_SHOW_DONE = false;   /* 완료한 할 일은 기본으로 숨김 — 위 ‘완료 숨김 (N개 보기)’ 토글로 확인 */
   function renderMyTodos() {
     var box = document.getElementById('myTodoList');
     if (!box) return;
-    var L = myTodoSorted(), cnt = document.getElementById('myTodoCnt');
-    if (cnt) cnt.textContent = L.length ? (L.filter(function (o) { return o.x.done; }).length + '/' + L.length + ' 완료') : '0개';
-    if (!L.length) {
+    var all = myTodoSorted();
+    var doneN = all.filter(function (o) { return o.x.done; }).length, actN = all.length - doneN;
+    var cnt = document.getElementById('myTodoCnt');
+    if (cnt) cnt.textContent = all.length ? ('진행 ' + actN + (doneN ? ' · 완료 ' + doneN : '')) : '0개';
+    var tg = document.getElementById('myDoneToggle');
+    if (tg) {
+      tg.hidden = !doneN;
+      tg.textContent = MY_SHOW_DONE ? ('완료 ' + doneN + '개 숨기기') : ('완료 숨김 (' + doneN + '개 보기)');
+      tg.setAttribute('aria-pressed', MY_SHOW_DONE ? 'true' : 'false');
+    }
+    if (!all.length) {
       box.innerHTML = '<p class="myv-empty">아직 저장한 할 일이 없어요. 아래 <b>📨 메신저 → 할 일 정리</b>에 메신저·공문 내용을 붙여넣어 할 일을 뽑아 보세요.</p>';
+      return;
+    }
+    var L = MY_SHOW_DONE ? all : all.filter(function (o) { return !o.x.done; });
+    if (!L.length) {
+      box.innerHTML = '<p class="myv-empty">진행 중인 할 일이 없어요. 완료한 할 일 ' + doneN + '개는 위 <b>완료 숨김 (' + doneN + '개 보기)</b>에서 볼 수 있어요.</p>';
       return;
     }
     box.innerHTML = '<ul class="myv-list">' + L.map(function (o) {
@@ -17178,7 +17331,7 @@ window.gmAttachBlock = gmAttachBlock;
       return '<li class="' + (x.done ? 'done' : '') + '">' +
         '<label class="mv-ck" title="완료"><input type="checkbox" data-mytodo="' + esc(x.id) + '"' + (x.done ? ' checked' : '') + ' aria-label="' + esc(x.t) + ' 완료"></label>' +
         '<span class="mv-tx">' + esc(x.t) + '<span class="mv-sub">' + (x.req ? '[' + esc(x.req) + '] ' : '') + (x.who ? '담당: ' + esc(x.who) + ' · ' : '') + esc(x.src || '메신저') + (x.order ? ' · 순서 ' + esc(String(x.order)) : '') + '</span></span>' +
-        '<span class="mv-doe">' + (due ? esc(due) + (dl ? ' ' + dl : '') : '기한 없음') + '</span>' +
+        '<span class="mv-doe">' + (due ? esc(due) + (dl ? '<b>' + dl + '</b>' : '') : '기한 없음') + '</span>' +
         '<button type="button" class="mv-del" data-mytododel="' + esc(x.id) + '" aria-label="할 일 삭제" title="삭제">✕</button></li>';
     }).join('') + '</ul>';
   }
@@ -17228,8 +17381,10 @@ window.gmAttachBlock = gmAttachBlock;
     if (cnt) cnt.textContent = uniq.length + '개';
     if (!uniq.length) { box.innerHTML = '<p class="myv-empty">다가오는 마감이 없어요.</p>'; return; }
     box.innerHTML = '<ul class="myv-list">' + uniq.slice(0, 8).map(function (r) {
-      var tt = r.go ? '<button type="button" class="btn sm ghost mv-go" data-focusgo="' + esc(r.go) + '">' + esc(r.t) + '</button>' : '<span class="mv-tx">' + esc(r.t) + '</span>';
-      return '<li><span class="mv-doe">' + ddLabel(r.d) + ' · ' + esc(r.d) + '</span>' + (r.go ? '<span class="mv-tx">' + tt + '</span>' : tt) + '<span class="mv-doe">' + esc(r.src) + '</span></li>';
+      var tt = r.go
+        ? '<span class="mv-tx mv-dday-tx"><button type="button" class="btn sm ghost mv-go" data-focusgo="' + esc(r.go) + '">' + esc(r.t) + '</button></span>'
+        : '<span class="mv-tx mv-dday-tx">' + esc(r.t) + '</span>';
+      return '<li class="mv-dday-li"><span class="mv-doe mv-dday-date">' + ddLabel(r.d) + ' · ' + esc(r.d) + '</span>' + tt + '<span class="mv-doe mv-dday-src">' + esc(r.src) + '</span></li>';
     }).join('') + '</ul>';
   }
 
@@ -17253,6 +17408,54 @@ window.gmAttachBlock = gmAttachBlock;
     if (typeof refreshMyHome === 'function') { try { refreshMyHome(); } catch (e) {} }
   }
   window.openMy = openMy; window.closeMy = closeMy;
+
+  /* ══════════════════════ 👋 첫 방문 직무 선택 온보딩 (1회) ══════════════════════
+     · sg_my_roles_v1 이 아직 없는 첫 방문에만 1회 뜬다. 건너뛰기 → sg_role_onboard_skipped_v1='1'
+     · 저장하면 MYROLES(sg_my_roles_v1)에 반영 → 「내 업무 · 할 일」·「2027 첫 출발」역할 필터에 즉시 연동 */
+  var OB_KEY = 'sg_role_onboard_skipped_v1';
+  var OB = { grade: null, depts: [], head: false, on: false };
+  function obRender() {
+    var g = document.getElementById('obGrades');
+    if (g) g.innerHTML = MY_GRADES.map(function (x) {
+      return '<button type="button" class="ob-chip' + (OB.grade === x[0] ? ' on' : '') + '" data-obrg="' + x[0] + '" aria-pressed="' + (OB.grade === x[0]) + '">' + x[1] + ' 담임</button>';
+    }).join('') + '<button type="button" class="ob-chip' + (OB.grade === '' ? ' on' : '') + '" data-obrg="none" aria-pressed="' + (OB.grade === '') + '">전담/비담임</button>';
+    var d = document.getElementById('obDepts');
+    if (d) d.innerHTML = MY_DEPTS.map(function (x) {
+      var on = OB.depts.indexOf(x[0]) >= 0;
+      return '<button type="button" class="ob-chip' + (on ? ' on' : '') + '" data-obdept="' + x[0] + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + x[1] + '</button>';
+    }).join('') + '<button type="button" class="ob-chip' + (OB.head ? ' on' : '') + '" data-obhead="1" aria-pressed="' + OB.head + '">' + (OB.head ? '✓ ' : '') + '학년부장 공통</button>';
+  }
+  function maybeRoleOnboard() {
+    var box = document.getElementById('mOnboard'); if (!box) return;
+    var has = false, skipped = false;
+    try { has = !!LS.get(ROLE_KEY, null); skipped = String(LS.get(OB_KEY, '')) === '1'; } catch (e) {}
+    if (has || skipped) return;
+    OB = { grade: null, depts: [], head: false, on: true };
+    obRender();
+    box.classList.add('on');
+    box.setAttribute('aria-hidden', 'false');
+  }
+  function closeRoleOnboard(skip) {
+    var box = document.getElementById('mOnboard'); if (!box) return;
+    box.classList.remove('on'); box.setAttribute('aria-hidden', 'true'); OB.on = false;
+    if (skip) { try { LS.set(OB_KEY, '1'); } catch (e) {} toast('나중에 「내 업무」에서 역할을 고를 수 있어요'); }
+  }
+  function skipRoleOnboard() { closeRoleOnboard(true); }
+  function saveRoleOnboard() {
+    MYROLES = { grade: OB.grade == null ? '' : OB.grade, depts: OB.depts.slice(), head: !!OB.head };
+    saveMyRoles();
+    try { LS.set(OB_KEY, '1'); } catch (e) {}
+    closeRoleOnboard(false);
+    try { renderMyRoles(); renderMyRd(); renderMyDday(); if (document.body.classList.contains('my-on')) renderMy(); } catch (e) {}
+    try {
+      var k = myPrimaryUnit();
+      RD.unit = k; LS.set('guide.rdUnit', k);
+      if (document.body.classList.contains('mj-on')) renderRd();
+    } catch (e) {}
+    toast('내 역할이 저장됐어요', 'ok');
+  }
+  window.maybeRoleOnboard = maybeRoleOnboard;
+  window.__SG_ONBOARD = { state: function () { return OB; }, save: saveRoleOnboard, skip: skipRoleOnboard };
   window.skillById = skillById; window.allSkills = allSkills; window.runSkill = runSkill;
 
   /* ── 📨 메신저 → 할 일 정리: AI(있으면) → 규칙 기반 파서 ── */
@@ -17444,6 +17647,49 @@ window.gmAttachBlock = gmAttachBlock;
     toast('캘린더 파일(.ics) ' + evs.length + '건을 내려받았어요');
   }
 
+  /* ── 📋 피클 알림 요청 복사 — 미완료 할 일(기한) + 다가오는 마감을 피클 채팅용 문장으로 복사 ── */
+  function myPickleText() {
+    var L = MYTODOS.map(function (x, i) { return { x: x, i: i }; })
+      .filter(function (o) { return !o.x.done && o.x.due; })
+      .sort(function (a, b) { return ((parseDueNum(a.x.due) || 0) - (parseDueNum(b.x.due) || 0)) || (a.i - b.i); });
+    if (!L.length) return '';
+    var lines = ['[길잡이 할 일 → 피클 알림 등록]'];
+    var seen = {};
+    L.forEach(function (o) {
+      var due = String(o.x.due).replace(/[^0-9-]/g, '');
+      var tt = String(o.x.t || '').replace(/\s+/g, ' ').trim();
+      seen[due + '|' + tt] = 1;
+      lines.push('- ' + due + ' ' + tt + ' [' + (o.x.req || '선택') + (o.x.who ? ' · ' + String(o.x.who).replace(/\s+/g, ' ').trim() : '') + ']');
+    });
+    try {
+      var rd = [], n = 0;
+      focusList().forEach(function (f) { if (!f.done) rd.push({ d: f.d, t: f.t }); });
+      rd.sort(function (a, b) { return dayNum(a.d) - dayNum(b.d); });
+      rd.forEach(function (f) {
+        if (n >= 5) return;
+        var tt = String(f.t || '').replace(/\s+/g, ' ').trim();
+        if (seen[f.d + '|' + tt]) return;
+        seen[f.d + '|' + tt] = 1; n++;
+        lines.push('- ' + f.d + ' ' + tt + ' [학사일정]');
+      });
+    } catch (e) {}
+    lines.push('위 일정을 구글 캘린더에 등록하고 D-7 · D-3 · D-1 알림을 걸어 줘.');
+    return lines.join('\n');
+  }
+  function myCopyPickleReq() {
+    var txt = myPickleText();
+    if (!txt) { toast('먼저 메신저에서 할 일을 뽑아 저장해 주세요'); return; }
+    var done = function (ok) {
+      if (ok) toast('복사됐어요! 피클 채팅에 붙여넣으면 D-7/3/1 알림과 캘린더에 등록돼요', 'ok');
+      else toast('복사하지 못했어요 — 직접 선택해 복사해 주세요');
+    };
+    try {
+      if (typeof copyText === 'function') { copyText(txt).then(done, function () { done(false); }); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); return; }
+    } catch (e) {}
+    done(false);
+  }
+
   /* ── 더보기 시트(모바일 하단 탭 5개) ── */
   function openMorePanel() { var p = document.getElementById('morePanel'); if (p) p.classList.add('on'); }
   function closeMorePanel() { var p = document.getElementById('morePanel'); if (p) p.classList.remove('on'); }
@@ -17461,28 +17707,40 @@ window.gmAttachBlock = gmAttachBlock;
       if (ta) setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 150);
     };
     var mi = document.getElementById('myIcs'); if (mi) mi.onclick = myExportIcs;
+    var mpk = document.getElementById('myPickleCopy'); if (mpk) mpk.onclick = myCopyPickleReq;
     var mg = document.getElementById('myMsgGo'); if (mg) mg.onclick = myMsgGo;
     var mcl = document.getElementById('myMsgClear'); if (mcl) mcl.onclick = function () {
       var ta = document.getElementById('myMsgIn'); if (ta) ta.value = '';
       var out = document.getElementById('myMsgOut'); if (out) out.innerHTML = '';
     };
     var mro = document.getElementById('myRdOpen'); if (mro) mro.onclick = function () {
-      var ks = myRoleUnits();
-      var openable = ks.filter(function (k) { return MJ_R26.units.some(function (u) { return u.k === k; }); })[0];
+      var primary = myPrimaryUnit();
       closeMy();
-      try { if (typeof openRd === 'function') openRd(openable || MYROLES.grade || 'gyomu'); } catch (e) {}
+      try { if (typeof openRd === 'function') openRd(primary); } catch (e) {}
     };
     var mtc = document.getElementById('myTodoClear'); if (mtc) mtc.onclick = function () {
-      if (!mtc.dataset.sure) { mtc.dataset.sure = '1'; mtc.textContent = '완료 항목 정말 지울까요?'; setTimeout(function () { if (mtc.isConnected) { delete mtc.dataset.sure; mtc.textContent = '완료 지우기'; } }, 2600); return; }
-      delete mtc.dataset.sure; mtc.textContent = '완료 지우기';
+      if (!mtc.dataset.sure) { mtc.dataset.sure = '1'; mtc.textContent = '완료 항목 정말 지울까요?'; setTimeout(function () { if (mtc.isConnected) { delete mtc.dataset.sure; mtc.textContent = '완료 모두 삭제'; } }, 2600); return; }
+      delete mtc.dataset.sure; mtc.textContent = '완료 모두 삭제';
       var before = MYTODOS.length;
       MYTODOS = MYTODOS.filter(function (x) { return !x.done; });
       saveMyTodos(); renderMyTodos(); renderMyDday();
       toast(before - MYTODOS.length ? '완료한 할 일 ' + (before - MYTODOS.length) + '개를 지웠어요' : '완료한 할 일이 없어요');
     };
+    var mdt = document.getElementById('myDoneToggle'); if (mdt) mdt.onclick = function () { MY_SHOW_DONE = !MY_SHOW_DONE; renderMyTodos(); };
     var mclose = document.getElementById('moreClose'); if (mclose) mclose.onclick = closeMorePanel;
     var mpnl = document.getElementById('morePanel'); if (mpnl) mpnl.addEventListener('click', function (e) { if (e.target === mpnl) closeMorePanel(); });
     var skc = document.getElementById('skClose'); if (skc) skc.onclick = closeSkillModal;
+    var obx = document.getElementById('mOnboard');
+    if (obx) obx.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var rg = t.closest('[data-obrg]');
+      if (rg) { var v = rg.getAttribute('data-obrg'); var val = v === 'none' ? '' : v; OB.grade = (OB.grade === val) ? null : val; obRender(); return; }
+      var dp = t.closest('[data-obdept]');
+      if (dp) { var k = dp.getAttribute('data-obdept'), i = OB.depts.indexOf(k); if (i >= 0) OB.depts.splice(i, 1); else OB.depts.push(k); obRender(); return; }
+      if (t.closest('[data-obhead]')) { OB.head = !OB.head; obRender(); return; }
+      if (t.closest('#obSkip')) { skipRoleOnboard(); return; }
+      if (t.closest('#obGo')) { saveRoleOnboard(); return; }
+    });
     var msk = document.getElementById('mSkill'); if (msk) msk.addEventListener('click', function (e) { if (e.target === msk) closeSkillModal(); });
     renderSkillRow(); renderSkillPanel();
 
@@ -17528,7 +17786,7 @@ window.gmAttachBlock = gmAttachBlock;
         var td = t.closest('[data-mytodo]');
         if (td) {
           var id = td.dataset.mytodo, x = MYTODOS.filter(function (o) { return o.id === id; })[0];
-          if (x) { x.done = td.checked; saveMyTodos(); renderMyTodos(); renderMyDday(); toast(td.checked ? '완료로 표시했어요' : '완료를 풀었어요'); }
+          if (x) { x.done = td.checked; saveMyTodos(); renderMyTodos(); renderMyDday(); toast(td.checked ? (MY_SHOW_DONE ? '완료로 옮겼어요' : '완료 처리했어요 — 완료한 일은 숨겨 둘게요') : '완료를 풀었어요'); }
           return;
         }
       });
@@ -17538,6 +17796,7 @@ window.gmAttachBlock = gmAttachBlock;
     document.addEventListener('click', function (e) {
       var t = e.target; if (!t || !t.closest) return;
       if (t.closest('#morePanel')) {
+        if (t.closest('#moreInstall')) { closeMorePanel(); return; }
         var mb2 = t.closest('[data-more]');
         if (mb2) {
           var kind = mb2.dataset.more; closeMorePanel();
@@ -17589,10 +17848,12 @@ window.gmAttachBlock = gmAttachBlock;
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
+      var obk = document.getElementById('mOnboard'); if (obk && obk.classList.contains('on')) { skipRoleOnboard(); return; }
       if (document.body.classList.contains('my-on')) { closeMy(); return; }
       var p = document.getElementById('morePanel'); if (p && p.classList.contains('on')) { closeMorePanel(); return; }
       var m = document.getElementById('mSkill'); if (m && m.classList.contains('on')) { closeSkillModal(); }
     });
+    try { maybeRoleOnboard(); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindAll);
