@@ -6,7 +6,7 @@
  *  · AI 엔드포인트(/api/ask-stream·/api/gemini·/api/vision·/api/ai)는 절대 캐시하지 않는다.
  *    무료 즉답(/api/instant)만 잠깐 캐시해 두었다가, 인터넷이 끊기면 그 사본을 보여 준다.
  */
-const SW_BUILD = '2026-12-24-acc8';
+const SW_BUILD = '2026-12-24-acc9';
 const SHELL_CACHE = 'sg-shell-' + SW_BUILD;
 const INSTANT_CACHE = 'sg-instant-' + SW_BUILD;
 const INSTANT_MAX = 120;
@@ -37,7 +37,7 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keep = new Set([SHELL_CACHE, INSTANT_CACHE]);
       const names = await caches.keys();
-      await Promise.all(names.filter((n) => !keep.has(n)).map((n) => caches.delete(n)));
+      await Promise.all(names.filter((n) => !keep.has(n) && n !== 'sg-kb' /* 내려받은 업무 자료는 남긴다 */).map((n) => caches.delete(n)));
       await self.clients.claim();
     })()
   );
@@ -125,6 +125,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.indexOf(new URL('api/', SCOPE).pathname) === 0) return; /* AI·검색 API 는 그대로 */
 
   if (url.pathname.includes('guide-kb-myeongji')) return; /* 학교 내부 자료는 기기에 남기지 않는다 */
+
+  if (/guide-kb/.test(url.pathname)) return; /* 업무 자료(큰 파일)는 찾기 작업자가 따로 보관한다 — 여기서 또 받지 않는다 */
 
   if (req.mode === 'navigate') {
     event.respondWith(navigationResponse(req));
