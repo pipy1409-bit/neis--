@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="sg-build" content="2026-12-25-acc16">
+<meta name="sg-build" content="2026-12-25-acc17">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
@@ -3269,6 +3269,7 @@ label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px;min-heig
 /* ── 실무 팁 출처 배지(서울교육연수원 · 현장 팁) ── */
 .tip-src.seoul{background:#FEF3C7;color:#78350F;border:1px solid #FCD34D;border-radius:6px;padding:1px 6px;font-weight:700}
 .tip-src.field{background:#E4F5EB;color:#0B6B3A;border:1px solid #B9E2CB;border-radius:6px;padding:1px 6px;font-weight:700}
+.tip-src.indie{background:#E8F0FE;color:#1A56DB;border:1px solid #B9CDF5;border-radius:6px;padding:1px 6px;font-weight:700}
 .tip.seoul{border-left:3px solid #F59E0B}
 .tip-meta{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
 .tip-meta span{font-size:12px;line-height:1.45;padding:2px 7px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--ink2)}
@@ -5480,7 +5481,7 @@ async function fetchPackSet(u){const m=await fetchJSON(u);if(!m.ok)return m;
   const mj=await fetchJSON(u.replace(/guide-kb\.json/,'guide-kb-myeongji.json'));
   return {ok:true,main:m.data,extra:x.ok?x.data:null,extraErr:x.ok?'':x.err,myeongji:mj.ok?mj.data:null}}
 async function applyPackSet(s){if(!s.extra&&KB.docs.length>97)return 0;   /* 한쪽만 들어와 문서 순서가 어긋나는 것을 막는다 */
-  let n=importPack(s.main,true);if(s.extra)n+=importPack(s.extra,true);if(s.myeongji)n+=importPack(s.myeongji,true);return n}
+  let n=importPack(s.main,true);if(s.extra)n+=importPack(s.extra,true);if(s.myeongji)n+=importPack(s.myeongji,true);ensureTipKB();return n}
 async function fetchRemoteKB(manual){let lastErr='';
   for(const u of KB_SOURCES){const s=await fetchPackSet(u);if(!s.ok){lastErr=s.err;continue}
     const n=await applyPackSet(s);if(n){buildIndex();await saveKB();renderDocs();renderThread();if(manual)toast(`기본 자료 ${n}개를 새로 받았어요`);return true}}
@@ -5494,7 +5495,7 @@ function ensureMyeongji(){if(MJ_P)return MJ_P;
     if(KB_API.on&&!codeHead()['X-Access-Code'])return false;
     const urls=KB_API.on?['guide-kb-myeongji.json']:['guide-kb-myeongji.json',...KB_SOURCES.map(u=>u.replace(/guide-kb\.json/,'guide-kb-myeongji.json'))];
     for(const u of urls){let r;if(KB_API.on){try{const f=await fetch(u,{cache:'no-store',headers:codeHead()});r={ok:f.ok,data:f.ok?await f.json():null}}catch(e){r={ok:false}}}else r=await fetchJSON(u);
-      if(r.ok&&r.data&&Array.isArray(r.data.docs)){const n=importPack(r.data,false,true);if(n){buildIndex();renderDocs()}return true}}
+      if(r.ok&&r.data&&Array.isArray(r.data.docs)){const n=importPack(r.data,false,true);ensureTipKB();if(n){buildIndex();renderDocs()}return true}}
     return false})();
   return MJ_P}
 /* ===== WIKI 주제 요약 인덱스 (분야별 99주제) =====
@@ -6894,12 +6895,23 @@ function fieldTips(q,n=3,fq){return ftScore(q,n,fq)}
 function fieldTipByK(k){return FIELD_TIPS.find(t=>t.k===k)||null}
 const SEG_ICON={'🏫':'users','🛡️':'scale','🛡':'scale','⚖️':'scale','🔍':'search','🔎':'search','💡':'star','🚩':'compass','🧾':'file-text','⚽':'ruler','💻':'settings','🖥️':'settings','🖥':'settings','📝':'pencil','📄':'file-text','💰':'folder','🚗':'compass','🗓️':'clock-fit','🗓':'clock-fit','📅':'clock-fit','📕':'book','📊':'list','🎓':'book-open','🧩':'sparkles','📚':'book','📌':'star','🌱':'sparkles','📎':'file-text','🗂️':'folder','🧭':'compass','💼':'inbox','⏰':'clock-fit','✍️':'pencil'};
 function segLabel(l){const s=String(l);const i=s.indexOf(' ');if(i>0){const p=s.slice(0,i);const ic=SEG_ICON[p];if(ic)return IC(ic)+esc(s.slice(i+1))}return esc(s)}
+function tipSrc(t){if(t.src)return String(t.src);const u=String(t.url||''),h=[t.chn,t.ref,t.t,t.b].filter(Boolean).join(' ');
+ if(u.indexOf('indischool.com/wiki')>=0||h.indexOf('인디위키')>=0)return '💡 인디스쿨 · 인디위키';
+ if(u.indexOf('indischool.com/knowledge-center')>=0)return '💡 인디스쿨 · 지식창고';
+ if(h.indexOf('업무가방')>=0)return '💡 인디스쿨 · 업무가방';
+ if(u.indexOf('indischool.com')>=0||h.indexOf('인디스쿨')>=0)return '💡 인디스쿨 팁';
+ return '현장 경험'}
+function ensureTipKB(){try{if(typeof FIELD_TIPS==='undefined'||!FIELD_TIPS.length)return 0;const name='인디스쿨 현장 팁 (업무가방·인디위키 포함)';
+ if(KB.docs.some(d=>d.name===name))return 0;const ni=KB.docs.length;
+ KB.docs.push({name,pages:0,on:true,remote:true,mjPack:true,region:'',src:'indischool'});
+ FIELD_TIPS.forEach(t=>{const txt='['+tipSrc(t)+'] '+(t.t||'')+'\n'+(t.b||t.body||'')+((t.steps&&t.steps.length)?'\n'+t.steps.join('\n'):'')+((t.cautions&&t.cautions.length)?'\n주의: '+t.cautions.join(' / '):'')+(t.url?'\n출처: '+t.url:'');
+  KB.chunks.push([ni,1,txt])});return FIELD_TIPS.length}catch(e){return 0}}
 function tipCard(t){
   const tag=esc(t.tag||'기타'),title=esc(t.t||''),body=esc(t.b||t.body||'');
   const ex=(t.ex&&t.ex.length)?exHTML(t.ex):'';
   const isSeoul=!!(t.src&&String(t.src).indexOf('서울')>=0);
-  const srcLabel=t.src?String(t.src):'현장 경험';
-  const srcCls=isSeoul?' seoul':(t.src?' field':'');
+  const srcLabel=tipSrc(t);
+  const srcCls=isSeoul?' seoul':(srcLabel.indexOf('인디스쿨')>=0?' indie':' field');
   const plain=[String(t.t||''),String(t.b||t.body||'')].concat((t.steps||[]).map((s,i)=>(i+1)+'. '+s),(t.cautions||[]).map(c=>'· '+c)).join('\n').trim();
   const cp=plain?`<button class="btn sm tip-cp" data-cpex="${esc(plain)}" title="이 팁을 그대로 복사">${IC('copy')}복사</button>`:'';
   let extra='';
@@ -6907,7 +6919,7 @@ function tipCard(t){
   if(t.steps&&t.steps.length)extra+='<ol class="tip-steps">'+t.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
   if(t.cautions&&t.cautions.length)extra+='<ul class="tip-cauts">'+t.cautions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   if(t.ch)extra+='<p class="tip-chk">⚠ <b>충북 기준 확인</b> '+esc(t.ch)+'</p>';
-  if(t.url)extra+='<p class="tip-origin">출처: '+esc(t.chn||t.src||'')+(t.date?' ('+esc(t.date)+')':'')+' · <a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">영상 보기</a></p>';
+  if(t.url)extra+='<p class="tip-origin">출처: '+esc(t.chn||tipSrc(t))+(t.date?' ('+esc(t.date)+')':'')+' · <a href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">영상 보기</a></p>';
   return `<div class="tip${isSeoul?' seoul':''}"><div class="tip-h"><span class="tg">${tag}</span><span class="tip-src${srcCls}">${esc(srcLabel)}</span>${cp}</div>`
    +`<b class="tip-t">${title}</b><p>${body}</p>${extra}${ex}</div>`}
 function exHTML(ex){if(!ex||!ex.length)return '';
