@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="sg-build" content="2026-12-26-acc18">
+<meta name="sg-build" content="2026-12-26-qr1">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
@@ -3669,6 +3669,107 @@ aside#side .sb{min-width:0;max-width:100%}
   .composer .ctop{align-items:center}
 }
 </style>
+<style id="qr-css">
+/* ── ✍️ QR 전자 서명부 (2026-12-26-qr1) ───────────────────────────────── */
+#qrView{display:none}
+body.qr-on main{display:none}
+body.qr-on #riskView,body.qr-on #annView,body.qr-on #newView,body.qr-on #workView,body.qr-on #endView,body.qr-on #mjView,body.qr-on #myView{display:none}
+body.qr-on #qrView{display:block}
+#qrView{max-width:1180px;margin:0 auto;padding:18px clamp(12px,3vw,30px) calc(120px + env(safe-area-inset-bottom,0px))}
+.qr-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qr-head h2{margin:4px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.qr-head h2 small{font-size:13px;font-weight:700;color:var(--sub);margin-left:4px}
+.qr-head p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:820px}
+.qr-grow{flex:1 1 0;min-width:0}
+.qr-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px 10px;font-size:12px;font-weight:700;color:var(--sub)}
+.qr-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.qr-feat{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;box-shadow:var(--sh);min-width:0}
+.qr-feat .ic{font-size:20px;line-height:1.2}
+.qr-feat b{display:block;font-size:13.5px;font-weight:800;margin-top:2px}
+.qr-feat small{display:block;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
+.qr-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.qr-jump a{font-size:12.5px;font-weight:700;color:var(--pri);background:var(--pri2);border:1px solid var(--pri3);border-radius:999px;padding:5px 11px;text-decoration:none}
+.qr-jump a:hover{background:var(--pri3)}
+.qr-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;box-shadow:var(--sh);margin:0 0 12px;min-width:0}
+.qr-card > h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.qr-lead{margin:0 0 10px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.qr-sub{font-size:12.5px;color:var(--sub);margin:0 0 8px;line-height:1.55}
+.qr-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.qr-copystate{font-size:12.5px;font-weight:700;color:var(--ok)}
+.qr-code{margin:8px 0 0;background:#0F172A;color:#E2E8F0;border-radius:12px;padding:12px 14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;max-height:360px;overflow:auto;white-space:pre;overflow-wrap:normal;-webkit-overflow-scrolling:touch}
+.qr-code code{font:inherit;white-space:pre}
+.qr-tblwrap{overflow-x:auto;max-width:100%}
+.qr-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.qr-tbl th,.qr-tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;line-height:1.55}
+.qr-tbl th{background:var(--bg);font-weight:800}
+.qr-tbl code,.qr-step code,.qr-card p code,.qr-card li code{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;word-break:break-all}
+.qr-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qr-step{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--bg);min-width:0}
+.qr-step .qh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;margin-bottom:4px;line-height:1.4}
+.qr-step .qn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--pri);color:#fff;font-size:13px;font-weight:800;flex:none}
+.qr-step ol,.qr-step ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.7}
+.qr-step li+li{margin-top:3px}
+.qr-kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--card);padding:0 6px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.qr-tip{margin-top:7px;font-size:12.5px;color:var(--sub);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:6px 9px;line-height:1.6}
+.qr-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qr-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.qr-field.wide{grid-column:1/-1}
+.qr-field label{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.qr-field input{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px;background:var(--card);min-height:40px;width:100%;min-width:0}
+.qr-field input:focus{outline:none;border-color:var(--pri);box-shadow:var(--ring)}
+.qr-msg{font-size:12.5px;font-weight:700;margin:6px 0 0;min-height:0}
+.qr-msg:empty{display:none}
+.qr-msg.err{color:var(--bad)}
+.qr-msg.ok{color:var(--ok)}
+.qr-msg.warn{color:var(--warn)}
+.qr-out{display:none;margin-top:12px;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start}
+.qr-out.on{display:grid}
+.qr-prev{border:1px solid var(--line);border-radius:14px;background:#FFFFFF;color:#0F172A;padding:14px;text-align:center;min-width:0}
+.qr-prev .qr-sh-t{font-size:16px;font-weight:800;margin:0 0 2px;color:#0F172A}
+.qr-prev .qr-sh-s{font-size:12.5px;color:#475569;margin:0 0 8px}
+.qr-prev img{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.qr-prev .qr-sh-code{display:inline-block;margin-top:8px;border:2px solid #0F766E;color:#0F766E;border-radius:10px;padding:2px 12px;font-size:18px;font-weight:900;letter-spacing:.18em}
+.qr-prev .qr-sh-h{font-size:12px;color:#475569;margin:8px 0 0;line-height:1.5}
+.qr-info{font-size:13px;line-height:1.6;color:var(--ink2);min-width:0}
+.qr-info ul{margin:6px 0 0;padding-left:18px}
+.qr-safe{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:11px 13px;margin:0 0 10px;min-width:0}
+.qr-safe h4{margin:0 0 6px;font-size:14px;font-weight:800}
+.qr-safe p{margin:0 0 6px;font-size:13px;line-height:1.65}
+.qr-safe ul,.qr-safe ol{margin:0 0 4px;padding-left:18px;font-size:13px;line-height:1.7}
+.qr-safe blockquote{margin:6px 0 8px;padding:8px 12px;border-left:4px solid var(--pri);background:var(--card);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.6;font-weight:700}
+.qr-safe blockquote small{display:block;font-weight:600;font-size:12px;color:var(--sub);margin-top:3px}
+.qr-safe a{color:var(--pri);font-weight:700;word-break:break-all}
+.qr-verdict{border:1px solid var(--pri3);background:var(--pri2);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+.qr-verdict b{color:var(--pri-h)}
+.qr-faq{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;margin:0 0 8px}
+.qr-faq summary{cursor:pointer;font-size:13.5px;font-weight:800;line-height:1.5}
+.qr-faq p{margin:6px 0 2px;font-size:13px;line-height:1.65;color:var(--ink2)}
+#qrPrintArea{display:none}
+@media(max-width:900px){
+  .qr-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qr-out.on{grid-template-columns:minmax(0,1fr)}
+  .qr-prev img{max-width:220px}
+}
+@media(max-width:560px){
+  .qr-form{grid-template-columns:minmax(0,1fr)}
+  .qr-head h2{font-size:19px}
+  .qr-card{padding:12px 12px}
+  .qr-code{font-size:11.5px;max-height:300px}
+  .qr-btns .btn{flex:1 1 auto}
+}
+@media print{
+  body.qr-printing > *{display:none!important}
+  body.qr-printing > #qrPrintArea{display:block!important}
+  #qrPrintArea{color:#0F172A;text-align:center;padding:8mm 6mm;font-family:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  #qrPrintArea h1{font-size:30px;margin:0 0 4px;line-height:1.3;font-weight:800}
+  #qrPrintArea .qr-pa-sub{font-size:16px;color:#475569;margin:0 0 6mm}
+  #qrPrintArea img{width:120mm;height:120mm;display:block;margin:0 auto}
+  #qrPrintArea .qr-pa-code{display:inline-block;margin-top:5mm;border:3px solid #0F766E;color:#0F766E;border-radius:12px;padding:4px 18px;font-size:26px;font-weight:900;letter-spacing:.2em}
+  #qrPrintArea .qr-pa-steps{font-size:15px;margin:5mm 0 0;line-height:1.7;color:#1E293B}
+  #qrPrintArea .qr-pa-foot{font-size:12px;color:#64748B;margin-top:6mm}
+  @page{margin:10mm}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -4207,6 +4308,244 @@ aside#side .sb{min-width:0;max-width:100%}
   </section>
 </section>
 
+<section id="qrView" aria-label="✍️ QR 전자 서명부 — 구글 시트 자동 집계" aria-hidden="true">
+  <div class="qr-head">
+    <div>
+      <span class="qr-badge">✍️ 실무 도구 · 전자 서명부</span>
+      <h2>✍️ QR 전자 서명부 만들기 <small>구글 시트 자동 집계</small></h2>
+      <p>종이 서명부 대신 <b>QR 코드 한 장</b>을 띄워 두세요. 선생님들이 스마트폰으로 찍어 <b>이름을 고르고 손가락으로 서명</b>하면 <b>구글 스프레드시트에 자동으로 쌓이고</b>, <b>미서명자까지 자동 집계</b>돼요. 설치·로그인 없음 · 무료(내 구글 계정)예요.</p>
+    </div>
+    <span class="qr-grow"></span>
+    <button type="button" class="btn sm" id="qrPrintView" title="이 설명 화면을 그대로 인쇄하거나 PDF로 저장">이 화면 인쇄·PDF</button>
+    <button type="button" class="btn sm dark" id="qrCloseBtn" title="홈 — 질문 화면으로 돌아가기">홈으로</button>
+  </div>
+
+  <div class="qr-feats">
+    <div class="qr-feat"><span class="ic">📱</span><b>설치·로그인 없음</b><small>카메라로 QR만 찍으면 스마트폰 브라우저에서 바로 서명해요.</small></div>
+    <div class="qr-feat"><span class="ic">🔁</span><b>중복 서명 차단</b><small>이미 서명한 성명은 목록에서 잠겨요. 서버에서도 한 번 더 막아요.</small></div>
+    <div class="qr-feat"><span class="ic">🧑‍🤝‍🧑</span><b>대리 서명 줄이기</b><small>기기 토큰(localStorage)으로 1대 1명 + 선택형 현장 4자리 확인코드.</small></div>
+    <div class="qr-feat"><span class="ic">📊</span><b>미서명자 자동 집계</b><small>「요약」 탭에서 총원·서명·미서명·미서명자 명단이 저절로 바뀌어요.</small></div>
+  </div>
+
+  <nav class="qr-jump" aria-label="QR 전자 서명부 차례">
+    <a href="#qrSecCode">① 코드 복사</a>
+    <a href="#qrSecSteps">② 설치 5단계</a>
+    <a href="#qrSecGen">③ QR 만들기</a>
+    <a href="#qrSecSum">④ 요약·집계</a>
+    <a href="#qrSecSafe">⑤ 보안·감사 인정</a>
+    <a href="#qrSecFaq">⑥ 자주 묻는 질문</a>
+  </nav>
+
+  <section class="qr-card" id="qrSecCode" aria-label="Apps Script 코드 복사">
+    <h3>① Apps Script 코드 (Code.gs) — 복사해서 붙여넣기만</h3>
+    <p class="qr-lead">이 코드 하나에 <b>시트 3개(명단·서명기록·요약) 자동 생성</b>, <b>모바일 서명 화면</b>, <b>중복·대리 서명 차단</b>, <b>미서명자 자동 집계</b>가 모두 들어 있어요. 맨 위 <code>CFG</code>에서 행사 이름·확인코드만 바꾸면 돼요.</p>
+    <div class="qr-btns">
+      <button type="button" class="btn pri" id="qrCopyCode">📋 코드 전체 복사</button>
+      <button type="button" class="btn" id="qrDlCode">⬇ Code.gs 파일로 내려받기</button>
+      <span class="qr-copystate" id="qrCopyState" aria-live="polite"></span>
+      <span class="qr-sub" id="qrCodeLen" style="margin:0"></span>
+    </div>
+    <pre class="qr-code" id="qrCodePre" tabindex="0" aria-label="Apps Script Code.gs 코드"><code id="qrCodeTxt"></code></pre>
+    <div class="qr-tblwrap" style="margin-top:10px">
+      <table class="qr-tbl">
+        <thead><tr><th>설정 (코드 맨 위 CFG)</th><th>기본값</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td><code>EVENT_TITLE</code></td><td>교직원 연수 전자 서명부</td><td>행사 이름 — 서명 화면 제목과 「요약」에 표시</td></tr>
+          <tr><td><code>USE_CODE</code> · <code>CODE</code></td><td>true · '1234'</td><td>현장 4자리 확인코드. 안 쓰려면 <code>USE_CODE: false</code></td></tr>
+          <tr><td><code>ONE_PER_DEVICE</code></td><td>true</td><td>한 기기(브라우저)에서 1명만 서명 → 대리 서명 줄이기</td></tr>
+          <tr><td><code>ALLOW_RESIGN</code></td><td>false</td><td>false = 이미 서명한 사람은 차단(중복 서명 방지)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="qr-card" id="qrSecSteps" aria-label="설치·사용 5단계">
+    <h3>② 설치·사용 5단계 — 처음 해도 따라 하면 돼요</h3>
+    <p class="qr-lead">스프레드시트 1개 = 행사 1개예요. 준비는 10분이면 끝나요.</p>
+    <ol class="qr-steps">
+      <li class="qr-step">
+        <div class="qh"><span class="qn">1</span>새 구글 스프레드시트 만들기 · 명단 넣기</div>
+        <ol>
+          <li><a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> 를 열어 빈 스프레드시트를 만들어요. 파일 이름 예) <b>2027학년도 1학기 교직원 연수 서명부</b></li>
+          <li>3단계에서 <code>initSheet</code> 를 실행하면 <b>명단·서명기록·요약</b> 탭이 자동으로 생기고 예시 5줄이 들어가요. 예시는 지우고 실제 명단으로 바꿔요.</li>
+          <li>「명단」 탭 <b>A 연번 · B 성명 · C 소속/직위 · D 교직원코드(선택)</b> — <b>B열 성명이 서명 화면에 그대로 보여요.</b></li>
+        </ol>
+        <div class="qr-tip">💡 성명은 띄어쓰기까지 실제와 똑같이(예: 홍길동). 교직원코드는 서명 화면으로 보내지 않아요.</div>
+      </li>
+      <li class="qr-step">
+        <div class="qh"><span class="qn">2</span>확장 프로그램 → Apps Script → 코드 붙여넣고 저장</div>
+        <ol>
+          <li>시트 위 메뉴에서 <span class="qr-kbd">확장 프로그램</span> → <span class="qr-kbd">Apps Script</span> 를 눌러요.</li>
+          <li>편집기의 기본 코드(<code>function myFunction() {}</code>)를 모두 지우고, 위 <b>① 코드 전체 복사</b> 로 복사한 Code.gs 를 붙여넣어요.</li>
+          <li>맨 위 <code>CFG</code> 에서 <code>EVENT_TITLE</code>(행사 이름)·<code>CODE</code>(4자리 확인코드)를 우리 행사에 맞게 바꿔요.</li>
+          <li>💾 저장(Ctrl+S) → 왼쪽 위 프로젝트 이름을 <b>QR 전자 서명부</b>로 바꿔요.</li>
+        </ol>
+      </li>
+      <li class="qr-step">
+        <div class="qh"><span class="qn">3</span>initSheet 실행(권한 허용) → 배포 → 새 배포 → 웹 앱</div>
+        <ol>
+          <li>편집기 위 함수 선택 칸에서 <code>initSheet</code> 를 고르고 <span class="qr-kbd">▶ 실행</span>.</li>
+          <li>처음 한 번은 <b>권한 허용</b> 창이 떠요. <span class="qr-kbd">권한 검토</span> → 내 구글 계정 선택 → <b>고급</b> → <span class="qr-kbd">(안전하지 않음)으로 이동</span> → <span class="qr-kbd">허용</span>. 내가 방금 붙여넣은 코드라 안전해요.</li>
+          <li>실행 로그에 <code>✅ 시트 준비 완료</code> 가 나오면 시트로 돌아가 <b>명단·서명기록·요약</b> 탭 3개가 생겼는지 확인해요. (시트 메뉴에 <b>✍️ 서명부</b> 메뉴도 생겨요.)</li>
+          <li>편집기 오른쪽 위 <span class="qr-kbd">배포</span> → <span class="qr-kbd">새 배포</span> → 왼쪽 톱니 <b>유형 선택</b> → <b>웹 앱</b>.</li>
+          <li>설명 <b>QR 서명부 1학기 연수</b> · 실행 계정 <b>나</b> · 액세스 권한 <b>모든 사용자</b> → <span class="qr-kbd">배포</span> → <b>웹 앱 URL</b> 복사(<code>https://script.google.com/macros/s/…/exec</code>).</li>
+        </ol>
+        <div class="qr-tip">⚠️ <b>액세스 권한: 모든 사용자</b> = 링크를 아는 사람이면 로그인 없이 열 수 있어요(스마트폰 서명용). 명단에 있는 성명만·한 번만 서명되고, 링크는 우리 학교 선생님에게만 보여 주세요. 코드를 고친 뒤에는 <b>배포 → 배포 관리 → ✏️(편집) → 버전: 새 버전 → 배포</b> (URL 그대로).</div>
+      </li>
+      <li class="qr-step">
+        <div class="qh"><span class="qn">4</span>배포 URL을 아래 ③ QR 생성기에 붙여넣고 — PNG 저장 / 인쇄</div>
+        <ol>
+          <li>아래 <b>③ QR 만들기</b>의 「웹 앱 URL」 칸에 복사한 URL을 붙여넣어요.</li>
+          <li>행사 제목·날짜/장소·4자리 확인코드를 넣고 <span class="qr-kbd">QR 만들기</span>.</li>
+          <li><span class="qr-kbd">⬇ QR PNG 저장</span>(QR만) 또는 <span class="qr-kbd">⬇ 인쇄용 한 장 PNG</span> · <span class="qr-kbd">🖨 인쇄 / PDF</span> 로 연수장 입구·좌석에 붙이거나 화면에 띄워요.</li>
+        </ol>
+      </li>
+      <li class="qr-step">
+        <div class="qh"><span class="qn">5</span>연수·회의 후 「요약」 탭에서 서명·미서명자 확인 → PDF·엑셀 출력</div>
+        <ol>
+          <li>「요약」 탭에서 <b>총원 · 서명 완료 · 미서명 · 서명률 · 미서명자 명단 · 서명 시각</b>을 확인해요.</li>
+          <li>미서명자 명단을 복사해 메신저로 알려 주면 끝!</li>
+          <li><b>파일 → 다운로드 → Microsoft Excel(.xlsx)</b> 또는 <b>인쇄 → PDF로 저장</b>으로 출력해요.</li>
+        </ol>
+      </li>
+    </ol>
+  </section>
+
+  <section class="qr-card" id="qrSecGen" aria-label="QR 생성기">
+    <h3>③ QR 생성기 — 배포 URL을 넣으면 QR 코드를 바로 만들어요</h3>
+    <p class="qr-lead">웹 앱 URL을 붙여넣고 <b>QR 만들기</b>를 누르면 <b>이 브라우저 안에서만</b> QR을 만들어요(외부 API·전송 0건). 인쇄용 한 장에는 행사 제목·확인코드·스캔 안내가 함께 들어가요.</p>
+    <div class="qr-form">
+      <div class="qr-field wide">
+        <label for="qrUrl">웹 앱 URL <span style="color:var(--bad)">*</span></label>
+        <input id="qrUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb…/exec" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="qr-field">
+        <label for="qrTitle">행사 제목</label>
+        <input id="qrTitle" type="text" placeholder="예) 2027학년도 1학기 교직원 연수" maxlength="60">
+      </div>
+      <div class="qr-field">
+        <label for="qrSub">날짜 · 장소 (선택)</label>
+        <input id="qrSub" type="text" placeholder="예) 2026. 12. 30.(수) 15:00 · 시청각실" maxlength="60">
+      </div>
+      <div class="qr-field">
+        <label for="qrCodeIn">현장 확인코드 4자리 (선택)</label>
+        <input id="qrCodeIn" type="text" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off">
+      </div>
+      <div class="qr-field">
+        <label for="qrMake" style="visibility:hidden">실행</label>
+        <div class="qr-btns" style="margin:0">
+          <button type="button" class="btn pri" id="qrMake">QR 만들기</button>
+          <button type="button" class="btn ghost" id="qrReset">지우기</button>
+        </div>
+      </div>
+    </div>
+    <p class="qr-msg" id="qrMsg" aria-live="polite"></p>
+    <div class="qr-out" id="qrOut">
+      <div class="qr-prev" id="qrPrev">
+        <p class="qr-sh-t" id="qrPrevTitle"></p>
+        <p class="qr-sh-s" id="qrPrevSub"></p>
+        <img id="qrImg" alt="서명 QR 코드" width="260" height="260">
+        <div id="qrPrevCodeWrap" hidden><span class="qr-sh-code" id="qrPrevCode"></span></div>
+        <p class="qr-sh-h">📷 카메라로 스캔 → 이름 선택 → 손가락으로 서명 → 제출</p>
+      </div>
+      <div class="qr-info">
+        <div class="qr-btns" style="margin-top:0">
+          <button type="button" class="btn" id="qrDlPng">⬇ QR PNG 저장</button>
+          <button type="button" class="btn" id="qrDlSheet">⬇ 인쇄용 한 장 PNG</button>
+          <button type="button" class="btn pri" id="qrPrint">🖨 인쇄 / PDF</button>
+        </div>
+        <p class="qr-sub" id="qrMeta" style="margin:6px 0 0"></p>
+        <ul>
+          <li><b>QR PNG 저장</b> — QR 코드만 담긴 정사각 PNG(1024×1024)</li>
+          <li><b>인쇄용 한 장 PNG</b> — 제목·확인코드·안내가 함께 들어간 A4 비율 PNG(1240×1754)</li>
+          <li><b>인쇄 / PDF</b> — 브라우저 인쇄 창에서 「PDF로 저장」을 고르면 파일로 남아요</li>
+        </ul>
+      </div>
+    </div>
+    <canvas id="qrCanvas" width="1024" height="1024" hidden aria-hidden="true"></canvas>
+  </section>
+
+  <section class="qr-card" id="qrSecSum" aria-label="시트 3개와 미서명자 자동 집계">
+    <h3>④ 시트 3개 · 미서명자 자동 집계 보는 법</h3>
+    <p class="qr-lead">시트는 <b>명단 · 서명기록 · 요약</b> 세 탭이에요. 서명이 들어오는 순간 「요약」의 수식이 저절로 다시 계산돼요 — 따로 새로 고침을 누를 필요가 없어요.</p>
+    <div class="qr-tblwrap">
+      <table class="qr-tbl">
+        <thead><tr><th>탭</th><th>무엇이 들어 있나</th></tr></thead>
+        <tbody>
+          <tr><td><b>명단</b></td><td>A 연번 · B 성명 · C 소속/직위 · D 교직원코드(선택). 서명 화면에는 성명·소속만 보내요.</td></tr>
+          <tr><td><b>서명기록</b></td><td>타임스탬프 · 성명 · 소속/직위 · 기기토큰 · 확인 · 서명데이터(PNG) · 서명파일(내 드라이브 링크) · 비고</td></tr>
+          <tr><td><b>요약</b></td><td>총원 · 서명 완료 · 미서명 · 서명률 · 마지막 서명 시각 · <b>미서명자 명단</b> · 서명 완료 현황(성명·시각·소속)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul style="font-size:13px;line-height:1.7;padding-left:18px;margin:8px 0 0">
+      <li><b>미서명자에게 알리기</b> — 「요약」의 미서명자 명단 칸을 복사해 메신저에 붙여넣어요.</li>
+      <li><b>잘못 서명했을 때</b> — 「서명기록」에서 그 사람 줄을 지우면 다시 서명할 수 있어요.</li>
+      <li><b>다음 행사</b> — 시트 메뉴 <b>✍️ 서명부 → ③ 서명기록 비우기</b> 로 초기화하거나, 스프레드시트를 복사해 새로 시작해요.</li>
+      <li><b>요약을 다시 만들고 싶으면</b> — 시트 메뉴 <b>✍️ 서명부 → ② 요약 새로 고침</b>.</li>
+    </ul>
+  </section>
+
+  <section class="qr-card" id="qrSecSafe" aria-label="보안·운영 유의사항과 감사·공문 인정 여부">
+    <h3>⑤ 보안·운영 유의사항 · 감사·공문 인정 여부</h3>
+    <div class="qr-verdict">
+      <b>결론 —</b> <b>교내 연수·회의 참석 확인부</b>는 이 QR 전자 서명부로 활용해도 돼요. 다만 <b>예산(수당·다과비 등) 집행</b>이나 <b>법정 문서</b>에 쓰려면 <b>행정실에 미리 확인</b>받고 쓰는 게 안전해요.
+    </div>
+
+    <div class="qr-safe">
+      <h4>⚖️ 법적 근거 — 전자서명법 제3조 제1항</h4>
+      <blockquote>
+        “전자서명은 전자적 형태라는 이유만으로 서명·서명날인 또는 기명날인으로서의 효력이 부인되지 아니한다.”
+        <small>— 전자서명법 제3조 제1항 (법률 제18479호)</small>
+      </blockquote>
+      <p>종이에 손으로 쓴 서명이 아니라도 <b>전자적 형태라는 이유만으로 서명의 효력이 부인되지는 않아요.</b> 다만 <b>전자정부법 등에서 별도의 실명 전자서명을 요구하는 문서</b>는 이 서명부로 대신할 수 없어요(예외).</p>
+      <p><a href="https://law.go.kr/lsLinkProc.do?chrClsCd=010202&amp;datClsCd=010102&amp;gubun=admRul&amp;joNo=000300000&amp;lsId=33982&amp;lsNm=%EC%A0%84%EC%9E%90%EC%84%9C%EB%AA%85%EB%B2%95&amp;mode=10" target="_blank" rel="noopener">→ 전자서명법 제3조 원문 보기 (국가법령정보센터)</a></p>
+    </div>
+
+    <div class="qr-safe">
+      <h4>🏫 교육청 실제 도입 사례 — 서울 동부교육지원청 (2026. 6. 17. 보도)</h4>
+      <ul>
+        <li>QR·URL로 접속하는 전자서명 프로그램을 <b>연수 출석부 · 회의 참석부 · 위원회 심의의결서</b>에 시범 적용했어요.</li>
+        <li>시범운영에 96명이 참여했고, 만족도 조사는 평균 <b>96%가 ‘만족 이상’</b>이었어요.</li>
+        <li>수기작성 → 스캔 → 전자결재 → 원본보관 <b>4단계</b>를 전자서명 → 전자결재 <b>2단계</b>로 줄인 뒤, 8월부터 부서와 관내 학교로 확대 운영해요.</li>
+      </ul>
+      <p><a href="https://newspim.com/news/view/20260616001047" target="_blank" rel="noopener">→ 뉴스핌 보도 보기 (2026. 6. 17.)</a></p>
+    </div>
+
+    <div class="qr-safe">
+      <h4>🧾 감사 대비 실무 수칙</h4>
+      <ol>
+        <li><b>일반 교내 연수·협의회</b> — 행사 직후 서명부를 <b>PDF로 출력 → K-에듀파인 내부결재 첨부</b>로 확정 보관하세요. (그 시점 기록으로 굳혀 사후 수정을 막아요)</li>
+        <li><b>예산·감사 중점 서류</b>(강사 수당·다과비 등 예산 집행 증빙, 위원회 의결·법정 문서) — 쓰기 전에 <b>행정실에 1회 확인</b>받으세요.</li>
+        <li><b>행사 종료 후</b> — Apps Script <b>배포 → 배포 관리 → 보관처리(또는 삭제)</b>로 웹 앱을 내려 두세요.</li>
+      </ol>
+    </div>
+
+    <div class="qr-safe">
+      <h4>🔒 개인정보·운영 주의</h4>
+      <ul>
+        <li><b>학생·학부모 개인정보(연락처·민감정보 등)는 받지 마세요.</b> 이 서명부는 <b>교직원 연수·회의 참석 확인용</b>이에요.</li>
+        <li>서명 이미지와 성명은 개인정보예요. 스프레드시트와 <code>서명부_서명이미지</code> 폴더는 <b>담당자만 볼 수 있게</b> 공유 범위를 확인하세요.</li>
+        <li>웹 앱 주소(링크)는 <b>외부에 공유하지 마세요</b>. 액세스 권한이 ‘모든 사용자’라 링크를 아는 사람은 열 수 있어요.</li>
+        <li>기기 토큰·4자리 확인코드는 <b>대리 서명을 줄이는 장치</b>이지 완전 차단은 아니에요. 현장에서 본인 확인을 한 번 해 주세요.</li>
+        <li>공문 증빙이 필요하면 <b>학교 지침에 따라 서명부를 출력해 결재에 첨부</b>하세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="qr-card" id="qrSecFaq" aria-label="자주 묻는 질문">
+    <h3>⑥ 자주 묻는 질문</h3>
+    <details class="qr-faq"><summary>QR을 찍었는데 “명단에 없는 성명이에요”가 나와요</summary><p>「명단」 시트 B열의 성명과 띄어쓰기까지 똑같이 골라야 해요. 명단을 고친 뒤에는 서명 화면을 새로고침해 주세요.</p></details>
+    <details class="qr-faq"><summary>“이미 서명하셨어요”가 나와요</summary><p>같은 성명으로 이미 한 번 저장됐어요. 다시 받아야 하면 「서명기록」에서 그 줄을 지우면 그 사람이 다시 서명할 수 있어요.</p></details>
+    <details class="qr-faq"><summary>한 기기(태블릿 1대)로 여러 명이 서명하게 하고 싶어요</summary><p>코드 맨 위 <code>ONE_PER_DEVICE</code> 를 <code>false</code> 로 바꾸고 <b>배포 → 배포 관리 → 편집 → 새 버전 → 배포</b>해요(URL 그대로). 대신 대리 서명은 4자리 확인코드와 현장 확인으로 막아 주세요.</p></details>
+    <details class="qr-faq"><summary>코드를 고쳤는데 서명 화면에 반영이 안 돼요</summary><p>저장한 뒤 <b>배포 → 배포 관리 → ✏️(편집) → 버전: 새 버전 → 배포</b>를 꼭 해 주세요. 새 배포를 만들면 URL이 바뀌어 QR을 다시 만들어야 해요.</p></details>
+    <details class="qr-faq"><summary>100명 넘는 선생님이 한꺼번에 서명해도 되나요?</summary><p>돼요. 저장은 <code>LockService</code> 로 한 명씩 차례로 처리해서 겹쳐도 빠지지 않아요. 다만 몰리는 순간에는 제출이 몇 초 걸릴 수 있어요.</p></details>
+    <details class="qr-faq"><summary>행사가 끝났어요. 다음 연수는 어떻게 하나요?</summary><p>시트 메뉴 <b>✍️ 서명부 → ③ 서명기록 비우기</b> 로 초기화하고 <code>CFG</code>의 <code>EVENT_TITLE</code>을 바꿔 새 버전으로 배포해요. 아예 스프레드시트를 복사해 새로 시작해도 돼요. 이전 행사 서명부는 PDF로 내려 보관하세요.</p></details>
+    <details class="qr-faq"><summary>인쇄했는데 QR이 안 보여요</summary><p>③ QR 만들기에서 <b>🖨 인쇄 / PDF</b> 버튼으로 인쇄하면 QR 한 장만 깔끔하게 나와요. 화면 전체를 인쇄하려면 <b>이 화면 인쇄·PDF</b>를 쓰세요.</p></details>
+  </section>
+</section>
+<div id="qrPrintArea" aria-hidden="true"></div>
+
 <div class="more-sheet" id="morePanel" role="dialog" aria-modal="true" aria-label="더보기 메뉴">
   <div class="ms-box">
     <div class="ms-h"><b>더보기</b><button type="button" class="btn sm ghost" id="moreClose">닫기</button></div>
@@ -4225,6 +4564,7 @@ aside#side .sb{min-width:0;max-width:100%}
       <button type="button" data-more="qb"><span class="ic" aria-hidden="true">📚</span>질문 모음</button>
       <button type="button" data-more="me"><span class="ic" aria-hidden="true">⚙️</span>내 설정</button>
       <button type="button" data-more="handover"><span class="ic" aria-hidden="true">🧰</span>인수인계서</button>
+      <button type="button" data-more="qr"><span class="ic" aria-hidden="true">✍️</span>QR 서명부</button>
     </div>
   </div>
 </div>
@@ -7490,7 +7830,7 @@ function renderThread(){const th=$('#thread');syncClearBtn();
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div>${window.noteHomeHTML?window.noteHomeHTML():''}<div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${docsShown().length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${docsShown().length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${docsShown().length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div>${window.noteHomeHTML?window.noteHomeHTML():''}<div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${docsShown().length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${docsShown().length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${docsShown().length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).<button type="button" class="tl" data-openqr="1"><span class="ic">✍️</span><b>QR 전자 서명부</b><small>종이 서명부 대신 QR 한 장 — 스마트폰으로 이름 고르고 서명하면 구글 시트에 자동 기록 · 미서명자 자동 집계.</small></button></small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -12647,7 +12987,7 @@ function initEnhance(){
   });
   const syncTabbar=()=>{
     const c=document.body.classList;
-    const on=c.contains('my-on')?'my':c.contains('ann-on')?'ann':(c.contains('mj-on')||c.contains('end-on')||c.contains('risk-on')||c.contains('new-on')||c.contains('work-on'))?'more':'home';
+    const on=c.contains('my-on')?'my':c.contains('ann-on')?'ann':(c.contains('mj-on')||c.contains('end-on')||c.contains('risk-on')||c.contains('new-on')||c.contains('work-on')||c.contains('qr-on'))?'more':'home';
     $$('#tabbar [data-tab]').forEach(b=>{const o=b.dataset.tab===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'page':'false')});
   };
   syncTabbar();
@@ -14229,7 +14569,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
 
   function navView(){
     const c=document.body.classList;
-    return c.contains('my-on')?'my':c.contains('mj-on')?'mj':c.contains('end-on')?'end':c.contains('risk-on')?'risk'
+    return c.contains('qr-on')?'qr':c.contains('my-on')?'my':c.contains('mj-on')?'mj':c.contains('end-on')?'end':c.contains('risk-on')?'risk'
       :c.contains('ann-on')?'ann':c.contains('new-on')?'new':c.contains('work-on')?'work':'home';
   }
   function navState(){
@@ -14258,7 +14598,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
   function closeAllViews(){
     const c=document.body.classList;let any=false;
     [['ann-on','#annView','#btnAnnual'],['risk-on','#riskView','#btnRisk'],['new-on','#newView','#btnNewbie'],
-     ['work-on','#workView','#btnWork'],['end-on','#endView','#btnEnd'],['mj-on','#mjView','#btnMj'],['my-on','#myView','#btnMy']].forEach(x=>{
+     ['work-on','#workView','#btnWork'],['end-on','#endView','#btnEnd'],['mj-on','#mjView','#btnMj'],['my-on','#myView','#btnMy'],['qr-on','#qrView','#btnQr']].forEach(x=>{
       if(c.contains(x[0])){
         any=true;c.remove(x[0]);
         const v=$(x[1]);if(v)v.setAttribute('aria-hidden','true');
@@ -14321,6 +14661,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
       else if(s.v==='end'){openEnd(s.t||undefined)}
       else if(s.v==='mj'){const p=String(s.t||'all|catalog').split('|');openMj(p[0]||'all',p[1]||'catalog')}
       else if(s.v==='my'){if(typeof window.openMy==='function')window.openMy()}
+      else if(s.v==='qr'){if(typeof window.openQr==='function')window.openQr()}
       else{try{window.scrollTo(0,0)}catch(e){}}
     }catch(e){console.warn('이전 화면으로 돌아가지 못했어요',e)}
     setTimeout(()=>{NAV.lock=false;NAV.cur=navState();navSyncBtn()},160);
@@ -21280,6 +21621,337 @@ async function smart(m){const {q,prev}=m;
   const r=await FN.choose({MEM},true,{q,prev,queries:qs,ids,plain:plain.slice(0,9).map(h=>h.i),k:m.k,tipList:m.tipList||'',ask:async(a,b,list)=>{const j=await post(m,{step:4,q:a,prev:b,list});return j&&Array.isArray(j.pick)?{pick:j.pick,direct:j.direct,tips:j.tips}:null}},null);
   return {...r,queries:qs}}
 self.onmessage=async e=>{const m=e.data;try{const v=m.t==='load'?await load(m):m.t==='search'?await search(m.p):await smart(m);self.postMessage({id:m.id,ok:1,v})}catch(x){self.postMessage({id:m.id,ok:0,e:String(x&&x.message||x)})}};
+</script>
+<script id="qr-js">
+/* =========================================================================
+   ✍️ 2026-12-26-qr1 — QR 전자 서명부 (구글 시트 + Apps Script 자동 집계)
+   · #qrView 열기/닫기(더보기 시트 · 홈 타일 · 이전 화면 · Esc)
+   · Code.gs 복사 / 파일 내려받기
+   · 내장 QR 만들기(qrlib 내장 · 외부 API·전송 0) → QR PNG · 인쇄용 한 장 PNG · 인쇄/PDF
+   ========================================================================= */
+(function () {
+  'use strict';
+  var QR_CODE_GS = "/*******************************************************************************\n * ✍️ QR 전자 서명부 — 구글 스프레드시트 + Google Apps Script (학교업무 길잡이)\n *\n *   · QR을 찍으면 스마트폰 브라우저에서 성명 선택 → 손가락 서명 → 제출\n *   · 제출하면 「서명기록」 시트에 자동 저장, 「요약」 시트가 자동 집계(미서명자 포함)\n *   · 설치·로그인 없음 · 무료(내 구글 계정) · 외부 서비스 없음\n *\n *   사용 순서\n *   1) 이 코드를 「확장 프로그램 → Apps Script」에 붙여넣고 💾 저장\n *   2) 함수 목록에서 initSheet 를 골라 ▶ 실행 (권한 허용 · 시트 3개 자동 생성)\n *   3) 배포 → 새 배포 → 웹 앱 (실행 계정: 나 / 액세스 권한: 모든 사용자) → 배포\n *   4) 나온 웹 앱 URL(…/exec)을 학교업무 길잡이의 「QR 생성기」에 붙여넣기\n *\n *   ※ 맨 아래 SIGN_HTML 은 서명 화면(모바일)입니다. 고치지 않아도 됩니다.\n ******************************************************************************/\n\n/* ─────────────── ① 여기만 바꾸면 돼요 ─────────────── */\nvar CFG = {\n  EVENT_TITLE: '교직원 연수 전자 서명부',  // 행사 이름 (서명 화면 제목·요약에 표시)\n  USE_CODE: true,          // 현장 4자리 확인코드 사용 (true = 사용 / false = 안 씀)\n  CODE: '1234',            // 4자리 확인코드 — 그날 화면(QR 안내판)에 적어 보여 주세요\n  ONE_PER_DEVICE: true,    // 한 기기(브라우저)에서 1명만 서명 → 대리 서명 줄이기\n  ALLOW_RESIGN: false,     // 이미 서명한 사람의 재서명 허용 (false = 중복 서명 차단)\n\n  SHEET_LIST: '명단',       // 명단 시트 이름\n  SHEET_LOG: '서명기록',     // 서명기록 시트 이름\n  SHEET_SUM: '요약',        // 자동 집계 시트 이름\n  SIG_FOLDER: '서명부_서명이미지'  // 서명 PNG 를 모아 둘 내 드라이브 폴더\n};\n\n/* ─────────────── ② 시트 메뉴 (시트를 새로고침하면 생김) ─────────────── */\nfunction onOpen() {\n  try {\n    SpreadsheetApp.getUi().createMenu('✍️ 서명부')\n      .addItem('① 시트 3개 만들기 · 초기화 (initSheet)', 'initSheet')\n      .addItem('② 요약 새로 고침 (refreshSummary)', 'refreshSummary')\n      .addItem('③ 서명기록 비우기 (새 행사 시작)', 'clearLog')\n      .addToUi();\n  } catch (e) {}\n}\n\n/* ─────────────── ③ 시트 만들기 (처음 한 번 실행) ─────────────── */\nfunction initSheet() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n\n  /* 「명단」 — A 연번 · B 성명 · C 소속/직위 · D 교직원코드(선택) */\n  var list = ss.getSheetByName(CFG.SHEET_LIST);\n  if (!list) list = ss.insertSheet(CFG.SHEET_LIST, 0);\n  if (String(list.getRange('A1').getValue()).trim() === '') {\n    list.clear();\n    list.getRange(1, 1, 1, 4).setValues([['연번', '성명', '소속/직위', '교직원코드(선택)']]);\n    list.getRange(2, 1, 5, 4).setValues([\n      [1, '홍길동', '교무부', '1001'],\n      [2, '김하늘', '1학년부', '1002'],\n      [3, '이서연', '연구부', '1003'],\n      [4, '박준호', '생활안전부', '1004'],\n      [5, '최지우', '행정실', '1005']\n    ]);\n    list.getRange('F1').setValue('← F열 메모: 위 5줄은 예시입니다. 지우고 우리 학교 교직원 명단을 B열에 넣으세요.');\n    list.setColumnWidth(1, 56);\n    list.setColumnWidth(2, 120);\n    list.setColumnWidth(3, 160);\n    list.setColumnWidth(4, 130);\n    list.setColumnWidth(6, 420);\n  }\n  styleHeader_(list, 4);\n  list.getRange('F1').setFontColor('#94A3B8').setFontSize(11);\n\n  /* 「서명기록」 — A 타임스탬프 · B 성명 · C 소속/직위 · D 기기토큰 · E 확인 · F 서명데이터 · G 서명파일 · H 비고 */\n  var log = ss.getSheetByName(CFG.SHEET_LOG);\n  if (!log) log = ss.insertSheet(CFG.SHEET_LOG);\n  if (String(log.getRange('A1').getValue()).trim() === '') {\n    log.clear();\n    log.getRange(1, 1, 1, 8).setValues([['타임스탬프', '성명', '소속/직위', '기기토큰', '확인', '서명데이터', '서명파일', '비고']]);\n    log.setColumnWidth(1, 150);\n    log.setColumnWidth(2, 100);\n    log.setColumnWidth(3, 120);\n    log.setColumnWidth(4, 130);\n    log.setColumnWidth(5, 110);\n    log.setColumnWidth(6, 120);\n    log.setColumnWidth(7, 260);\n    log.setColumnWidth(8, 150);\n    log.getRange('F:F').setNumberFormat('@');\n  }\n  styleHeader_(log, 8);\n  log.setFrozenRows(1);\n\n  /* 「요약」 — 수식으로 자동 집계 (서명이 들어오면 저절로 바뀜) */\n  refreshSummary();\n\n  var msg = '✅ 시트 준비 완료 — 「' + CFG.SHEET_LIST + '」·「' + CFG.SHEET_LOG + '」·「' + CFG.SHEET_SUM + '」\\n'\n    + '다음: 배포 → 새 배포 → 웹 앱 (실행 계정: 나 / 액세스 권한: 모든 사용자)';\n  Logger.log(msg);\n  return msg;\n}\n\nfunction styleHeader_(sh, ncol) {\n  sh.getRange(1, 1, 1, ncol)\n    .setFontWeight('bold')\n    .setBackground('#E3F4F1')\n    .setFontColor('#0F766E')\n    .setVerticalAlignment('middle');\n  sh.setRowHeight(1, 30);\n  sh.setFrozenRows(1);\n}\n\nfunction q_(name) { return \"'\" + String(name).replace(/'/g, \"''\") + \"'\"; }\n\n/* ─────────────── ④ 「요약」 시트 — 자동 집계 수식 ─────────────── */\nfunction refreshSummary() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(CFG.SHEET_SUM);\n  if (!sh) sh = ss.insertSheet(CFG.SHEET_SUM);\n  sh.clear();\n  var L = q_(CFG.SHEET_LIST), G = q_(CFG.SHEET_LOG);\n\n  sh.getRange('A1').setValue('✍️ QR 전자 서명부 — 자동 요약');\n  sh.getRange('A1:B1').merge().setFontSize(16).setFontWeight('bold').setFontColor('#0F766E');\n\n  sh.getRange('A2').setValue('행사명').setFontWeight('bold');\n  sh.getRange('B2').setValue(CFG.EVENT_TITLE);\n  sh.getRange('A3').setValue('이 시트는 서명이 들어올 때마다 자동으로 바뀝니다. (수식을 지우지 마세요 · 메뉴 ✍️ 서명부 → 요약 새로 고침)');\n  sh.getRange('A3:B3').merge().setFontSize(10).setFontColor('#64748B');\n\n  sh.getRange('A5:A9').setValues([['총원'], ['서명 완료'], ['미서명'], ['서명률'], ['마지막 서명']]).setFontWeight('bold');\n  sh.getRange('B5').setFormula('=COUNTA(' + L + '!B2:B)');\n  sh.getRange('B6').setFormula('=COUNTA(' + G + '!B2:B)');\n  sh.getRange('B7').setFormula('=MAX(0,B5-B6)');\n  sh.getRange('B8').setFormula('=IFERROR(B6/B5,0)').setNumberFormat('0.0%');\n  sh.getRange('B9').setFormula('=IFERROR(IF(MAX(' + G + '!A2:A)=0,\"아직 없음\",MAX(' + G + '!A2:A)),\"아직 없음\")')\n    .setNumberFormat('yyyy-mm-dd hh:mm:ss');\n  sh.getRange('B5:B7').setFontSize(14).setFontWeight('bold').setHorizontalAlignment('left');\n  sh.getRange('B8:B9').setFontSize(13).setFontWeight('bold').setHorizontalAlignment('left');\n\n  sh.getRange('A11').setValue('⚠️ 미서명자 명단').setFontWeight('bold').setFontColor('#B45309');\n  sh.getRange('A12').setFormula(\n    '=IF(B5=0,\"「' + CFG.SHEET_LIST + '」 시트 B열(성명)에 명단을 먼저 넣어 주세요.\",'\n    + 'IF(B6>=B5,\"없음 — 전원 서명 완료 🎉\",'\n    + 'TEXTJOIN(\", \",TRUE,FILTER(' + L + '!B2:B,(' + L + '!B2:B<>\"\")*(COUNTIF(' + G + '!B2:B,' + L + '!B2:B)=0)))))');\n  sh.getRange('A12:B12').merge().setWrap(true).setVerticalAlignment('top').setFontSize(13).setFontWeight('bold');\n  sh.setRowHeight(12, 44);\n\n  sh.getRange('A14').setValue('✅ 서명 완료 현황 (성명 · 서명 시각 · 소속/직위)').setFontWeight('bold').setFontColor('#0F766E');\n  sh.getRange('A15').setFormula(\n    '=IFERROR(QUERY({' + G + '!B2:C,' + G + '!A2:A},\"select Col1, Col3, Col2 where Col1 is not null order by Col3\",0),\"아직 서명이 없습니다.\")');\n  sh.getRange('A15').setNumberFormat('@');\n\n  sh.setColumnWidth(1, 170);\n  sh.setColumnWidth(2, 300);\n  sh.setColumnWidth(3, 160);\n  sh.setFrozenRows(1);\n  return true;\n}\n\n/* ─────────────── ⑤ 서명기록 비우기 (새 행사 시작 · 시트에서만) ─────────────── */\nfunction clearLog() {\n  if (!isOwner_()) throw new Error('시트 화면(메뉴 ✍️ 서명부)에서만 비울 수 있어요.');\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName(CFG.SHEET_LOG);\n  if (!sh) return '서명기록 시트가 없어요.';\n  if (sh.getLastRow() < 2) { Logger.log('비울 서명기록이 없어요.'); return '비울 서명기록이 없어요.'; }\n  var n = sh.getLastRow() - 1;\n  try {\n    var ui = SpreadsheetApp.getUi();\n    var r = ui.alert('서명기록 비우기',\n      '지금 ' + n + '건의 서명기록을 모두 지웁니다. 되돌릴 수 없어요.\\n새 행사(다음 연수)를 시작할 때만 쓰세요. 지울까요?',\n      ui.ButtonSet.YES_NO);\n    if (r !== ui.Button.YES) { Logger.log('취소했어요.'); return '취소'; }\n  } catch (e) { return '시트 화면(메뉴)에서만 비울 수 있어요.'; }\n  sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();\n  Logger.log('🧹 서명기록을 비웠습니다 — ' + n + '건');\n  return '🧹 서명기록을 비웠습니다 — ' + n + '건';\n}\n\nfunction isOwner_() {\n  try {\n    var me = Session.getActiveUser().getEmail();\n    var owner = Session.getEffectiveUser().getEmail();\n    return !!me && !!owner && me.toLowerCase() === owner.toLowerCase();\n  } catch (e) { return false; }\n}\n\n/* ─────────────── ⑥ 웹 앱 — 서명 화면 ─────────────── */\nfunction doGet(e) {\n  var out = HtmlService.createHtmlOutput(SIGN_HTML);\n  out.setTitle(CFG.EVENT_TITLE + ' — 전자 서명');\n  out.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);\n  return out;\n}\n\n/* 서명 화면이 처음 열릴 때: 행사 설정 + 명단(성명·소속·서명 여부) */\nfunction getState() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var list = readRoster_(ss);\n  var signed = {};\n  var log = ss.getSheetByName(CFG.SHEET_LOG);\n  if (log && log.getLastRow() > 1) {\n    var v = log.getRange(2, 1, log.getLastRow() - 1, 2).getValues();\n    for (var i = 0; i < v.length; i++) {\n      var n = String(v[i][1]).trim();\n      if (n && !signed[n]) signed[n] = fmtTime_(v[i][0]);\n    }\n  }\n  var roster = [];\n  for (var k = 0; k < list.length; k++) {\n    roster.push({ n: list[k].name, d: list[k].dept, t: signed[list[k].name] || '' });\n  }\n  return {\n    title: CFG.EVENT_TITLE,\n    useCode: !!CFG.USE_CODE,\n    onePerDevice: !!CFG.ONE_PER_DEVICE,\n    allowResign: !!CFG.ALLOW_RESIGN,\n    roster: roster\n  };\n}\n\nfunction readRoster_(ss) {\n  var sh = ss.getSheetByName(CFG.SHEET_LIST);\n  var out = [];\n  if (!sh || sh.getLastRow() < 2) return out;\n  var v = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues();\n  for (var i = 0; i < v.length; i++) {\n    var name = String(v[i][1] || '').trim();\n    if (!name) continue;\n    out.push({ name: name, dept: String(v[i][2] || '').trim() });\n  }\n  return out;\n}\n\n/* 서명 제출 — 중복·기기·확인코드 검사 후 서명기록에 저장 (한 번에 한 명씩 차례대로) */\nfunction submitSign(p) {\n  p = p || {};\n  var lock = LockService.getScriptLock();\n  try { lock.waitLock(30000); }\n  catch (e) { return { ok: false, msg: '지금 서명이 몰리고 있어요. 잠시 뒤 다시 눌러 주세요.' }; }\n  try {\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var list = readRoster_(ss);\n    var name = String(p.name || '').trim();\n    var row = null;\n    for (var i = 0; i < list.length; i++) { if (list[i].name === name) { row = list[i]; break; } }\n    if (!row) return { ok: false, code: 'noname', msg: '명단에 없는 성명이에요. 이름을 다시 골라 주세요.' };\n\n    var log = ss.getSheetByName(CFG.SHEET_LOG);\n    if (!log) return { ok: false, code: 'nosheet', msg: '「서명기록」 시트가 없어요. 시트에서 initSheet 를 먼저 실행해 주세요.' };\n\n    var last = log.getLastRow();\n    var existing = last > 1 ? log.getRange(2, 1, last - 1, 4).getValues() : [];\n\n    /* 1) 중복 서명 차단 */\n    if (!CFG.ALLOW_RESIGN) {\n      for (var a = 0; a < existing.length; a++) {\n        if (String(existing[a][1]).trim() === name) {\n          return { ok: false, code: 'dup', msg: '이미 서명하셨어요. (' + fmtTime_(existing[a][0]) + ') 다시 서명할 필요 없어요.' };\n        }\n      }\n    }\n\n    /* 2) 같은 기기(브라우저 토큰)로 다른 이름 서명 → 대리 서명 차단 */\n    var token = String(p.token || '').slice(0, 80);\n    var sameDevice = 0, otherName = '';\n    for (var b = 0; b < existing.length; b++) {\n      if (token && String(existing[b][3]) === token) {\n        sameDevice++;\n        if (String(existing[b][1]).trim() !== name) otherName = String(existing[b][1]).trim();\n      }\n    }\n    if (CFG.ONE_PER_DEVICE && token && sameDevice > 0) {\n      return { ok: false, code: 'device',\n        msg: '이 기기에서는 이미 ' + (otherName || '다른 분') + '님 서명을 마쳤어요. (한 기기 1명 서명) 본인 스마트폰으로 QR을 다시 찍어 주세요.' };\n    }\n\n    /* 3) 현장 4자리 확인코드 */\n    var code = String(p.code || '').replace(/[^0-9]/g, '');\n    if (CFG.USE_CODE && code !== String(CFG.CODE)) {\n      return { ok: false, code: 'code', msg: '확인코드가 달라요. 앞 화면(QR 안내판)의 4자리를 다시 확인해 주세요.' };\n    }\n\n    /* 4) 서명 데이터 확인 */\n    var sig = String(p.sig || '');\n    if (sig.indexOf('data:image/png;base64,') !== 0 || sig.length < 200 || sig.length > 300000) {\n      return { ok: false, code: 'nosig', msg: '서명이 비어 있어요. 손가락으로 다시 서명해 주세요.' };\n    }\n\n    /* 5) 저장 */\n    var now = new Date();\n    var check = CFG.USE_CODE ? '확인코드✓' : '확인코드 없음';\n    var note = sameDevice > 0 ? '같은 기기에서 다른 이름 서명' : '';\n    var fileUrl = saveSigFile_(name, sig, now);\n    log.appendRow([now, name, row.dept, token, check, sig, fileUrl, note]);\n\n    return { ok: true, name: name, time: fmtTime_(now), msg: '서명이 저장됐어요. 감사합니다!' };\n  } catch (err) {\n    return { ok: false, msg: '저장 중 문제가 생겼어요: ' + (err && err.message ? err.message : err) };\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\nfunction fmtTime_(d) {\n  try { return Utilities.formatDate(new Date(d), Session.getScriptTimeZone() || 'Asia/Seoul', 'MM-dd HH:mm'); }\n  catch (e) { return ''; }\n}\n\n/* 서명 PNG 를 내 드라이브 폴더에 저장하고 링크를 돌려준다 (실패해도 서명 저장은 계속) */\nfunction saveSigFile_(name, dataUrl, when) {\n  try {\n    var b64 = String(dataUrl).split(',')[1];\n    if (!b64) return '';\n    var bytes = Utilities.base64Decode(b64);\n    var stamp = Utilities.formatDate(when, Session.getScriptTimeZone() || 'Asia/Seoul', 'yyyyMMdd_HHmmss');\n    var fname = stamp + '_' + String(name).replace(/[\\\\\\/:*?\"<>|]/g, '').replace(/\\s+/g, '') + '.png';\n    var blob = Utilities.newBlob(bytes, 'image/png', fname);\n    var it = DriveApp.getFoldersByName(CFG.SIG_FOLDER);\n    var folder = it.hasNext() ? it.next() : DriveApp.createFolder(CFG.SIG_FOLDER);\n    var f = folder.createFile(blob);\n    return f.getUrl();\n  } catch (e) { return ''; }\n}\n\n/* ─────────────── ⑦ 서명 화면 (모바일) — 아래는 고치지 않아도 됩니다 ─────────────── */\nvar SIGN_HTML = [\n'<!DOCTYPE html>',\n'<html lang=\"ko\">',\n'<head>',\n'<meta charset=\"utf-8\">',\n'<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">',\n'<title>✍️ 전자 서명<\/title>',\n'<style>',\n':root{--pri:#0F766E;--pri2:#E3F4F1;--bg:#F3F6F5;--card:#fff;--ink:#0F172A;--sub:#475569;--line:#D6DFDC}',\n'*{box-sizing:border-box}',\n'html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Noto Sans KR\",\"Malgun Gothic\",sans-serif;-webkit-text-size-adjust:100%}',\n'#app{max-width:560px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom,0px))}',\n'.hd{padding:8px 4px 12px}',\n'.hd-badge{display:inline-block;background:var(--pri2);color:var(--pri);font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 10px}',\n'h1{font-size:21px;line-height:1.3;margin:8px 0 4px;letter-spacing:-.02em}',\n'.hd-sub{margin:0;color:var(--sub);font-size:14px}',\n'.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(15,23,42,.05)}',\n'.step-h{display:flex;align-items:center;gap:8px;font-size:15.5px;margin-bottom:8px;flex-wrap:wrap}',\n'.step-h .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--pri);color:#fff;font-weight:800;font-size:13px}',\n'.step-h .cnt{margin-left:auto;color:var(--sub);font-size:12.5px;font-weight:600}',\n'input[type=search],input[type=tel]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 12px;font-size:16px;background:#fff;color:var(--ink)}',\n'input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(15,118,110,.18)}',\n'.list{margin-top:8px;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px}',\n'.item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:12px;font-size:16px;cursor:pointer}',\n'.item:last-child{border-bottom:0}',\n'.item .nm{font-weight:800}',\n'.item .dp{color:var(--sub);font-size:13px}',\n'.item .st{margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap}',\n'.item.sel{background:var(--pri2)}',\n'.item.done{opacity:.55}',\n'.item.done .st{color:var(--pri);font-weight:700}',\n'.hint{color:var(--sub);font-size:12.5px;margin:8px 0 0}',\n'.sigwrap{position:relative;border:1.5px dashed #9CCBC4;border-radius:12px;background:#FCFEFD;overflow:hidden}',\n'#sig{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}',\n'.clr{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer}',\n'.pri{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--pri);color:#fff;font-size:17px;font-weight:800;padding:15px;cursor:pointer}',\n'.pri:disabled{opacity:.4;cursor:default}',\n'.ok{background:#DCFCE7;border-color:#86EFAC;color:#14532D;font-weight:800;font-size:17px;text-align:center;padding:22px 14px}',\n'.ok small{display:block;font-weight:600;font-size:13px;margin-top:6px;color:#166534}',\n'.err{background:#FEE2E2;border-color:#FCA5A5;color:#7F1D1D;font-size:14px;font-weight:600}',\n'.banner{background:#FEF3C7;border:1px solid #FCD34D;color:#78350F;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin:10px 0}',\n'.foot{color:#94A3B8;font-size:11.5px;text-align:center;margin:18px 0 0}',\n'<\/style>',\n'<\/head>',\n'<body>',\n'<div id=\"app\">',\n'  <header class=\"hd\">',\n'    <span class=\"hd-badge\">✍️ 전자 서명부<\/span>',\n'    <h1 id=\"evTitle\">불러오는 중…<\/h1>',\n'    <p class=\"hd-sub\">이름을 고르고, 아래 칸에 <b>손가락으로 서명<\/b>한 뒤 제출해 주세요.<\/p>',\n'  <\/header>',\n'  <div id=\"banner\" class=\"banner\" hidden><\/div>',\n'  <div id=\"loading\" class=\"box\">명단을 불러오는 중이에요…<\/div>',\n'  <div id=\"err\" class=\"box err\" hidden><\/div>',\n'  <section id=\"step1\" class=\"box\" hidden>',\n'    <div class=\"step-h\"><span class=\"num\">1<\/span><b>내 이름 찾기<\/b><span class=\"cnt\" id=\"doneCnt\"><\/span><\/div>',\n'    <input id=\"q\" type=\"search\" placeholder=\"이름 또는 소속으로 찾기\" autocomplete=\"off\">',\n'    <div id=\"list\" class=\"list\" role=\"listbox\" aria-label=\"명단\"><\/div>',\n'    <p class=\"hint\" id=\"listHint\">명단에 있는 본인 이름을 눌러 주세요.<\/p>',\n'  <\/section>',\n'  <section id=\"step2\" class=\"box\" hidden>',\n'    <div class=\"step-h\"><span class=\"num\">2<\/span><b>현장 확인코드 (4자리)<\/b><\/div>',\n'    <input id=\"code\" type=\"tel\" inputmode=\"numeric\" maxlength=\"4\" placeholder=\"0000\" autocomplete=\"off\">',\n'    <p class=\"hint\">앞 화면(QR 안내판)에 적힌 4자리 숫자를 입력해 주세요.<\/p>',\n'  <\/section>',\n'  <section id=\"step3\" class=\"box\" hidden>',\n'    <div class=\"step-h\"><span class=\"num\">3<\/span><b>손가락으로 서명<\/b><span class=\"cnt\" id=\"selName\"><\/span><\/div>',\n'    <div class=\"sigwrap\">',\n'      <canvas id=\"sig\" width=\"900\" height=\"360\" aria-label=\"서명 칸\"><\/canvas>',\n'      <button type=\"button\" id=\"clear\" class=\"clr\">지우기<\/button>',\n'    <\/div>',\n'    <p class=\"hint\">서명은 출석 확인용으로만 저장돼요.<\/p>',\n'    <button type=\"button\" id=\"go\" class=\"pri\" disabled>제출하기<\/button>',\n'  <\/section>',\n'  <div id=\"done\" class=\"box ok\" hidden><\/div>',\n'  <p class=\"foot\">개인정보는 서명 확인 목적으로만 사용돼요 · QR 전자 서명부<\/p>',\n'<\/div>',\n'<script>',\n'(function(){',\n'  var S = { roster: [], useCode: false, onePerDevice: true, allowResign: false, title: \"\", sel: null, token: \"\" };',\n'  function $(id){ return document.getElementById(id); }',\n'  function loadLS(k){ try { return localStorage.getItem(k) || \"\"; } catch(e){ return \"\"; } }',\n'  function saveLS(k,v){ try { localStorage.setItem(k,v); } catch(e){} }',\n'  S.token = loadLS(\"qrsign_dev_v1\");',\n'  if (!S.token) {',\n'    var rnd = \"\";',\n'    try { var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i=0;i<a.length;i++) rnd += (\"0\"+a[i].toString(16)).slice(-2); }',\n'    catch(e) { for (var j=0;j<24;j++) rnd += Math.floor(Math.random()*16).toString(16); }',\n'    S.token = \"dev-\" + rnd;',\n'    saveLS(\"qrsign_dev_v1\", S.token);',\n'  }',\n'  function localKey(){ return \"qrsign_signed_v1:\" + S.title; }',\n'  function localSigned(){ try { return JSON.parse(loadLS(localKey()) || \"[]\"); } catch(e){ return []; } }',\n'  function addLocalSigned(n){ var a = localSigned(); if (a.indexOf(n) < 0) a.push(n); saveLS(localKey(), JSON.stringify(a)); }',\n'  function showErr(msg){ var e = $(\"err\"); if (!msg) { e.hidden = true; e.textContent = \"\"; return; } e.hidden = false; e.textContent = msg; }',\n'  function render(){',\n'    var q = ($(\"q\").value || \"\").trim().toLowerCase();',\n'    var box = $(\"list\"); box.innerHTML = \"\";',\n'    var doneCount = 0, shown = 0, i;',\n'    for (i = 0; i < S.roster.length; i++) { if (S.roster[i].t) doneCount++; }',\n'    $(\"doneCnt\").textContent = \"서명 \" + doneCount + \" / \" + S.roster.length + \"명\";',\n'    for (i = 0; i < S.roster.length; i++) {',\n'      var p = S.roster[i];',\n'      if (q && (String(p.n) + \" \" + String(p.d)).toLowerCase().indexOf(q) < 0) continue;',\n'      shown++;',\n'      var b = document.createElement(\"button\");',\n'      b.type = \"button\"; b.className = \"item\" + (p.t ? \" done\" : \"\") + (S.sel === p.n ? \" sel\" : \"\");',\n'      b.setAttribute(\"role\", \"option\"); b.setAttribute(\"data-name\", p.n);',\n'      var nm = document.createElement(\"span\"); nm.className = \"nm\"; nm.textContent = p.n;',\n'      var dp = document.createElement(\"span\"); dp.className = \"dp\"; dp.textContent = p.d || \"\";',\n'      var st = document.createElement(\"span\"); st.className = \"st\";',\n'      st.textContent = p.t ? (\"✓ \" + p.t + \" 서명\") : (S.sel === p.n ? \"선택됨\" : \"\");',\n'      b.appendChild(nm); b.appendChild(dp); b.appendChild(st);',\n'      if (p.t) b.disabled = true;',\n'      box.appendChild(b);',\n'    }',\n'    $(\"listHint\").textContent = shown ? (q ? (shown + \"명 찾음\") : \"명단에 있는 본인 이름을 눌러 주세요.\") : \"찾는 이름이 없어요. 띄어쓰기·글자를 확인해 주세요.\";',\n'  }',\n'  function pick(name){',\n'    var p = null;',\n'    for (var i = 0; i < S.roster.length; i++) if (S.roster[i].n === name) p = S.roster[i];',\n'    if (!p) return;',\n'    if (p.t) { showErr(\"이미 서명하셨어요. (\" + p.t + \")\"); return; }',\n'    S.sel = name; showErr(\"\");',\n'    $(\"selName\").textContent = name + (p.d ? \" · \" + p.d : \"\");',\n'    $(\"step2\").hidden = !S.useCode;',\n'    $(\"step3\").hidden = false;',\n'    render();',\n'    try { $(\"step3\").scrollIntoView({ behavior: \"smooth\", block: \"start\" }); } catch(_){}',\n'  }',\n'  var cv = null, ctx = null, drawing = false, hasInk = false;',\n'  function setupCanvas(){',\n'    cv = $(\"sig\"); ctx = cv.getContext(\"2d\");',\n'    ctx.fillStyle = \"#FCFEFD\"; ctx.fillRect(0, 0, cv.width, cv.height);',\n'    ctx.lineWidth = 5; ctx.lineCap = \"round\"; ctx.lineJoin = \"round\"; ctx.strokeStyle = \"#0F172A\";',\n'    var last = null;',\n'    function pos(e){',\n'      var t = (e.touches && e.touches[0]) ? e.touches[0] : ((e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e);',\n'      var r = cv.getBoundingClientRect();',\n'      return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };',\n'    }',\n'    function down(e){ e.preventDefault(); drawing = true; last = pos(e); ctx.beginPath(); ctx.arc(last.x, last.y, 1.6, 0, Math.PI * 2); ctx.fillStyle = \"#0F172A\"; ctx.fill(); hasInk = true; $(\"go\").disabled = false; }',\n'    function move(e){ if (!drawing) return; e.preventDefault(); var p = pos(e); ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; }',\n'    function up(e){ if (drawing) { e.preventDefault(); drawing = false; last = null; } }',\n'    cv.addEventListener(\"touchstart\", down, { passive: false });',\n'    cv.addEventListener(\"touchmove\", move, { passive: false });',\n'    cv.addEventListener(\"touchend\", up, { passive: false });',\n'    cv.addEventListener(\"touchcancel\", up, { passive: false });',\n'    cv.addEventListener(\"mousedown\", down);',\n'    cv.addEventListener(\"mousemove\", move);',\n'    window.addEventListener(\"mouseup\", up);',\n'    $(\"clear\").addEventListener(\"click\", function(){ ctx.fillStyle = \"#FCFEFD\"; ctx.fillRect(0, 0, cv.width, cv.height); hasInk = false; $(\"go\").disabled = true; });',\n'  }',\n'  function trimSig(){',\n'    try {',\n'      var w = cv.width, h = cv.height, d = ctx.getImageData(0, 0, w, h).data;',\n'      var minX = w, minY = h, maxX = -1, maxY = -1;',\n'      for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) {',\n'        var i = (y * w + x) * 4;',\n'        if (d[i] < 200 || d[i+1] < 200 || d[i+2] < 200) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }',\n'      }',\n'      if (maxX < 0) return cv.toDataURL(\"image/png\");',\n'      var pad = 16;',\n'      minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad); maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);',\n'      var out = document.createElement(\"canvas\"); out.width = maxX - minX + 1; out.height = maxY - minY + 1;',\n'      out.getContext(\"2d\").drawImage(cv, minX, minY, out.width, out.height, 0, 0, out.width, out.height);',\n'      return out.toDataURL(\"image/png\");',\n'    } catch(e) { return cv.toDataURL(\"image/png\"); }',\n'  }',\n'  var busy = false;',\n'  function submit(){',\n'    if (busy || !S.sel) return;',\n'    if (!hasInk) { showErr(\"서명 칸에 손가락으로 서명해 주세요.\"); return; }',\n'    var code = S.useCode ? String($(\"code\").value || \"\").replace(/[^0-9]/g, \"\") : \"\";',\n'    if (S.useCode && code.length !== 4) { showErr(\"현장 확인코드 4자리를 입력해 주세요.\"); return; }',\n'    busy = true; $(\"go\").disabled = true; $(\"go\").textContent = \"제출 중…\";',\n'    showErr(\"\");',\n'    var payload = { name: S.sel, token: S.token, code: code, sig: trimSig() };',\n'    google.script.run.withSuccessHandler(onResult).withFailureHandler(onFail).submitSign(payload);',\n'  }',\n'  function onResult(r){',\n'    busy = false; $(\"go\").textContent = \"제출하기\";',\n'    if (r && r.ok) {',\n'      addLocalSigned(r.name);',\n'      $(\"step1\").hidden = true; $(\"step2\").hidden = true; $(\"step3\").hidden = true; $(\"banner\").hidden = true;',\n'      var d = $(\"done\"); d.hidden = false;',\n'      d.textContent = \"\";',\n'      d.appendChild(document.createTextNode(\"✅ 서명 완료 — \" + r.name + \"님\"));',\n'      var sm = document.createElement(\"small\"); sm.textContent = (r.time || \"\") + \" 저장됨 · 창을 닫아도 돼요.\";',\n'      d.appendChild(sm);',\n'    } else {',\n'      $(\"go\").disabled = !hasInk;',\n'      showErr((r && r.msg) ? r.msg : \"저장하지 못했어요. 다시 시도해 주세요.\");',\n'      if (r && (r.code === \"dup\" || r.code === \"device\")) refresh();',\n'    }',\n'  }',\n'  function onFail(){ busy = false; $(\"go\").disabled = !hasInk; $(\"go\").textContent = \"제출하기\"; showErr(\"연결이 불안정해요. 잠시 뒤 다시 눌러 주세요.\"); }',\n'  function refresh(){',\n'    google.script.run.withSuccessHandler(onState)',\n'      .withFailureHandler(function(){ $(\"loading\").textContent = \"명단을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.\"; })',\n'      .getState();',\n'  }',\n'  function onState(st){',\n'    if (!st || !st.roster) { $(\"loading\").textContent = \"명단을 불러오지 못했어요. 시트에서 initSheet 를 먼저 실행해 주세요.\"; return; }',\n'    S.roster = st.roster; S.useCode = !!st.useCode; S.onePerDevice = !!st.onePerDevice; S.allowResign = !!st.allowResign; S.title = st.title || \"\";',\n'    document.title = S.title + \" — 전자 서명\";',\n'    $(\"evTitle\").textContent = S.title || \"전자 서명\";',\n'    $(\"loading\").hidden = true; $(\"step1\").hidden = false;',\n'    if (!S.useCode) $(\"step2\").hidden = true;',\n'    var ls = localSigned();',\n'    if (S.onePerDevice && ls.length) {',\n'      var b = $(\"banner\"); b.hidden = false;',\n'      b.textContent = \"이 기기에서는 이미 \" + ls.join(\", \") + \"님 서명을 마쳤어요. (한 기기 1명 서명) 다른 분은 본인 스마트폰으로 QR을 다시 찍어 주세요.\";',\n'    }',\n'    render();',\n'  }',\n'  document.addEventListener(\"DOMContentLoaded\", function(){',\n'    setupCanvas();',\n'    $(\"q\").addEventListener(\"input\", render);',\n'    $(\"list\").addEventListener(\"click\", function(e){ var b = (e.target && e.target.closest) ? e.target.closest(\".item\") : null; if (b && !b.disabled) pick(b.getAttribute(\"data-name\")); });',\n'    $(\"go\").addEventListener(\"click\", submit);',\n'    $(\"code\").addEventListener(\"input\", function(){ this.value = this.value.replace(/[^0-9]/g, \"\").slice(0, 4); });',\n'    refresh();',\n'  });',\n'})();',\n'<' + '/script>',\n'<\/body>',\n'<\/html>'\n].join('\\n');";
+  var QRLIB_SRC = "/* qrlib.js — 경량 QR 코드 행렬 만들기 (외부 라이브러리·외부 API 없음)\n * 바이트 모드(UTF-8) · 오류정정 L/M · 버전 1~12 · 마스크 8종 자동 선택(페널티 최소)\n * 사용: var q = QRMatrix('https://...', 'M');  // q.size, q.modules[row][col] (0/1)\n * 출처: ISO/IEC 18004 QR 코드 규격 표를 직접 구현 (2026-12-26, 학교업무 길잡이)\n */\n(function (root) {\n  'use strict';\n  var EXP = new Uint8Array(512), LOG = new Uint8Array(256);\n  (function () {\n    var x = 1;\n    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }\n    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];\n  })();\n  function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }\n\n  function rsGen(n) {\n    var g = [1];\n    for (var i = 0; i < n; i++) {\n      var ng = new Array(g.length + 1);\n      for (var k = 0; k < ng.length; k++) ng[k] = 0;\n      for (var j = 0; j < g.length; j++) {\n        ng[j] ^= g[j];\n        ng[j + 1] ^= gmul(g[j], EXP[i]);\n      }\n      g = ng;\n    }\n    return g;\n  }\n  function rsEncode(data, ecLen) {\n    var g = rsGen(ecLen);\n    var res = new Array(ecLen);\n    for (var i = 0; i < ecLen; i++) res[i] = 0;\n    for (var k = 0; k < data.length; k++) {\n      var f = data[k] ^ res[0];\n      for (var a = 0; a < ecLen - 1; a++) res[a] = res[a + 1];\n      res[ecLen - 1] = 0;\n      if (f !== 0) for (var j = 0; j < ecLen; j++) res[j] ^= gmul(g[j + 1], f);\n    }\n    return res;\n  }\n\n  /* [블록 수, 블록 전체 코드워드, 블록 데이터 코드워드, (두 번째 묶음) 블록 수, 전체, 데이터] */\n  var RS = {\n    L: {\n      1: [1, 26, 19], 2: [1, 44, 34], 3: [1, 70, 55], 4: [1, 100, 80], 5: [1, 134, 108], 6: [2, 86, 68],\n      7: [2, 98, 78], 8: [2, 121, 97], 9: [2, 146, 116], 10: [2, 86, 68, 2, 87, 69], 11: [4, 101, 81],\n      12: [2, 116, 92, 2, 117, 93]\n    },\n    M: {\n      1: [1, 26, 16], 2: [1, 44, 28], 3: [1, 70, 44], 4: [2, 50, 32], 5: [2, 67, 43], 6: [4, 43, 27],\n      7: [4, 49, 31], 8: [2, 60, 38, 2, 61, 39], 9: [3, 58, 36, 2, 59, 37], 10: [4, 69, 43, 1, 70, 44],\n      11: [1, 80, 50, 4, 81, 51], 12: [6, 58, 36, 2, 59, 37]\n    }\n  };\n  var ALIGN = {\n    1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34], 7: [6, 22, 38], 8: [6, 24, 42],\n    9: [6, 26, 46], 10: [6, 28, 50], 11: [6, 30, 54], 12: [6, 32, 58]\n  };\n  var ECC_BITS = { L: 1, M: 0, Q: 3, H: 2 };\n  var MAXV = 12;\n  var REMAINDER = { 1: 0, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };\n\n  function blockLayout(ver, ecc) {\n    var t = RS[ecc][ver];\n    var out = [];\n    for (var i = 0; i < t.length; i += 3) {\n      var n = t[i], tot = t[i + 1], dat = t[i + 2];\n      for (var k = 0; k < n; k++) out.push({ total: tot, data: dat });\n    }\n    return out;\n  }\n  function dataCodewords(ver, ecc) {\n    var b = blockLayout(ver, ecc), s = 0;\n    for (var i = 0; i < b.length; i++) s += b[i].data;\n    return s;\n  }\n  function charCountBits(ver) { return ver <= 9 ? 8 : 16; }\n\n  function utf8Bytes(s) {\n    var out = [];\n    for (var i = 0; i < s.length; i++) {\n      var c = s.charCodeAt(i);\n      if (c < 0x80) out.push(c);\n      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }\n      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {\n        var c2 = s.charCodeAt(i + 1);\n        var cp = 0x10000 + ((c & 0x3ff) << 10) + (c2 & 0x3ff);\n        i++;\n        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));\n      } else { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }\n    }\n    return out;\n  }\n\n  function pickVersion(len, ecc) {\n    for (var v = 1; v <= MAXV; v++) {\n      var cap = dataCodewords(v, ecc) * 8;\n      var need = 4 + charCountBits(v) + len * 8;\n      if (need <= cap) return v;\n    }\n    return -1;\n  }\n\n  function buildCodewords(bytes, ver, ecc) {\n    var cap = dataCodewords(ver, ecc) * 8;\n    var bits = [];\n    function push(val, n) { for (var i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); }\n    push(4, 4);\n    push(bytes.length, charCountBits(ver));\n    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);\n    // 종료자 0000\n    var term = Math.min(4, cap - bits.length);\n    for (var t = 0; t < term; t++) bits.push(0);\n    while (bits.length % 8) bits.push(0);\n    var words = [];\n    for (var p = 0; p < bits.length; p += 8) {\n      var b = 0;\n      for (var q = 0; q < 8; q++) b = (b << 1) | bits[p + q];\n      words.push(b);\n    }\n    var pad = [0xec, 0x11], pi = 0;\n    while (words.length < cap / 8) { words.push(pad[pi++ % 2]); }\n    return words;\n  }\n\n  function interleave(words, ver, ecc) {\n    var blocks = blockLayout(ver, ecc);\n    var dataBlocks = [], ecBlocks = [], maxD = 0;\n    var idx = 0;\n    for (var i = 0; i < blocks.length; i++) {\n      var d = words.slice(idx, idx + blocks[i].data); idx += blocks[i].data;\n      var ecLen = blocks[i].total - blocks[i].data;\n      dataBlocks.push(d);\n      ecBlocks.push(rsEncode(d, ecLen));\n      if (d.length > maxD) maxD = d.length;\n    }\n    var out = [];\n    for (var k = 0; k < maxD; k++) for (var j = 0; j < blocks.length; j++) if (k < dataBlocks[j].length) out.push(dataBlocks[j][k]);\n    var ecLenMax = ecBlocks[0].length;\n    for (var m = 0; m < ecLenMax; m++) for (var j2 = 0; j2 < blocks.length; j2++) out.push(ecBlocks[j2][m]);\n    return out;\n  }\n\n  function bchDigit(v) { var d = 0; while (v !== 0) { d++; v >>>= 1; } return d; }\n  function bchTypeInfo(data) {\n    var d = data << 10;\n    while (bchDigit(d) - bchDigit(0x537) >= 0) d ^= (0x537 << (bchDigit(d) - bchDigit(0x537)));\n    return ((data << 10) | d) ^ 0x5412;\n  }\n  function bchTypeNumber(data) {\n    var d = data << 12;\n    while (bchDigit(d) - bchDigit(0x1f25) >= 0) d ^= (0x1f25 << (bchDigit(d) - bchDigit(0x1f25)));\n    return (data << 12) | d;\n  }\n  function maskFn(pattern, i, j) {\n    switch (pattern) {\n      case 0: return (i + j) % 2 === 0;\n      case 1: return i % 2 === 0;\n      case 2: return j % 3 === 0;\n      case 3: return (i + j) % 3 === 0;\n      case 4: return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0;\n      case 5: return (i * j) % 2 + (i * j) % 3 === 0;\n      case 6: return ((i * j) % 2 + (i * j) % 3) % 2 === 0;\n      case 7: return ((i + j) % 2 + (i * j) % 3) % 2 === 0;\n    }\n    return false;\n  }\n\n  function makeGrid(ver) {\n    var n = 17 + 4 * ver;\n    var m = [], f = [];\n    for (var r = 0; r < n; r++) { m.push(new Array(n)); f.push(new Array(n)); for (var c = 0; c < n; c++) { m[r][c] = 0; f[r][c] = false; } }\n    function setF(r, c, v) { if (r < 0 || c < 0 || r >= n || c >= n) return; m[r][c] = v ? 1 : 0; f[r][c] = true; }\n    // 파인더 + 분리자\n    function finder(r0, c0) {\n      for (var r = -1; r <= 7; r++) for (var c = -1; c <= 7; c++) {\n        var rr = r0 + r, cc = c0 + c;\n        if (rr < 0 || cc < 0 || rr >= n || cc >= n) continue;\n        var inRing = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6));\n        var inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;\n        setF(rr, cc, inRing || inCore);\n      }\n    }\n    finder(0, 0); finder(0, n - 7); finder(n - 7, 0);\n    // 타이밍\n    for (var i = 8; i < n - 8; i++) { if (!f[6][i]) setF(6, i, i % 2 === 0); if (!f[i][6]) setF(i, 6, i % 2 === 0); }\n    // 정렬 패턴\n    var pos = ALIGN[ver];\n    for (var a = 0; a < pos.length; a++) for (var b = 0; b < pos.length; b++) {\n      var ar = pos[a], ac = pos[b];\n      if ((ar === 6 && ac === 6) || (ar === 6 && ac === n - 7) || (ar === n - 7 && ac === 6)) continue;\n      for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {\n        var on = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;\n        setF(ar + dr, ac + dc, on);\n      }\n    }\n    // 포맷 정보 자리\n    for (var k = 0; k <= 8; k++) { if (!f[8][k]) setF(8, k, 0); if (!f[k][8]) setF(k, 8, 0); }\n    for (var k2 = 0; k2 < 8; k2++) { if (!f[8][n - 1 - k2]) setF(8, n - 1 - k2, 0); if (!f[n - 1 - k2][8]) setF(n - 1 - k2, 8, 0); }\n    setF(n - 8, 8, 1);\n    // 버전 정보 자리(v7+)\n    if (ver >= 7) {\n      for (var v1 = 0; v1 < 18; v1++) {\n        setF(Math.floor(v1 / 3), v1 % 3 + n - 11, 0);\n        setF(v1 % 3 + n - 11, Math.floor(v1 / 3), 0);\n      }\n    }\n    return { n: n, m: m, f: f, setF: setF };\n  }\n\n  function placeData(g, words, ver, ecc, mask) {\n    var n = g.n, m = g.m, f = g.f;\n    // 마스킹 전 원본 데이터 비트(1=어두움) 넣기\n    var row = n - 1, inc = -1, bitIndex = 7, byteIndex = 0;\n    for (var col = n - 1; col > 0; col -= 2) {\n      if (col === 6) col--;\n      while (true) {\n        for (var c = 0; c < 2; c++) {\n          if (!f[row][col - c]) {\n            var dark = 0;\n            if (byteIndex < words.length) dark = (words[byteIndex] >>> bitIndex) & 1;\n            m[row][col - c] = dark;\n            bitIndex--; if (bitIndex === -1) { byteIndex++; bitIndex = 7; }\n          }\n        }\n        row += inc;\n        if (row < 0 || row >= n) { row -= inc; inc = -inc; break; }\n      }\n    }\n    var out = [];\n    for (var r = 0; r < n; r++) { out.push(new Array(n)); for (var cc = 0; cc < n; cc++) out[r][cc] = m[r][cc]; }\n\n    // 마스크 적용(기능 패턴 제외)\n    for (var r2 = 0; r2 < n; r2++) for (var c2 = 0; c2 < n; c2++) {\n      if (!f[r2][c2] && maskFn(mask, r2, c2)) out[r2][c2] ^= 1;\n    }\n    // 포맷 정보\n    var bits = bchTypeInfo((ECC_BITS[ecc] << 3) | mask);\n    for (var i = 0; i < 15; i++) {\n      var mod = (bits >> i) & 1;\n      if (i < 6) out[i][8] = mod; else if (i < 8) out[i + 1][8] = mod; else out[n - 15 + i][8] = mod;\n    }\n    for (var i2 = 0; i2 < 15; i2++) {\n      var mod2 = (bits >> i2) & 1;\n      if (i2 < 8) out[8][n - i2 - 1] = mod2; else if (i2 < 9) out[8][15 - i2 - 1 + 1] = mod2; else out[8][15 - i2 - 1] = mod2;\n    }\n    out[n - 8][8] = 1;\n    // 버전 정보\n    if (ver >= 7) {\n      var vb = bchTypeNumber(ver);\n      for (var i3 = 0; i3 < 18; i3++) {\n        var md = (vb >> i3) & 1;\n        out[Math.floor(i3 / 3)][i3 % 3 + n - 11] = md;\n        out[i3 % 3 + n - 11][Math.floor(i3 / 3)] = md;\n      }\n    }\n    return out;\n  }\n\n  function penalty(mt) {\n    var n = mt.length, score = 0;\n    var r, c, cnt, prev;\n    for (r = 0; r < n; r++) {\n      cnt = 1; prev = mt[r][0];\n      for (c = 1; c < n; c++) {\n        if (mt[r][c] === prev) { cnt++; } else { if (cnt >= 5) score += 3 + cnt - 5; prev = mt[r][c]; cnt = 1; }\n      }\n      if (cnt >= 5) score += 3 + cnt - 5;\n    }\n    for (c = 0; c < n; c++) {\n      cnt = 1; prev = mt[0][c];\n      for (r = 1; r < n; r++) {\n        if (mt[r][c] === prev) { cnt++; } else { if (cnt >= 5) score += 3 + cnt - 5; prev = mt[r][c]; cnt = 1; }\n      }\n      if (cnt >= 5) score += 3 + cnt - 5;\n    }\n    for (r = 0; r < n - 1; r++) for (c = 0; c < n - 1; c++) {\n      var v = mt[r][c];\n      if (v === mt[r][c + 1] && v === mt[r + 1][c] && v === mt[r + 1][c + 1]) score += 3;\n    }\n    var pat1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0], pat2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];\n    function cmp(get, i, j) {\n      for (var k = 0; k < 11; k++) if (get(i, j + k) !== pat1[k]) break;\n      if (k === 11) return true;\n      for (var k2 = 0; k2 < 11; k2++) if (get(i, j + k2) !== pat2[k2]) break;\n      return k2 === 11;\n    }\n    for (r = 0; r < n; r++) for (c = 0; c <= n - 11; c++) {\n      if (cmp(function (a, b) { return mt[a][b]; }, r, c)) score += 40;\n    }\n    for (c = 0; c < n; c++) for (r = 0; r <= n - 11; r++) {\n      if (cmp(function (a, b) { return mt[b][a]; }, c, r)) score += 40;\n    }\n    var dark = 0;\n    for (r = 0; r < n; r++) for (c = 0; c < n; c++) dark += mt[r][c];\n    var pct = dark * 100 / (n * n);\n    score += Math.floor(Math.abs(pct - 50) / 5) * 10;\n    return score;\n  }\n\n  function QRMatrix(text, eccPref) {\n    var bytes = utf8Bytes(String(text));\n    var ecc = (eccPref === 'L') ? 'L' : 'M';\n    var ver = pickVersion(bytes.length, ecc);\n    if (ver < 0 && ecc === 'M') { ecc = 'L'; ver = pickVersion(bytes.length, 'L'); }\n    if (ver < 0) throw new Error('QR 내용이 너무 깁니다(' + bytes.length + '바이트)');\n    var words = buildCodewords(bytes, ver, ecc);\n    var inter = interleave(words, ver, ecc);\n    var g = makeGrid(ver);\n    var best = null, bestScore = Infinity, bestMask = 0;\n    for (var mk = 0; mk < 8; mk++) {\n      var mt = placeData(g, inter, ver, ecc, mk);\n      var sc = penalty(mt);\n      if (sc < bestScore) { bestScore = sc; best = mt; bestMask = mk; }\n    }\n    return { size: g.n, modules: best, version: ver, ecc: ecc, mask: bestMask, bytes: bytes.length };\n  }\n\n  root.QRMatrix = QRMatrix;\n  if (typeof module !== 'undefined' && module.exports) module.exports = { QRMatrix: QRMatrix };\n})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ── 내장 QR 라이브러리 (필요할 때 한 번만 실행) ── */
+  var qrLibReady = false;
+  function ensureQrLib() {
+    if (qrLibReady && typeof window.QRMatrix === 'function') return true;
+    try {
+      var s = document.createElement('script');
+      s.text = QRLIB_SRC;
+      (document.head || document.documentElement).appendChild(s);
+      qrLibReady = (typeof window.QRMatrix === 'function');
+    } catch (e) { qrLibReady = false; }
+    return qrLibReady;
+  }
+
+  /* ── 화면 열기/닫기 ── */
+  function openQr() {
+    try { if (typeof window.closeAllViews === 'function') window.closeAllViews(); } catch (e) {}
+    document.body.classList.add('qr-on');
+    var v = $('qrView'); if (v) v.setAttribute('aria-hidden', 'false');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    initQr();
+  }
+  function closeQr() {
+    if (!document.body.classList.contains('qr-on')) return;
+    document.body.classList.remove('qr-on');
+    var v = $('qrView'); if (v) v.setAttribute('aria-hidden', 'true');
+  }
+  window.openQr = openQr;
+  window.closeQr = closeQr;
+
+  /* ── 복사 · 내려받기 ── */
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallbackCopy(t); });
+    }
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function downloadBlob(blob, name) {
+    try {
+      var a = document.createElement('a');
+      var url = URL.createObjectURL(blob);
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+    } catch (e) {}
+  }
+  function downloadDataUrl(dataUrl, name) {
+    try { var a = document.createElement('a'); a.href = dataUrl; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} }, 1500); } catch (e) {}
+  }
+
+  /* ── QR 그리기 ── */
+  var qrState = { text: '', title: '', sub: '', code: '', matrix: null };
+
+  function drawQrToCanvas(canvas, matrix, px, quiet) {
+    var n = matrix.size, q = (quiet == null ? 4 : quiet);
+    var total = n + q * 2;
+    var scale = Math.floor(px / total); if (scale < 1) scale = 1;
+    var size = scale * total;
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#0F172A';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (matrix.modules[r][c]) ctx.fillRect((c + q) * scale, (r + q) * scale, scale, scale);
+    }
+    return { size: size, scale: scale };
+  }
+
+  function showMsg(text, kind) {
+    var m = $('qrMsg'); if (!m) return;
+    m.className = 'qr-msg' + (kind ? ' ' + kind : '');
+    m.textContent = text || '';
+  }
+
+  function qrBuild() {
+    var url = ($('qrUrl').value || '').trim();
+    if (!url) { showMsg('웹 앱 URL을 붙여넣어 주세요.', 'err'); try { $('qrUrl').focus(); } catch (e) {} return; }
+    if (!/^https?:\/\//i.test(url)) { showMsg('URL은 https:// 로 시작해야 해요. (예: https://script.google.com/macros/s/…/exec)', 'err'); try { $('qrUrl').focus(); } catch (e) {} return; }
+    var title = ($('qrTitle').value || '').trim();
+    var sub = ($('qrSub').value || '').trim();
+    var code = ($('qrCodeIn').value || '').replace(/[^0-9]/g, '').slice(0, 4);
+    if (code && code.length !== 4) { showMsg('현장 확인코드는 4자리 숫자로 넣어 주세요.', 'err'); try { $('qrCodeIn').focus(); } catch (e) {} return; }
+    if (!ensureQrLib() || typeof window.QRMatrix !== 'function') { showMsg('QR 라이브러리를 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.', 'err'); return; }
+    var m;
+    try { m = window.QRMatrix(url, 'M'); }
+    catch (e) { showMsg('QR을 만들지 못했어요: ' + (e && e.message ? e.message : e), 'err'); return; }
+
+    qrState = { text: url, title: title || '전자 서명부', sub: sub, code: code, matrix: m };
+    drawQrToCanvas($('qrCanvas'), m, 1024, 4);
+    $('qrImg').src = $('qrCanvas').toDataURL('image/png');
+    $('qrPrevTitle').textContent = qrState.title;
+    $('qrPrevSub').textContent = sub;
+    $('qrPrevSub').style.display = sub ? '' : 'none';
+    $('qrPrevCodeWrap').hidden = !code;
+    $('qrPrevCode').textContent = code;
+    $('qrOut').classList.add('on');
+    var isGas = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/.test(url);
+    $('qrMeta').textContent = 'QR v' + m.version + '-' + m.ecc + ' · ' + m.size + '×' + m.size + '칸 · 내용 ' + m.bytes + '바이트';
+    if (!isGas) showMsg('QR은 만들었어요. 다만 Apps Script 웹 앱 URL(…/macros/s/…/exec) 형태가 아니니 주소를 한 번 확인해 주세요.', 'warn');
+    else showMsg('QR을 만들었어요. 아래 버튼으로 저장하거나 인쇄하세요.', 'ok');
+  }
+
+  function qrReset() {
+    ['qrUrl', 'qrTitle', 'qrSub', 'qrCodeIn'].forEach(function (id) { var el = $(id); if (el) el.value = ''; });
+    qrState = { text: '', title: '', sub: '', code: '', matrix: null };
+    $('qrOut').classList.remove('on');
+    showMsg('', '');
+  }
+
+  function fileBase() {
+    var t = String(qrState.title || '전자서명부').replace(/[\\\/:*?"<>|\s]+/g, '_').slice(0, 40) || '전자서명부';
+    return 'QR_' + t;
+  }
+  function qrDownloadPng() {
+    if (!qrState.matrix) { showMsg('먼저 QR을 만들어 주세요.', 'err'); return; }
+    var cv = $('qrCanvas');
+    var name = fileBase() + '.png';
+    if (cv.toBlob) cv.toBlob(function (b) { if (b) downloadBlob(b, name); }, 'image/png');
+    else downloadDataUrl(cv.toDataURL('image/png'), name);
+  }
+
+  /* 인쇄용 한 장 (A4 비율 1240×1754) */
+  var QRF = '"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  function fitText(g, text, maxW, base, weight) {
+    var s = base;
+    while (s > 14) { g.font = weight + ' ' + s + 'px ' + QRF; if (g.measureText(text).width <= maxW) break; s -= 2; }
+    return s;
+  }
+  function wrapText(g, text, cx, y, maxW, lh, maxLines) {
+    var s = String(text || ''), lines = [], cur = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (ch === '\n') { lines.push(cur); cur = ''; continue; }
+      var test = cur + ch;
+      if (g.measureText(test).width > maxW && cur) { lines.push(cur); cur = (ch === ' ') ? '' : ch; }
+      else cur = test;
+    }
+    if (cur || !lines.length) lines.push(cur);
+    if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].slice(0, -1) + '…'; }
+    for (var k = 0; k < lines.length; k++) g.fillText(lines[k], cx, y + k * lh);
+    return y + (lines.length - 1) * lh;
+  }
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+  function makeSheetCanvas() {
+    var m = qrState.matrix;
+    if (!m) return null;
+    var W = 1240, H = 1754, cx = W / 2;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#0F766E'; g.fillRect(0, 0, W, 22);
+    g.font = '700 36px ' + QRF; g.fillStyle = '#0F766E';
+    g.fillText('✍️ 전자 서명부', cx, 132);
+
+    g.fillStyle = '#0F172A';
+    var title = qrState.title || '전자 서명부';
+    var fs = (title.length > 24) ? 50 : 66;
+    g.font = '800 ' + fs + 'px ' + QRF;
+    var y = wrapText(g, title, cx, 224, W - 140, fs + 16, 2);
+
+    if (qrState.sub) {
+      g.font = '600 34px ' + QRF; g.fillStyle = '#475569';
+      y = wrapText(g, qrState.sub, cx, y + 62, W - 160, 46, 1);
+    }
+
+    var q = 4, n = m.size, total = n + q * 2;
+    var scale = Math.floor(800 / total); if (scale < 2) scale = Math.max(1, scale);
+    var side = scale * total;
+    if (side > 820) { scale = Math.floor(820 / total); side = scale * total; }
+    var qx = Math.round((W - side) / 2), qy = Math.round(y + 64);
+    if (qy + side > H - 470) qy = Math.max(300, H - 470 - side);
+    g.fillStyle = '#FFFFFF'; g.fillRect(qx, qy, side, side);
+    g.strokeStyle = '#D6DFDC'; g.lineWidth = 2; g.strokeRect(qx + 1, qy + 1, side - 2, side - 2);
+    g.fillStyle = '#0F172A';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (m.modules[r][c]) g.fillRect(qx + (c + q) * scale, qy + (r + q) * scale, scale, scale);
+
+    var by = qy + side + 56;
+    if (qrState.code) {
+      var label = '현장 확인코드  ' + qrState.code;
+      fitText(g, label, W - 200, 44, '900');
+      var tw = g.measureText(label).width + 76, bh = 92;
+      var bx = cx - tw / 2;
+      g.strokeStyle = '#0F766E'; g.lineWidth = 5;
+      roundRect(g, bx, by, tw, bh, 18); g.stroke();
+      g.fillStyle = '#0F766E'; g.textBaseline = 'middle';
+      g.fillText(label, cx, by + bh / 2 + 2);
+      g.textBaseline = 'alphabetic';
+      by += bh + 52;
+    }
+    g.fillStyle = '#1E293B';
+    var st = '📷 카메라로 QR 스캔 → 이름 선택 → 손가락으로 서명 → 제출';
+    fitText(g, st, W - 120, 32, '700');
+    g.fillText(st, cx, by + 26);
+    g.font = '500 26px ' + QRF; g.fillStyle = '#475569';
+    g.fillText('스캔이 안 되면 카메라 앱으로 QR을 비춰 주세요', cx, by + 82);
+    g.font = '600 24px ' + QRF; g.fillStyle = '#94A3B8';
+    g.fillText('학교업무 길잡이 · QR 전자 서명부', cx, H - 70);
+    return cv;
+  }
+  function qrDownloadSheet() {
+    if (!qrState.matrix) { showMsg('먼저 QR을 만들어 주세요.', 'err'); return; }
+    var cv = makeSheetCanvas(); if (!cv) return;
+    var name = fileBase() + '_인쇄용.png';
+    if (cv.toBlob) cv.toBlob(function (b) { if (b) downloadBlob(b, name); }, 'image/png');
+    else downloadDataUrl(cv.toDataURL('image/png'), name);
+  }
+
+  function fillPrintArea() {
+    var a = $('qrPrintArea'); if (!a) return;
+    a.textContent = '';
+    var h = document.createElement('h1'); h.textContent = qrState.title || '전자 서명부'; a.appendChild(h);
+    if (qrState.sub) { var s = document.createElement('p'); s.className = 'qr-pa-sub'; s.textContent = qrState.sub; a.appendChild(s); }
+    var img = document.createElement('img'); img.alt = '서명 QR 코드'; img.src = $('qrCanvas').toDataURL('image/png'); a.appendChild(img);
+    if (qrState.code) { var c = document.createElement('div'); c.className = 'qr-pa-code'; c.textContent = '확인코드 ' + qrState.code; a.appendChild(c); }
+    var st = document.createElement('p'); st.className = 'qr-pa-steps'; st.textContent = '📷 카메라로 QR 스캔 → 이름 선택 → 손가락으로 서명 → 제출'; a.appendChild(st);
+    var ft = document.createElement('p'); ft.className = 'qr-pa-foot'; ft.textContent = '스캔이 안 되면 카메라 앱으로 QR을 비춰 주세요 · QR 전자 서명부'; a.appendChild(ft);
+  }
+  function qrPrint() {
+    if (!qrState.matrix) { showMsg('먼저 QR을 만들어 주세요.', 'err'); return; }
+    fillPrintArea();
+    document.body.classList.add('qr-printing');
+    try { window.print(); } catch (e) {}
+    setTimeout(function () { document.body.classList.remove('qr-printing'); }, 1200);
+  }
+
+  /* ── 처음 한 번만: 코드 채우기 + 버튼 연결 ── */
+  var inited = false;
+  function initQr() {
+    if (inited) return; inited = true;
+
+    var codeEl = $('qrCodeTxt');
+    if (codeEl) codeEl.textContent = QR_CODE_GS;
+    var lenEl = $('qrCodeLen');
+    if (lenEl) lenEl.textContent = QR_CODE_GS.length.toLocaleString() + '자 · ' + QR_CODE_GS.split('\n').length + '줄';
+
+    var cb = $('qrCloseBtn'); if (cb) cb.addEventListener('click', closeQr);
+    var pv = $('qrPrintView'); if (pv) pv.addEventListener('click', function () { try { window.print(); } catch (e) {} });
+
+    var cc = $('qrCopyCode');
+    if (cc) cc.addEventListener('click', function () {
+      var st = $('qrCopyState');
+      copyText(QR_CODE_GS).then(function (ok) {
+        if (st) st.textContent = ok ? '📋 복사됐어요! Apps Script 편집기에 붙여넣으세요.' : '복사가 안 되면 코드 칸을 눌러 Ctrl+A → Ctrl+C 로 복사해 주세요.';
+        if (!ok) { try { var pre = $('qrCodePre'); if (pre) pre.focus(); } catch (e) {} }
+      });
+    });
+    var dc = $('qrDlCode');
+    if (dc) dc.addEventListener('click', function () {
+      downloadBlob(new Blob([QR_CODE_GS], { type: 'text/plain;charset=utf-8' }), 'Code.gs');
+    });
+
+    var mk = $('qrMake'); if (mk) mk.addEventListener('click', qrBuild);
+    var rs = $('qrReset'); if (rs) rs.addEventListener('click', qrReset);
+    var dp = $('qrDlPng'); if (dp) dp.addEventListener('click', qrDownloadPng);
+    var ds = $('qrDlSheet'); if (ds) ds.addEventListener('click', qrDownloadSheet);
+    var pr = $('qrPrint'); if (pr) pr.addEventListener('click', qrPrint);
+
+    ['qrUrl', 'qrTitle', 'qrSub', 'qrCodeIn'].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); qrBuild(); } });
+    });
+    var ci = $('qrCodeIn');
+    if (ci) ci.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); });
+
+    /* 더보기 시트 타일 → QR 전자 서명부 */
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var mb = t.closest('#morePanel [data-more="qr"]');
+      if (mb) {
+        var panel = $('morePanel'); if (panel) panel.classList.remove('on');
+        openQr();
+        return;
+      }
+      var ht = t.closest('[data-openqr]');
+      if (ht) { e.preventDefault(); openQr(); return; }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('qr-on')) closeQr();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initQr);
+  else initQr();
+
+  /* 검증용 핸들 (외부 전송 없음) */
+  window.__QR = {
+    state: qrState,
+    build: qrBuild,
+    reset: qrReset,
+    open: openQr,
+    close: closeQr,
+    makeSheetCanvas: makeSheetCanvas,
+    ensureLib: ensureQrLib,
+    code: function () { return QR_CODE_GS; }
+  };
+})();
 </script>
 </body>
 </html>
