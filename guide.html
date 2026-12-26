@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="sg-build" content="2026-12-26-fn1">
+<meta name="sg-build" content="2026-12-26-qf1">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
@@ -4080,6 +4080,106 @@ body.qr-on #fnmView,body.weekly-on #fnmView{display:none}
   .fnm-c-badge{padding-top:4px!important}
 }
 </style>
+<style id="qf-css">
+/* ── 📋 양식 그대로 — 동의서·신청서·설문지 수합 (2026-12-26-qf1) ────────────── */
+.qf-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.qf-tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer;line-height:1.3;min-width:0}
+.qf-tab small{font-weight:600;font-size:11.5px;color:var(--sub);margin-left:4px}
+.qf-tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.qf-tab.on small{color:rgba(255,255,255,.85)}
+.qf-pane[hidden]{display:none!important}
+.qf-banner{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--pri3);background:var(--pri2);border-radius:14px;padding:11px 13px;margin:0 0 12px;min-width:0}
+.qf-banner .ic{font-size:22px;line-height:1.2;flex:none}
+.qf-banner > div > b{display:block;font-size:14.5px;font-weight:800;line-height:1.4}
+.qf-banner small{display:block;font-size:12.5px;line-height:1.6;color:var(--ink2);margin-top:2px}
+.qf-banner small b{display:inline;font-size:inherit;font-weight:800}
+.qf-card > h3 small{font-size:12.5px;font-weight:600;color:var(--sub);margin-left:4px}
+.qf-examples{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.qf-field{display:flex;flex-direction:column;gap:4px;margin:0 0 9px;min-width:0}
+.qf-field label{font-size:12.5px;font-weight:800;color:var(--ink2)}
+.qf-hint{font-weight:600;color:var(--sub)}
+.qf-field input,.qf-field textarea,.qf-field select,.qf-in,.qf-flabel,.qf-ftype,.qf-fopts{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+.qf-field textarea{resize:vertical;min-height:150px;line-height:1.6}
+.qf-field input:focus,.qf-field textarea:focus,.qf-field select:focus,.qf-in:focus,.qf-flabel:focus,.qf-ftype:focus,.qf-fopts:focus{outline:none;border-color:var(--pri);box-shadow:var(--ring)}
+.qf-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+.qf-state{font-size:12.5px;font-weight:700;color:var(--ok);line-height:1.4}
+.qf-state.err{color:var(--bad)}
+.qf-state.warn{color:var(--warn)}
+.qf-sub{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+.qf-sub code,.qf-card p code,.qf-card li code{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;word-break:break-all}
+.qf-filebtn{display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0}
+.qf-flist{display:flex;flex-direction:column;gap:8px;margin:8px 0 0}
+.qf-frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:7px 8px;background:var(--bg);min-width:0}
+.qf-fnum{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--pri);color:#fff;font-size:12px;font-weight:800;flex:none}
+.qf-frow .qf-flabel{flex:1 1 150px;width:auto}
+.qf-frow .qf-ftype{flex:0 1 128px;width:auto;padding:6px 8px;font-size:13px}
+.qf-frow .qf-freq{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;flex:none}
+.qf-frow .qf-fops{display:flex;gap:4px;flex:none;margin-left:auto}
+.qf-frow .qf-fbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:28px;height:28px;padding:0 6px;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
+.qf-frow .qf-fbtn:disabled{opacity:.35;cursor:default}
+.qf-frow .qf-fbtn.del{color:var(--bad)}
+.qf-frow .qf-fopts{flex:1 1 100%;width:auto;padding:6px 8px;font-size:13px}
+.qf-previewwrap{display:flex;justify-content:center}
+.qf-phone{width:100%;max-width:560px;margin:0 auto;border:1px solid var(--line);border-radius:20px;background:#FFFFFF;padding:14px 14px 16px;box-shadow:var(--sh);min-width:0;color:#0F172A}
+.qf-phone h4{margin:0 0 2px;font-size:17px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.qf-phone .p-sub{margin:0 0 12px;font-size:12px;color:#64748B}
+.qf-pf{margin:0 0 12px;min-width:0}
+.qf-pf > label{display:block;font-size:13px;font-weight:800;margin-bottom:4px;color:#1E293B;line-height:1.45}
+.qf-pf .req{color:#DC2626;margin-left:2px}
+.qf-in{font-size:14.5px}
+.qf-check{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;line-height:1.5;font-weight:600;cursor:pointer;color:#1E293B}
+.qf-check input{width:18px;height:18px;margin-top:1px;flex:none}
+.qf-radio{display:flex;gap:14px;flex-wrap:wrap}
+.qf-radio label{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;cursor:pointer;color:#1E293B}
+.qf-sigwrap{position:relative;border:1.5px dashed #9CCBC4;border-radius:12px;background:#FCFEFD;overflow:hidden}
+.qf-sigwrap canvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair}
+.qf-sigclr{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:800;color:#334155;cursor:pointer}
+.qf-tblwrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);-webkit-overflow-scrolling:touch}
+.qf-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:520px}
+.qf-tbl th,.qf-tbl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle;line-height:1.5}
+.qf-tbl th{background:var(--bg);font-weight:800;white-space:nowrap}
+.qf-tbl tr:last-child td{border-bottom:0}
+.qf-tbl th:last-child,.qf-tbl td:last-child{border-right:0}
+.qf-tbl td.qf-empty{color:var(--sub);text-align:center;padding:14px 8px}
+.qf-sigthumb{display:block;max-height:40px;max-width:110px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.qf-delrow{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:2px 7px;font-size:12px;color:var(--bad);font-weight:800;cursor:pointer}
+.qf-prevbox{margin:10px 0 0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.qf-prevbox[hidden]{display:none!important}
+.qf-sheet{width:100%;max-width:720px;margin:0 auto;background:#FFFFFF;color:#0F172A;border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:13.5px;line-height:1.85;box-shadow:var(--sh);min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+.qf-sheet .qf-sh-t{font-size:18px;font-weight:800;text-align:center;margin:0 0 2px;line-height:1.35}
+.qf-sheet .qf-sh-m{font-size:11.5px;color:#64748B;text-align:right;margin:0 0 10px}
+.qf-sheet .qf-p-line{min-height:1.85em;white-space:pre-wrap}
+.qf-sheet .qf-fill{display:inline;border-bottom:1.5px solid #0F172A;padding:0 6px;font-weight:700;background:#F8FAFC}
+.qf-sheet .qf-fill.sig{border-bottom:0;background:none;padding:0 4px}
+.qf-sheet .qf-chk{font-weight:800}
+.qf-sheet .qf-opt{font-weight:700}
+.qf-sheet .qf-extra{margin-top:12px;border-top:1px dashed #CBD5E1;padding-top:8px;font-size:12.5px;line-height:1.8}
+.qf-sigprint{max-height:46px;max-width:180px;vertical-align:middle;border:1px solid #CBD5E1;border-radius:4px;background:#fff}
+.qf-code{max-height:340px}
+.qf-inline{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.qf-inline .qf-field{flex:1 1 220px;margin:0}
+.qf-safe-list{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.75}
+.qf-note{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.qf-note b{color:var(--ink)}
+#qfPrintArea{display:none}
+@media(max-width:760px){
+  .qf-phone{padding:12px 12px 14px;border-radius:16px}
+  .qf-sigwrap canvas{height:130px}
+  .qf-sheet{padding:14px 13px;font-size:13px}
+  .qf-sheet .qf-sh-t{font-size:16px}
+  .qf-tab{flex:1 1 auto;text-align:center}
+}
+@media print{
+  body.qf-printing > *{display:none!important}
+  body.qf-printing > #qfPrintArea{display:block!important}
+  #qfPrintArea{display:block;color:#0F172A;font-family:"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  #qfPrintArea .qf-sheet{max-width:none;border:0;border-radius:0;box-shadow:none;padding:0;font-size:13px;line-height:1.9;page-break-after:always;break-after:page}
+  #qfPrintArea .qf-sheet:last-child{page-break-after:auto;break-after:auto}
+  #qfPrintArea .qf-sh-t{font-size:20px}
+  #qfPrintArea .qf-fill{background:none}
+  @page{size:A4;margin:14mm}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -4630,6 +4730,11 @@ body.qr-on #fnmView,body.weekly-on #fnmView{display:none}
     <button type="button" class="btn sm dark" id="qrCloseBtn" title="홈 — 질문 화면으로 돌아가기">홈으로</button>
   </div>
 
+  <nav class="qf-tabs" role="tablist" aria-label="QR 서명부 모드">
+    <button type="button" class="qf-tab on" id="qfTabSign" role="tab" aria-selected="true" aria-controls="qrTabSign" data-qftab="sign">① 전자 서명부</button>
+    <button type="button" class="qf-tab" id="qfTabForm" role="tab" aria-selected="false" aria-controls="qrTabForm" data-qftab="form">② 📋 양식 그대로 <small>동의서·신청서 수합</small></button>
+  </nav>
+  <div id="qrTabSign" class="qf-pane" role="tabpanel" aria-labelledby="qfTabSign">
   <div class="qr-feats">
     <div class="qr-feat"><span class="ic">📱</span><b>설치·로그인 없음</b><small>카메라로 QR만 찍으면 스마트폰 브라우저에서 바로 서명해요.</small></div>
     <div class="qr-feat"><span class="ic">🔁</span><b>중복 서명 차단</b><small>이미 서명한 성명은 목록에서 잠겨요. 서버에서도 한 번 더 막아요.</small></div>
@@ -4853,8 +4958,151 @@ body.qr-on #fnmView,body.weekly-on #fnmView{display:none}
     <details class="qr-faq"><summary>행사가 끝났어요. 다음 연수는 어떻게 하나요?</summary><p>시트 메뉴 <b>✍️ 서명부 → ③ 서명기록 비우기</b> 로 초기화하고 <code>CFG</code>의 <code>EVENT_TITLE</code>을 바꿔 새 버전으로 배포해요. 아예 스프레드시트를 복사해 새로 시작해도 돼요. 이전 행사 서명부는 PDF로 내려 보관하세요.</p></details>
     <details class="qr-faq"><summary>인쇄했는데 QR이 안 보여요</summary><p>③ QR 만들기에서 <b>🖨 인쇄 / PDF</b> 버튼으로 인쇄하면 QR 한 장만 깔끔하게 나와요. 화면 전체를 인쇄하려면 <b>이 화면 인쇄·PDF</b>를 쓰세요.</p></details>
   </section>
+  </div>
+
+  <div id="qrTabForm" class="qf-pane" role="tabpanel" aria-labelledby="qfTabForm" hidden>
+    <div class="qf-banner">
+      <span class="ic" aria-hidden="true">📋</span>
+      <div>
+        <b>양식 그대로 — 동의서·신청서·설문지 수합</b>
+        <small>종이 양식을 <b>그대로 붙여넣으면</b> 빈칸을 자동으로 찾아 <b>웹 입력 + 손가락 서명 + 구글 시트 수합 + 원본 모양 인쇄</b>로 바꿔 줘요. <b>모든 처리는 이 브라우저 안에서만</b> 돼요(서버 전송 0).</small>
+      </div>
+    </div>
+
+    <section class="qr-card qf-card" id="qfSecLoad" aria-label="양식 불러오기">
+      <h3>① 양식 불러오기 <small>붙여넣기 · 파일(.hwpx/.txt/.csv) · 예시 3종</small></h3>
+      <p class="qr-lead">동의서·신청서·설문지의 글을 <b>그대로</b> 붙여넣거나 파일을 올려 주세요. <b>빈칸 <code>( )</code> · <code>[ ]</code> · <code>___</code>, 체크 <code>□</code>, 선택 <code>○</code>, <code>서명</code></b>을 찾아 입력 항목으로 바꿔요.</p>
+      <div class="qf-examples">
+        <button type="button" class="btn sm" id="qfExTrip" data-qfex="trip">🚌 예시 · 체험학습 동의서</button>
+        <button type="button" class="btn sm" id="qfExAfter" data-qfex="afterschool">🎨 예시 · 방과후 신청서</button>
+        <button type="button" class="btn sm" id="qfExPrivacy" data-qfex="privacy">🔒 예시 · 개인정보 수집·이용 동의서</button>
+      </div>
+      <div class="qf-field">
+        <label for="qfTitle">양식 제목</label>
+        <input id="qfTitle" type="text" maxlength="80" placeholder="예) 2027학년도 체험학습 참가 동의서">
+      </div>
+      <div class="qf-field">
+        <label for="qfText">양식 내용 붙여넣기 <span class="qf-hint">— 빈칸·□·○·서명을 그대로 둔 원본 글</span></label>
+        <textarea id="qfText" rows="9" placeholder="예)&#10;[체험학습 참가 동의서]&#10;학생 이름: (          )   학년 반: (       )&#10;□ 위 내용을 확인하였으며 체험학습 참가에 동의합니다.&#10;보호자 서명: (          )"></textarea>
+      </div>
+      <div class="qf-btns">
+        <button type="button" class="btn pri" id="qfDetect">🔍 빈칸 찾아 입력 항목 만들기</button>
+        <label class="btn sm qf-filebtn" for="qfUpload">📂 .hwpx · .txt · .csv 불러오기<input type="file" id="qfUpload" accept=".hwpx,.txt,.csv,text/plain,text/csv" hidden></label>
+        <span class="qf-state" id="qfLoadState" aria-live="polite"></span>
+      </div>
+      <p class="qf-sub">· <code>.hwpx</code> 한글 파일은 브라우저 안에서 압축을 풀어(<code>DecompressionStream</code>) 글자만 꺼내요. · <code>.csv</code> 표는 첫 열을 <b>항목 이름</b>으로 읽어요(둘째 열: 단답/동의/선택/서명 · 셋째 열: 선택지는 <code>/</code>로 구분).</p>
+    </section>
+
+    <section class="qr-card qf-card" id="qfSecFields" aria-label="입력 항목 편집">
+      <h3>② 입력 항목 편집 <small>이름 · 종류 · 필수 · 순서</small></h3>
+      <p class="qr-lead" id="qfFieldLead">아직 항목이 없어요. 위에서 <b>예시</b>를 누르거나 양식을 붙여넣고 <b>빈칸 찾기</b>를 눌러 주세요.</p>
+      <div id="qfFieldList" class="qf-flist"></div>
+      <div class="qf-btns">
+        <button type="button" class="btn sm" id="qfAddField">+ 항목 추가</button>
+        <span class="qf-sub" style="margin:0">종류 — 단답 텍스트 · 동의 체크 · 선택(라디오) · 손가락 서명</span>
+      </div>
+    </section>
+
+    <section class="qr-card qf-card" id="qfSecPreview" aria-label="학생·학부모 입력 미리보기">
+      <h3>③ 학생·학부모 입력 화면 미리보기 <small>손가락 서명 패드</small></h3>
+      <p class="qr-lead">QR로 접속한 학부모님이 보게 될 화면이에요. 직접 입력하고 <b>미리보기 테스트 제출</b>을 누르면 아래 <b>④ 수합 결과 표</b>에 1줄씩 쌓여요.</p>
+      <div class="qf-previewwrap"><div class="qf-phone" id="qfPreview"></div></div>
+      <div class="qf-btns">
+        <button type="button" class="btn pri" id="qfTestSubmit">✅ 미리보기 테스트 제출</button>
+        <button type="button" class="btn ghost" id="qfPreviewReset">입력 지우기</button>
+        <span class="qf-state" id="qfSubmitState" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="qr-card qf-card" id="qfSecResults" aria-label="수합 결과 표">
+      <h3>④ 수합 결과 표 <small>테스트 제출 · 구글 시트 CSV 가져오기</small></h3>
+      <p class="qr-lead" id="qfResultMeta">아직 제출이 없어요.</p>
+      <div class="qf-tblwrap">
+        <table class="qf-tbl" id="qfResultTbl" aria-label="수합 결과"><thead></thead><tbody></tbody></table>
+      </div>
+      <div class="qf-btns">
+        <label class="btn sm qf-filebtn" for="qfCsvFile">⬆ 구글 시트 CSV 가져오기<input type="file" id="qfCsvFile" accept=".csv,text/csv" hidden></label>
+        <button type="button" class="btn sm" id="qfExportCsv">⬇ 수합표 CSV 내려받기</button>
+        <button type="button" class="btn sm ghost" id="qfClearResults">결과 비우기</button>
+        <span class="qf-state" id="qfCsvState" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="qr-card qf-card" id="qfSecPrint" aria-label="원본 모양 인쇄">
+      <h3>⑤ 원본 모양 인쇄 · PDF <small>한 사람당 A4 한 장</small></h3>
+      <p class="qr-lead">수합된 결과를 <b>원래 양식 모양 그대로</b> 값과 서명을 끼워 넣어 한 사람당 A4 한 장으로 인쇄해요. (제출 시각 · 값 · 손가락 서명 포함)</p>
+      <div class="qf-btns">
+        <button type="button" class="btn" id="qfPrintPreviewBtn">👁 인쇄 미리보기</button>
+        <button type="button" class="btn pri" id="qfPrintBtn">🖨 원본 모양 인쇄 / PDF</button>
+        <span class="qf-state" id="qfPrintState" aria-live="polite"></span>
+      </div>
+      <div id="qfPreviewBox" class="qf-prevbox" hidden aria-label="원본 모양 인쇄 미리보기"></div>
+    </section>
+
+    <section class="qr-card qf-card" id="qfSecCode" aria-label="구글 시트 수합 코드 만들기">
+      <h3>⑥ 구글 시트 수합 코드(<code>Code.gs</code>) 만들기 <small>복사해서 붙여넣기만</small></h3>
+      <p class="qr-lead">위 입력 항목에 딱 맞춘 Apps Script 코드를 만들어요. <b>「응답」 시트 자동 생성 · 웹 앱 <code>doGet/doPost</code> · 중복 제출 방지 · 미제출자 집계 · 손가락 서명 저장</b>이 모두 들어 있어요.</p>
+      <div class="qf-form">
+        <div class="qf-field">
+          <label for="qfCodeTitle">행사·양식 이름 (코드 안 제목)</label>
+          <input id="qfCodeTitle" type="text" maxlength="60" placeholder="예) 2027학년도 체험학습 참가 동의서">
+        </div>
+        <div class="qf-field">
+          <label for="qfIdField">제출자 식별 항목 (중복 제출 · 미제출 집계 기준)</label>
+          <select id="qfIdField"></select>
+        </div>
+        <div class="qf-field">
+          <label for="qfCodeIn">현장 확인코드 4자리 (선택 — 넣으면 코드를 맞춰야 제출돼요)</label>
+          <input id="qfCodeIn" type="text" inputmode="numeric" maxlength="4" placeholder="예) 1234" autocomplete="off">
+        </div>
+        <div class="qf-field">
+          <label for="qfDeadline">제출 마감 안내 (선택 — 입력 화면에 표시)</label>
+          <input id="qfDeadline" type="text" maxlength="60" placeholder="예) 2027. 4. 10.(토) 18:00 까지">
+        </div>
+      </div>
+      <div class="qf-btns">
+        <button type="button" class="btn pri" id="qfGenCode">⚙ Code.gs 만들기</button>
+        <button type="button" class="btn" id="qfCopyCode">📋 코드 전체 복사</button>
+        <button type="button" class="btn" id="qfDlCode">⬇ Code.gs 파일 내려받기</button>
+        <span class="qf-state" id="qfCodeState" aria-live="polite"></span>
+        <span class="qr-sub" id="qfCodeLen" style="margin:0"></span>
+      </div>
+      <pre class="qr-code qf-code" id="qfCodePre" tabindex="0" aria-label="양식 수합 Apps Script Code.gs 코드"><code id="qfCodeTxt"></code></pre>
+    </section>
+
+    <section class="qr-card qf-card" id="qfSecSafe" aria-label="QR 안내 · 제출 마감 · 전자서명법 수칙">
+      <h3>⑦ QR 안내 · 제출 마감/삭제 · 전자서명법 참고 수칙</h3>
+      <div class="qf-note">
+        <b>📱 QR 안내</b> — ⑥에서 만든 <code>Code.gs</code>를 구글 시트 <b>확장 프로그램 → Apps Script</b>에 붙여넣고 <code>initSheet</code> 실행 → <b>배포 → 새 배포 → 웹 앱(액세스 권한: 모든 사용자)</b>으로 올리면 <code>…/exec</code> 주소가 나와요. 그 주소를 아래에 붙여넣고 <b>QR 만들기</b>를 누르면 ① 전자 서명부 탭의 QR 생성기로 넘어가 <b>QR PNG · 인쇄용 한 장</b>을 바로 만들어요. (설치·로그인 없음 · 외부 전송 0)
+      </div>
+      <div class="qf-inline qf-field">
+        <div class="qf-field">
+          <label for="qfQrUrl">웹 앱 URL (…/macros/s/…/exec)</label>
+          <input id="qfQrUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb…/exec" autocomplete="off" spellcheck="false">
+        </div>
+        <button type="button" class="btn sm" id="qfQrToGen">↪ 이 URL로 QR 만들기</button>
+      </div>
+      <div class="qf-note" style="margin-top:10px">
+        <b>⏰ 제출 마감 안내</b> — 입력 화면 머리말에 마감 일시를 띄워요(⑥의 「제출 마감 안내」). 마감 뒤에는 ① <b>배포 → 배포 관리 → 보관처리</b>로 링크를 내리거나, <code>CFG.DEADLINE</code>을 <b>“마감됨”</b>으로 바꿔 새 버전을 배포하세요.<br>
+        <b>🧹 제출 기록 삭제</b> — 시트 메뉴 <b>📋 양식 수합 → ③ 응답 비우기</b>로 다음 행사에 다시 쓸 수 있어요(시트 주인만 실행 가능). 개인정보는 행사 종료·보존 기간이 지나면 <b>「응답」 시트와 서명 이미지 폴더를 함께 삭제</b>해 주세요.
+      </div>
+      <div class="qf-note">
+        <b>⚖️ 전자서명법 제3조 제1항 (참고)</b> — “전자서명은 전자적 형태라는 이유만으로 서명·서명날인 또는 기명날인의 효력이 부인되지 아니한다.” 이 양식 수합(손가락 서명 포함)은 <b>교내 동의서·신청서 확인용</b>으로 활용할 수 있어요. 다만 <b>법정 문서(각종 위원회 의결·법령이 서명을 요구하는 문서)나 예산 집행 증빙</b>에 쓰기 전에는 <b>행정실에 한 번 확인</b>받고, 필요하면 원본 모양 인쇄본을 출력해 결재에 첨부하세요.
+      </div>
+      <div class="qf-note" style="margin-bottom:0">
+        <b>🔒 개인정보·운영 주의</b>
+        <ul class="qf-safe-list">
+          <li>꼭 필요한 항목만 받으세요(성명·학년 반·연락처 등). 민감정보(건강·가족관계 등)는 목적이 분명할 때만, 동의 문구와 함께 받으세요.</li>
+          <li>웹 앱 주소는 <b>우리 반·학교 학부모님에게만</b> 공유하고, 시트와 서명 이미지 폴더는 <b>담당자만 볼 수 있게</b> 공유 범위를 확인하세요.</li>
+          <li>기기 토큰·4자리 확인코드는 <b>중복·대리 제출을 줄이는 장치</b>이지 완전 차단은 아니에요. 입력 미리보기에서 <b>한 기기 1명</b>(<code>ONE_PER_DEVICE</code>) 설정을 확인하세요.</li>
+          <li>법령·예산 문서에 쓰기 전 <b>행정실 확인</b>을 권장해요. (위 ⚖️ 참고)</li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </section>
 <div id="qrPrintArea" aria-hidden="true"></div>
+<div id="qfPrintArea" aria-hidden="true"></div>
 
 <section id="weeklyView" aria-label="📝 주안 생성기 — 주간 학습 계획·.hwpx" aria-hidden="true">
   <div class="wg-head">
@@ -8389,7 +8637,7 @@ function renderThread(){const th=$('#thread');syncClearBtn();
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div>${window.noteHomeHTML?window.noteHomeHTML():''}<div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${docsShown().length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${docsShown().length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${docsShown().length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button><button type="button" class="tl" data-openqr="1"><span class="ic">✍️</span><b>QR 전자 서명부</b><small>종이 서명부 대신 QR 한 장 — 스마트폰으로 이름 고르고 서명하면 구글 시트에 자동 기록 · 미서명자 자동 집계.</small></button><button type="button" class="tl" data-openweekly="1"><span class="ic">📝</span><b>주안 생성기</b><small>기초시간표·나이스 진도표를 넣으면 전주 완료 차시 +1부터 주안이 자동으로 — 교사용·학부모용 미리보기, .hwpx·복사·인쇄.</small></button><button type="button" class="tl" data-openfn="1"><span class="ic">📁</span><b>파일명 정리</b><small>받은 공문 꼬리표 떼기([학교명]·날짜·(1)·사본)와 예시 2개 똑딱파일명 — 바뀐 이름으로 ZIP·CSV, 개인정보 가리기.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div>${window.noteHomeHTML?window.noteHomeHTML():''}<div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${docsShown().length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${docsShown().length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${docsShown().length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button><button type="button" class="tl" data-openqr="1"><span class="ic">✍️</span><b>QR 전자 서명부</b><small>종이 서명부·동의서 대신 QR 한 장 — 이름 고르고 서명하면 구글 시트 자동 기록 · 미서명자 자동 집계 · 📋 양식 그대로(동의서·신청서) 수합·서명·원본 모양 인쇄.</small></button><button type="button" class="tl" data-openweekly="1"><span class="ic">📝</span><b>주안 생성기</b><small>기초시간표·나이스 진도표를 넣으면 전주 완료 차시 +1부터 주안이 자동으로 — 교사용·학부모용 미리보기, .hwpx·복사·인쇄.</small></button><button type="button" class="tl" data-openfn="1"><span class="ic">📁</span><b>파일명 정리</b><small>받은 공문 꼬리표 떼기([학교명]·날짜·(1)·사본)와 예시 2개 똑딱파일명 — 바뀐 이름으로 ZIP·CSV, 개인정보 가리기.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -25089,6 +25337,1664 @@ self.onmessage=async e=>{const m=e.data;try{const v=m.t==='load'?await load(m):m
     loadExamples: loadExamples,
     addFiles: addFiles,
     getItems: function () { return S.items; }
+  };
+})();
+</script>
+<script id="qrform-js">
+/* =========================================================================
+   📋 2026-12-26-qf1 — 양식 그대로 (동의서·신청서·설문지 수합)
+   · #qrView 안의 ② 탭(#qrTabForm) — ① 전자 서명부(#qrTabSign)는 그대로 유지
+   · 양식 붙여넣기/.hwpx/.txt/.csv → 빈칸·□·○·서명 자동 감지 → 항목 편집
+   · 학생·학부모 입력 미리보기 + 손가락 서명 패드 → 테스트 제출 → 수합 결과 표
+   · 구글 시트 CSV 가져오기 · 수합표 CSV · 원본 모양 인쇄(한 사람당 A4 한 장)
+   · 입력 항목에 맞춘 Apps Script Code.gs 생성(doGet/doPost·중복 방지·미제출 집계)
+   · 모든 처리는 브라우저 안에서만(서버 전송 0 · 외부 라이브러리 0)
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDateTime(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+      pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+  function safeName(s) {
+    return String(s || '양식').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || '양식';
+  }
+  function stampNow() {
+    var d = new Date();
+    return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  function val(id) { var el = $(id); return el ? el.value : ''; }
+  function setState(id, text, kind) {
+    var el = typeof id === 'string' ? $(id) : id;
+    if (!el) return;
+    el.className = 'qf-state' + (kind ? ' ' + kind : '');
+    el.textContent = text || '';
+  }
+  function fallbackCopy(t) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallbackCopy(t); });
+    }
+    return Promise.resolve(fallbackCopy(t));
+  }
+  function downloadBlob(blob, name) {
+    try {
+      var a = document.createElement('a');
+      var url = URL.createObjectURL(blob);
+      a.href = url; a.download = name; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+    } catch (e) {}
+  }
+  function downloadText(text, name, mime) {
+    downloadBlob(new Blob([text], { type: mime || 'text/plain;charset=utf-8' }), name);
+  }
+
+  /* ───────────────────────── 예시 양식 3종 ───────────────────────── */
+  var EXAMPLES = {
+    trip: {
+      title: '체험학습 참가 동의서',
+      text: [
+        '[체험학습 참가 동의서]',
+        '학생 이름: (          )   학년 반: (       )',
+        '체험학습 일시: 2027년 4월 16일(금) 09:00 ~ 15:00',
+        '체험학습 장소: 국립중원문화재연구소',
+        '안전 수칙을 지키고 체험학습에 성실히 참가하겠습니다.',
+        '□ 위 내용을 확인하였으며 체험학습 참가에 동의합니다.',
+        '비상 연락처: (              )',
+        '보호자 성명: (            )   서명: (          )'
+      ].join('\n')
+    },
+    afterschool: {
+      title: '방과후학교 프로그램 신청서',
+      text: [
+        '[방과후학교 프로그램 신청서]',
+        '학생 이름: (          )   학년 반: (       )',
+        '신청 프로그램: (                )',
+        '참여 여부: ○ 참여 희망   ○ 불참',
+        '프로그램 참여 중 안전교육과 활동에 성실히 참여하겠습니다.',
+        '□ 개인정보(학생 이름·학년 반) 수집 및 이용에 동의합니다. (필수)',
+        '보호자 연락처: (              )',
+        '보호자 서명: (          )'
+      ].join('\n')
+    },
+    privacy: {
+      title: '개인정보 수집·이용 동의서',
+      text: [
+        '[개인정보 수집·이용 동의서]',
+        '수집·이용 기관: (      )초등학교',
+        '수집 항목: 성명, 학년 반, 비상 연락처',
+        '수집 목적: 체험학습 안전 관리 및 긴급 연락',
+        '보유 기간: 체험학습 종료 후 1개월',
+        '□ 개인정보 수집·이용에 동의합니다. (필수)',
+        '□ 개인정보 제3자 제공에 동의합니다. (선택)',
+        '□ 동의하지 않습니다.',
+        '성명: (            )   서명: (          )'
+      ].join('\n')
+    }
+  };
+
+  var TYPES = [['text', '단답 텍스트'], ['consent', '동의 체크'], ['radio', '선택(라디오)'], ['signature', '손가락 서명']];
+  var TYPE_LABEL = { text: '단답', consent: '동의', radio: '선택', signature: '서명' };
+
+  /* ───────────────────────── 상태 ───────────────────────── */
+  var QF = {
+    title: '', text: '', titleLine: -1,
+    fields: [], tokens: {},
+    results: [], seq: 0, fidSeq: 0,
+    sigData: {}, sigInk: {},
+    codeText: '', codeTitleTouched: false,
+    inited: false
+  };
+
+  function qfField(fid) {
+    for (var i = 0; i < QF.fields.length; i++) if (QF.fields[i].id === fid) return QF.fields[i];
+    return null;
+  }
+  function qfLabelUsed(label, skipId) {
+    for (var i = 0; i < QF.fields.length; i++) if (QF.fields[i].id !== skipId && QF.fields[i].label === label) return true;
+    return false;
+  }
+  function qfUniqueLabel(label) {
+    label = String(label || '').trim() || '항목';
+    if (!qfLabelUsed(label)) return label;
+    for (var n = 2; n < 50; n++) if (!qfLabelUsed(label + ' (' + n + ')')) return label + ' (' + n + ')';
+    return label;
+  }
+  function mkField(label, type, required, options) {
+    var f = { id: 'f' + (++QF.fidSeq), label: qfUniqueLabel(label), type: type, required: !!required, options: options || [] };
+    QF.fields.push(f);
+    return f;
+  }
+  function qfCleanLabel(s) {
+    return String(s || '')
+      .replace(/^[\s\-•·:：\[\](){}<>《》\/|]+/, '')
+      .replace(/[\s:：\-–—\/|,]+$/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* ───────────────────────── 빈칸 감지 ───────────────────────── */
+  function qfDetect(text) {
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var savedFields = QF.fields; var savedSeq = QF.fidSeq;
+    QF.fields = []; QF.tokens = {}; QF.titleLine = -1;
+    var detectedTitle = '';
+
+    for (var ti = 0; ti < lines.length; ti++) {
+      var tt = lines[ti].trim();
+      if (!tt) continue;
+      var mt = /^[\[【《<](.+?)[\]】》>]$/.exec(tt);
+      if (mt) { detectedTitle = mt[1].trim(); QF.titleLine = ti; }
+      else if (tt.length <= 30 && !/[□☐○◯①-⑤()\[\]_]/.test(tt) && /[가-힣A-Za-z]/.test(tt)) { detectedTitle = tt; QF.titleLine = ti; }
+      break;
+    }
+
+    for (var li = 0; li < lines.length; li++) {
+      if (li === QF.titleLine) continue;
+      var line = lines[li];
+      if (!line.trim()) continue;
+      var tks = [];
+
+      /* 1) 동의 체크 □ */
+      var boxPos = []; var rb = /[□☐]/g; var mb;
+      while ((mb = rb.exec(line))) boxPos.push(mb.index);
+      if (boxPos.length) {
+        for (var b = 0; b < boxPos.length; b++) {
+          var s0 = boxPos[b] + 1, s1 = (b + 1 < boxPos.length ? boxPos[b + 1] : line.length);
+          var stmt = line.slice(s0, s1).replace(/\s+/g, ' ').trim();
+          var req = /\(\s*필수\s*\)/.test(stmt);
+          var opt = /\(\s*선택\s*\)/.test(stmt);
+          stmt = stmt.replace(/\s*\(\s*(필수|선택)\s*\)\s*/g, ' ').replace(/\s+/g, ' ');
+          stmt = stmt.replace(/^[\-·•:：\s]+/, '').replace(/[\s]+$/, '').trim();
+          if (!stmt) stmt = '동의 ' + (b + 1);
+          var fb = mkField(stmt.slice(0, 80), 'consent', req && !opt, []);
+          tks.push({ kind: 'box', start: boxPos[b], end: boxPos[b] + 1, fid: fb.id });
+        }
+      } else {
+        /* 2) 선택(라디오) ○ / ① */
+        var rp = []; var mr; var rr = /[○◯]/g;
+        while ((mr = rr.exec(line))) rp.push(mr.index);
+        if (rp.length < 2) { rr = /[①②③④⑤]/g; rp = []; while ((mr = rr.exec(line))) rp.push(mr.index); }
+        if (rp.length >= 2) {
+          var prefixRaw = line.slice(0, rp[0]).replace(/[\s:：\-]+$/, '').trim();
+          var opts = [];
+          for (var k = 0; k < rp.length; k++) {
+            var e0 = rp[k] + 1, e1 = (k + 1 < rp.length ? rp[k + 1] : line.length);
+            var o = line.slice(e0, e1).replace(/\s+/g, ' ').trim();
+            if (o) opts.push(o);
+          }
+          if (opts.length >= 2) {
+            var reqR = /\(\s*필수\s*\)/.test(prefixRaw);
+            var lbl = prefixRaw.replace(/\s*\(\s*(필수|선택)\s*\)\s*/g, '').trim() || '선택';
+            var fr = mkField(lbl, 'radio', reqR, opts);
+            tks.push({ kind: 'radio', start: rp[0], end: line.length, fid: fr.id });
+          }
+        } else {
+          /* 3) 빈칸 ( ) · [ ] · ___ · 서명 */
+          var bre = /\([\s_·.\-]{0,30}\)|\[[\s_·.\-]{0,30}\]|_{2,}/g; var bm;
+          var prevEnd = 0, lineLabels = [];
+          while ((bm = bre.exec(line))) {
+            var seg = line.slice(prevEnd, bm.index);
+            var label = qfCleanLabel(seg);
+            var isSig = /서명/.test(seg);
+            var type = 'text';
+            if (isSig) {
+              type = 'signature';
+              if (!label || label === '서명') {
+                var pre = '';
+                for (var q = lineLabels.length - 1; q >= 0; q--) {
+                  if (/성명|이름/.test(lineLabels[q])) { pre = lineLabels[q].replace(/(성명|이름).*$/, '').trim(); break; }
+                }
+                label = (pre ? pre + ' ' : '') + '서명';
+              }
+            } else if (!label) {
+              label = lineLabels.length ? lineLabels[lineLabels.length - 1] + ' (2)' : ('항목 ' + (QF.fields.length + 1));
+            }
+            var ff = mkField(label, type, false, []);
+            lineLabels.push(ff.label);
+            tks.push({ kind: (type === 'signature' ? 'sig' : 'blank'), start: bm.index, end: bm.index + bm[0].length, fid: ff.id });
+            prevEnd = bm.index + bm[0].length;
+          }
+        }
+      }
+      if (tks.length) QF.tokens[li] = tks;
+    }
+
+    if (!QF.fields.length) {
+      /* 빈칸을 못 찾았어도 기존 항목은 지키지 않음 — 사용자가 항목 추가로 직접 */
+    }
+    return { title: detectedTitle, count: QF.fields.length };
+  }
+
+  /* ───────────────────────── 항목 편집기 ───────────────────────── */
+  function typeOptionsHTML(sel) {
+    var h = '';
+    for (var i = 0; i < TYPES.length; i++) h += '<option value="' + TYPES[i][0] + '"' + (TYPES[i][0] === sel ? ' selected' : '') + '>' + TYPES[i][1] + '</option>';
+    return h;
+  }
+  function qfSyncIdField() {
+    var sel = $('qfIdField'); if (!sel) return;
+    var prev = sel.value;
+    var texts = QF.fields.filter(function (f) { return f.type === 'text'; });
+    var pool = texts.length ? texts : QF.fields;
+    var opts = ''; var def = '';
+    for (var i = 0; i < pool.length; i++) {
+      opts += '<option value="' + esc(pool[i].id) + '">' + esc(pool[i].label) + '</option>';
+      if (!def) def = pool[i].id;
+      if (/이름|성명/.test(pool[i].label) && !/서명/.test(pool[i].label)) { if (sel.value !== prev || i === 0) def = (def === def ? def : def); }
+    }
+    /* 이름/성명 항목을 기본 식별 항목으로 */
+    for (var j = 0; j < pool.length; j++) if (/이름|성명/.test(pool[j].label)) { def = pool[j].id; break; }
+    sel.innerHTML = opts || '<option value="">(항목 없음)</option>';
+    if (prev && pool.some(function (f) { return f.id === prev; })) sel.value = prev;
+    else sel.value = def;
+  }
+  function qfRenderEditor() {
+    var list = $('qfFieldList'); if (!list) return;
+    var h = '';
+    for (var i = 0; i < QF.fields.length; i++) {
+      var f = QF.fields[i];
+      h += '<div class="qf-frow" data-fid="' + f.id + '">' +
+        '<span class="qf-fnum">' + (i + 1) + '</span>' +
+        '<input type="text" class="qf-flabel" data-act="label" value="' + esc(f.label) + '" maxlength="80" aria-label="항목 이름">' +
+        '<select class="qf-ftype" data-act="type" aria-label="입력 종류">' + typeOptionsHTML(f.type) + '</select>' +
+        '<label class="qf-freq"><input type="checkbox" data-act="req"' + (f.required ? ' checked' : '') + '> 필수</label>' +
+        '<div class="qf-fops">' +
+        '<button type="button" class="qf-fbtn" data-act="up" title="위로" aria-label="위로"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="qf-fbtn" data-act="down" title="아래로" aria-label="아래로"' + (i === QF.fields.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button type="button" class="qf-fbtn del" data-act="del" title="삭제" aria-label="삭제">✕</button>' +
+        '</div>' +
+        '<input type="text" class="qf-fopts" data-act="opts" value="' + esc((f.options || []).join(' / ')) + '" placeholder="선택지 ( / 로 구분)" aria-label="선택지"' + (f.type === 'radio' ? '' : ' hidden') + '>' +
+        '</div>';
+    }
+    list.innerHTML = h;
+    var lead = $('qfFieldLead');
+    if (lead) lead.innerHTML = QF.fields.length
+      ? ('감지된 항목 <b>' + QF.fields.length + '개</b> — 이름·종류·필수를 고치거나 ↑↓로 순서를 바꿀 수 있어요.')
+      : '아직 항목이 없어요. 위에서 <b>예시</b>를 누르거나 양식을 붙여넣고 <b>빈칸 찾기</b>를 눌러 주세요.';
+    qfSyncIdField();
+  }
+
+  function qfParseOptions(s) {
+    return String(s || '').split(/\s*[\/,]\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function onFieldListClick(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var btn = t.closest('[data-act]');
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
+    if (act !== 'up' && act !== 'down' && act !== 'del') return;
+    var row = btn.closest('.qf-frow'); if (!row) return;
+    var fid = row.getAttribute('data-fid');
+    var idx = -1; for (var i = 0; i < QF.fields.length; i++) if (QF.fields[i].id === fid) { idx = i; break; }
+    if (idx < 0) return;
+    if (act === 'del') {
+      QF.fields.splice(idx, 1);
+      delete QF.sigData[fid]; delete QF.sigInk[fid];
+    } else if (act === 'up' && idx > 0) {
+      var x = QF.fields.splice(idx, 1)[0]; QF.fields.splice(idx - 1, 0, x);
+    } else if (act === 'down' && idx < QF.fields.length - 1) {
+      var y = QF.fields.splice(idx, 1)[0]; QF.fields.splice(idx + 1, 0, y);
+    }
+    qfRenderEditor(); qfRenderPreview(); qfRenderResults();
+  }
+  function onFieldListInput(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var act = t.getAttribute && t.getAttribute('data-act');
+    if (act !== 'label' && act !== 'opts') return;
+    var row = t.closest('.qf-frow'); if (!row) return;
+    var f = qfField(row.getAttribute('data-fid')); if (!f) return;
+    if (act === 'label') f.label = t.value;
+    else f.options = qfParseOptions(t.value);
+    qfRenderPreview();
+    if (act === 'label') qfSyncIdField();
+  }
+  function onFieldListChange(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var act = t.getAttribute && t.getAttribute('data-act');
+    if (act !== 'type' && act !== 'req') return;
+    var row = t.closest('.qf-frow'); if (!row) return;
+    var f = qfField(row.getAttribute('data-fid')); if (!f) return;
+    if (act === 'type') {
+      f.type = t.value;
+      if (f.type === 'radio' && !(f.options && f.options.length)) f.options = ['선택 1', '선택 2'];
+      qfRenderEditor();
+    } else {
+      f.required = !!t.checked;
+    }
+    qfRenderPreview();
+    qfSyncIdField();
+  }
+
+  /* ───────────────────────── 입력 미리보기 + 손가락 서명 ───────────────────────── */
+  function qfPrefillText(id) {
+    var el = document.querySelector('#qfPreview [data-pf="' + id + '"]');
+    if (!el) return '';
+    if (el.type === 'checkbox') return el.checked;
+    if (el.type === 'radio') {
+      var ck = document.querySelector('#qfPreview input[type="radio"][data-pf="' + id + '"]:checked');
+      return ck ? ck.value : '';
+    }
+    return el.value || '';
+  }
+  function qfRenderPreview() {
+    var box = $('qfPreview'); if (!box) return;
+    /* 현재 입력값 백업 */
+    var pre = {};
+    QF.fields.forEach(function (f) {
+      if (f.type === 'text') pre[f.id] = qfPrefillText(f.id);
+      else if (f.type === 'consent') pre[f.id] = qfPrefillText(f.id);
+      else if (f.type === 'radio') pre[f.id] = qfPrefillText(f.id);
+    });
+    var title = (val('qfTitle') || QF.title || '').trim() || '양식 제목';
+    var h = '<h4>' + esc(title) + '</h4><p class="p-sub">📱 QR로 접속한 학생·학부모님이 보는 화면 (미리보기)</p>';
+    if (!QF.fields.length) {
+      h += '<p class="qf-sub" style="margin:0">②에서 입력 항목을 만들면 여기에 입력 화면이 나타나요.</p>';
+    }
+    QF.fields.forEach(function (f) {
+      var req = f.required ? '<span class="req" aria-hidden="true">*</span>' : '';
+      h += '<div class="qf-pf">';
+      if (f.type === 'text') {
+        h += '<label for="qfp_' + f.id + '">' + esc(f.label) + req + '</label>' +
+          '<input class="qf-in" id="qfp_' + f.id + '" data-pf="' + f.id + '" type="text" value="' + esc(pre[f.id] || '') + '" placeholder="입력해 주세요" autocomplete="off">';
+      } else if (f.type === 'consent') {
+        h += '<label class="qf-check"><input type="checkbox" data-pf="' + f.id + '"' + (pre[f.id] ? ' checked' : '') + '><span>' + esc(f.label) + req + '</span></label>';
+      } else if (f.type === 'radio') {
+        h += '<label>' + esc(f.label) + req + '</label><div class="qf-radio" role="radiogroup" aria-label="' + esc(f.label) + '">';
+        (f.options || []).forEach(function (o) {
+          var ck = pre[f.id] === o ? ' checked' : '';
+          h += '<label><input type="radio" name="qfr_' + f.id + '" value="' + esc(o) + '" data-pf="' + f.id + '"' + ck + '> ' + esc(o) + '</label>';
+        });
+        h += '</div>';
+      } else if (f.type === 'signature') {
+        h += '<label>' + esc(f.label) + req + '</label>' +
+          '<div class="qf-sigwrap"><canvas data-pf="' + f.id + '" aria-label="' + esc(f.label) + ' 서명 칸"></canvas>' +
+          '<button type="button" class="qf-sigclr" data-sigclr="' + f.id + '">지우기</button></div>' +
+          '<p class="qf-sub" style="margin:4px 0 0">손가락(또는 마우스)으로 서명해 주세요.</p>';
+      }
+      h += '</div>';
+    });
+    box.innerHTML = h;
+    var cvs = box.querySelectorAll('canvas[data-pf]');
+    for (var i = 0; i < cvs.length; i++) qfBindSig(cvs[i]);
+  }
+
+  function qfBindSig(cv) {
+    var id = cv.getAttribute('data-pf');
+    var ctx = cv.getContext('2d');
+    var drawing = false;
+
+    function fit() {
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var sc = Math.min(1.5, window.devicePixelRatio || 1);
+      var w = Math.max(280, Math.round(r.width * sc)), hh = Math.max(110, Math.round(r.height * sc));
+      if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; }
+      ctx.lineWidth = 3.5 * sc; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0F172A';
+    }
+    function restore() {
+      if (!QF.sigData[id]) return;
+      var img = new Image();
+      img.onload = function () { try { ctx.drawImage(img, 0, 0, cv.width, cv.height); } catch (e) {} };
+      img.src = QF.sigData[id];
+    }
+    function pos(e) {
+      var r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (cv.width / (r.width || 1)), y: (e.clientY - r.top) * (cv.height / (r.height || 1)) };
+    }
+    function down(e) {
+      e.preventDefault();
+      fit();
+      if (QF.sigData[id] && !QF.sigInk[id]) restore();
+      drawing = true;
+      var p = pos(e);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.01, p.y + 0.01); ctx.stroke();
+      try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    function move(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+      QF.sigInk[id] = true;
+    }
+    function up() {
+      if (!drawing) return;
+      drawing = false;
+      QF.sigInk[id] = true;
+      try { QF.sigData[id] = cv.toDataURL('image/png'); } catch (x) {}
+    }
+    cv.addEventListener('pointerdown', down);
+    cv.addEventListener('pointermove', move);
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', up);
+    cv.addEventListener('pointerleave', up);
+    if (QF.sigData[id]) { QF.sigInk[id] = true; restore(); }
+  }
+
+  function qfClearSig(id) {
+    var cv = document.querySelector('#qfPreview canvas[data-pf="' + id + '"]');
+    if (cv) { try { cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); } catch (e) {} }
+    delete QF.sigData[id]; QF.sigInk[id] = false;
+  }
+  function qfResetPreviewInputs() {
+    var box = $('qfPreview'); if (!box) return;
+    box.querySelectorAll('input[data-pf]').forEach(function (el) {
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = false; else el.value = '';
+    });
+    QF.fields.forEach(function (f) { if (f.type === 'signature') qfClearSig(f.id); });
+    QF.sigData = {}; QF.sigInk = {};
+  }
+
+  function qfSubmitTest() {
+    var box = $('qfPreview');
+    if (!QF.fields.length) { setState('qfSubmitState', '먼저 위에서 입력 항목을 만들어 주세요.', 'err'); return false; }
+    var values = {}, missing = [];
+    QF.fields.forEach(function (f) {
+      if (f.type === 'text') {
+        var el = document.querySelector('#qfPreview [data-pf="' + f.id + '"]');
+        var v = el ? String(el.value || '').trim() : '';
+        values[f.id] = v;
+        if (f.required && !v) missing.push(f.label);
+      } else if (f.type === 'consent') {
+        var cb = document.querySelector('#qfPreview input[type="checkbox"][data-pf="' + f.id + '"]');
+        var c = !!(cb && cb.checked);
+        values[f.id] = c;
+        if (f.required && !c) missing.push(f.label);
+      } else if (f.type === 'radio') {
+        var rd = document.querySelector('#qfPreview input[type="radio"][data-pf="' + f.id + '"]:checked');
+        var rv = rd ? rd.value : '';
+        values[f.id] = rv;
+        if (f.required && !rv) missing.push(f.label);
+      } else if (f.type === 'signature') {
+        var cv = document.querySelector('#qfPreview canvas[data-pf="' + f.id + '"]');
+        var ink = !!QF.sigInk[f.id];
+        var durl = '';
+        if (ink && cv) { try { durl = cv.toDataURL('image/png'); } catch (e) { durl = QF.sigData[f.id] || ''; } }
+        values[f.id] = durl;
+        if (f.required && !(ink && durl)) missing.push(f.label);
+      }
+    });
+    if (missing.length) { setState('qfSubmitState', '필수 항목을 채워 주세요: ' + missing.join(', '), 'err'); return false; }
+    QF.results.push({ id: 'r' + (++QF.seq), time: new Date(), timeText: fmtDateTime(new Date()), values: values, src: 'test' });
+    qfRenderResults();
+    qfResetPreviewInputs();
+    if (!$('qfPreviewBox').hidden) qfFillPreviewBox();
+    setState('qfSubmitState', '✅ 수합 표에 1줄 추가됐어요 (총 ' + QF.results.length + '건)', 'ok');
+    return true;
+  }
+
+  /* ───────────────────────── 수합 결과 표 ───────────────────────── */
+  function qfCellHTML(f, v) {
+    if (f.type === 'consent') return v ? '동의 ✓' : '미동의';
+    if (f.type === 'signature') {
+      if (!v) return '—';
+      var sv = String(v);
+      if (sv.indexOf('data:image') === 0) return '<img class="qf-sigthumb" alt="서명" src="' + sv + '">';
+      return esc(sv.length > 80 ? sv.slice(0, 78) + '…' : sv);
+    }
+    var s = (v == null || v === '') ? '—' : String(v);
+    return esc(s);
+  }
+  function qfRenderResults() {
+    var tbl = $('qfResultTbl'); if (!tbl) return;
+    var thead = tbl.querySelector('thead'), tbody = tbl.querySelector('tbody');
+    var ncol = 2 + QF.fields.length + 1;
+    var hh = '<tr><th>#</th><th>제출 시각</th>';
+    QF.fields.forEach(function (f) { hh += '<th>' + esc(f.label) + ' <small style="font-weight:600;color:var(--sub)">' + (TYPE_LABEL[f.type] || '') + '</small></th>'; });
+    hh += '<th>삭제</th></tr>';
+    thead.innerHTML = hh;
+    if (!QF.results.length) {
+      tbody.innerHTML = '<tr><td class="qf-empty" colspan="' + ncol + '">아직 제출이 없어요. 위 ③ 미리보기에서 테스트 제출을 하거나, 구글 시트 CSV를 가져와 보세요.</td></tr>';
+    } else {
+      var b = '';
+      QF.results.forEach(function (r, ri) {
+        b += '<tr data-rid="' + r.id + '"><td>' + (ri + 1) + '</td><td>' + esc(r.timeText || fmtDateTime(r.time)) + '</td>';
+        QF.fields.forEach(function (f) { b += '<td>' + qfCellHTML(f, r.values[f.id]) + '</td>'; });
+        b += '<td><button type="button" class="qf-delrow" data-qfdelrow="' + r.id + '" aria-label="이 줄 삭제">✕</button></td></tr>';
+      });
+      tbody.innerHTML = b;
+    }
+    var meta = $('qfResultMeta');
+    if (meta) {
+      if (!QF.results.length) meta.textContent = '아직 제출이 없어요.';
+      else {
+        var last = QF.results[QF.results.length - 1];
+        var sigCount = 0;
+        QF.results.forEach(function (r) {
+          QF.fields.forEach(function (f) { if (f.type === 'signature' && r.values[f.id]) sigCount++; });
+        });
+        meta.innerHTML = '총 <b>' + QF.results.length + '건</b> · 서명 <b>' + sigCount + '건</b> · 마지막 제출 ' + esc(last.timeText || fmtDateTime(last.time));
+      }
+    }
+  }
+
+  function qfParseCsv(text) {
+    var rows = [], row = [], cur = '', inQ = false;
+    var s = String(text || '').replace(/^\uFEFF/, '');
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (inQ) {
+        if (ch === '"') { if (s.charAt(i + 1) === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\r') { /* skip */ }
+      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += ch;
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+  function qfCsvEscape(s) {
+    s = String(s == null ? '' : s);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function qfParseTime(t) {
+    t = String(t || '').trim();
+    if (!t) return null;
+    var d = new Date(t.replace(/\./g, '-').replace(/\s+/g, ' '));
+    if (isNaN(d.getTime())) d = new Date(t);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function qfImportCsv(text, name) {
+    if (!QF.fields.length) { setState('qfCsvState', '먼저 ②에서 입력 항목을 만들어 주세요.', 'err'); return 0; }
+    var rows = qfParseCsv(text);
+    if (rows.length < 2) { setState('qfCsvState', 'CSV에 머리글과 데이터 행이 있어야 해요.', 'err'); return 0; }
+    var header = rows[0].map(function (x) { return String(x || '').trim(); });
+    var tsCol = -1;
+    for (var i = 0; i < header.length; i++) if (/타임스탬프|제출\s*시각|^시각$|^시간$/.test(header[i])) { tsCol = i; break; }
+    var skipCols = {}; if (tsCol >= 0) skipCols[tsCol] = 1;
+    for (var j = 0; j < header.length; j++) if (/^(기기\s*토큰|확인|비고)$/.test(header[j])) skipCols[j] = 1;
+
+    var map = {}, used = {};
+    QF.fields.forEach(function (f) {
+      for (var c = 0; c < header.length; c++) {
+        if (used[c]) continue;
+        var hd = header[c].replace(/\s+/g, ' ');
+        var lb = String(f.label).replace(/\s+/g, ' ').trim();
+        if (hd === lb || (lb.length >= 5 && hd.indexOf(lb.slice(0, 5)) === 0) || (hd.length >= 5 && lb.indexOf(hd.slice(0, 5)) === 0)) {
+          map[f.id] = c; used[c] = 1; break;
+        }
+      }
+    });
+    var mappedCount = Object.keys(map).length;
+    if (mappedCount < QF.fields.length) {
+      var restCols = [];
+      for (var c2 = 0; c2 < header.length; c2++) if (!used[c2] && !skipCols[c2]) restCols.push(c2);
+      for (var k = 0; k < QF.fields.length; k++) {
+        var f2 = QF.fields[k];
+        if (map[f2.id] != null) continue;
+        if (restCols.length) { map[f2.id] = restCols.shift(); }
+      }
+    }
+
+    var added = 0;
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r];
+      if (!row.some(function (c) { return String(c).trim() !== ''; })) continue;
+      var vals = {};
+      QF.fields.forEach(function (f) {
+        var ci = map[f.id];
+        var raw = (ci != null && row[ci] != null) ? String(row[ci]).trim() : '';
+        if (f.type === 'consent') vals[f.id] = /^(동의|예|true|Y|O|✓|☑|1)$/i.test(raw);
+        else vals[f.id] = raw;
+      });
+      var tt = (tsCol >= 0 && row[tsCol] != null) ? String(row[tsCol]).trim() : '';
+      var dd = qfParseTime(tt) || new Date();
+      QF.results.push({ id: 'r' + (++QF.seq), time: dd, timeText: tt || fmtDateTime(dd), values: vals, src: 'csv' });
+      added++;
+    }
+    qfRenderResults();
+    if (!$('qfPreviewBox').hidden) qfFillPreviewBox();
+    var msg = added + '건을 CSV에서 가져왔어요 (총 ' + QF.results.length + '건)';
+    if (mappedCount < QF.fields.length) msg += ' · 열 이름으로 ' + mappedCount + '/' + QF.fields.length + '개 항목을 찾았어요';
+    setState('qfCsvState', msg, 'ok');
+    return added;
+  }
+
+  function qfExportCsv() {
+    if (!QF.fields.length) { setState('qfCsvState', '먼저 ②에서 입력 항목을 만들어 주세요.', 'err'); return; }
+    var head = ['제출 시각'].concat(QF.fields.map(function (f) { return f.label; }));
+    var lines = [head.map(qfCsvEscape).join(',')];
+    QF.results.forEach(function (r) {
+      var row = [r.timeText || fmtDateTime(r.time)];
+      QF.fields.forEach(function (f) {
+        var v = r.values[f.id];
+        if (f.type === 'consent') v = v ? '동의' : '미동의';
+        else if (f.type === 'signature') v = v ? (String(v).indexOf('data:image') === 0 ? '[서명 이미지]' : String(v)) : '';
+        row.push(v == null ? '' : v);
+      });
+      lines.push(row.map(qfCsvEscape).join(','));
+    });
+    var csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+    var name = '수합표_' + safeName(val('qfTitle') || QF.title) + '_' + stampNow() + '.csv';
+    downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), name);
+    setState('qfCsvState', '⬇ 수합표 CSV를 내려받았어요 (' + QF.results.length + '건 · ' + name + ')', 'ok');
+  }
+
+  /* ───────────────────────── 원본 모양 인쇄 ───────────────────────── */
+  function qfBuildSheets() {
+    var title = (val('qfTitle') || QF.title || '양식').trim();
+    var lines = String(QF.text || '').replace(/\r\n?/g, '\n').split('\n');
+    var usedFids = {};
+    Object.keys(QF.tokens).forEach(function (li) {
+      (QF.tokens[li] || []).forEach(function (t) { if (qfField(t.fid)) usedFids[t.fid] = 1; });
+    });
+    var out = '';
+    QF.results.forEach(function (r, ri) {
+      var html = '<div class="qf-sheet" data-ri="' + ri + '">';
+      html += '<div class="qf-sh-t">' + esc(title) + '</div>';
+      html += '<div class="qf-sh-m">제출 ' + (ri + 1) + ' / ' + QF.results.length + ' · ' + esc(r.timeText || fmtDateTime(r.time)) + '</div>';
+      for (var li = 0; li < lines.length; li++) {
+        if (li === QF.titleLine) continue;
+        var line = lines[li];
+        var tks = (QF.tokens[li] || []).filter(function (t) { return !!qfField(t.fid); });
+        if (!tks.length) {
+          html += '<div class="qf-p-line">' + (line.trim() ? esc(line) : '&nbsp;') + '</div>';
+          continue;
+        }
+        tks.sort(function (a, b) { return a.start - b.start; });
+        var pos = 0, lh = '';
+        tks.forEach(function (t) {
+          var f = qfField(t.fid); var v = r.values[t.fid];
+          if (t.start < pos) return;
+          lh += esc(line.slice(pos, t.start));
+          if (t.kind === 'box') {
+            lh += '<span class="qf-chk">' + (v ? '☑' : '□') + '</span>';
+            pos = t.end;
+          } else if (t.kind === 'radio') {
+            var selv = v == null ? '' : String(v);
+            (f.options || []).forEach(function (o, oi) {
+              lh += '<span class="qf-opt">' + (String(o) === selv ? '● ' : '○ ') + esc(o) + '</span>' + (oi < f.options.length - 1 ? '&nbsp;&nbsp;&nbsp;' : '');
+            });
+            pos = line.length;
+          } else if (t.kind === 'sig') {
+            if (v && String(v).indexOf('data:image') === 0) {
+              lh += '<span class="qf-fill sig"><img class="qf-sigprint" alt="서명" src="' + v + '"></span>';
+            } else if (v) {
+              lh += '<span class="qf-fill sig">' + esc(String(v).slice(0, 120)) + '</span>';
+            } else {
+              lh += '<span class="qf-fill sig">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>';
+            }
+            pos = t.end;
+          } else {
+            var shown = (v == null || v === '') ? '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : esc(f.type === 'consent' ? (v ? '동의' : '미동의') : v);
+            lh += '<span class="qf-fill">' + shown + '</span>';
+            pos = t.end;
+          }
+        });
+        if (pos < line.length) lh += esc(line.slice(pos));
+        html += '<div class="qf-p-line">' + (lh || '&nbsp;') + '</div>';
+      }
+      /* 원본 줄에 없는(직접 추가한) 항목 */
+      var extras = QF.fields.filter(function (f) { return !usedFids[f.id]; });
+      if (extras.length) {
+        html += '<div class="qf-extra"><b>추가 입력 항목</b><br>';
+        extras.forEach(function (f) {
+          var v = r.values[f.id];
+          var shown;
+          if (f.type === 'consent') shown = v ? '동의' : '미동의';
+          else if (f.type === 'signature') shown = (v && String(v).indexOf('data:image') === 0) ? '<img class="qf-sigprint" alt="서명" src="' + v + '">' : (v ? esc(String(v)) : '');
+          else shown = (v == null || v === '') ? '' : esc(String(v));
+          html += '· <b>' + esc(f.label) + '</b>: ' + (shown || '<span class="qf-fill">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>') + '<br>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+      out += html;
+    });
+    return out;
+  }
+  function qfFillPreviewBox() {
+    var box = $('qfPreviewBox'); if (!box) return false;
+    if (!QF.results.length) {
+      box.hidden = true; box.innerHTML = '';
+      setState('qfPrintState', '먼저 테스트 제출이나 CSV 가져오기로 결과를 만들어 주세요.', 'err');
+      return false;
+    }
+    box.innerHTML = qfBuildSheets();
+    box.hidden = false;
+    setState('qfPrintState', '👁 인쇄 미리보기 ' + QF.results.length + '장 — [원본 모양 인쇄 / PDF]를 누르면 한 사람당 A4 한 장씩 인쇄돼요.', 'ok');
+    return true;
+  }
+  function qfPrint() {
+    if (!QF.results.length) { setState('qfPrintState', '먼저 테스트 제출이나 CSV 가져오기로 결과를 만들어 주세요.', 'err'); return; }
+    var pa = $('qfPrintArea');
+    if (pa) pa.innerHTML = qfBuildSheets();
+    document.body.classList.add('qf-printing');
+    try { window.print(); } catch (e) {}
+    setTimeout(function () { document.body.classList.remove('qf-printing'); }, 1200);
+  }
+
+  /* ───────────────────────── .hwpx · .txt · .csv 파일 ───────────────────────── */
+  function qfU16(dv, off) { return dv.getUint16(off, true); }
+  function qfU32(dv, off) { return dv.getUint32(off, true); }
+  function qfXmlDecode(s) {
+    return String(s || '')
+      .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(parseInt(d, 10)); })
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  }
+  function qfExtractHwpxText(arrayBuffer) {
+    var dv = new DataView(arrayBuffer);
+    var bytes = new Uint8Array(arrayBuffer);
+    /* EOCD 찾기 */
+    var eocd = -1;
+    for (var i = bytes.length - 22; i >= 0 && i >= bytes.length - 65558; i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('ZIP 형식이 아니에요(.hwpx 가 맞는지 확인해 주세요).');
+    var count = qfU16(dv, eocd + 10);
+    var cdOffset = qfU32(dv, eocd + 16);
+    var entries = [];
+    var p = cdOffset;
+    for (var n = 0; n < count; n++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      var method = qfU16(dv, p + 10);
+      var csize = qfU32(dv, p + 20);
+      var usize = qfU32(dv, p + 24);
+      var nlen = qfU16(dv, p + 28);
+      var elen = qfU16(dv, p + 30);
+      var clen = qfU16(dv, p + 32);
+      var lho = qfU32(dv, p + 42);
+      var name = new TextDecoder('utf-8').decode(bytes.subarray(p + 46, p + 46 + nlen));
+      entries.push({ name: name, method: method, csize: csize, usize: usize, lho: lho });
+      p += 46 + nlen + elen + clen;
+    }
+    var sections = entries.filter(function (e) { return /^Contents\/section\d+\.xml$/i.test(e.name); })
+      .sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true }); });
+    if (!sections.length) sections = entries.filter(function (e) { return /section.*\.xml$/i.test(e.name); });
+    if (!sections.length) throw new Error('한글 문서 본문(section XML)을 찾지 못했어요.');
+
+    function readRaw(e) {
+      var ln = qfU16(dv, e.lho + 26), le = qfU16(dv, e.lho + 28);
+      var start = e.lho + 30 + ln + le;
+      return bytes.subarray(start, start + e.csize);
+    }
+    var jobs = sections.map(function (e) {
+      var raw = readRaw(e);
+      if (e.method === 0) return Promise.resolve(new TextDecoder('utf-8').decode(raw));
+      if (e.method !== 8) return Promise.reject(new Error('지원하지 않는 압축 방식이에요: ' + e.method));
+      if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('이 브라우저는 DecompressionStream 을 지원하지 않아요.'));
+      var ds = new DecompressionStream('deflate-raw');
+      var stream = new Blob([raw]).stream().pipeThrough(ds);
+      return new Response(stream).arrayBuffer().then(function (ab) { return new TextDecoder('utf-8').decode(ab); });
+    });
+    return Promise.all(jobs).then(function (xmls) {
+      var out = [];
+      xmls.forEach(function (xml) {
+        var paras = xml.match(/<(?:hp:)?p\b[^>]*>[\s\S]*?<\/(?:hp:)?p>/g) || [];
+        if (!paras.length) paras = [xml];
+        paras.forEach(function (para) {
+          var ts = para.match(/<(?:hp:)?t\b[^>]*>[\s\S]*?<\/(?:hp:)?t>/g) || [];
+          var text = '';
+          ts.forEach(function (t) { text += t.replace(/^<(?:hp:)?t\b[^>]*>/, '').replace(/<\/(?:hp:)?t>$/, ''); });
+          text = qfXmlDecode(text).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/\s+$/, '');
+          out.push(text);
+        });
+      });
+      return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    });
+  }
+
+  function qfFieldsFromCsv(text) {
+    var rows = qfParseCsv(text);
+    if (!rows.length) return 0;
+    var start = 0;
+    if (rows[0].length && /^(항목|항목명|질문|이름|label)$/i.test(String(rows[0][0]).trim())) start = 1;
+    QF.fields = []; QF.tokens = {}; QF.titleLine = -1; QF.fidSeq = 0;
+    for (var r = start; r < rows.length; r++) {
+      var row = rows[r];
+      var label = String(row[0] || '').trim();
+      if (!label) continue;
+      var kindRaw = String(row[1] || '').trim();
+      var type = 'text';
+      if (/동의|체크/.test(kindRaw)) type = 'consent';
+      else if (/선택|라디오/.test(kindRaw)) type = 'radio';
+      else if (/서명/.test(kindRaw)) type = 'signature';
+      var opts = row[2] ? qfParseOptions(String(row[2])) : [];
+      if (type === 'radio' && opts.length < 2) opts = ['선택 1', '선택 2'];
+      mkField(label, type, /필수/.test(kindRaw), opts);
+    }
+    return QF.fields.length;
+  }
+
+  function qfReadUpload(file) {
+    if (!file) return;
+    var nm = String(file.name || '');
+    var low = nm.toLowerCase();
+    if (/\.hwpx$/.test(low)) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          qfExtractHwpxText(fr.result).then(function (txt) {
+            if (!txt || !txt.trim()) { setState('qfLoadState', '.hwpx 에서 글자를 찾지 못했어요.', 'err'); return; }
+            $('qfText').value = txt;
+            QF.text = txt;
+            var res = qfDetect(txt);
+            if (res.title && (!val('qfTitle') || !QF.title)) { $('qfTitle').value = res.title; QF.title = res.title; }
+            qfAfterDetect('📂 .hwpx 에서 글자 ' + txt.length.toLocaleString() + '자 추출 · 빈칸 ' + res.count + '개를 찾았어요.');
+          }, function (err) {
+            setState('qfLoadState', '.hwpx 를 읽지 못했어요: ' + (err && err.message ? err.message : err), 'err');
+          });
+        } catch (e) {
+          setState('qfLoadState', '.hwpx 를 읽지 못했어요: ' + (e && e.message ? e.message : e), 'err');
+        }
+      };
+      fr.onerror = function () { setState('qfLoadState', '파일을 읽지 못했어요.', 'err'); };
+      fr.readAsArrayBuffer(file);
+      return;
+    }
+    if (/\.csv$/.test(low)) {
+      var fr2 = new FileReader();
+      fr2.onload = function () {
+        var txt = String(fr2.result || '');
+        if (/[(\[]\s{2,}|_{2,}|□|○/.test(txt)) {
+          $('qfText').value = txt;
+          QF.text = txt;
+          var res = qfDetect(txt);
+          qfAfterDetect('📂 CSV에서 글자 ' + txt.length.toLocaleString() + '자 · 빈칸 ' + res.count + '개를 찾았어요.');
+        } else {
+          var nf = qfFieldsFromCsv(txt);
+          QF.text = ''; $('qfText').value = '';
+          qfRenderEditor(); qfRenderPreview(); qfClearResultsSilent(); qfRenderResults();
+          setState('qfLoadState', '📂 CSV 표에서 항목 ' + nf + '개를 만들었어요.', nf ? 'ok' : 'warn');
+        }
+      };
+      fr2.onerror = function () { setState('qfLoadState', '파일을 읽지 못했어요.', 'err'); };
+      fr2.readAsText(file, 'utf-8');
+      return;
+    }
+    /* .txt */
+    var fr3 = new FileReader();
+    fr3.onload = function () {
+      var txt = String(fr3.result || '');
+      $('qfText').value = txt; QF.text = txt;
+      var res = qfDetect(txt);
+      if (res.title && !val('qfTitle')) { $('qfTitle').value = res.title; QF.title = res.title; }
+      qfAfterDetect('📂 ' + nm + ' 글자 ' + txt.length.toLocaleString() + '자 · 빈칸 ' + res.count + '개를 찾았어요.');
+    };
+    fr3.onerror = function () { setState('qfLoadState', '파일을 읽지 못했어요.', 'err'); };
+    fr3.readAsText(file, 'utf-8');
+  }
+
+  function qfClearResultsSilent() {
+    QF.results = []; QF.seq = 0;
+    var box = $('qfPreviewBox'); if (box) { box.hidden = true; box.innerHTML = ''; }
+    setState('qfSubmitState', '', '');
+    setState('qfCsvState', '', '');
+    setState('qfPrintState', '', '');
+  }
+  function qfAfterDetect(msg) {
+    qfClearResultsSilent();
+    var title = val('qfTitle');
+    if (title) QF.title = title;
+    if (!QF.codeTitleTouched) $('qfCodeTitle').value = QF.title || '';
+    qfRenderEditor(); qfRenderPreview(); qfRenderResults();
+    if ($('qfFieldList').children.length) {
+      setState('qfLoadState', msg || ('빈칸 ' + QF.fields.length + '개를 찾았어요.'), 'ok');
+    } else {
+      setState('qfLoadState', '빈칸·□·○·서명을 찾지 못했어요. 아래 [+ 항목 추가]로 직접 만들어 보세요.', 'warn');
+    }
+  }
+  function qfRunDetect() {
+    var txt = val('qfText');
+    if (!txt.trim()) { setState('qfLoadState', '양식 내용을 먼저 붙여넣어 주세요.', 'err'); return; }
+    QF.text = txt;
+    var res = qfDetect(txt);
+    if (res.title) { $('qfTitle').value = res.title; QF.title = res.title; }
+    qfAfterDetect('🔍 빈칸 ' + res.count + '개를 찾아 입력 항목으로 만들었어요.');
+  }
+  function qfLoadExample(key) {
+    var ex = EXAMPLES[key]; if (!ex) return;
+    $('qfTitle').value = ex.title; QF.title = ex.title;
+    $('qfText').value = ex.text; QF.text = ex.text;
+    QF.titleLine = -1;
+    var res = qfDetect(ex.text);
+    $('qfTitle').value = QF.title || ex.title;
+    if (!QF.codeTitleTouched) $('qfCodeTitle').value = ex.title;
+    qfClearResultsSilent();
+    qfRenderEditor(); qfRenderPreview(); qfRenderResults();
+    setState('qfLoadState', '📋 예시 「' + ex.title + '」 — 입력 항목 ' + res.count + '개를 찾았어요.', 'ok');
+  }
+
+  /* ───────────────────────── Code.gs 생성 ───────────────────────── */
+  function qfColLetter(n) {
+    var s = '';
+    while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+    return s;
+  }
+  var HTML_END_SCRIPT = '<' + '/script>';
+  var HTML_END_HEAD = '<' + '/head>';
+  var HTML_END_BODY = '<' + '/body>';
+  var HTML_END_HTML = '<' + '/html>';
+  var HTML_END_STYLE = '<' + '/style>';
+  function qfJsLineLiteral(line) {
+    var idx = line.indexOf(HTML_END_SCRIPT);
+    if (idx >= 0) {
+      var a = line.slice(0, idx), b = line.slice(idx + HTML_END_SCRIPT.length);
+      return JSON.stringify(a) + ' + "<" + "/script>" + ' + JSON.stringify(b);
+    }
+    return JSON.stringify(line);
+  }
+  function qfFormHtmlLines(fieldsJson) {
+    var L = [];
+    L.push('<!DOCTYPE html>');
+    L.push('<html lang="ko">');
+    L.push('<head>');
+    L.push('<meta charset="utf-8">');
+    L.push('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
+    L.push('<title>📋 온라인 신청·동의</title>');
+    L.push('<style>');
+    L.push(':root{--pri:#0F766E;--pri2:#E3F4F1;--bg:#F3F6F5;--card:#fff;--ink:#0F172A;--sub:#475569;--line:#D6DFDC}');
+    L.push('*{box-sizing:border-box}');
+    L.push('html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}');
+    L.push('#app{max-width:560px;margin:0 auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom,0px))}');
+    L.push('.hd{padding:8px 4px 12px}');
+    L.push('.hd-badge{display:inline-block;background:var(--pri2);color:var(--pri);font-weight:800;font-size:12.5px;border-radius:999px;padding:3px 10px}');
+    L.push('h1{font-size:21px;line-height:1.3;margin:8px 0 4px;letter-spacing:-.02em}');
+    L.push('.hd-sub{margin:0;color:var(--sub);font-size:14px}');
+    L.push('.banner{background:#FEF3C7;border:1px solid #FCD34D;color:#78350F;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin:10px 0}');
+    L.push('.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(15,23,42,.05)}');
+    L.push('.f{margin:0 0 14px}');
+    L.push('.f:last-child{margin-bottom:0}');
+    L.push('.f > label{display:block;font-size:14px;font-weight:800;margin-bottom:5px;line-height:1.45}');
+    L.push('.req{color:#DC2626;margin-left:2px}');
+    L.push('input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:#fff;color:var(--ink)}');
+    L.push('input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(15,118,110,.18)}');
+    L.push('.chk{display:flex;align-items:flex-start;gap:8px;font-size:15px;font-weight:600;line-height:1.5}');
+    L.push('.chk input{width:20px;height:20px;margin-top:1px;flex:none}');
+    L.push('.rads{display:flex;gap:14px;flex-wrap:wrap}');
+    L.push('.rads label{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}');
+    L.push('.sigwrap{position:relative;border:1.5px dashed #9CCBC4;border-radius:12px;background:#FCFEFD;overflow:hidden}');
+    L.push('canvas{display:block;width:100%;height:160px;touch-action:none;cursor:crosshair}');
+    L.push('.clr{position:absolute;right:8px;top:8px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer}');
+    L.push('.pri{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--pri);color:#fff;font-size:17px;font-weight:800;padding:15px;cursor:pointer}');
+    L.push('.pri:disabled{opacity:.4;cursor:default}');
+    L.push('.ok{background:#DCFCE7;border-color:#86EFAC;color:#14532D;font-weight:800;font-size:17px;text-align:center;padding:22px 14px}');
+    L.push('.err{background:#FEE2E2;border-color:#FCA5A5;color:#7F1D1D;font-size:14px;font-weight:600}');
+    L.push('.hint{color:var(--sub);font-size:12.5px;margin:8px 0 0}');
+    L.push('.foot{color:#94A3B8;font-size:11.5px;text-align:center;margin:18px 0 0}');
+    L.push(HTML_END_STYLE);
+    L.push(HTML_END_HEAD);
+    L.push('<body>');
+    L.push('<div id="app">');
+    L.push('  <header class="hd">');
+    L.push('    <span class="hd-badge">📋 온라인 신청·동의</span>');
+    L.push('    <h1 id="ttl">불러오는 중…</h1>');
+    L.push('    <p class="hd-sub" id="dl" hidden></p>');
+    L.push('  </header>');
+    L.push('  <div id="banner" class="banner" hidden></div>');
+    L.push('  <div id="loading" class="box">양식을 불러오는 중이에요…</div>');
+    L.push('  <div id="err" class="box err" hidden></div>');
+    L.push('  <section id="form" class="box" hidden></section>');
+    L.push('  <button type="button" id="go" class="pri" hidden>제출하기</button>');
+    L.push('  <div id="done" class="box ok" hidden></div>');
+    L.push('  <p class="foot">입력하신 내용은 신청·동의 확인 목적으로만 사용돼요 · 학교업무 길잡이</p>');
+    L.push('</div>');
+    L.push('<script>');
+    L.push('(function(){');
+    L.push('  var FIELDS = ' + fieldsJson + ';');
+    L.push('  var SIGS = {};');
+    L.push('  function $(id){ return document.getElementById(id); }');
+    L.push('  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : "&quot;"; }); }');
+    L.push('  function tok(){ try { var k = "qf_dev_token"; var t = localStorage.getItem(k); if (!t) { t = "d" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, t); } return t; } catch (e) { return "d0"; } }');
+    L.push('  function showErr(m){ var e = $("err"); e.hidden = false; e.textContent = m; }');
+    L.push('  function bindSig(cv){');
+    L.push('    var id = cv.getAttribute("data-sig"); var ctx = cv.getContext("2d"); var drawing = false;');
+    L.push('    function fit(){ var r = cv.getBoundingClientRect(); if (!r.width) return; var sc = Math.min(1.5, window.devicePixelRatio || 1); var w = Math.max(280, Math.round(r.width * sc)), hh = Math.max(110, Math.round(r.height * sc)); if (cv.width !== w || cv.height !== hh) { cv.width = w; cv.height = hh; } ctx.lineWidth = 4 * sc; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0F172A"; }');
+    L.push('    function pos(e){ var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (cv.width / (r.width || 1)), y: (e.clientY - r.top) * (cv.height / (r.height || 1)) }; }');
+    L.push('    function down(e){ e.preventDefault(); fit(); drawing = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.01, p.y + 0.01); ctx.stroke(); try { cv.setPointerCapture(e.pointerId); } catch (x) {} }');
+    L.push('    function move(e){ if (!drawing) return; e.preventDefault(); var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }');
+    L.push('    function up(){ if (!drawing) return; drawing = false; try { SIGS[id] = cv.toDataURL("image/png"); } catch (x) {} }');
+    L.push('    cv.addEventListener("pointerdown", down); cv.addEventListener("pointermove", move); cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); cv.addEventListener("pointerleave", up);');
+    L.push('  }');
+    L.push('  function render(st){');
+    L.push('    $("loading").hidden = true;');
+    L.push('    $("ttl").textContent = st.title || "신청·동의";');
+    L.push('    if (st.deadline) { $("dl").hidden = false; $("dl").textContent = "⏰ 제출 마감: " + st.deadline; }');
+    L.push('    if (st.useCode) { $("banner").hidden = false; $("banner").textContent = "현장 확인코드 4자리를 아래에 입력해 주세요."; }');
+    L.push('    var h = "";');
+    L.push('    if (st.useCode) h += \'<div class="f"><label for="code">현장 확인코드 4자리<span class="req">*</span></label><input id="code" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></div>\';');
+    L.push('    for (var i = 0; i < FIELDS.length; i++) {');
+    L.push('      var f = FIELDS[i]; var r = f.required ? \'<span class="req">*</span>\' : "";');
+    L.push('      h += \'<div class="f">\';');
+    L.push('      if (f.type === "text") h += \'<label for="f_\' + f.id + \'">\' + esc(f.label) + r + \'</label><input id="f_\' + f.id + \'" type="text" data-fid="\' + f.id + \'" autocomplete="off">\';');
+    L.push('      else if (f.type === "consent") h += \'<label class="chk"><input type="checkbox" data-fid="\' + f.id + \'"><span>\' + esc(f.label) + r + \'</span></label>\';');
+    L.push('      else if (f.type === "radio") { h += \'<label>\' + esc(f.label) + r + \'</label><div class="rads">\'; for (var o = 0; o < f.options.length; o++) h += \'<label><input type="radio" name="r_\' + f.id + \'" value="\' + esc(f.options[o]) + \'" data-fid="\' + f.id + \'"> \' + esc(f.options[o]) + \'</label>\'; h += \'</div>\'; }');
+    L.push('      else if (f.type === "signature") h += \'<label>\' + esc(f.label) + r + \'</label><div class="sigwrap"><canvas data-sig="\' + f.id + \'" width="900" height="300"></canvas><button type="button" class="clr" data-clr="\' + f.id + \'">지우기</button></div><p class="hint">손가락으로 서명해 주세요.</p>\';');
+    L.push('      h += \'</div>\';');
+    L.push('    }');
+    L.push('    $("form").innerHTML = h; $("form").hidden = false; $("go").hidden = false;');
+    L.push('    var cvs = $("form").querySelectorAll("canvas[data-sig]");');
+    L.push('    for (var c = 0; c < cvs.length; c++) bindSig(cvs[c]);');
+    L.push('    window.__ST = st;');
+    L.push('  }');
+    L.push('  document.addEventListener("click", function(e){');
+    L.push('    var t = e.target; if (!t || !t.getAttribute) return; var id = t.getAttribute("data-clr"); if (!id) return;');
+    L.push('    var cv = $("form").querySelector("canvas[data-sig=\'" + id + "\']");');
+    L.push('    if (cv) { try { cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); } catch (x) {} } delete SIGS[id];');
+    L.push('  });');
+    L.push('  $("go").addEventListener("click", function(){');
+    L.push('    var st = window.__ST || {}; var vals = {}; var miss = [];');
+    L.push('    for (var i = 0; i < FIELDS.length; i++) {');
+    L.push('      var f = FIELDS[i];');
+    L.push('      if (f.type === "text") { var el = $("f_" + f.id); var v = el ? el.value.trim() : ""; vals[f.id] = v; if (f.required && !v) miss.push(f.label); }');
+    L.push('      else if (f.type === "consent") { var cb = $("form").querySelector(\'input[type=checkbox][data-fid="\' + f.id + \'"]\'); var c = !!(cb && cb.checked); vals[f.id] = c; if (f.required && !c) miss.push(f.label); }');
+    L.push('      else if (f.type === "radio") { var rd = $("form").querySelector(\'input[type=radio][data-fid="\' + f.id + \'"]:checked\'); var rv = rd ? rd.value : ""; vals[f.id] = rv; if (f.required && !rv) miss.push(f.label); }');
+    L.push('      else if (f.type === "signature") { var sv = SIGS[f.id] || ""; vals[f.id] = sv; if (f.required && !sv) miss.push(f.label); }');
+    L.push('    }');
+    L.push('    if (miss.length) { showErr("필수 항목을 채워 주세요: " + miss.join(", ")); return; }');
+    L.push('    var codeEl = $("code"); var code = codeEl ? codeEl.value.replace(/[^0-9]/g, "") : "";');
+    L.push('    if (st.useCode && code.length !== 4) { showErr("현장 확인코드 4자리를 입력해 주세요."); return; }');
+    L.push('    $("go").disabled = true;');
+    L.push('    google.script.run.withSuccessHandler(function(r){');
+    L.push('      $("go").disabled = false;');
+    L.push('      if (!r || !r.ok) { showErr((r && r.msg) || "제출하지 못했어요."); return; }');
+    L.push('      $("form").hidden = true; $("go").hidden = true; $("banner").hidden = true; $("err").hidden = true;');
+    L.push('      $("done").hidden = false; $("done").textContent = "✅ " + (r.msg || "제출 완료") + " (" + r.time + ")";');
+    L.push('    }).withFailureHandler(function(e){ $("go").disabled = false; showErr("제출 중 문제가 생겼어요: " + (e && e.message ? e.message : e)); }).submitForm({ values: vals, token: tok(), code: code });');
+    L.push('  });');
+    L.push('  if (window.google && google.script && google.script.run) {');
+    L.push('    google.script.run.withSuccessHandler(render).withFailureHandler(function(e){ $("loading").hidden = true; showErr("양식을 불러오지 못했어요: " + (e && e.message ? e.message : e)); }).getState();');
+    L.push('  } else { $("loading").hidden = true; $("ttl").textContent = "온라인 신청·동의"; showErr("Apps Script 웹 앱으로 배포한 뒤 사용해 주세요."); }');
+    L.push('})();');
+    L.push(HTML_END_SCRIPT);
+    L.push(HTML_END_BODY);
+    L.push(HTML_END_HTML);
+    return L;
+  }
+
+  function qfBuildCodeGs() {
+    var title = (val('qfCodeTitle') || val('qfTitle') || QF.title || '양식 수합').trim();
+    var deadline = (val('qfDeadline') || '').trim();
+    var code4 = (val('qfCodeIn') || '').replace(/[^0-9]/g, '').slice(0, 4);
+    var useCode = code4.length === 4;
+    var idSel = $('qfIdField');
+    var idField = (idSel && idSel.value) || (QF.fields[0] ? QF.fields[0].id : '');
+    var defs = QF.fields.map(function (f, i) {
+      return { id: f.id, label: f.label, type: f.type, required: !!f.required, options: (f.options || []).filter(Boolean), col: qfColLetter(3 + i) };
+    });
+    var titleJson = JSON.stringify(title);
+    var deadlineJson = JSON.stringify(deadline);
+    var codeJson = JSON.stringify(useCode ? code4 : '1234');
+    var idFieldJson = JSON.stringify(idField);
+    var fieldsJsonPretty = JSON.stringify(defs, null, 2);
+    var fieldsJsonCompact = JSON.stringify(defs);
+
+    var htmlLines = qfFormHtmlLines(fieldsJsonCompact);
+    var formHtmlCode = 'var FORM_HTML = [\n  ' + htmlLines.map(qfJsLineLiteral).join(',\n  ') + '\n].join("\\n");';
+
+    var head = '/*******************************************************************************\n' +
+      ' * 📋 양식 그대로 — 동의서·신청서·설문지 수합 (구글 스프레드시트 + Google Apps Script)\n' +
+      ' *\n' +
+      ' *   · QR을 찍으면 스마트폰 브라우저에서 양식 입력 → 손가락 서명 → 제출\n' +
+      ' *   · 제출하면 「응답」 시트에 자동 저장, 「요약」 시트가 자동 집계(미제출자 포함)\n' +
+      ' *   · 양식: ' + title.replace(/\*\//g, '* /') + '\n' +
+      ' *   · 설치·로그인 없음 · 무료(내 구글 계정) · 외부 서비스 없음\n' +
+      ' *\n' +
+      ' *   사용 순서\n' +
+      ' *   1) 이 코드를 「확장 프로그램 → Apps Script」에 붙여넣고 💾 저장\n' +
+      ' *   2) 함수 목록에서 initSheet 를 골라 ▶ 실행 (권한 허용 · 시트 3개 자동 생성)\n' +
+      ' *   3) 배포 → 새 배포 → 웹 앱 (실행 계정: 나 / 액세스 권한: 모든 사용자) → 배포\n' +
+      ' *   4) 나온 웹 앱 URL(…/exec)을 학교업무 길잡이의 QR 생성기에 붙여넣기\n' +
+      ' *\n' +
+      ' *   ※ 맨 아래 FORM_HTML 은 입력 화면(모바일)입니다. 고치지 않아도 됩니다.\n' +
+      ' ******************************************************************************/\n\n';
+
+    var cfg = '/* ─────────────── ① 여기만 바꾸면 돼요 ─────────────── */\n' +
+      'var CFG = {\n' +
+      '  TITLE: ' + titleJson + ',\n' +
+      '  DEADLINE: ' + deadlineJson + ',   // 제출 마감 안내 (입력 화면 머리말에 표시 · 비워도 됨)\n' +
+      '  USE_CODE: ' + (useCode ? 'true' : 'false') + ',          // 현장 4자리 확인코드 사용\n' +
+      '  CODE: ' + codeJson + ',            // 4자리 확인코드 — 그날 화면(QR 안내판)에 적어 보여 주세요\n' +
+      '  ONE_PER_DEVICE: true,       // 한 기기(브라우저)에서 1명만 제출 → 대리 제출 줄이기\n' +
+      '  ALLOW_RESIGN: false,        // 같은 사람의 재제출 허용 (false = 중복 제출 차단)\n' +
+      '  ID_FIELD: ' + idFieldJson + ',    // 제출자 식별 항목 id (중복·미제출 집계 기준)\n' +
+      '  SHEET_LIST: \'명단\',       // 제출자 명단 (B열 성명) — 미제출자 집계용\n' +
+      '  SHEET_LOG: \'응답\',        // 제출 기록\n' +
+      '  SHEET_SUM: \'요약\',        // 자동 집계\n' +
+      '  SIG_FOLDER: \'양식_서명이미지\'  // 서명 PNG 를 모아 둘 내 드라이브 폴더\n' +
+      '};\n\n' +
+      '/* ─────────────── ② 양식 항목 (위 화면에서 만든 그대로) ─────────────── */\n' +
+      'var FIELDS = ' + fieldsJsonPretty + ';\n';
+
+    var body = `
+/* ─────────────── ③ 시트 메뉴 (시트를 새로고침하면 생김) ─────────────── */
+function onOpen() {
+  try {
+    SpreadsheetApp.getUi().createMenu('📋 양식 수합')
+      .addItem('① 시트 3개 만들기 · 초기화 (initSheet)', 'initSheet')
+      .addItem('② 요약 새로 고침 (refreshSummary)', 'refreshSummary')
+      .addItem('③ 응답 비우기 (새 행사 시작)', 'clearLog')
+      .addToUi();
+  } catch (e) {}
+}
+
+/* ─────────────── ④ 시트 만들기 (처음 한 번 실행) ─────────────── */
+function initSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  /* 「명단」 — A 연번 · B 성명 · C 비고(선택) */
+  var list = ss.getSheetByName(CFG.SHEET_LIST);
+  if (!list) list = ss.insertSheet(CFG.SHEET_LIST, 0);
+  if (String(list.getRange('A1').getValue()).trim() === '') {
+    list.clear();
+    list.getRange(1, 1, 1, 3).setValues([['연번', '성명', '비고(선택)']]);
+    list.getRange(2, 1, 4, 3).setValues([
+      [1, '홍길동', '예시 — 지우고 우리 반 명단으로 바꾸세요'],
+      [2, '김하늘', ''],
+      [3, '이서연', ''],
+      [4, '박준호', '']
+    ]);
+    list.setColumnWidth(1, 56);
+    list.setColumnWidth(2, 130);
+    list.setColumnWidth(3, 320);
+  }
+  styleHeader_(list, 3);
+
+  /* 「응답」 — A 타임스탬프 · B 기기토큰 · C~ 항목들 · 확인 · 비고 */
+  var log = ss.getSheetByName(CFG.SHEET_LOG);
+  if (!log) log = ss.insertSheet(CFG.SHEET_LOG);
+  if (String(log.getRange('A1').getValue()).trim() === '') {
+    log.clear();
+    var head = ['타임스탬프', '기기토큰'];
+    for (var i = 0; i < FIELDS.length; i++) head.push(FIELDS[i].label);
+    head.push('확인');
+    head.push('비고');
+    log.getRange(1, 1, 1, head.length).setValues([head]);
+    log.setColumnWidth(1, 150);
+    log.setColumnWidth(2, 130);
+    for (var c = 0; c < FIELDS.length; c++) log.setColumnWidth(3 + c, FIELDS[c].type === 'signature' ? 220 : 150);
+    if (FIELDS.length) log.getRange(1, 3, 1, FIELDS.length).setNumberFormat('@');
+  }
+  styleHeader_(log, 2 + FIELDS.length + 2);
+  log.setFrozenRows(1);
+
+  refreshSummary();
+
+  var msg = '✅ 시트 준비 완료 — 「' + CFG.SHEET_LIST + '」·「' + CFG.SHEET_LOG + '」·「' + CFG.SHEET_SUM + '」\\n'
+    + '다음: 배포 → 새 배포 → 웹 앱 (실행 계정: 나 / 액세스 권한: 모든 사용자)';
+  Logger.log(msg);
+  return msg;
+}
+
+function styleHeader_(sh, ncol) {
+  sh.getRange(1, 1, 1, ncol)
+    .setFontWeight('bold')
+    .setBackground('#E3F4F1')
+    .setFontColor('#0F766E')
+    .setVerticalAlignment('middle');
+  sh.setRowHeight(1, 30);
+  sh.setFrozenRows(1);
+}
+
+function q_(name) { return "'" + String(name).replace(/'/g, "''") + "'"; }
+
+function numToCol_(n) {
+  var s = '';
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+
+function idCol_() {
+  for (var i = 0; i < FIELDS.length; i++) if (FIELDS[i].id === CFG.ID_FIELD) return 3 + i;
+  return FIELDS.length ? 3 : -1;
+}
+
+/* ─────────────── ⑤ 「요약」 시트 — 자동 집계 수식 ─────────────── */
+function refreshSummary() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(CFG.SHEET_SUM);
+  if (!sh) sh = ss.insertSheet(CFG.SHEET_SUM);
+  sh.clear();
+  var L = q_(CFG.SHEET_LIST), G = q_(CFG.SHEET_LOG);
+  var idc = idCol_(); if (idc < 1) idc = 3;
+  var idColL = numToCol_(idc);
+  var IDR = G + '!' + idColL + '2:' + idColL;
+
+  sh.getRange('A1').setValue('📋 양식 그대로 — 수합 자동 요약');
+  sh.getRange('A1:B1').merge().setFontSize(16).setFontWeight('bold').setFontColor('#0F766E');
+
+  sh.getRange('A2').setValue('양식명').setFontWeight('bold');
+  sh.getRange('B2').setValue(CFG.TITLE);
+  sh.getRange('A3').setValue('이 시트는 제출이 들어올 때마다 자동으로 바뀝니다. (수식을 지우지 마세요 · 메뉴 📋 양식 수합 → 요약 새로 고침)');
+  sh.getRange('A3:B3').merge().setFontSize(10).setFontColor('#64748B');
+
+  sh.getRange('A5:A9').setValues([['총원'], ['제출 완료'], ['미제출'], ['제출률'], ['마지막 제출']]).setFontWeight('bold');
+  sh.getRange('B5').setFormula('=COUNTA(' + L + '!B2:B)');
+  sh.getRange('B6').setFormula('=COUNTA(' + IDR + ')');
+  sh.getRange('B7').setFormula('=MAX(0,B5-B6)');
+  sh.getRange('B8').setFormula('=IFERROR(B6/B5,0)').setNumberFormat('0.0%');
+  sh.getRange('B9').setFormula('=IFERROR(IF(MAX(' + G + '!A2:A)=0,"아직 없음",MAX(' + G + '!A2:A)),"아직 없음")')
+    .setNumberFormat('yyyy-mm-dd hh:mm:ss');
+  sh.getRange('B5:B7').setFontSize(14).setFontWeight('bold').setHorizontalAlignment('left');
+  sh.getRange('B8:B9').setFontSize(13).setFontWeight('bold').setHorizontalAlignment('left');
+
+  sh.getRange('A11').setValue('⚠️ 미제출자 명단').setFontWeight('bold').setFontColor('#B45309');
+  sh.getRange('A12').setFormula(
+    '=IF(B5=0,"「' + CFG.SHEET_LIST + '」 시트 B열(성명)에 명단을 먼저 넣어 주세요.",'
+    + 'IF(B6>=B5,"없음 — 전원 제출 완료 🎉",'
+    + 'TEXTJOIN(", ",TRUE,FILTER(' + L + '!B2:B,(' + L + '!B2:B<>"")*(COUNTIF(' + IDR + ',' + L + '!B2:B)=0)))))');
+  sh.getRange('A12:B12').merge().setWrap(true).setVerticalAlignment('top').setFontSize(13).setFontWeight('bold');
+  sh.setRowHeight(12, 44);
+
+  sh.getRange('A14').setValue('✅ 제출 현황 (제출 시각 · 식별 값)').setFontWeight('bold').setFontColor('#0F766E');
+  sh.getRange('A15').setFormula(
+    '=IFERROR(QUERY({' + G + '!A2:A,' + G + '!' + idColL + '2:' + idColL + '},"select Col1, Col2 where Col2 is not null order by Col1",0),"아직 제출이 없습니다.")');
+  sh.getRange('A15').setNumberFormat('@');
+
+  var row = 18;
+  sh.getRange('A' + row).setValue('📊 항목별 응답 수').setFontWeight('bold').setFontColor('#0F766E');
+  row++;
+  for (var i = 0; i < FIELDS.length; i++) {
+    var f = FIELDS[i], colL = numToCol_(3 + i), rng = G + '!' + colL + '2:' + colL;
+    sh.getRange('A' + row).setValue(f.label);
+    if (f.type === 'consent') {
+      sh.getRange('B' + row).setFormula('=COUNTIF(' + rng + ',"동의")');
+    } else if (f.type === 'radio' && f.options && f.options.length) {
+      var bits = [];
+      for (var o = 0; o < f.options.length; o++) {
+        var op = String(f.options[o]).replace(/"/g, '""');
+        bits.push('"' + op + ': "&COUNTIF(' + rng + ',"' + op + '")');
+      }
+      sh.getRange('B' + row).setFormula('=TEXTJOIN(", ",TRUE,' + bits.join(',') + ')');
+    } else {
+      sh.getRange('B' + row).setFormula('=COUNTIF(' + rng + ',"<>")');
+    }
+    row++;
+  }
+  sh.setColumnWidth(1, 190);
+  sh.setColumnWidth(2, 320);
+  sh.setColumnWidth(3, 160);
+  sh.setFrozenRows(1);
+  return true;
+}
+
+/* ─────────────── ⑥ 응답 비우기 (새 행사 시작 · 시트에서만) ─────────────── */
+function clearLog() {
+  if (!isOwner_()) throw new Error('시트 화면(메뉴 📋 양식 수합)에서만 비울 수 있어요.');
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(CFG.SHEET_LOG);
+  if (!sh) return '응답 시트가 없어요.';
+  if (sh.getLastRow() < 2) { Logger.log('비울 응답이 없어요.'); return '비울 응답이 없어요.'; }
+  var n = sh.getLastRow() - 1;
+  try {
+    var ui = SpreadsheetApp.getUi();
+    var r = ui.alert('응답 비우기',
+      '지금 ' + n + '건의 응답을 모두 지웁니다. 되돌릴 수 없어요.\\n새 행사(다음 양식)를 시작할 때만 쓰세요. 지울까요?',
+      ui.ButtonSet.YES_NO);
+    if (r !== ui.Button.YES) { Logger.log('취소했어요.'); return '취소'; }
+  } catch (e) { return '시트 화면(메뉴)에서만 비울 수 있어요.'; }
+  sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();
+  Logger.log('🧹 응답을 비웠습니다 — ' + n + '건');
+  return '🧹 응답을 비웠습니다 — ' + n + '건';
+}
+
+function isOwner_() {
+  try {
+    var me = Session.getActiveUser().getEmail();
+    var owner = Session.getEffectiveUser().getEmail();
+    return !!me && !!owner && me.toLowerCase() === owner.toLowerCase();
+  } catch (e) { return false; }
+}
+
+/* ─────────────── ⑦ 웹 앱 — 입력 화면 · 제출 처리 ─────────────── */
+function doGet(e) {
+  var out = HtmlService.createHtmlOutput(FORM_HTML);
+  out.setTitle(CFG.TITLE + ' — 온라인 신청·동의');
+  out.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+  return out;
+}
+
+/* 외부 프로그램에서 JSON 으로 제출할 때: POST 본문 {"values":{...},"token":"...","code":"1234"} */
+function doPost(e) {
+  var body = {};
+  try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { body = {}; }
+  var r = submitForm(body);
+  return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* 입력 화면이 처음 열릴 때: 양식 설정 + 이미 제출한 식별 값 */
+function getState() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var log = ss.getSheetByName(CFG.SHEET_LOG);
+  var done = [];
+  var idc = idCol_();
+  if (log && log.getLastRow() > 1 && idc > 0) {
+    var v = log.getRange(2, idc, log.getLastRow() - 1, 1).getValues();
+    for (var i = 0; i < v.length; i++) {
+      var s = String(v[i][0] || '').trim();
+      if (s) done.push(s);
+    }
+  }
+  return {
+    title: CFG.TITLE,
+    deadline: CFG.DEADLINE,
+    fields: FIELDS,
+    useCode: !!CFG.USE_CODE,
+    onePerDevice: !!CFG.ONE_PER_DEVICE,
+    allowResign: !!CFG.ALLOW_RESIGN,
+    submitted: done
+  };
+}
+
+/* 제출 처리 — 필수 확인 · 중복 제출 차단 · 기기 1명 · 확인코드 · 시트 저장 (한 번에 하나씩) */
+function submitForm(p) {
+  p = p || {};
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(30000); }
+  catch (e) { return { ok: false, msg: '지금 제출이 몰리고 있어요. 잠시 뒤 다시 눌러 주세요.' }; }
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var log = ss.getSheetByName(CFG.SHEET_LOG);
+    if (!log) return { ok: false, code: 'nosheet', msg: '「' + CFG.SHEET_LOG + '」 시트가 없어요. 시트에서 initSheet 를 먼저 실행해 주세요.' };
+
+    var vals = p.values || {};
+
+    /* 1) 필수 항목 · 서명 확인 */
+    for (var i = 0; i < FIELDS.length; i++) {
+      var f = FIELDS[i], v = vals[f.id];
+      if (f.type === 'signature') {
+        var sv = String(v || '');
+        if (f.required && (sv.indexOf('data:image/png;base64,') !== 0 || sv.length < 200)) {
+          return { ok: false, code: 'req', msg: '「' + f.label + '」 서명이 비어 있어요. 손가락으로 서명해 주세요.' };
+        }
+        if (sv && (sv.indexOf('data:image/png;base64,') !== 0 || sv.length > 300000)) {
+          return { ok: false, code: 'nosig', msg: '「' + f.label + '」 서명 형식이 올바르지 않아요. 다시 서명해 주세요.' };
+        }
+      } else if (f.type === 'consent') {
+        var cv = (v === true || v === '동의' || v === 'true' || v === '예');
+        if (f.required && !cv) return { ok: false, code: 'req', msg: '「' + f.label + '」에 동의(체크)해 주세요.' };
+        vals[f.id] = cv ? '동의' : '미동의';
+      } else {
+        var tv = String(v == null ? '' : v).trim();
+        if (f.required && !tv) return { ok: false, code: 'req', msg: '「' + f.label + '」 항목을 입력해 주세요.' };
+        vals[f.id] = tv;
+      }
+    }
+
+    var idc = idCol_();
+    var idVal = idc > 0 ? String(vals[CFG.ID_FIELD] || '').trim() : '';
+    var last = log.getLastRow();
+    var ncol = 2 + FIELDS.length + 2;
+    var existing = last > 1 ? log.getRange(2, 1, last - 1, ncol).getValues() : [];
+
+    /* 2) 중복 제출 차단 — 같은 식별 값은 한 번만 */
+    if (!CFG.ALLOW_RESIGN && idVal && idc > 0) {
+      for (var a = 0; a < existing.length; a++) {
+        if (String(existing[a][idc - 1] || '').trim() === idVal) {
+          return { ok: false, code: 'dup', msg: '이미 제출하셨어요. (' + fmtTime_(existing[a][0]) + ') 다시 제출할 필요 없어요.' };
+        }
+      }
+    }
+
+    /* 3) 같은 기기에서 다른 이름 제출 → 대리 제출 줄이기 */
+    var token = String(p.token || '').slice(0, 80);
+    var sameDevice = 0, otherName = '';
+    for (var b = 0; b < existing.length; b++) {
+      if (token && String(existing[b][1]) === token) {
+        sameDevice++;
+        if (idc > 0 && String(existing[b][idc - 1] || '').trim() !== idVal) otherName = String(existing[b][idc - 1] || '').trim();
+      }
+    }
+    if (CFG.ONE_PER_DEVICE && token && sameDevice > 0) {
+      return { ok: false, code: 'device', msg: '이 기기에서는 이미 ' + (otherName || '다른 분') + ' 제출을 마쳤어요. (한 기기 1명) 본인 스마트폰으로 QR을 다시 찍어 주세요.' };
+    }
+
+    /* 4) 현장 4자리 확인코드 */
+    var code = String(p.code || '').replace(/[^0-9]/g, '');
+    if (CFG.USE_CODE && code !== String(CFG.CODE)) {
+      return { ok: false, code: 'code', msg: '확인코드가 달라요. 앞 화면(QR 안내판)의 4자리를 다시 확인해 주세요.' };
+    }
+
+    /* 5) 저장 — 서명은 dataURL(셀) + 드라이브 PNG(링크는 비고) */
+    var now = new Date();
+    var check = CFG.USE_CODE ? '확인코드✓' : '확인코드 없음';
+    var notes = [];
+    if (sameDevice > 0) notes.push('같은 기기에서 다른 이름 제출');
+    var row = [now, token];
+    for (var k = 0; k < FIELDS.length; k++) {
+      var fk = FIELDS[k], vk = vals[fk.id];
+      if (fk.type === 'signature' && vk) {
+        var url = saveSigFile_(String(idVal || '제출'), fk.label, String(vk), now);
+        if (url) notes.push(fk.label + ' 파일: ' + url);
+      }
+      row.push(vk == null ? '' : vk);
+    }
+    row.push(check);
+    row.push(notes.join(' · '));
+    log.appendRow(row);
+
+    return { ok: true, time: fmtTime_(now), msg: '제출이 저장됐어요. 감사합니다!' };
+  } catch (err) {
+    return { ok: false, msg: '저장 중 문제가 생겼어요: ' + (err && err.message ? err.message : err) };
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+function fmtTime_(d) {
+  try { return Utilities.formatDate(new Date(d), Session.getScriptTimeZone() || 'Asia/Seoul', 'MM-dd HH:mm'); }
+  catch (e) { return ''; }
+}
+
+/* 서명 PNG 를 내 드라이브 폴더에 저장하고 링크를 돌려준다 (실패해도 제출 저장은 계속) */
+function saveSigFile_(who, label, dataUrl, when) {
+  try {
+    var b64 = String(dataUrl).split(',')[1];
+    if (!b64) return '';
+    var bytes = Utilities.base64Decode(b64);
+    var stamp = Utilities.formatDate(when, Session.getScriptTimeZone() || 'Asia/Seoul', 'yyyyMMdd_HHmmss');
+    var fname = stamp + '_' + String(who || '제출').replace(/[\\\\\\/:*?"<>|]/g, '').replace(/\\s+/g, '')
+      + '_' + String(label || '서명').replace(/[\\\\\\/:*?"<>|\\s]/g, '') + '.png';
+    var blob = Utilities.newBlob(bytes, 'image/png', fname);
+    var it = DriveApp.getFoldersByName(CFG.SIG_FOLDER);
+    var folder = it.hasNext() ? it.next() : DriveApp.createFolder(CFG.SIG_FOLDER);
+    var f = folder.createFile(blob);
+    return f.getUrl();
+  } catch (e) { return ''; }
+}
+
+/* ─────────────── ⑧ 입력 화면 (모바일) — 아래는 고치지 않아도 됩니다 ─────────────── */
+`;
+
+    return head + cfg + '\n' + body + formHtmlCode + '\n';
+  }
+
+  function qfGenerateCode(showMsg) {
+    var st = $('qfCodeState');
+    if (!QF.fields.length) { setState(st, '먼저 ②에서 입력 항목을 만들어 주세요.', 'err'); return ''; }
+    var code = qfBuildCodeGs();
+    QF.codeText = code;
+    var txt = $('qfCodeTxt'); if (txt) txt.textContent = code;
+    var len = $('qfCodeLen'); if (len) len.textContent = code.length.toLocaleString() + '자 · ' + code.split('\n').length + '줄';
+    if (showMsg !== false) setState(st, '⚙ Code.gs 를 만들었어요 — [코드 전체 복사]로 붙여넣으세요.', 'ok');
+    return code;
+  }
+
+  /* ───────────────────────── 탭 전환 ───────────────────────── */
+  function qfSetTab(which) {
+    var sign = $('qrTabSign'), form = $('qrTabForm');
+    var ts = $('qfTabSign'), tf = $('qfTabForm');
+    if (!sign || !form) return;
+    var isForm = which === 'form';
+    sign.hidden = isForm;
+    form.hidden = !isForm;
+    if (ts) { ts.classList.toggle('on', !isForm); ts.setAttribute('aria-selected', !isForm ? 'true' : 'false'); }
+    if (tf) { tf.classList.toggle('on', isForm); tf.setAttribute('aria-selected', isForm ? 'true' : 'false'); }
+    if (isForm) { qfRenderPreview(); }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function qfDefaults() {
+    QF.title = val('qfTitle') || QF.title || '';
+    if (!val('qfText')) QF.text = QF.text || '';
+  }
+
+  /* ───────────────────────── 초기화 · 이벤트 ───────────────────────── */
+  function qfInit() {
+    if (QF.inited) return;
+    QF.inited = true;
+
+    var tabs = document.querySelectorAll('#qrView .qf-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        qfSetTab(this.getAttribute('data-qftab') === 'form' ? 'form' : 'sign');
+      });
+    }
+
+    var el;
+
+    /* ① 양식 불러오기 */
+    ['qfExTrip', 'qfExAfter', 'qfExPrivacy'].forEach(function (id) {
+      el = $(id); if (el) el.addEventListener('click', function () { qfLoadExample(this.getAttribute('data-qfex')); });
+    });
+    el = $('qfDetect'); if (el) el.addEventListener('click', qfRunDetect);
+    el = $('qfUpload'); if (el) el.addEventListener('change', function () { qfReadUpload(this.files && this.files[0]); this.value = ''; });
+    el = $('qfTitle'); if (el) el.addEventListener('input', function () {
+      QF.title = this.value;
+      if (!QF.codeTitleTouched) { var ct = $('qfCodeTitle'); if (ct) ct.value = this.value; }
+      qfRenderPreview();
+    });
+    el = $('qfText'); if (el) el.addEventListener('input', function () { QF.text = this.value; });
+
+    /* ② 항목 편집 */
+    el = $('qfFieldList');
+    if (el) {
+      el.addEventListener('click', onFieldListClick);
+      el.addEventListener('input', onFieldListInput);
+      el.addEventListener('change', onFieldListChange);
+    }
+    el = $('qfAddField'); if (el) el.addEventListener('click', function () {
+      mkField('새 항목 ' + (QF.fields.length + 1), 'text', false, []);
+      qfRenderEditor(); qfRenderPreview();
+    });
+
+    /* ③ 미리보기 입력 · 서명 */
+    el = $('qfPreview');
+    if (el) el.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      var id = t.getAttribute('data-sigclr'); if (id) qfClearSig(id);
+    });
+    el = $('qfTestSubmit'); if (el) el.addEventListener('click', qfSubmitTest);
+    el = $('qfPreviewReset'); if (el) el.addEventListener('click', function () {
+      qfResetPreviewInputs(); setState('qfSubmitState', '입력을 지웠어요.', '');
+    });
+
+    /* ④ 결과 표 · CSV */
+    el = $('qfResultTbl');
+    if (el) el.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.getAttribute) return;
+      var rid = t.getAttribute('data-qfdelrow'); if (!rid) return;
+      for (var k = 0; k < QF.results.length; k++) if (QF.results[k].id === rid) { QF.results.splice(k, 1); break; }
+      qfRenderResults();
+      if (!$('qfPreviewBox').hidden) qfFillPreviewBox();
+    });
+    el = $('qfCsvFile'); if (el) el.addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () { qfImportCsv(String(fr.result || ''), f.name); };
+      fr.onerror = function () { setState('qfCsvState', 'CSV 파일을 읽지 못했어요.', 'err'); };
+      fr.readAsText(f, 'utf-8');
+      this.value = '';
+    });
+    el = $('qfExportCsv'); if (el) el.addEventListener('click', qfExportCsv);
+    el = $('qfClearResults'); if (el) el.addEventListener('click', function () {
+      qfClearResultsSilent(); qfRenderResults();
+      setState('qfCsvState', '수합 결과를 비웠어요.', '');
+    });
+
+    /* ⑤ 인쇄 */
+    el = $('qfPrintPreviewBtn'); if (el) el.addEventListener('click', function () {
+      if (!qfFillPreviewBox()) return;
+      try { $('qfPreviewBox').scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    });
+    el = $('qfPrintBtn'); if (el) el.addEventListener('click', qfPrint);
+
+    /* ⑥ Code.gs */
+    el = $('qfCodeTitle'); if (el) el.addEventListener('input', function () { QF.codeTitleTouched = !!this.value; });
+    el = $('qfGenCode'); if (el) el.addEventListener('click', function () { qfGenerateCode(true); });
+    el = $('qfCopyCode'); if (el) el.addEventListener('click', function () {
+      var code = QF.codeText || qfGenerateCode(false);
+      if (!code) return;
+      copyText(code).then(function (ok) {
+        setState('qfCodeState', ok ? '📋 복사됐어요! Apps Script 편집기에 붙여넣으세요.' : '복사가 안 되면 코드 칸을 눌러 Ctrl+A → Ctrl+C 로 복사해 주세요.', ok ? 'ok' : 'warn');
+      });
+    });
+    el = $('qfDlCode'); if (el) el.addEventListener('click', function () {
+      var code = QF.codeText || qfGenerateCode(false);
+      if (!code) return;
+      downloadText(code, 'Code.gs', 'text/plain;charset=utf-8');
+      setState('qfCodeState', '⬇ Code.gs 파일을 내려받았어요.', 'ok');
+    });
+    el = $('qfCodeIn'); if (el) el.addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); });
+
+    /* ⑦ QR 넘기기 */
+    el = $('qfQrToGen'); if (el) el.addEventListener('click', function () {
+      var url = (val('qfQrUrl') || '').trim();
+      if (!url) { setState('qfLoadState', '웹 앱 URL을 먼저 붙여넣어 주세요.', 'err'); $('qfQrUrl').focus(); return; }
+      qfSetTab('sign');
+      var u = $('qrUrl'); if (u) u.value = url;
+      var t = $('qrTitle'); if (t) t.value = val('qfTitle') || QF.title || '온라인 신청·동의';
+      var mk = $('qrMake'); if (mk) mk.click();
+      try { var g = $('qrSecGen'); if (g) g.scrollIntoView({ block: 'start' }); } catch (e) {}
+    });
+
+    /* 홈 타일·더보기에서 열 때는 항상 ① 탭부터 */
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest('[data-openqr]') || t.closest('#morePanel [data-more="qr"]')) qfSetTab('sign');
+    });
+
+    qfSetTab('sign');
+    qfRenderEditor();
+    qfRenderPreview();
+    qfRenderResults();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', qfInit);
+  else qfInit();
+
+  /* 검증용 핸들 (외부 전송 없음) */
+  window.__QF = {
+    state: QF,
+    tab: qfSetTab,
+    example: qfLoadExample,
+    detect: qfRunDetect,
+    importCsv: qfImportCsv,
+    parseCsv: qfParseCsv,
+    exportCsv: qfExportCsv,
+    buildSheets: qfBuildSheets,
+    submit: qfSubmitTest,
+    code: qfBuildCodeGs,
+    generate: qfGenerateCode,
+    extractHwpx: qfExtractHwpxText,
+    readUpload: qfReadUpload
   };
 })();
 </script>
