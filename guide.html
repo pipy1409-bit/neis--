@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta name="sg-build" content="2026-12-26-wg1">
+<meta name="sg-build" content="2026-12-26-fn1">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>학교업무 길잡이</title>
@@ -3935,6 +3935,151 @@ body.qr-on #weeklyView{display:none}
   @page{size:A4;margin:12mm 11mm}
 }
 </style>
+<style id="fnm-css">
+/* ── 📁 파일명 정리 (2026-12-26-fn1) — 꼬리표 떼기 + 똑딱파일명 ──────────────── */
+#fnmView{display:none}
+body.fnm-on main{display:none}
+body.fnm-on #riskView,body.fnm-on #annView,body.fnm-on #newView,body.fnm-on #workView,body.fnm-on #endView,body.fnm-on #mjView,body.fnm-on #myView,body.fnm-on #qrView,body.fnm-on #weeklyView{display:none}
+body.fnm-on #fnmView{display:block}
+body.qr-on #fnmView,body.weekly-on #fnmView{display:none}
+#fnmView{max-width:1180px;margin:0 auto;padding:18px clamp(12px,3vw,30px) calc(120px + env(safe-area-inset-bottom,0px))}
+.fnm-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fnm-head h2{margin:4px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fnm-head h2 small{font-size:13px;font-weight:700;color:var(--sub);margin-left:4px}
+.fnm-head p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:860px}
+.fnm-grow{min-width:0}
+.fnm-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px 10px;font-size:12px;font-weight:700;color:var(--sub)}
+.fnm-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.fnm-feat{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;box-shadow:var(--sh);min-width:0}
+.fnm-feat .ic{font-size:20px;line-height:1.2}
+.fnm-feat b{display:block;font-size:13.5px;font-weight:800;margin-top:2px}
+.fnm-feat small{display:block;color:var(--sub);font-size:12px;line-height:1.5;margin-top:2px}
+.fnm-jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.fnm-jump a{font-size:12.5px;font-weight:700;color:var(--pri);background:var(--pri2);border:1px solid var(--pri3);border-radius:999px;padding:5px 11px;text-decoration:none}
+.fnm-jump a:hover{background:var(--pri3)}
+.fnm-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;box-shadow:var(--sh);margin:0 0 12px;min-width:0}
+.fnm-card > h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.fnm-lead{margin:0 0 10px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.fnm-sub{font-size:12.5px;color:var(--sub);line-height:1.55}
+.fnm-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.fnm-msg{font-size:12.5px;font-weight:700;margin:2px 0 0;min-height:0;color:var(--ink2)}
+.fnm-msg:empty{display:none}
+.fnm-msg.err{color:var(--bad)}
+.fnm-msg.ok{color:var(--ok)}
+.fnm-msg.warn{color:var(--warn)}
+.fnm-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:2px dashed var(--pri3);border-radius:14px;background:var(--pri2);padding:20px 12px;margin:4px 0 8px;cursor:pointer;color:var(--pri-h);font-size:14.5px;font-weight:800;line-height:1.5}
+.fnm-drop small{display:block;font-size:12.5px;font-weight:600;color:var(--sub)}
+.fnm-drop:hover,.fnm-drop.fnm-drag{border-color:var(--pri);background:var(--pri3)}
+.fnm-drop:focus-visible{outline:none;box-shadow:var(--ring)}
+.fnm-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fnm-chk{display:flex;align-items:flex-start;gap:7px;border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:8px 10px;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.45;cursor:pointer;min-width:0}
+.fnm-chk:hover{border-color:var(--pri3)}
+.fnm-chk input{width:17px;height:17px;accent-color:var(--pri);margin:1px 0 0;flex:none}
+.fnm-chk small{display:block;font-weight:600;font-size:11.5px;color:var(--sub)}
+.fnm-switch{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.5;cursor:pointer;margin:6px 0}
+.fnm-switch input{width:18px;height:18px;accent-color:var(--pri);margin:1px 0 0;flex:none}
+.fnm-switch small{display:block;font-weight:600;font-size:12px;color:var(--sub)}
+.fnm-exgrid{display:grid;gap:8px;margin:8px 0}
+.fnm-exrow{display:grid;grid-template-columns:54px minmax(0,1fr) 22px minmax(0,1fr);gap:8px;align-items:end;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 10px;min-width:0}
+.fnm-exno{font-size:12.5px;font-weight:800;color:var(--pri-h);padding-bottom:10px}
+.fnm-arrow{font-size:16px;font-weight:800;color:var(--sub);text-align:center;padding-bottom:9px}
+.fnm-exfield{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fnm-exfield label{font-size:12px;font-weight:800;color:var(--ink2)}
+.fnm-exfield input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;background:var(--card);min-height:40px;width:100%;min-width:0;color:var(--ink)}
+.fnm-exfield input:focus{outline:none;border-color:var(--pri);box-shadow:var(--ring)}
+.fnm-exfield input::placeholder{color:var(--faint);font-weight:500}
+.fnm-pick{border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-height:36px;font-size:12.5px;font-weight:700;background:var(--card);color:var(--ink2);max-width:100%;min-width:0}
+.fnm-rule{border:1px solid var(--pri3);border-radius:12px;background:var(--pri2);padding:9px 12px;margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--ink2)}
+.fnm-rule[hidden]{display:none}
+.fnm-rule b{font-weight:800;color:var(--pri-h)}
+.fnm-rule .fnm-rule-t{display:block;font-size:14px;font-weight:800;color:var(--pri-h);margin:2px 0}
+.fnm-rule.err{border-color:#F4C27A;background:#FFF7E8;color:#7C4A03}
+.fnm-rule.err b{color:#7C4A03}
+.fnm-rule .fnm-rule-m{display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.fnm-more{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;margin:10px 0 0}
+.fnm-more summary{cursor:pointer;font-size:13.5px;font-weight:800;line-height:1.5}
+.fnm-ul{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--ink2)}
+.fnm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 0}
+.fnm-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fnm-field.wide{grid-column:span 2}
+.fnm-field label{font-size:12px;font-weight:800;color:var(--ink2)}
+.fnm-field input,.fnm-field select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;background:var(--card);min-height:40px;width:100%;min-width:0;color:var(--ink)}
+.fnm-field input:focus,.fnm-field select:focus{outline:none;border-color:var(--pri);box-shadow:var(--ring)}
+.fnm-sep{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border:1px dashed var(--line);border-radius:12px;padding:8px 10px;margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.fnm-sep label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.fnm-sep input[type=checkbox]{width:16px;height:16px;accent-color:var(--pri)}
+.fnm-sep input[type=number],.fnm-sep input[type=text],.fnm-sep select{border:1px solid var(--line);border-radius:8px;padding:5px 7px;min-height:34px;font-size:13px;background:var(--card);color:var(--ink);min-width:0}
+.fnm-sep input[type=number]{width:62px}
+.fnm-sep input[type=text]{width:54px;text-align:center}
+.fnm-tblwrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.fnm-tbl{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.fnm-tbl th{background:var(--bg);font-size:12.5px;font-weight:800;color:var(--ink2);text-align:left;padding:8px 8px;border-bottom:1px solid var(--line)}
+.fnm-tbl td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:middle;min-width:0}
+.fnm-tbl tr:last-child td{border-bottom:0}
+.fnm-tbl tr.fnm-chg td{background:#F4FBF9}
+.fnm-tbl tr.fnm-off td{opacity:.6}
+.fnm-tbl tr.fnm-warn td{background:#FFF8EC}
+.fnm-c-chk{width:42px;text-align:center}
+.fnm-c-no{width:34px;color:var(--sub);font-weight:800;font-size:12px;text-align:center}
+.fnm-c-orig{width:31%;word-break:break-all;color:var(--ink2)}
+.fnm-c-new{width:34%}
+.fnm-c-badge{width:21%}
+.fnm-m{display:none}
+.fnm-tbl .fnm-chk{padding:0;border:0;background:transparent;display:inline-flex}
+.fnm-tbl .fnm-chk input{width:17px;height:17px}
+.fnm-orig-t{font-size:12.5px;line-height:1.5}
+.fnm-x{float:right;border:0;background:transparent;color:var(--faint);font-size:12px;font-weight:800;cursor:pointer;padding:2px 4px;border-radius:6px;line-height:1.2}
+.fnm-x:hover{color:var(--bad);background:var(--bad2)}
+.fnm-c-new input[type=text]{width:calc(100% - 26px);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;font-weight:700;background:var(--card);min-height:36px;color:var(--ink)}
+.fnm-c-new input[type=text]:focus{outline:none;border-color:var(--pri);box-shadow:var(--ring)}
+.fnm-c-new input[type=text]:disabled{background:var(--bg);color:var(--ink2)}
+.fnm-undo{border:1px solid var(--line);border-radius:8px;background:var(--card);width:24px;height:30px;font-size:13px;line-height:1;cursor:pointer;color:var(--sub);vertical-align:middle;padding:0}
+.fnm-undo:hover{border-color:var(--pri);color:var(--pri)}
+.fnm-b{display:inline-block;border-radius:999px;padding:2px 7px;margin:1px 3px 1px 0;font-size:11.5px;font-weight:800;line-height:1.5;border:1px solid var(--line);background:var(--bg);color:var(--sub);white-space:normal}
+.fnm-b-warn{background:var(--bad2);border-color:#F2B8B5;color:var(--bad)}
+.fnm-b-info{background:#E0F2FE;border-color:#BAE6FD;color:#075985}
+.fnm-b-dup{background:var(--warn2);border-color:#F4C27A;color:var(--warn)}
+.fnm-b-edit{background:#EDE9FE;border-color:#C4B5FD;color:#5B21B6}
+.fnm-b-same{background:var(--bg);color:var(--faint)}
+.fnm-b-off{background:var(--bg);color:var(--faint)}
+.fnm-stats{font-size:12.5px;font-weight:700;color:var(--ink2);margin:2px 0 8px;line-height:1.6}
+.fnm-stats b{font-weight:800;color:var(--pri-h)}
+.fnm-empty{font-size:13px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+.fnm-empty[hidden]{display:none}
+.fnm-note{font-size:12px;color:var(--sub);line-height:1.6;margin:6px 0 0}
+@media(max-width:900px){
+  .fnm-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fnm-checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fnm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fnm-exrow{grid-template-columns:46px minmax(0,1fr);gap:6px}
+  .fnm-arrow{display:none}
+  .fnm-exno{padding-bottom:0}
+}
+@media(max-width:680px){
+  .fnm-head h2{font-size:19px}
+  .fnm-card{padding:12px 12px}
+  .fnm-feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fnm-checks{grid-template-columns:minmax(0,1fr)}
+  .fnm-grid{grid-template-columns:minmax(0,1fr)}
+  .fnm-field.wide{grid-column:auto}
+  .fnm-btns .btn{flex:1 1 auto}
+  .fnm-tblwrap{border:0;border-radius:0;overflow-x:visible}
+  .fnm-tbl{display:block;width:100%;table-layout:auto}
+  .fnm-tbl thead{display:none}
+  .fnm-tbl tbody{display:block;width:100%}
+  .fnm-tbl tr{display:block;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;margin:0 0 8px}
+  .fnm-tbl td{display:block;border:0;padding:2px 0;width:auto!important;text-align:left}
+  .fnm-tbl tr.fnm-chg{background:#F4FBF9}
+  .fnm-tbl tr.fnm-warn{background:#FFF8EC}
+  .fnm-tbl tr.fnm-chg td,.fnm-tbl tr.fnm-warn td,.fnm-tbl tr.fnm-off td{background:transparent}
+  .fnm-c-chk{display:inline-block!important;vertical-align:middle;width:auto}
+  .fnm-c-no{display:inline-block!important;vertical-align:middle;width:auto;min-width:20px;margin-left:4px}
+  .fnm-m{display:inline-block;font-size:11.5px;font-weight:800;color:var(--sub);margin-right:6px;min-width:44px}
+  .fnm-c-new input[type=text]{width:calc(100% - 30px);font-size:13px}
+  .fnm-x{float:none;margin-left:4px}
+  .fnm-c-badge{padding-top:4px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -4832,6 +4977,132 @@ body.qr-on #weeklyView{display:none}
 <div id="wgPrintArea" aria-hidden="true"></div>
 <datalist id="wgSubjList"></datalist>
 
+<section id="fnmView" aria-label="📁 파일명 정리 — 똑딱파일명·꼬리표 떼기" aria-hidden="true">
+  <div class="fnm-head">
+    <div class="fnm-grow">
+      <span class="fnm-badge">📁 실무 도구 · 파일명 일괄 정리</span>
+      <h2>📁 파일명 정리 <small>꼬리표 떼기 · 똑딱파일명 · ZIP 내려받기</small></h2>
+      <p>받은 공문·학급 파일 이름 앞뒤의 <b>꼬리표([학교명], 날짜, 학교-문서번호, (1), 사본…)</b>를 한 번에 떼고, <b>예시 2개</b>만 넣으면 공통 규칙(일련번호·찾아바꾸기)을 찾아 전체 파일명을 바꿔요. 바뀐 이름으로 <b>ZIP</b>·<b>CSV</b>로 내려받고, <b>개인정보(전화번호·생년월일·이름)</b>는 가릴 수 있어요. 파일 내용은 읽지 않고 <b>이 브라우저 안에서만</b> 처리해요(서버 전송 0).</p>
+    </div>
+    <button type="button" class="btn sm dark" id="fnmCloseBtn" title="홈 — 질문 화면으로 돌아가기">홈으로</button>
+  </div>
+
+  <div class="fnm-feats">
+    <div class="fnm-feat"><span class="ic">🔒</span><b>브라우저에서만</b><small>파일 내용은 읽거나 올리지 않아요. 이름만 바꾸고 서버·외부 AI 전송 0.</small></div>
+    <div class="fnm-feat"><span class="ic">🏷</span><b>꼬리표 떼기</b><small>[학교명]·OO초-1234·날짜·학교명·(1)·사본을 체크박스로 한 번에.</small></div>
+    <div class="fnm-feat"><span class="ic">🪄</span><b>똑딱파일명</b><small>예시 2개(전 → 후)만 넣으면 공통 규칙을 찾아 전체에 적용.</small></div>
+    <div class="fnm-feat"><span class="ic">📦</span><b>ZIP · CSV</b><small>바뀐 이름으로 ZIP(무압축·외부 라이브러리 없음)과 변경 목록 CSV.</small></div>
+  </div>
+
+  <nav class="fnm-jump" aria-label="파일명 정리 차례">
+    <a href="#fnmSecFiles">① 파일 불러오기</a>
+    <a href="#fnmSecTag">② 꼬리표 떼기</a>
+    <a href="#fnmSecEx">③ 똑딱파일명</a>
+    <a href="#fnmSecPrev">④ 안전장치·미리보기</a>
+    <a href="#fnmSecOut">⑤ 내려받기</a>
+  </nav>
+
+  <section class="fnm-card" id="fnmSecFiles" aria-label="파일 불러오기">
+    <h3>① 파일 불러오기 — 끌어다 놓거나 눌러서 고르세요</h3>
+    <p class="fnm-lead">여러 파일을 한 번에 고를 수 있어요. <b>확장자는 원본 그대로</b> 유지되고, 파일 내용은 읽지 않아요. 파일이 없어도 <b>예시 파일 12개</b>로 바로 체험해 볼 수 있어요.</p>
+    <div class="fnm-drop" id="fnmDrop" role="button" tabindex="0" aria-label="파일 선택 또는 끌어다 놓기">
+      <span>📂 파일을 여기로 끌어다 놓거나 눌러서 고르세요</span>
+      <small>여러 개 선택 OK · 파일 내용은 읽지 않고 이름만 바꿔요</small>
+    </div>
+    <input id="fnmFileInput" type="file" multiple hidden>
+    <div class="fnm-btns">
+      <button type="button" class="btn pri" id="fnmPickBtn">📂 파일 고르기</button>
+      <button type="button" class="btn" id="fnmExampleBtn">예시 파일 12개 불러오기</button>
+      <button type="button" class="btn ghost" id="fnmSortBtn" title="원본 파일 이름 가나다 순으로 줄 세우기(일련번호 순서에 반영)">이름순 정렬</button>
+      <button type="button" class="btn ghost" id="fnmClearBtn">전체 비우기</button>
+    </div>
+    <p class="fnm-msg" id="fnmFileMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="fnm-card" id="fnmSecTag" aria-label="꼬리표 떼기">
+    <h3>② 꼬리표 떼기 (기안문 정리) — 체크하면 앞뒤 꼬리표를 한 번에</h3>
+    <p class="fnm-lead">받은 공문 파일 이름에 붙는 꼬리표를 골라서 떼요. 여러 꼬리표가 겹쳐 있으면(<b>[학교명] 2026-12-26_OO초-1234_제목(1)</b>) 반복해서 모두 떼요.</p>
+    <div class="fnm-checks" id="fnmTagChecks">
+      <label class="fnm-chk"><input type="checkbox" data-tag="bracket" checked><span>앞쪽 <b>[학교명]</b>·<b>(학교명)</b><small>예) [한별초] 2026-… → 2026-…</small></span></label>
+      <label class="fnm-chk"><input type="checkbox" data-tag="docno" checked><span>앞쪽 <b>OO초-1234</b> 문서번호<small>예) 한별초-5678_계획 → 계획</small></span></label>
+      <label class="fnm-chk"><input type="checkbox" data-tag="school" checked><span>앞쪽 <b>OO초등학교_</b>·<b>OO초_</b><small>예) 지원초등학교_안내 → 안내</small></span></label>
+      <label class="fnm-chk"><input type="checkbox" data-tag="date" checked><span>앞쪽 <b>날짜</b><small>예) 2026-12-26_ · 2026.12.26_ · 261226_ · 20261226_</small></span></label>
+      <label class="fnm-chk"><input type="checkbox" data-tag="tailnum" checked><span>끝의 <b>(1)</b>·<b>(2)</b> 번호<small>예) 계획(1) → 계획</small></span></label>
+      <label class="fnm-chk"><input type="checkbox" data-tag="copy" checked><span>끝의 <b>사본</b>·<b>복사본</b>·<b>최종</b><small>예) 결과_사본 → 결과 · 자료_최종 → 자료</small></span></label>
+    </div>
+  </section>
+
+  <section class="fnm-card" id="fnmSecEx" aria-label="똑딱파일명">
+    <h3>③ 똑딱파일명 — 예시 2개만 넣으면 공통 규칙을 찾아 전체에 적용</h3>
+    <p class="fnm-lead">파일 두 개를 직접 바꿔 보며 <b>예시 1·2의 「전 → 후」</b>를 넣어 주세요. 바뀐 부분의 공통 규칙(<b>일련번호 01·02…</b>, <b>찾아바꾸기</b>, <b>번호·날짜 형식</b>, <b>순서 바꾸기</b>)을 찾아 전체 파일에 적용해요. 두 예시는 <b>서로 다른 번호·이름</b>으로 넣으면 규칙이 더 정확하게 잡혀요. 확장자는 원본 그대로 유지돼요.</p>
+    <label class="fnm-switch"><input type="checkbox" id="fnmUseExample" checked><span>예시 규칙 적용 <small>아래 예시 1·2의 전 → 후를 보고 찾은 규칙을 목록 전체에 적용해요.</small></span></label>
+    <div class="fnm-exgrid">
+      <div class="fnm-exrow">
+        <span class="fnm-exno">예시 1</span>
+        <div class="fnm-exfield"><label for="fnmEx1From">전 (지금 이름)</label><input id="fnmEx1From" type="text" spellcheck="false" autocomplete="off" placeholder="예) 1학년_받은공문_학부모간담회 안내.hwp"></div>
+        <span class="fnm-arrow" aria-hidden="true">→</span>
+        <div class="fnm-exfield"><label for="fnmEx1To">후 (바꿀 이름)</label><input id="fnmEx1To" type="text" spellcheck="false" autocomplete="off" placeholder="예) 1학년_01_학부모간담회 안내.hwp"></div>
+      </div>
+      <div class="fnm-exrow">
+        <span class="fnm-exno">예시 2</span>
+        <div class="fnm-exfield"><label for="fnmEx2From">전 (지금 이름)</label><input id="fnmEx2From" type="text" spellcheck="false" autocomplete="off" placeholder="예) 1학년_받은공문_교외체험학습 신청서.hwp"></div>
+        <span class="fnm-arrow" aria-hidden="true">→</span>
+        <div class="fnm-exfield"><label for="fnmEx2To">후 (바꿀 이름)</label><input id="fnmEx2To" type="text" spellcheck="false" autocomplete="off" placeholder="예) 1학년_02_교외체험학습 신청서.hwp"></div>
+      </div>
+    </div>
+    <div class="fnm-btns">
+      <select class="fnm-pick" id="fnmExPick1" aria-label="목록에서 예시 1의 전 이름 고르기"><option value="">목록에서 예시 1 「전」 고르기…</option></select>
+      <select class="fnm-pick" id="fnmExPick2" aria-label="목록에서 예시 2의 전 이름 고르기"><option value="">목록에서 예시 2 「전」 고르기…</option></select>
+    </div>
+    <p class="fnm-msg" id="fnmExMsg" role="status" aria-live="polite"></p>
+    <div class="fnm-rule" id="fnmRuleOut" hidden></div>
+
+    <details class="fnm-more" id="fnmBuilder">
+      <summary>직접 규칙 빌더 — 찾아바꾸기 · 접두어/접미어 · 일련번호</summary>
+      <label class="fnm-switch"><input type="checkbox" id="fnmUseManual"><span>직접 규칙 적용 <small>예시 규칙과 함께 쓸 수 있어요(꼬리표 떼기 → 예시 규칙 → 직접 규칙 → 개인정보 가리기 순서).</small></span></label>
+      <div class="fnm-grid">
+        <div class="fnm-field"><label for="fnmFind">찾아 바꾸기 — 찾을 말</label><input id="fnmFind" type="text" spellcheck="false" autocomplete="off" placeholder="예) 받은공문"></div>
+        <div class="fnm-field"><label for="fnmRepl">바꿀 말</label><input id="fnmRepl" type="text" spellcheck="false" autocomplete="off" placeholder="예) 공문 (비우면 지움)"></div>
+        <div class="fnm-field"><label for="fnmPrefix">접두어 (맨 앞에 붙이기)</label><input id="fnmPrefix" type="text" spellcheck="false" autocomplete="off" placeholder="예) 2026학년도_"></div>
+        <div class="fnm-field"><label for="fnmSuffix">접미어 (맨 뒤에 붙이기)</label><input id="fnmSuffix" type="text" spellcheck="false" autocomplete="off" placeholder="예) _완료"></div>
+      </div>
+      <div class="fnm-sep">
+        <label><input type="checkbox" id="fnmSeqOn"> 일련번호 붙이기</label>
+        <label>시작 <input type="number" id="fnmSeqStart" value="1" min="0" max="9999" step="1" inputmode="numeric"></label>
+        <label>자리수 <select id="fnmSeqDigits"><option value="1">1 (1,2,3)</option><option value="2" selected>2 (01,02)</option><option value="3">3 (001)</option><option value="4">4 (0001)</option></select></label>
+        <label>위치 <select id="fnmSeqPos"><option value="front" selected>앞에</option><option value="back">뒤에</option></select></label>
+        <label>구분자 <input type="text" id="fnmSeqSep" value="_" maxlength="3"></label>
+        <span class="fnm-sub">목록 순서대로 1씩 올라가요.</span>
+      </div>
+    </details>
+  </section>
+
+  <section class="fnm-card" id="fnmSecPrev" aria-label="안전장치와 미리보기">
+    <h3>④ 안전장치 · 미리보기 — 바뀔 이름을 꼭 확인하세요</h3>
+    <p class="fnm-lead">바뀐 이름은 표에서 <b>한 줄씩 직접 고칠 수</b> 있고, 체크를 끄면 그 파일은 원래 이름 그대로 둬요. 이름이 겹치면 <b>자동으로 번호(_01, _02)</b>를 붙이고, 예시와 모양이 다른 파일은 <b>확인 필요</b>로 표시해요.</p>
+    <label class="fnm-switch"><input type="checkbox" id="fnmMaskOn"><span>🛡 개인정보 가리기 <small>휴대폰 010-○○○○-○○○○ · 주민번호 ○○○○○○-○○○○○○○ · 생년월일 6자리 90○○○○ · 이름처럼 보이는 3글자 토큰 홍○동 — 파일 이름에 쓸 수 없는 * 대신 ○로 가려요 (이름은 추정이라 결과를 꼭 확인하세요)</small></span></label>
+    <div class="fnm-stats" id="fnmStats" aria-live="polite"></div>
+    <div class="fnm-tblwrap">
+      <table class="fnm-tbl" id="fnmTbl">
+        <thead><tr><th class="fnm-c-chk">적용</th><th class="fnm-c-no">#</th><th class="fnm-c-orig">원본 파일명</th><th class="fnm-c-new">변경 후 파일명 (직접 고칠 수 있어요)</th><th class="fnm-c-badge">표시</th></tr></thead>
+        <tbody id="fnmTblBody"></tbody>
+      </table>
+    </div>
+    <p class="fnm-empty" id="fnmEmpty">아직 파일이 없어요. 위에서 파일을 고르거나 「예시 파일 12개 불러오기」를 눌러 보세요.</p>
+  </section>
+
+  <section class="fnm-card" id="fnmSecOut" aria-label="내려받기">
+    <h3>⑤ 내려받기 — 바뀐 이름으로 ZIP · 변경 목록 CSV</h3>
+    <div class="fnm-btns">
+      <button type="button" class="btn pri" id="fnmDlZip">⬇ 바뀐 이름으로 ZIP 내려받기</button>
+      <button type="button" class="btn" id="fnmDlCsv">⬇ 변경 목록 CSV</button>
+      <button type="button" class="btn" id="fnmCopyList">📋 변경 목록 복사</button>
+    </div>
+    <p class="fnm-msg" id="fnmOutMsg" role="status" aria-live="polite"></p>
+    <p class="fnm-note">ZIP은 이 브라우저 안에서 압축 없이(무압축·STORE) 바로 만들어요 — 인터넷·외부 라이브러리를 쓰지 않아요. 목록의 모든 파일이 바뀐 이름(그대로 두기·확인 필요 파일은 원래 이름)으로 들어가요. 예시 파일은 가짜 내용(안내 글자)으로 채워져 있어요.</p>
+  </section>
+</section>
+
 <div class="more-sheet" id="morePanel" role="dialog" aria-modal="true" aria-label="더보기 메뉴">
   <div class="ms-box">
     <div class="ms-h"><b>더보기</b><button type="button" class="btn sm ghost" id="moreClose">닫기</button></div>
@@ -4852,6 +5123,7 @@ body.qr-on #weeklyView{display:none}
       <button type="button" data-more="handover"><span class="ic" aria-hidden="true">🧰</span>인수인계서</button>
       <button type="button" data-more="qr"><span class="ic" aria-hidden="true">✍️</span>QR 서명부</button>
       <button type="button" data-more="weekly"><span class="ic" aria-hidden="true">📝</span>주안 생성기</button>
+      <button type="button" data-more="fn"><span class="ic" aria-hidden="true">📁</span>파일명 정리</button>
     </div>
   </div>
 </div>
@@ -8117,7 +8389,7 @@ function renderThread(){const th=$('#thread');syncClearBtn();
     const d=$('#drop2');d.onclick=()=>$('#fileIn').click();bindDrop(d);return}
   if(!cur.length){const on=KB.docs.filter(d=>d.on!==false).map(d=>d.name).join(' ');
 
-    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div>${window.noteHomeHTML?window.noteHomeHTML():''}<div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${docsShown().length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${docsShown().length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${docsShown().length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button><button type="button" class="tl" data-openqr="1"><span class="ic">✍️</span><b>QR 전자 서명부</b><small>종이 서명부 대신 QR 한 장 — 스마트폰으로 이름 고르고 서명하면 구글 시트에 자동 기록 · 미서명자 자동 집계.</small></button><button type="button" class="tl" data-openweekly="1"><span class="ic">📝</span><b>주안 생성기</b><small>기초시간표·나이스 진도표를 넣으면 전주 완료 차시 +1부터 주안이 자동으로 — 교사용·학부모용 미리보기, .hwpx·복사·인쇄.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
+    th.innerHTML=`<div class="welcome"><div id="homeInstallWrap" hidden><button type="button" class="home-install" id="homeInstall"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx"><b>홈 화면에 앱으로 설치</b><small id="homeInstallSub">한 번 누르면 바로 설치돼요</small></span><span class="hi-go" aria-hidden="true">›</span></button></div><div id="myFocus">${focusCardHTML()+endProgressHTML()}</div>${window.noteHomeHTML?window.noteHomeHTML():''}<div id="myHome">${ocrListHTML()+searchHomeHTML()+pinsHTML()}</div><details class="home-more" id="homeMore"><summary><span class="hm-ic">${IC('list')}</span><span class="hm-t">더 보기</span><span class="hm-s">내 학년·보직 · 이번 달 할 일 · 바로가기 9개 · 자료 ${docsShown().length}개 · 자주 묻는 질문</span></summary><div class="hm-body"><div id="myHomeTop">${myBarHTML()}</div><div class="hero"><div class="hero-copy"><p class="eyebrow">초등 교무 실무 · 2026</p><h2>무엇이 궁금하세요?</h2><p class="note">자료 ${docsShown().length}개(${(KB_API.on?KB_API.chunks:KB.chunks.length).toLocaleString()}조각)에서 찾아서, 몇 쪽에 있는지와 함께 답해요.</p><div class="stats"><span><b>${docsShown().length}</b>개 업무 자료</span><span><b>${KB_API.on?KB_API.faq:getFAQ().length}</b>개 공식 Q&amp;A</span><span><b>${ROLES.filter(r=>!GRADE_KEYS.has(r[0])).length}</b>갈래 보직 질문</span><span><b>6</b>개 학년 담임 질문</span></div></div><figure class="hero-art"><img src="hero-desk.png" alt="햇살 드는 교실 책상 위에서 웃고 있는 빨간 사과, 공책과 색연필, 창가 화분" width="1000" height="890" decoding="async" onerror="if(this.dataset.fb){this.closest('figure').style.display='none';return}this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/pipy1409-bit/neis--@main/hero-desk.png'"></figure></div><div id="myMonthWrap" class="dashrow">${endBannerHTML()+myMonthBannerHTML()}</div>${suggrowHTML()}<div class="home-tiles"><button type="button" class="tl" data-opennew="start"><span class="ic">${IC('sparkles')}</span><b>신규교사 첫걸음</b><small>발령 직후·3월 첫 주, 그리고 처음 말은 담임·교무·연구·체육·정보의 순서를 한 번에.</small></button><button type="button" class="tl" data-annual="1"><span class="ic">${IC('clock-fit')}</span><b>직무별 연간 업무표</b><small>3월~2월, 내 직무가 언제 무엇을 하는지 한 표로 보고 체크하며 관리해요.</small></button><button type="button" class="tl amber" data-openrisk="class"><span class="ic">${IC('users')}</span><b>학급 문제 대처</b><small>다툼·안전사고·분실·수업방해·민원·아동학대 의심 — 상황별 첫 10분과 복사해 쓰는 문자 템플릿.</small></button><button type="button" class="tl rose" data-openrisk="abuse"><span class="ic">${IC('scale')}</span><b>아동학대·분쟁·감사 대응</b><small>생활지도 경계·판례, 신고 절차, 민원 대응, 감사 체크리스트, 업무 팁까지 한곳에.</small></button><button type="button" class="tl" data-openend="dec"><span class="ic">${IC('clock-fit')}</span><b>12월 학기말·학년말</b><small>2학기말 성적부터 생기부 마감·졸업·회계까지, 충북 기준 순서와 체크리스트로.</small></button><button type="button" class="tl" data-openmj="all"><span class="ic">🏫</span><b>명지초 자료</b><small>부서·학년별 2026 현행 문서를 드라이브에서 바로 — 평가계획·주안·학폭·졸업·시정표까지 검색해서.</small></button><button type="button" class="tl" data-openwork="gongmun"><span class="ic">${IC('file-text')}</span><b>공문·문서·회계·출장·복무</b><small>기안 흐름과 공개구분·끝.표기, 복사해 쓰는 기안문 템플릿 4종, 품의·계약·학급운영비, 출장지 표기·여비, 나이스 복무 신청까지.</small></button><button type="button" class="tl indigo" data-openmjview="dept"><span class="ic">🧭</span><b>부서별 업무 가이드</b><small>교무·연구·정보체육·생활안전·과학자치·보건… 2026 실제 흐름과 필수 문서, 감사 포인트, 2027 인수인계 체크리스트.</small></button><button type="button" class="tl amber" data-openmjview="y2027"><span class="ic">📅</span><b>2027학년도 대비</b><small>2027 학사일정 초안·달라지는 점과 2~3월 신학기 전 챙길 것(교육과정·시정표·시수·인수인계·나이스).</small></button><button type="button" class="tl" data-openqr="1"><span class="ic">✍️</span><b>QR 전자 서명부</b><small>종이 서명부 대신 QR 한 장 — 스마트폰으로 이름 고르고 서명하면 구글 시트에 자동 기록 · 미서명자 자동 집계.</small></button><button type="button" class="tl" data-openweekly="1"><span class="ic">📝</span><b>주안 생성기</b><small>기초시간표·나이스 진도표를 넣으면 전주 완료 차시 +1부터 주안이 자동으로 — 교사용·학부모용 미리보기, .hwpx·복사·인쇄.</small></button><button type="button" class="tl" data-openfn="1"><span class="ic">📁</span><b>파일명 정리</b><small>받은 공문 꼬리표 떼기([학교명]·날짜·(1)·사본)와 예시 2개 똑딱파일명 — 바뀐 이름으로 ZIP·CSV, 개인정보 가리기.</small></button></div><div class="home-notes"><details class="apiguide"><summary>${IC('plug')}<span><b>더 잘 쓰려면: 내 Gemini API 키 넣기</b><small>선택 사항이에요. 기본은 Canvas로 키 없이 돼요.</small></span></summary>
         <div class="ag-body">
           <p>Canvas는 키 없이 바로 쓸 수 있지만, 쓸 수 있는 모델이 정해져 있고 사람이 몰리면 느리거나 실패할 때가 있어요. 내 API 키를 넣으면 내 계정으로 Gemini에 직접 연결해서 더 안정적으로 쓰고, 모델도 직접 고를 수 있어요. 키를 넣으면 입력창 아래 <b>‘웹 판례도 찾기’</b>도 켤 수 있어요. 징계·소청·교권 같은 질문에 구글 검색으로 관련 판례와 교원소청 결정을 찾아 출처 링크와 함께 답해요.</p>
           <ol class="ag-steps">
@@ -13274,7 +13546,7 @@ function initEnhance(){
   });
   const syncTabbar=()=>{
     const c=document.body.classList;
-    const on=c.contains('my-on')?'my':c.contains('ann-on')?'ann':(c.contains('mj-on')||c.contains('end-on')||c.contains('risk-on')||c.contains('new-on')||c.contains('work-on')||c.contains('qr-on')||c.contains('weekly-on'))?'more':'home';
+    const on=c.contains('my-on')?'my':c.contains('ann-on')?'ann':(c.contains('mj-on')||c.contains('end-on')||c.contains('risk-on')||c.contains('new-on')||c.contains('work-on')||c.contains('qr-on')||c.contains('weekly-on')||c.contains('fnm-on'))?'more':'home';
     $$('#tabbar [data-tab]').forEach(b=>{const o=b.dataset.tab===on;b.classList.toggle('on',o);b.setAttribute('aria-current',o?'page':'false')});
   };
   syncTabbar();
@@ -14856,7 +15128,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
 
   function navView(){
     const c=document.body.classList;
-    return c.contains('weekly-on')?'weekly':c.contains('qr-on')?'qr':c.contains('my-on')?'my':c.contains('mj-on')?'mj':c.contains('end-on')?'end':c.contains('risk-on')?'risk'
+    return c.contains('fnm-on')?'fnm':c.contains('weekly-on')?'weekly':c.contains('qr-on')?'qr':c.contains('my-on')?'my':c.contains('mj-on')?'mj':c.contains('end-on')?'end':c.contains('risk-on')?'risk'
       :c.contains('ann-on')?'ann':c.contains('new-on')?'new':c.contains('work-on')?'work':'home';
   }
   function navState(){
@@ -14885,7 +15157,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
   function closeAllViews(){
     const c=document.body.classList;let any=false;
     [['ann-on','#annView','#btnAnnual'],['risk-on','#riskView','#btnRisk'],['new-on','#newView','#btnNewbie'],
-     ['work-on','#workView','#btnWork'],['end-on','#endView','#btnEnd'],['mj-on','#mjView','#btnMj'],['my-on','#myView','#btnMy'],['qr-on','#qrView','#btnQr'],['weekly-on','#weeklyView','#btnWeekly']].forEach(x=>{
+     ['work-on','#workView','#btnWork'],['end-on','#endView','#btnEnd'],['mj-on','#mjView','#btnMj'],['my-on','#myView','#btnMy'],['qr-on','#qrView','#btnQr'],['weekly-on','#weeklyView','#btnWeekly'],['fnm-on','#fnmView','#btnFnm']].forEach(x=>{
       if(c.contains(x[0])){
         any=true;c.remove(x[0]);
         const v=$(x[1]);if(v)v.setAttribute('aria-hidden','true');
@@ -14950,6 +15222,7 @@ window.openMj=openMj;window.closeMj=closeMj;window.mjSearch=mjSearch;
       else if(s.v==='my'){if(typeof window.openMy==='function')window.openMy()}
       else if(s.v==='qr'){if(typeof window.openQr==='function')window.openQr()}
       else if(s.v==='weekly'){if(typeof window.openWeekly==='function')window.openWeekly()}
+      else if(s.v==='fnm'){if(typeof window.openFn==='function')window.openFn()}
       else{try{window.scrollTo(0,0)}catch(e){}}
     }catch(e){console.warn('이전 화면으로 돌아가지 못했어요',e)}
     setTimeout(()=>{NAV.lock=false;NAV.cur=navState();navSyncBtn()},160);
@@ -23852,6 +24125,970 @@ self.onmessage=async e=>{const m=e.data;try{const v=m.t==='load'?await load(m):m
     teacherText: teacherText,
     findPrivacy: findPrivacy,
     renderAll: function () { ST = ST || loadState(); renderAll(); }
+  };
+})();
+</script>
+<script id="filename-js">
+/* =========================================================================
+   📁 2026-12-26-fn1 — 파일명 정리 (꼬리표 떼기 + 똑딱파일명)
+   · #fnmView 열기/닫기 (홈 타일 · 더보기 시트 · 이전 화면 · Esc)
+   · 파일 내용은 읽지 않고 파일명만 처리 — 모든 처리는 브라우저 안에서만(서버 전송 0)
+   · 꼬리표 떼기 6종 · 예시 2개 똑딱파일명 규칙 추론 · 직접 규칙 빌더
+   · 개인정보 가리기 · 중복 이름 자동 번호 · 확인 필요 배지
+   · ZIP(STORE 무압축 직접 작성) · 변경 목록 CSV · 복사
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ── 예시 파일 12개 (가짜 내용·글자만) ─────────────────────────────── */
+  var FN_EXAMPLES = [
+    '[한별초] 2026-12-26_1학년_받은공문_학부모간담회 안내(1).hwp',
+    '지원초-1234_2026-12-26_1학년_받은공문_교외체험학습 신청서.hwp',
+    '지원초등학교_261226_1학년_받은공문_겨울방학 계획(1).hwpx',
+    '261226_1학년_받은공문_안전교육 실시 결과_사본.hwp',
+    '2026.12.25_2학년_받은공문_독감 예방 안내.hwp',
+    '[해솔초] 20261225_2학년_받은공문_학급회의 자료_최종.hwp',
+    '해솔초등학교_2026-12-24_2학년_받은공문_학부모 상담 신청서.hwpx',
+    '[해솔초] 2026-12-24_2학년_받은공문_현장체험학습 계획.hwpx',
+    '한별초-5678_2026.12.24_3학년_받은공문_진로교육 집중학년제 안내.hwp',
+    '[지원초] 261223_3학년_받은공문_독서교육 자료(2).hwp',
+    '2026.12.24_2학년_받은공문_현장체험학습 계획(2).hwpx',
+    '[한별초] 010-1234-5678_홍길동_2026-12-22_4학년_학부모 상담 문의 응대.hwp'
+  ];
+  /* 예시 칸이 비어 있을 때 채워 주는 데모 예시 (꼬리표를 뗀 뒤 이름 → 일련번호) */
+  var FN_EX1 = ['1학년_받은공문_학부모간담회 안내.hwp', '1학년_01_학부모간담회 안내.hwp'];
+  var FN_EX2 = ['1학년_받은공문_교외체험학습 신청서.hwp', '1학년_02_교외체험학습 신청서.hwp'];
+
+  var S = { items: [], seq: 0, inited: false };
+  var LAST = null;
+  var TAG_KEYS = ['bracket', 'docno', 'school', 'date', 'tailnum', 'copy'];
+
+  /* ── 작은 도우미 ──────────────────────────────────────────────────── */
+  function padNum(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function pad2(n) { return padNum(n, 2); }
+  function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function stampNow() {
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '_' + pad2(d.getHours()) + pad2(d.getMinutes());
+  }
+  function msg(id, text, cls) {
+    var el = $(id); if (!el) return;
+    el.textContent = text || '';
+    el.className = 'fnm-msg' + (cls ? ' ' + cls : '');
+  }
+
+  function splitExt(name) {
+    var s = String(name == null ? '' : name);
+    var m = /^(.*?)(\.[A-Za-z0-9]{1,8})$/.exec(s);
+    if (!m || !m[1] || !/[A-Za-z]/.test(m[2])) return { base: s, ext: '' };
+    return { base: m[1], ext: m[2] };
+  }
+
+  function validYmd(y, m, d) {
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(y, m - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+  }
+
+  /* 구분자 정리: 여러 공백→1개 · _ - 뭉침→1개 · 양끝 _,-,공백 제거 */
+  function tidy(s) {
+    s = String(s == null ? '' : s);
+    s = s.replace(/\s+/g, ' ');
+    s = s.replace(/[ _\-]{2,}/g, function (m) {
+      return m.indexOf('_') >= 0 ? '_' : (m.indexOf('-') >= 0 ? '-' : ' ');
+    });
+    s = s.replace(/^[\s_\-]+/, '').replace(/[\s_\-]+$/, '');
+    return s;
+  }
+
+  /* ── ① 꼬리표 떼기 ─────────────────────────────────────────────────── */
+  var RX_DOCNO = /^[가-힣A-Za-z]{2,10}초(?:등학교)?[\s\-_]?\d{2,6}(?:[\s_]+|$)/;
+  var RX_SCHOOL = /^[가-힣A-Za-z]{2,10}(?:초등학교|초)[\s_]+/;
+
+  function stripBracket(s) {
+    var m = /^[\[\(\{〈<]([^\]\)\}〉>]{1,20})[\]\)\}〉>][\s_\-]*/.exec(s);
+    if (!m) return s;
+    if (!/[가-힣A-Za-z]/.test(m[1])) return s; /* (1) · [2026] 처럼 숫자·기호만이면 그대로 */
+    return s.slice(m[0].length);
+  }
+  function stripDatePrefix(s) {
+    var m;
+    if ((m = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:일)?[\s_\-]+/.exec(s)) && validYmd(+m[1], +m[2], +m[3])) return s.slice(m[0].length);
+    if ((m = /^(\d{4})년\s?(\d{1,2})월\s?(\d{1,2})일[\s_\-]*/.exec(s)) && validYmd(+m[1], +m[2], +m[3])) return s.slice(m[0].length);
+    if ((m = /^(\d{8})[\s_\-]+/.exec(s)) && validYmd(+m[1].slice(0, 4), +m[1].slice(4, 6), +m[1].slice(6, 8))) return s.slice(m[0].length);
+    if ((m = /^(\d{6})[\s_\-]+/.exec(s)) && validYmd(2000 + +m[1].slice(0, 2), +m[1].slice(2, 4), +m[1].slice(4, 6))) return s.slice(m[0].length);
+    if ((m = /^(\d{2})[-./](\d{1,2})[-./](\d{1,2})[\s_\-]+/.exec(s)) && validYmd(2000 + +m[1], +m[2], +m[3])) return s.slice(m[0].length);
+    return s;
+  }
+  function applyTags(base, tg) {
+    var s = String(base == null ? '' : base), guard = 0;
+    tg = tg || {};
+    while (guard++ < 12) {
+      var prev = s;
+      if (tg.bracket) s = stripBracket(s);
+      if (tg.docno) s = s.replace(RX_DOCNO, '');
+      if (tg.school) s = s.replace(RX_SCHOOL, '');
+      if (tg.date) s = stripDatePrefix(s);
+      if (tg.tailnum) s = s.replace(/[\s_\-]*\(\d{1,3}\)[\s_\-]*$/, '');
+      if (tg.copy) s = s.replace(/[\s_\-]*(?:사본|복사본|최종본|최종|수정본|copy)\s?\d*[\s_\-]*$/i, '');
+      s = s.replace(/^[\s_\-]+/, '').replace(/[\s_\-]+$/, '');
+      if (s === prev) break;
+    }
+    return s;
+  }
+
+  /* ── 토큰 · 숫자 · 날짜 ────────────────────────────────────────────── */
+  var RX_TOKEN = /[\[\(\{〈<][^\]\)\}〉>]{0,30}[\]\)\}〉>]|\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{4}년\s?\d{1,2}월\s?\d{1,2}일|\d{2}[-./]\d{1,2}[-./]\d{1,2}|\d{8}|\d{6}|[^\s_\-./\[\](){}〈〉<>]+/g;
+  function tokenize(s) {
+    var out = [], m;
+    RX_TOKEN.lastIndex = 0;
+    while ((m = RX_TOKEN.exec(s))) {
+      if (!m[0]) { RX_TOKEN.lastIndex++; continue; }
+      out.push({ t: m[0], start: m.index, end: m.index + m[0].length });
+    }
+    return out;
+  }
+  function parseNum(t) {
+    var m = /^(\D*)(\d+)(\D*)$/.exec(String(t));
+    if (!m) return null;
+    return { pre: m[1], digits: m[2], post: m[3], val: parseInt(m[2], 10), pad: (m[2].length > 1 && m[2].charAt(0) === '0') ? m[2].length : 0 };
+  }
+  function parseDate(t) {
+    var m, y, mo, d;
+    t = String(t);
+    if ((m = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(t))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{4})년\s?(\d{1,2})월\s?(\d{1,2})일$/.exec(t))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{4})(\d{2})(\d{2})$/.exec(t))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{2})(\d{2})(\d{2})$/.exec(t))) { var yy = +m[1]; y = yy < 70 ? 2000 + yy : 1900 + yy; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{2})[-./](\d{1,2})[-./](\d{1,2})$/.exec(t))) { var y2 = +m[1]; y = y2 < 70 ? 2000 + y2 : 1900 + y2; mo = +m[2]; d = +m[3]; }
+    else return null;
+    if (!validYmd(y, mo, d)) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function dateShape(t) {
+    var m = /^(\d{2,4})(\D{0,3})(\d{1,2})(\D{0,3})(\d{1,2})(\D{0,3})$/.exec(String(t));
+    if (!m) return null;
+    return { yl: m[1].length, s1: m[2], ml: m[3].length, s2: m[4], dl: m[5].length, tail: m[6] };
+  }
+  function shapeSig(sh) { return sh ? [sh.yl, sh.s1, sh.ml, sh.s2, sh.dl, sh.tail].join('\u0001') : ''; }
+  function dateByShape(sh, dt) {
+    var ys = sh.yl === 4 ? String(dt.y) : pad2(dt.y % 100);
+    return ys + sh.s1 + padNum(dt.m, sh.ml) + sh.s2 + padNum(dt.d, sh.dl) + sh.tail;
+  }
+  function numByShape(sig, v) {
+    return sig.pre + (sig.pad ? padNum(v, sig.pad) : String(v)) + sig.post;
+  }
+
+  /* 두 글자의 공통 접두·접미 (겹치지 않게) → 바뀐 가운데 */
+  function diffPS(b, a) {
+    var L = Math.min(b.length, a.length);
+    var p = 0;
+    while (p < L && b[p] === a[p]) p++;
+    var s = 0;
+    while (s < L - p && b[b.length - 1 - s] === a[a.length - 1 - s]) s++;
+    return { p: p, s: s, bm: b.slice(p, b.length - s), am: a.slice(p, a.length - s) };
+  }
+
+  /* ── ② 똑딱파일명: 예시 2개의 공통 규칙 추론 ───────────────────────── */
+  function findPerm(b, a) {
+    var used = [], perm = [], i, j;
+    if (b.length !== a.length) return null;
+    for (j = 0; j < a.length; j++) {
+      var hit = -1;
+      for (i = 0; i < b.length; i++) { if (!used[i] && b[i] === a[j]) { hit = i; break; } }
+      if (hit < 0) return null;
+      used[hit] = true; perm.push(hit);
+    }
+    return perm;
+  }
+
+  /* 토큰 수가 같고 한 자리 토큰만 바뀐 경우 → 날짜·번호 형식 규칙 (문자 비교보다 먼저) */
+  function tokenLevelRule(b1, a1, b2, a2) {
+    var tb1 = tokenize(b1), ta1 = tokenize(a1), tb2 = tokenize(b2), ta2 = tokenize(a2), i;
+    if (tb1.length !== ta1.length || tb2.length !== ta2.length || tb1.length !== tb2.length || tb1.length < 1) return null;
+    var d1 = [], d2 = [];
+    for (i = 0; i < tb1.length; i++) if (tb1[i].t !== ta1[i].t) d1.push(i);
+    for (i = 0; i < tb2.length; i++) if (tb2[i].t !== ta2[i].t) d2.push(i);
+    if (d1.length !== 1 || d2.length !== 1 || d1[0] !== d2[0]) return null;
+    var k = d1[0];
+    var x1 = tb1[k].t, y1 = ta1[k].t, x2 = tb2[k].t, y2 = ta2[k].t;
+    var dx1 = parseDate(x1), dy1 = parseDate(y1), dx2 = parseDate(x2), dy2 = parseDate(y2);
+    if (dx1 && dy1 && dx2 && dy2 && dx1.y === dy1.y && dx1.m === dy1.m && dx1.d === dy1.d
+        && dx2.y === dy2.y && dx2.m === dy2.m && dx2.d === dy2.d) {
+      var sh1 = dateShape(y1), sh2 = dateShape(y2), fx1 = dateShape(x1), fx2 = dateShape(x2);
+      if (sh1 && sh2 && shapeSig(sh1) === shapeSig(sh2) && fx1 && fx2 && shapeSig(fx1) === shapeSig(fx2)) {
+        return { kind: 'date', shape: sh1, findShape: shapeSig(fx1) };
+      }
+    }
+    var nx1 = parseNum(x1), ny1 = parseNum(y1), nx2 = parseNum(x2), ny2 = parseNum(y2);
+    if (nx1 && ny1 && nx2 && ny2 && nx1.val === ny1.val && nx2.val === ny2.val
+        && nx1.pre === nx2.pre && nx1.post === nx2.post && ny1.pre === ny2.pre && ny1.post === ny2.post && ny1.pad === ny2.pad) {
+      return { kind: 'num', findPre: nx1.pre, findPost: nx1.post, outPre: ny1.pre, outPost: ny1.post, pad: ny1.pad };
+    }
+    return null;
+  }
+
+  function inferExample(f1, t1, f2, t2) {
+    var b1 = splitExt(String(f1 == null ? '' : f1).trim()).base;
+    var a1 = splitExt(String(t1 == null ? '' : t1).trim()).base;
+    var b2 = splitExt(String(f2 == null ? '' : f2).trim()).base;
+    var a2 = splitExt(String(t2 == null ? '' : t2).trim()).base;
+    if (!b1 || !a1 || !b2 || !a2) return { ok: false, err: '예시 1·2의 전과 후 이름을 모두 넣어 주세요.' };
+    if (b1 === a1 && b2 === a2) return { ok: false, err: '예시의 전과 후가 같아요. 바꿀 이름을 넣어 주세요.' };
+    var tkRule = tokenLevelRule(b1, a1, b2, a2);
+    if (tkRule) return { ok: true, rule: tkRule };
+    var d1 = diffPS(b1, a1), d2 = diffPS(b2, a2);
+    if (!d1.bm && !d1.am && !d2.bm && !d2.am) return { ok: false, err: '예시 두 개에서 바뀐 부분을 찾지 못했어요.' };
+    var GENERAL = '예시 두 개에서 같은 규칙을 찾지 못했어요. 바뀐 부분과 위치가 비슷한 예시 2개를 넣거나, 아래 「직접 규칙 빌더」를 써 보세요.';
+
+    /* 1) 찾아바꾸기(상수 치환·삭제·삽입) — 예시 둘의 ‘후’ 바뀐 부분이 같을 때 */
+    if (d1.am === d2.am) {
+      if (d1.bm === d2.bm) {
+        if (!d1.bm) {
+          if (d1.p !== d2.p) return { ok: false, err: GENERAL };
+          if (!d1.am) return { ok: false, err: '예시에서 바뀐 부분이 없어요.' };
+          var where1 = d1.p === 0 ? 'start' : (d1.p === b1.length ? 'end' : 'pos');
+          return { ok: true, rule: { kind: 'const', find: '', repl: d1.am, p: d1.p, where: where1 } };
+        }
+        return { ok: true, rule: { kind: 'const', find: d1.bm, repl: d1.am } };
+      }
+      return { ok: false, err: GENERAL };
+    }
+
+    /* 2) 번호 형식 바꾸기 — 예시의 가운데 숫자 값이 그대로, 모양만 바뀔 때 */
+    var nb1 = parseNum(d1.bm), nb2 = parseNum(d2.bm), na1 = parseNum(d1.am), na2 = parseNum(d2.am);
+    if (nb1 && nb2 && na1 && na2 && nb1.val === na1.val && nb2.val === na2.val
+        && nb1.pre === nb2.pre && nb1.post === nb2.post
+        && na1.pre === na2.pre && na1.post === na2.post && na1.pad === na2.pad) {
+      var sigN = { pre: na1.pre, post: na1.post, pad: na1.pad };
+      return { ok: true, rule: { kind: 'num', findPre: nb1.pre, findPost: nb1.post, outPre: na1.pre, outPost: na1.post, pad: na1.pad, sig: sigN } };
+    }
+
+    /* 3) 날짜 형식 바꾸기 */
+    var db1 = parseDate(d1.bm), db2 = parseDate(d2.bm), da1 = parseDate(d1.am), da2 = parseDate(d2.am);
+    if (db1 && db2 && da1 && da2 && db1.y === da1.y && db1.m === da1.m && db1.d === da1.d
+        && db2.y === da2.y && db2.m === da2.m && db2.d === da2.d) {
+      var sh1 = dateShape(d1.am), sh2 = dateShape(d2.am);
+      var fb1 = dateShape(d1.bm), fb2 = dateShape(d2.bm);
+      if (sh1 && sh2 && shapeSig(sh1) === shapeSig(sh2) && fb1 && fb2 && shapeSig(fb1) === shapeSig(fb2)) {
+        return { ok: true, rule: { kind: 'date', shape: sh1, findShape: shapeSig(fb1) } };
+      }
+    }
+
+    /* 4) 일련번호 — ‘후’ 가운데가 01, 02… 로 1씩 이어질 때 (앞의 고정어는 지워짐) */
+    if (na1 && na2 && na1.pre === na2.pre && na1.post === na2.post && na1.pad === na2.pad && na2.val === na1.val + 1) {
+      if (d1.bm === d2.bm) {
+        if (!d1.bm) {
+          if (d1.p !== d2.p) return { ok: false, err: GENERAL };
+          var where2 = d1.p === 0 ? 'start' : (d1.p === b1.length ? 'end' : 'pos');
+          return { ok: true, rule: { kind: 'seq', find: '', start: na1.val, pad: na1.pad, pre: na1.pre, post: na1.post, p: d1.p, where: where2 } };
+        }
+        return { ok: true, rule: { kind: 'seq', find: d1.bm, start: na1.val, pad: na1.pad, pre: na1.pre, post: na1.post } };
+      }
+      if (na1.val < na2.val && na2.val - na1.val !== 1 && !d1.bm && !d2.bm) {
+        return { ok: false, err: '예시 1·2의 번호가 이어지지 않아요(01 → 02처럼 1씩 이어지게 넣어 주세요).' };
+      }
+      return { ok: false, err: GENERAL };
+    }
+
+    /* 5) 토큰 순서 바꾸기 — 접두·접미 없이 같은 토큰끼리 순서만 바뀔 때 */
+    if (d1.p === 0 && d1.s === 0 && d2.p === 0 && d2.s === 0) {
+      var tb1 = tokenize(b1).map(function (x) { return x.t; }), ta1 = tokenize(a1).map(function (x) { return x.t; });
+      var tb2 = tokenize(b2).map(function (x) { return x.t; }), ta2 = tokenize(a2).map(function (x) { return x.t; });
+      if (tb1.length >= 2 && tb1.length === ta1.length && tb2.length === ta2.length && tb1.length === tb2.length) {
+        var pm1 = findPerm(tb1, ta1), pm2 = findPerm(tb2, ta2);
+        if (pm1 && pm2 && pm1.join(',') === pm2.join(',') && pm1.join(',') !== '0,1,2,3,4,5,6,7,8,9'.slice(0, pm1.length * 2)) {
+          return { ok: true, rule: { kind: 'perm', perm: pm1, k: pm1.length } };
+        }
+      }
+    }
+
+    return { ok: false, err: GENERAL };
+  }
+
+  function ruleSummary(rule) {
+    if (!rule) return '';
+    if (rule.kind === 'const') {
+      if (rule.find) return '가운데 「' + rule.find + '」 → 「' + (rule.repl || '지움') + '」';
+      if (rule.where === 'start') return '맨 앞에 「' + rule.repl + '」 넣기';
+      if (rule.where === 'end') return '맨 뒤에 「' + rule.repl + '」 넣기';
+      return '앞 ' + rule.p + '글자 뒤에 「' + rule.repl + '」 넣기';
+    }
+    if (rule.kind === 'seq') {
+      var s1 = rule.pre + padNum(rule.start, rule.pad || 1) + rule.post, s2 = rule.pre + padNum(rule.start + 1, rule.pad || 1) + rule.post;
+      return (rule.find ? '「' + rule.find + '」 → ' : '') + '일련번호 ' + s1 + ' · ' + s2 + ' … (목록 순서대로 1씩)';
+    }
+    if (rule.kind === 'num') {
+      return '번호 「' + rule.findPre + '숫자' + rule.findPost + '」 → 「' + rule.outPre + '숫자' + rule.outPost + '」' + (rule.pad > 1 ? ' (' + rule.pad + '자리 0 채움)' : '');
+    }
+    if (rule.kind === 'date') return '날짜 형식 바꾸기 → 예) ' + dateByShape(rule.shape, { y: 2026, m: 1, d: 2 });
+    if (rule.kind === 'perm') return '토큰 순서 바꾸기 — ' + rule.perm.map(function (i) { return (i + 1) + '번째'; }).join(' → ');
+    return '';
+  }
+
+  function applyRule(rule, base, st) {
+    if (!rule) return { ok: false, why: '규칙 없음' };
+    var i, m;
+    if (rule.kind === 'const' || rule.kind === 'seq') {
+      var numTxt = '';
+      if (rule.kind === 'seq') numTxt = rule.pre + (rule.pad ? padNum(st.tplSeq, rule.pad) : String(st.tplSeq)) + rule.post;
+      if (rule.find) {
+        i = base.indexOf(rule.find);
+        if (i < 0) return { ok: false, why: '예시와 모양이 달라요' };
+        if (rule.kind === 'seq') st.tplSeq++;
+        return { ok: true, out: base.slice(0, i) + (rule.kind === 'seq' ? numTxt : rule.repl) + base.slice(i + rule.find.length) };
+      }
+      if (base.length < rule.p) return { ok: false, why: '예시와 모양이 달라요' };
+      if (rule.kind === 'seq') st.tplSeq++;
+      var ins = rule.kind === 'seq' ? numTxt : rule.repl;
+      if (rule.where === 'start') return { ok: true, out: ins + base };
+      if (rule.where === 'end') return { ok: true, out: base + ins };
+      return { ok: true, out: base.slice(0, rule.p) + ins + base.slice(rule.p) };
+    }
+    if (rule.kind === 'num') {
+      var rx = new RegExp(escRe(rule.findPre) + '(\\d+)' + escRe(rule.findPost));
+      m = rx.exec(base);
+      if (!m) return { ok: false, why: '예시와 모양 달라요(번호를 찾지 못함)' };
+      var nv = parseInt(m[1], 10);
+      var outN = rule.outPre + (rule.pad ? padNum(nv, rule.pad) : String(nv)) + rule.outPost;
+      return { ok: true, out: base.slice(0, m.index) + outN + base.slice(m.index + m[0].length) };
+    }
+    if (rule.kind === 'date') {
+      var toks = tokenize(base);
+      for (i = 0; i < toks.length; i++) {
+        var dd = parseDate(toks[i].t);
+        if (!dd) continue;
+        var fsh = dateShape(toks[i].t);
+        if (rule.findShape && shapeSig(fsh) !== rule.findShape) continue;
+        return { ok: true, out: base.slice(0, toks[i].start) + dateByShape(rule.shape, dd) + base.slice(toks[i].end) };
+      }
+      return { ok: false, why: '예시와 모양이 달라요' };
+    }
+    if (rule.kind === 'perm') {
+      var tk = tokenize(base);
+      if (tk.length !== rule.k || base.slice(0, tk[0].start) !== '' ) return { ok: false, why: '예시와 모양이 달라요' };
+      var seps = [];
+      for (i = 0; i < tk.length - 1; i++) seps.push(base.slice(tk[i].end, tk[i + 1].start));
+      var outp = '';
+      for (i = 0; i < rule.perm.length; i++) {
+        if (i) outp += seps[i - 1];
+        outp += tk[rule.perm[i]].t;
+      }
+      return { ok: true, out: outp };
+    }
+    return { ok: false, why: '규칙 없음' };
+  }
+
+  /* ── ③ 개인정보 가리기 ─────────────────────────────────────────────── */
+  var SURNAMES = '김이박최정강조윤장임한오서신권황안송전홍유고문양손배백허남심노하곽성차주우구민류진나지엄채원천방공현함변염여추도소석선설마길연위표명기반라왕금옥육인맹제모탁국어은편용';
+  var STOPWORDS = ('안내문 안내서 안내일 안전부 신청서 신청일 신청인 신청자 이렇게 그러나 그러면 그리고 하지만 저희는 우리는 여러분 이름표 이번주 이달의 이번달 오늘의 오늘은 아래에 아래의 앞으로 장학금 정리함 조회수 지도안 진도표 차시별 최종본 추천서 홍보문 문의처 문의건 성적표 성적부 고지서 고등부 소식지 도움말 배부용 백업본 변경명 보고서 보고용 소중한 시험지 어린이 이어서 전학생 조회표 주제별 지원서 지원금 지역별 책임자 천천히 친구들 허가서 허가증 홍보지 회의록 회원가 휴대폰 휴무일 강의실 김치찜 남학생 노트북 도서실 마무리 마지막 미술실 방송실 방학식 방과후 보건실 보호자 상담실 상담일 신청부 안전핀 음악실 자습실 전담반 조리실 주차장 지하실 컴퓨터 편지글 학습실 개인별 게시판 결재판 경고문 경비실 계획안 공지문 과제물 수업용 숙제용 실험실 업무용 연수원 예산안 유인물 인쇄실 작성자 장비실 제출용 주간지 지원반 책가방 초대장 확인서 회의안 회식비 가정집 김밥집 도시락 소풍날 운동화 어린이집 학부모').split(' ');
+  var STOP_SET = {};
+  STOPWORDS.forEach(function (w) { STOP_SET[w] = true; });
+
+  function maskPrivacy(s) {
+    var orig = String(s == null ? '' : s), out = orig, changed = false;
+    var before;
+    /* 주민등록번호 900101-1234567 · 9001011234567 (파일 이름에 못 쓰는 * 대신 ○로 가린다) */
+    before = out;
+    out = out.replace(/(^|[^\d])(\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))[-]?[1-4]\d{6}(?!\d)/g, function (m, p1) { return p1 + '○○○○○○-○○○○○○○'; });
+    if (out !== before) changed = true;
+    /* 휴대폰 010-1234-5678 · 01012345678 · 010 1234 5678 → 010-○○○○-○○○○ */
+    before = out;
+    out = out.replace(/(^|[^\d])(01[016789])[-.\s]?(\d{3,4})[-.\s]?(\d{4})(?!\d)/g, function (m, p1, p2) { return p1 + p2 + '-○○○○-○○○○'; });
+    if (out !== before) changed = true;
+    /* 생년월일 6자리 (1930~2012년생만) 900101 → 90○○○○ */
+    before = out;
+    out = out.replace(/(^|[^\d])(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)/g, function (m, p1, yy, mm, dd) {
+      var y = +yy; if (!(y >= 30 || y <= 12)) return m;
+      if (!validYmd(y >= 30 ? 1900 + y : 2000 + y, +mm, +dd)) return m;
+      return p1 + yy + '○○○○';
+    });
+    if (out !== before) changed = true;
+    /* 이름처럼 보이는 3글자 토큰 (성씨로 시작 · 흔한 낱말 제외) — 홍길동 → 홍○동 */
+    var toks = tokenize(out);
+    if (toks.length) {
+      var buf = '', last = 0;
+      for (var i = 0; i < toks.length; i++) {
+        var t = toks[i].t;
+        if (/^[가-힣]{3}$/.test(t) && SURNAMES.indexOf(t.charAt(0)) >= 0 && !STOP_SET[t]) {
+          buf += out.slice(last, toks[i].start) + t.charAt(0) + '○' + t.charAt(2);
+          last = toks[i].end;
+          changed = true;
+        }
+      }
+      if (last) out = buf + out.slice(last);
+    }
+    return { out: out, changed: changed && out !== orig };
+  }
+
+  /* ── 규칙 읽기 ─────────────────────────────────────────────────────── */
+  function val(id) { var el = $(id); return el ? String(el.value == null ? '' : el.value) : ''; }
+  function chk(id) { var el = $(id); return !!(el && el.checked); }
+  function readRules() {
+    var tg = {}, tagOn = false;
+    TAG_KEYS.forEach(function (k) {
+      var el = document.querySelector('#fnmTagChecks input[data-tag="' + k + '"]');
+      tg[k] = !!(el && el.checked);
+      if (tg[k]) tagOn = true;
+    });
+    var seqDigits = parseInt(val('fnmSeqDigits') || '2', 10) || 2;
+    var seqStart = parseInt(val('fnmSeqStart') || '1', 10);
+    if (isNaN(seqStart) || seqStart < 0) seqStart = 1;
+    return {
+      tag: tg, tagOn: tagOn,
+      useExample: chk('fnmUseExample'),
+      ex1From: val('fnmEx1From').trim(), ex1To: val('fnmEx1To').trim(),
+      ex2From: val('fnmEx2From').trim(), ex2To: val('fnmEx2To').trim(),
+      manualOn: chk('fnmUseManual'),
+      find: val('fnmFind'), repl: val('fnmRepl'),
+      prefix: val('fnmPrefix'), suffix: val('fnmSuffix'),
+      seqOn: chk('fnmSeqOn'), seqStart: seqStart, seqDigits: seqDigits,
+      seqPos: val('fnmSeqPos') || 'front', seqSep: val('fnmSeqSep'),
+      mask: chk('fnmMaskOn')
+    };
+  }
+
+  function applyManual(cur, rules, st) {
+    var s = cur;
+    if (rules.find) s = s.split(rules.find).join(rules.repl);
+    if (rules.prefix) s = rules.prefix + s;
+    if (rules.suffix) s = s + rules.suffix;
+    if (rules.seqOn) {
+      var num = padNum(st.manSeq, rules.seqDigits) ;
+      st.manSeq++;
+      var sep = rules.seqSep || '';
+      s = rules.seqPos === 'front' ? (num + sep + s) : (s + sep + num);
+    }
+    return s;
+  }
+
+  function prepareExampleNames(rules) {
+    var f1 = splitExt(rules.ex1From).base, t1 = splitExt(rules.ex1To).base;
+    var f2 = splitExt(rules.ex2From).base, t2 = splitExt(rules.ex2To).base;
+    if (rules.tagOn) { f1 = applyTags(f1, rules.tag); f2 = applyTags(f2, rules.tag); }
+    return [f1, t1, f2, t2];
+  }
+
+  function compute() {
+    var rules = readRules();
+    var tpl = null, tplErr = '', exReady = !!(rules.ex1From && rules.ex1To && rules.ex2From && rules.ex2To), exPartial = false;
+    if (rules.useExample) {
+      if (exReady) {
+        var pr = prepareExampleNames(rules);
+        var inf = inferExample(pr[0], pr[1], pr[2], pr[3]);
+        if (inf.ok) tpl = inf.rule; else tplErr = inf.err;
+      } else if (rules.ex1From || rules.ex1To || rules.ex2From || rules.ex2To) {
+        exPartial = true;
+      }
+    }
+    var st = { tplSeq: (tpl && tpl.kind === 'seq') ? tpl.start : 0, manSeq: rules.seqStart };
+    var rows = S.items.map(function (item) {
+      var sp = splitExt(item.name);
+      var origBase = sp.base, ext = sp.ext;
+      var cur = origBase, fail = '';
+      if (rules.tagOn) cur = applyTags(cur, rules.tag);
+      var afterTag = cur;
+      if (rules.useExample && tpl) {
+        var res = applyRule(tpl, cur, st);
+        if (res.ok) cur = res.out; else fail = res.why || '예시와 모양이 달라요';
+      }
+      if (!fail && rules.manualOn) cur = applyManual(cur, rules, st);
+      if (!fail) cur = tidy(cur);
+      if (!fail && !cur) fail = '이름이 비어요';
+      if (fail) cur = origBase;
+      var edited = item.override != null && item.override !== '';
+      if (edited) { cur = item.override; fail = ''; cur = splitExt(cur).base; }
+      var masked = false;
+      if (rules.mask) {
+        var mk = maskPrivacy(cur);
+        if (mk.changed) { cur = mk.out; masked = true; }
+      }
+      var fixchars = false;
+      var san = cur.replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '_');
+      if (san !== cur) { cur = san; fixchars = true; }
+      var extOut = ext;
+      if (edited) { var e2 = splitExt(item.override); if (e2.ext) extOut = e2.ext; }
+      var cand = cur + extOut;
+      return {
+        id: item.id, orig: item.name, afterTag: afterTag + ext, cand: cand,
+        fail: fail, masked: masked, fixchars: fixchars, edited: edited,
+        enabled: !!item.enabled, dup: 0, out: '', changed: false
+      };
+    });
+    var effective = rows.map(function (r) { return r.enabled && !r.fail; });
+    var firstPass = rows.map(function (r, i) { return effective[i] ? r.cand : (r.fail ? r.cand : r.orig); });
+    var used = {}, freq = {};
+    rows.forEach(function (r, i) { if (!effective[i] && !r.fail) used[firstPass[i].toLowerCase()] = true; });
+    firstPass.forEach(function (n) { var k = n.toLowerCase(); freq[k] = (freq[k] || 0) + 1; });
+    rows.forEach(function (r, i) {
+      var out = firstPass[i];
+      if (effective[i]) {
+        var k = out.toLowerCase();
+        if (freq[k] > 1 || used[k]) {
+          var sp2 = splitExt(out), n = 1, nn;
+          do { nn = sp2.base + '_' + pad2(n) + sp2.ext; n++; } while (used[nn.toLowerCase()]);
+          out = nn; r.dup = n - 1;
+        }
+      }
+      used[out.toLowerCase()] = true;
+      r.out = out;
+      r.changed = out !== r.orig;
+    });
+    var stats = { total: rows.length, changed: 0, same: 0, off: 0, fail: 0, masked: 0, dup: 0, edited: 0 };
+    rows.forEach(function (r) {
+      if (r.fail) stats.fail++;
+      if (r.masked) stats.masked++;
+      if (r.dup) stats.dup++;
+      if (r.edited) stats.edited++;
+      if (!r.enabled && !r.fail) stats.off++;
+      if (r.out !== r.orig) stats.changed++; else stats.same++;
+    });
+    return { rows: rows, rules: rules, tpl: tpl, tplErr: tplErr, exReady: exReady, exPartial: exPartial, stats: stats };
+  }
+
+  /* ── 화면 그리기 ───────────────────────────────────────────────────── */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function render() {
+    if (!$('fnmView')) return;
+    var C = compute();
+    LAST = C;
+    var rules = C.rules;
+
+    /* 규칙 결과 상자 */
+    var ro = $('fnmRuleOut');
+    if (ro) {
+      ro.textContent = '';
+      if (!rules.useExample) { ro.hidden = true; }
+      else if (C.exPartial) {
+        ro.hidden = false; ro.className = 'fnm-rule err';
+        ro.appendChild(el('b', null, '예시 1·2의 전과 후 이름을 모두 넣어 주세요.'));
+      } else if (C.tpl) {
+        ro.hidden = false; ro.className = 'fnm-rule';
+        ro.appendChild(el('b', null, '🔎 자동으로 찾은 규칙'));
+        ro.appendChild(el('span', 'fnm-rule-t', ruleSummary(C.tpl)));
+        var applied = C.rows.filter(function (r) { return !r.fail; }).length;
+        ro.appendChild(el('span', 'fnm-rule-m', '지금 목록 ' + C.rows.length + '개 중 ' + applied + '개 파일에 적용 · 확인 필요 ' + C.stats.fail + '개 · 확장자는 원본 그대로 유지'));
+      } else if (C.exReady) {
+        ro.hidden = false; ro.className = 'fnm-rule err';
+        ro.appendChild(el('b', null, '⚠ ' + C.tplErr));
+      } else { ro.hidden = true; }
+    }
+    msg('fnmExMsg', '', '');
+
+    /* 통계 */
+    var stt = $('fnmStats');
+    if (stt) {
+      stt.textContent = '';
+      var s = C.stats;
+      if (!s.total) stt.textContent = '';
+      else {
+        stt.appendChild(document.createTextNode('파일 '));
+        stt.appendChild(el('b', null, String(s.total)));
+        stt.appendChild(document.createTextNode('개 · 이름 바뀜 '));
+        stt.appendChild(el('b', null, String(s.changed)));
+        stt.appendChild(document.createTextNode('개 · 그대로 ' + s.same + '개'));
+        if (s.fail) stt.appendChild(document.createTextNode(' · 확인 필요 ' + s.fail + '개'));
+        if (s.masked) stt.appendChild(document.createTextNode(' · 개인정보 가림 ' + s.masked + '개'));
+        if (s.dup) stt.appendChild(document.createTextNode(' · 중복 자동 번호 ' + s.dup + '개'));
+        if (s.off) stt.appendChild(document.createTextNode(' · 꺼둠 ' + s.off + '개'));
+        if (s.edited) stt.appendChild(document.createTextNode(' · 직접 수정 ' + s.edited + '개'));
+      }
+    }
+
+    /* 표 */
+    var tb = $('fnmTblBody');
+    if (tb) {
+      tb.textContent = '';
+      C.rows.forEach(function (r, i) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-id', String(r.id));
+        tr.className = r.fail ? 'fnm-warn' : (!r.enabled ? 'fnm-off' : (r.changed ? 'fnm-chg' : ''));
+
+        var td1 = el('td', 'fnm-c-chk');
+        var lab = el('label', 'fnm-chk');
+        var cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.setAttribute('data-fnm-en', '1');
+        cb.checked = r.enabled && !r.fail;
+        if (r.fail) cb.disabled = true;
+        cb.setAttribute('aria-label', (i + 1) + '번 파일 이름 바꾸기');
+        lab.appendChild(cb); lab.appendChild(el('span', 'fnm-m', '적용'));
+        td1.appendChild(lab); tr.appendChild(td1);
+
+        tr.appendChild(el('td', 'fnm-c-no', String(i + 1)));
+
+        var td3 = el('td', 'fnm-c-orig');
+        td3.appendChild(el('span', 'fnm-m', '원본'));
+        td3.appendChild(el('span', 'fnm-orig-t', r.orig));
+        var xb = el('button', 'fnm-x', '✕');
+        xb.type = 'button'; xb.setAttribute('data-fnm-del', '1'); xb.title = '목록에서 빼기'; xb.setAttribute('aria-label', (i + 1) + '번 파일 목록에서 빼기');
+        td3.appendChild(xb); tr.appendChild(td3);
+
+        var td4 = el('td', 'fnm-c-new');
+        td4.appendChild(el('span', 'fnm-m', '변경 후'));
+        var inp = document.createElement('input');
+        inp.type = 'text'; inp.value = r.out; inp.setAttribute('data-fnm-edit', '1');
+        inp.setAttribute('aria-label', (i + 1) + '번 파일 변경 후 이름');
+        inp.spellcheck = false; inp.autocomplete = 'off';
+        td4.appendChild(inp);
+        if (r.edited) {
+          var ub = el('button', 'fnm-undo', '↺');
+          ub.type = 'button'; ub.setAttribute('data-fnm-undo', '1'); ub.title = '직접 고친 이름 되돌리기'; ub.setAttribute('aria-label', (i + 1) + '번 파일 이름 되돌리기');
+          td4.appendChild(ub);
+        }
+        tr.appendChild(td4);
+
+        var td5 = el('td', 'fnm-c-badge');
+        if (r.fail) td5.appendChild(el('span', 'fnm-b fnm-b-warn', '확인 필요: ' + r.fail));
+        if (r.masked) td5.appendChild(el('span', 'fnm-b fnm-b-info', '개인정보 가림'));
+        if (r.dup) td5.appendChild(el('span', 'fnm-b fnm-b-dup', '중복 → _' + pad2(r.dup)));
+        if (r.fixchars) td5.appendChild(el('span', 'fnm-b fnm-b-warn', '쓸 수 없는 문자 _로'));
+        if (r.edited) td5.appendChild(el('span', 'fnm-b fnm-b-edit', '직접 수정'));
+        if (!r.fail && r.enabled && !r.changed) td5.appendChild(el('span', 'fnm-b fnm-b-same', '변경 없음'));
+        if (!r.enabled && !r.fail) td5.appendChild(el('span', 'fnm-b fnm-b-off', '꺼둠'));
+        if (r.out.length > 120) td5.appendChild(el('span', 'fnm-b fnm-b-warn', '이름이 길어요'));
+        tr.appendChild(td5);
+
+        tb.appendChild(tr);
+      });
+    }
+    var empty = $('fnmEmpty');
+    if (empty) empty.hidden = C.rows.length > 0;
+    var tw = document.querySelector('.fnm-tblwrap');
+    if (tw) tw.style.display = C.rows.length ? '' : 'none';
+
+    /* 예시 고르기 목록 */
+    ['fnmExPick1', 'fnmExPick2'].forEach(function (id) {
+      var sel = $(id); if (!sel) return;
+      var keep = sel.value;
+      sel.textContent = '';
+      var o0 = document.createElement('option'); o0.value = '';
+      o0.textContent = id === 'fnmExPick1' ? '목록에서 예시 1 「전」 고르기…' : '목록에서 예시 2 「전」 고르기…';
+      sel.appendChild(o0);
+      C.rows.forEach(function (r, i) {
+        var o = document.createElement('option'); o.value = String(r.id);
+        o.textContent = (i + 1) + '. ' + r.afterTag;
+        sel.appendChild(o);
+      });
+      sel.value = '';
+    });
+  }
+
+  /* ── 파일 목록 다루기 ──────────────────────────────────────────────── */
+  function findItem(id) {
+    for (var i = 0; i < S.items.length; i++) if (S.items[i].id === id) return S.items[i];
+    return null;
+  }
+  function addFiles(fileList) {
+    var arr = Array.prototype.slice.call(fileList || []);
+    if (!arr.length) return;
+    arr.forEach(function (f) {
+      S.items.push({ id: ++S.seq, name: f.name, size: f.size || 0, file: f, isExample: false, enabled: true, override: null });
+    });
+    msg('fnmFileMsg', arr.length + '개 파일을 불러왔어요(목록 ' + S.items.length + '개). 파일 내용은 읽지 않고 이름만 바꿔요.', 'ok');
+    render();
+  }
+  function loadExamples() {
+    S.items = S.items.filter(function (it) { return !it.isExample; });
+    var content = '📁 예시 파일입니다.\n파일명 정리 도구를 바로 체험해 보라고 만든 가짜 파일이에요. 실제 내용은 없어요.\n';
+    FN_EXAMPLES.forEach(function (name) {
+      var f;
+      try { f = new File([content], name, { type: 'text/plain', lastModified: Date.now() }); }
+      catch (e) { f = new Blob([content], { type: 'text/plain' }); f.name = name; }
+      S.items.push({ id: ++S.seq, name: name, size: content.length, file: f, isExample: true, enabled: true, override: null });
+    });
+    if ($('fnmEx1From') && !$('fnmEx1From').value) $('fnmEx1From').value = FN_EX1[0];
+    if ($('fnmEx1To') && !$('fnmEx1To').value) $('fnmEx1To').value = FN_EX1[1];
+    if ($('fnmEx2From') && !$('fnmEx2From').value) $('fnmEx2From').value = FN_EX2[0];
+    if ($('fnmEx2To') && !$('fnmEx2To').value) $('fnmEx2To').value = FN_EX2[1];
+    if ($('fnmUseExample')) $('fnmUseExample').checked = true;
+    msg('fnmFileMsg', '예시 파일 12개를 불러왔어요. 꼬리표 떼기·예시 규칙·개인정보 가리기를 켜고 끄면서 바로 체험해 보세요.', 'ok');
+    render();
+  }
+
+  /* ── ZIP (STORE 무압축 · 직접 작성) ─────────────────────────────────── */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var t = new Int32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c;
+    }
+    CRC_TABLE = t; return t;
+  }
+  function crc32(u8) {
+    var t = crcTable(), c = -1;
+    for (var i = 0; i < u8.length; i++) c = (c >>> 8) ^ t[(c ^ u8[i]) & 0xFF];
+    return (c ^ -1) >>> 0;
+  }
+  function makeZip(entries) {
+    var enc = new TextEncoder();
+    var now = new Date();
+    var dtime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+    var ddate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+    var parts = [], central = [], offset = 0;
+    entries.forEach(function (e) {
+      var nameB = enc.encode(e.name);
+      var data = e.data || new Uint8Array(0);
+      var crc = crc32(data);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+      lh.setUint16(8, 0, true); lh.setUint16(10, dtime, true); lh.setUint16(12, ddate, true);
+      lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+      lh.setUint16(26, nameB.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), nameB, data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dtime, true); ch.setUint16(14, ddate, true);
+      ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+      ch.setUint16(28, nameB.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+      ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), nameB);
+      offset += 30 + nameB.length + data.length;
+    });
+    var cdSize = 0; central.forEach(function (p) { cdSize += p.length; });
+    var eocd = new DataView(new ArrayBuffer(22));
+    eocd.setUint32(0, 0x06054b50, true); eocd.setUint16(4, 0, true); eocd.setUint16(6, 0, true);
+    eocd.setUint16(8, entries.length, true); eocd.setUint16(10, entries.length, true);
+    eocd.setUint32(12, cdSize, true); eocd.setUint32(16, offset, true); eocd.setUint16(20, 0, true);
+    return new Blob(parts.concat(central, [new Uint8Array(eocd.buffer)]), { type: 'application/zip' });
+  }
+  function safeZipName(name) { return String(name || '').replace(/[\\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/^\.+/, '_'); }
+
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { a.remove(); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e2) {} }, 1500);
+  }
+
+  function doZip() {
+    var C = LAST || compute();
+    if (!C.rows.length) { msg('fnmOutMsg', '먼저 파일을 불러와 주세요.', 'err'); return; }
+    var entries = new Array(C.rows.length).fill(null);
+    var jobs = C.rows.map(function (r, i) {
+      var item = findItem(r.id);
+      var f = item && item.file;
+      if (!f) return Promise.resolve(null);
+      return Promise.resolve().then(function () { return f.arrayBuffer(); }).then(function (buf) {
+        return { name: safeZipName(r.out), data: new Uint8Array(buf) };
+      });
+    });
+    Promise.all(jobs).then(function (arr) {
+      var n = 0;
+      arr.forEach(function (e, i) { if (e) { entries[i] = e; n++; } });
+      var list = entries.filter(function (e) { return e; });
+      var blob = makeZip(list);
+      saveBlob(blob, '파일명정리_' + stampNow() + '.zip');
+      msg('fnmOutMsg', '⬇ ZIP을 내려받았어요 — ' + n + '개 파일 · ' + Math.max(1, Math.round(blob.size / 1024)) + 'KB (무압축 STORE)', 'ok');
+    }).catch(function (er) {
+      msg('fnmOutMsg', 'ZIP을 만들지 못했어요: ' + ((er && er.message) || er), 'err');
+    });
+  }
+
+  function buildCsv(C) {
+    function q(s) { return '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"'; }
+    var lines = ['원본 파일명,변경 후 파일명,상태'];
+    C.rows.forEach(function (r) {
+      var st = r.fail ? ('확인 필요: ' + r.fail) : (!r.enabled ? '꺼둠(원래 이름 유지)' : (r.edited ? '직접 수정' : (r.changed ? '변경' : '변경 없음')));
+      var ex = [];
+      if (r.masked) ex.push('개인정보 가림');
+      if (r.dup) ex.push('중복 자동 번호 _' + pad2(r.dup));
+      if (ex.length) st += ' / ' + ex.join(' · ');
+      lines.push([q(r.orig), q(r.out), q(st)].join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+  function doCsv() {
+    var C = LAST || compute();
+    if (!C.rows.length) { msg('fnmOutMsg', '먼저 파일을 불러와 주세요.', 'err'); return; }
+    var csv = buildCsv(C);
+    var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    saveBlob(blob, '파일명_변경목록_' + stampNow() + '.csv');
+    msg('fnmOutMsg', '⬇ 변경 목록 CSV를 내려받았어요 — ' + C.rows.length + '줄 (엑셀에서 한글 안 깨지게 UTF-8 BOM)', 'ok');
+  }
+  function doCopy() {
+    var C = LAST || compute();
+    if (!C.rows.length) { msg('fnmOutMsg', '먼저 파일을 불러와 주세요.', 'err'); return; }
+    var txt = buildCsv(C);
+    function ok() { msg('fnmOutMsg', '📋 변경 목록을 복사했어요 — ' + C.rows.length + '줄 (원본 → 변경 후)', 'ok'); }
+    function fail() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done) ok(); else msg('fnmOutMsg', '복사가 안 되면 CSV 내려받기를 눌러 주세요.', 'err');
+      } catch (e) { msg('fnmOutMsg', '복사가 안 되면 CSV 내려받기를 눌러 주세요.', 'err'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(ok).catch(fail);
+    } else fail();
+  }
+
+  /* ── 화면 열기/닫기 ────────────────────────────────────────────────── */
+  function openFn() {
+    try { if (typeof window.closeAllViews === 'function') window.closeAllViews(); } catch (e) {}
+    document.body.classList.add('fnm-on');
+    var v = $('fnmView'); if (v) v.setAttribute('aria-hidden', 'false');
+    try { window.scrollTo(0, 0); } catch (e2) {}
+    initFn();
+    render();
+  }
+  function closeFn() {
+    if (!document.body.classList.contains('fnm-on')) return;
+    document.body.classList.remove('fnm-on');
+    var v = $('fnmView'); if (v) v.setAttribute('aria-hidden', 'true');
+  }
+  window.openFn = openFn;
+  window.closeFn = closeFn;
+
+  /* ── 이벤트 연결 ───────────────────────────────────────────────────── */
+  function on(id, ev, fn) { var e = $(id); if (e) e.addEventListener(ev, fn); }
+
+  function initFn() {
+    if (S.inited) return;
+    if (!$('fnmView')) return;
+    S.inited = true;
+
+    var pick = function () { var fi = $('fnmFileInput'); if (fi) fi.click(); };
+    on('fnmCloseBtn', 'click', closeFn);
+    on('fnmPickBtn', 'click', pick);
+    var dz = $('fnmDrop');
+    if (dz) {
+      dz.addEventListener('click', pick);
+      dz.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('fnm-drag'); });
+      });
+      dz.addEventListener('dragleave', function (e) { if (!dz.contains(e.relatedTarget)) dz.classList.remove('fnm-drag'); });
+      dz.addEventListener('drop', function (e) {
+        e.preventDefault(); dz.classList.remove('fnm-drag');
+        var fl = e.dataTransfer && e.dataTransfer.files;
+        addFiles(fl);
+      });
+    }
+    on('fnmFileInput', 'change', function () { addFiles(this.files); this.value = ''; });
+    on('fnmExampleBtn', 'click', loadExamples);
+    on('fnmSortBtn', 'click', function () {
+      S.items.sort(function (a, b) { return a.name.localeCompare(b.name, 'ko', { numeric: true }); });
+      render();
+    });
+    on('fnmClearBtn', 'click', function () {
+      S.items = [];
+      msg('fnmFileMsg', '목록을 비웠어요.', '');
+      msg('fnmOutMsg', '', '');
+      render();
+    });
+
+    /* 규칙 입력이 바뀌면 다시 계산 */
+    var reRender = function () { render(); };
+    document.querySelectorAll('#fnmTagChecks input[data-tag]').forEach(function (c) { c.addEventListener('change', reRender); });
+    ['fnmUseExample', 'fnmEx1From', 'fnmEx1To', 'fnmEx2From', 'fnmEx2To',
+     'fnmUseManual', 'fnmFind', 'fnmRepl', 'fnmPrefix', 'fnmSuffix',
+     'fnmSeqOn', 'fnmSeqStart', 'fnmSeqDigits', 'fnmSeqPos', 'fnmSeqSep', 'fnmMaskOn'].forEach(function (id) {
+      var e = $(id); if (!e) return;
+      e.addEventListener('input', reRender);
+      e.addEventListener('change', reRender);
+    });
+    ['fnmExPick1', 'fnmExPick2'].forEach(function (id, k) {
+      var sel = $(id); if (!sel) return;
+      sel.addEventListener('change', function () {
+        var it = findItem(+this.value);
+        if (it) {
+          var C = LAST || compute();
+          var row = null;
+          C.rows.forEach(function (r) { if (r.id === it.id) row = r; });
+          var target = $(k === 0 ? 'fnmEx1From' : 'fnmEx2From');
+          if (target && row) { target.value = row.afterTag; render(); }
+        }
+        sel.value = '';
+      });
+    });
+
+    /* 표: 적용 체크 · 이름 직접 수정 · 빼기 · 되돌리기 */
+    var tb = $('fnmTblBody');
+    if (tb) {
+      tb.addEventListener('change', function (e) {
+        var t = e.target; if (!t || !t.matches) return;
+        var tr = t.closest('tr'); var it = tr ? findItem(+tr.getAttribute('data-id')) : null;
+        if (!it) return;
+        if (t.matches('[data-fnm-en]')) { it.enabled = t.checked; render(); }
+        else if (t.matches('[data-fnm-edit]')) {
+          var v = String(t.value || '').trim();
+          var row = null; var C = LAST || compute();
+          C.rows.forEach(function (r) { if (r.id === it.id) row = r; });
+          if (!v) it.override = null;
+          else if (row && v === row.out) it.override = null;
+          else it.override = v;
+          render();
+        }
+      });
+      tb.addEventListener('click', function (e) {
+        var t = e.target; if (!t || !t.closest) return;
+        var tr = t.closest('tr'); var it = tr ? findItem(+tr.getAttribute('data-id')) : null;
+        if (!it) return;
+        if (t.closest('[data-fnm-del]')) {
+          S.items = S.items.filter(function (x) { return x.id !== it.id; });
+          render(); return;
+        }
+        if (t.closest('[data-fnm-undo]')) { it.override = null; render(); return; }
+      });
+    }
+
+    on('fnmDlZip', 'click', doZip);
+    on('fnmDlCsv', 'click', doCsv);
+    on('fnmCopyList', 'click', doCopy);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      var mb = t.closest('#morePanel [data-more="fn"]');
+      if (mb) {
+        var panel = $('morePanel'); if (panel) panel.classList.remove('on');
+        openFn();
+        return;
+      }
+      var ht = t.closest('[data-openfn]');
+      if (ht) { e.preventDefault(); openFn(); return; }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('fnm-on')) closeFn();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFn);
+  else initFn();
+
+  /* 검증용 핸들 (외부 전송 없음) */
+  window.__FN = {
+    open: openFn,
+    close: closeFn,
+    compute: compute,
+    render: render,
+    inferExample: inferExample,
+    ruleSummary: ruleSummary,
+    applyRule: applyRule,
+    applyTags: applyTags,
+    maskPrivacy: maskPrivacy,
+    tokenize: tokenize,
+    splitExt: splitExt,
+    makeZip: makeZip,
+    crc32: crc32,
+    buildCsv: buildCsv,
+    loadExamples: loadExamples,
+    addFiles: addFiles,
+    getItems: function () { return S.items; }
   };
 })();
 </script>
